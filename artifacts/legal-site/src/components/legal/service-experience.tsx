@@ -65,6 +65,9 @@ export function ServiceExperience({ copy: c, isArabic, region, service, contactH
     <section id="service-overview" className="legal-experience-introduction" aria-labelledby="service-overview-heading">
       <h2 id="service-overview-heading">{c.heading}</h2>
       <p className="legal-experience-introduction__lead">{c.introduction}</p>
+      {region === "sa" && service !== "urgent-legal-assistance" && <p className="saudi-discussion-note">{isArabic
+        ? "المناقشة الأولى مجانية لتشرح مسألتك ونحدّد معك الأسئلة القانونية. نمثّلك من خلال محامينا المرخّصين في السعودية، ونتفق معك على نطاق العمل وأتعابه قبل البدء."
+        : "The initial discussion is free. Tell us what happened so we can identify your legal questions. We represent you through our Saudi-licensed lawyers and agree the scope and fees with you before we start."}</p>}
       <p>{c.experience}</p>
       <p>{c.invitation}{region === "sa" && (problems.length > 0 || showSaudiOffice) && <> {isArabic ? "من مكاتب فريقنا في السعودية " : "Our Saudi team includes "}<Link href={ABDULLAH_PROFILE_PATHS[lang]} className="font-semibold underline underline-offset-4">{isArabic ? "مكتب المحامي عبدالله العنزي" : "Abdullah Al-Anzi Law Office"}</Link>.</>}</p>
       <ContactLink href={contactHref} className="legal-experience-contact" data-cta={contactHref.startsWith("mailto:") ? "email" : "contact"} data-conversion-position="service-introduction" data-region={region} data-lang={isArabic ? "ar" : "en"}>

@@ -1,6 +1,16 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { registerHooks } from "node:module";
 import test from "node:test";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { HelmetProvider } from "react-helmet-async";
+import { Route, Router } from "wouter";
+import { LanguageContext } from "../contexts/LanguageContextCore";
+import { RegionProvider } from "../contexts/RegionContext";
+import { ar } from "../translations/ar";
+import { en } from "../translations/en";
 import { getServicesForRegion } from "@workspace/api-zod/browser";
 import { LEGAL_PROBLEM_PAGES } from "./legal-problem-pages";
 import { getMatterAnswer } from "./matter-answer";
@@ -119,23 +129,63 @@ test("service and issue journeys offer general support alongside the priced cons
   }
 });
 
-test("Saudi service and issue heroes offer free discussion and representation before the optional paid advice", () => {
-  const actions = read("../components/legal/saudi-service-actions.tsx");
-  for (const template of templates.slice(0, 2)) {
-    assert.match(template, /region === "sa" \? <SaudiServiceActions/);
-    assert.match(template, /generalHref=\{legalSupportHref\}/);
-    assert.match(template, /representationHref=\{[^\n]+&work=representation#consultation-request/);
-    assert.match(template, /whatsappHref=\{legalSupportWhatsappUrl\} price=\{consultationPrice\} consultationHref=\{serviceContactHref\}/);
+test("Saudi service and matter pages place one free-discussion action directly after the fee and explain intake in the overview", async () => {
+  // The production bundler handles carousel stylesheets when loading these routes.
+  const styles = registerHooks({
+    load(url, context, next) {
+      return url.endsWith(".css") ? { format: "module", source: "", shortCircuit: true } : next(url, context);
+    },
+  });
+  const [service, matter] = await Promise.all([import("../pages/service-detail"), import("../pages/legal-problem-detail")])
+    .finally(() => styles.deregister());
+  for (const lang of ["en", "ar"] as const) {
+    const isArabic = lang === "ar";
+    const prefix = isArabic ? "/sa/ar" : "/sa";
+    for (const problem of ["", "unpaid-business-invoices"]) {
+      const path = `${prefix}/services/business-law${problem ? "/" + problem : ""}`;
+      const match = `${prefix}/services/:id${problem ? "/:problem" : ""}`;
+      const selected = `${prefix}/contact?service=business-law${problem ? "&problem=" + problem : ""}`;
+      const page = createElement(Route, { path: match, component: problem ? matter.default : service.default });
+      const language = { lang, isRTL: isArabic, t: isArabic ? ar : en, toggleLang() {} };
+      const html = renderToStaticMarkup(createElement(QueryClientProvider, { client: new QueryClient() },
+        createElement(HelmetProvider, {}, createElement(Router, { ssrPath: path }, createElement(RegionProvider, {},
+          createElement(LanguageContext.Provider, { value: language }, page))))));
+      const heroStart = html.indexOf('<section class="service-detail-hero"');
+      assert.ok(heroStart >= 0, path);
+      const fee = html.slice(heroStart).match(/<section\b[^>]*data-consultation-price="\d+"[^>]*>([\s\S]*?)<\/section>/);
+      assert.ok(fee && fee.index !== undefined, path);
+      assert.match(fee[1], isArabic ? /رأي قانوني مكتوب بهذا السعر/ : /written legal advice at this fee/);
+      assert.doesNotMatch(fee[1], /<a\b/);
+
+      const afterFee = html.slice(heroStart + fee.index + fee[0].length);
+      const heroEnd = afterFee.indexOf("</section>");
+      assert.ok(heroEnd > 0, path);
+      const afterCard = afterFee.slice(0, heroEnd);
+      const links = [...afterCard.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+      assert.equal(links.length, 1, path);
+      const [action] = links;
+      assert.equal(afterCard.slice(0, action.index).trim(), "", path);
+      assert.equal(action[1].replaceAll("&amp;", "&"), selected + "#consultation-request", path);
+      assert.match(action[2], isArabic ? /ابدأ مناقشة مجانية/ : /Start a free discussion/);
+      assert.match(afterCard.slice(action.index + action[0].length), /^(?:\s*<\/div>)*\s*$/, path);
+      const hero = html.slice(heroStart, heroStart + fee.index + fee[0].length + heroEnd);
+      assert.equal([...hero.matchAll(/data-conversion-position="(?:service|problem)-hero"/g)].length, 1, path);
+      assert.doesNotMatch(hero, /href="[^"]*(?:wa\.me\/|work=representation)/);
+
+      const overview = afterFee.slice(heroEnd + "</section>".length).match(/<section\b([^>]*)>([\s\S]*?)<\/section>/);
+      assert.ok(overview, path);
+      assert.match(overview[1], /id="service-overview"/);
+      const note = overview[2].match(/<p class="saudi-discussion-note">([^<]+)<\/p>/);
+      assert.ok(note, path);
+      assert.match(note[1], isArabic ? /المناقشة الأولى مجانية/ : /initial discussion is free/);
+      assert.match(note[1], isArabic ? /نمثّلك من خلال محامينا المرخّصين في السعودية/ : /represent you through our Saudi-licensed lawyers/);
+      assert.ok(!html.slice(heroStart, html.indexOf(overview[0])).includes(note[1]), path);
+      const contact = html.match(/<section\b[^>]*id="service-contact"[^>]*>([\s\S]*?)<\/section>/);
+      assert.ok(contact, path);
+      assert.ok(contact[1].replaceAll("&amp;", "&").includes(`href="${selected}#consultation-request"`), path);
+      assert.match(contact[1], /href="https:\/\/wa\.me\//);
+    }
   }
-  assert.match(actions, /initial discussion is free/);
-  assert.match(actions, /المناقشة الأولى مجانية/);
-  assert.match(actions, /We represent you through our Saudi-licensed lawyers/);
-  assert.match(actions, /نمثّلك من خلال محامينا المرخّصين في السعودية/);
-  assert.ok(actions.indexOf("href={generalHref}") < actions.indexOf("<ConsultationPriceCard"));
-  assert.ok(actions.indexOf("href={representationHref}") < actions.indexOf("<ConsultationPriceCard"));
-  const card = read("../components/legal/consultation-price.tsx");
-  assert.match(card, /request written legal advice at this fee/);
-  assert.match(card, /طلب رأي قانوني مكتوب بهذا السعر/);
 });
 
 test("every service and issue explains one team, online contact and required local attendance", () => {

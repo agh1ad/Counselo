@@ -20,7 +20,7 @@ import { getRegionalLegalSources } from "@/lib/regional-legal-sources";
 import { sourceBackedSearchGuidance } from "@/lib/source-backed-search-guidance";
 import { getLegalProblemPages } from "@/lib/legal-problem-pages";
 import { COUNSELO_ENTITY_IDS, getConsultationPrice, CONSULTATION_PRICES_UPDATED_AT } from "@workspace/api-zod/browser";
-import { SaudiServiceActions } from "@/components/legal/saudi-service-actions";
+import { SaudiDiscussionLink } from "@/components/legal/saudi-discussion-link";
 import { ConsultationPriceCard, consultationPriceLabel } from "@/components/legal/consultation-price";
 import { consultationSchema } from "@/lib/consultation-schema";
 
@@ -190,12 +190,8 @@ export default function ServiceDetail() {
             </h1>
             <div className="mb-6 h-px w-20 bg-[#d5ae5d]" />
             <p className="mb-7 max-w-3xl font-serif text-xl italic leading-relaxed text-white/72 lg:text-2xl">{pageCopy.hero}</p>
-            {region === "sa" ? <SaudiServiceActions
-              isArabic={isRTL} position="service-hero" generalHref={legalSupportHref}
-              representationHref={`${regionPrefix}/contact?service=${id}&work=representation#consultation-request`}
-              whatsappHref={legalSupportWhatsappUrl} price={consultationPrice} consultationHref={serviceContactHref}
-            /> : <>
-              {consultationPrice && <ConsultationPriceCard price={consultationPrice} isArabic={isRTL} />}
+            {consultationPrice && <ConsultationPriceCard price={consultationPrice} isArabic={isRTL} />}
+            {region === "sa" ? <SaudiDiscussionLink href={legalSupportHref} isArabic={isRTL} position="service-hero" /> : <>
               <div className="flex flex-wrap gap-4">
                 <Link href={serviceContactHref} data-cta="contact" data-conversion-position="service-hero" data-region={region} data-lang={isRTL ? "ar" : "en"} className="inline-flex items-center gap-2 bg-[#d5ae5d] px-5 py-3 font-bold text-[#0d3e2a] transition-colors hover:bg-[#e0bd73]">
                   <MessageSquareText size={18} /> {consultationPrice ? (isRTL ? "اطلب استشارتك أونلاين" : "Request your online consultation") : (isRTL ? "أرسل المسألة للمراجعة" : "Send your matter for review")}

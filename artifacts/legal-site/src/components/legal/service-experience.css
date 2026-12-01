@@ -7,6 +7,16 @@
 .legal-experience-content p { font-size: 1rem; line-height: 1.8; color: #465f52; }
 .legal-experience-introduction > p { margin-bottom: 1rem; }
 .legal-experience-content .legal-experience-introduction__lead { font-size: 1.12rem; font-weight: 600; color: #183f30; }
+.legal-experience-introduction .saudi-discussion-note {
+  margin-block: 1.25rem;
+  padding-inline-start: 1rem;
+  border-inline-start: 3px solid #b28b40;
+  font-size: clamp(1.125rem, 1.65vw, 1.25rem);
+  line-height: 1.75;
+  font-weight: 500;
+  color: #173e2f;
+}
+
 .legal-experience-contact { display: inline-flex; align-items: center; justify-content: center; gap: .8rem; min-height: 48px; background: #174b35; color: white; padding: .8rem 1.2rem; margin-top: .5rem; font-weight: 700; border-radius: 4px; }
 .legal-experience-contact:hover { background: #0d3525; }
 .legal-experience-coverage__grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 1.75rem; list-style: none; padding: 0; margin: 1.5rem 0 0; }

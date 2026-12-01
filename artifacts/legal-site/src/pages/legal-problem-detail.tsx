@@ -16,7 +16,7 @@ import { buildArabicProblemTitle, buildEnglishProblemTitle } from "@/lib/problem
 import { COUNSELO_ENTITY_IDS, COUNSELO_ORGANIZATION, OMAR_AL_BAGHDADI, getConsultationPrice, CONSULTATION_PRICES_UPDATED_AT } from "@workspace/api-zod/browser";
 import { getMatterAnswer } from "@/lib/matter-answer";
 import { matterSourceGuidance } from "@/lib/matter-source-guidance";
-import { SaudiServiceActions } from "@/components/legal/saudi-service-actions";
+import { SaudiDiscussionLink } from "@/components/legal/saudi-discussion-link";
 import { ConsultationPriceCard, consultationPriceLabel } from "@/components/legal/consultation-price";
 import { consultationSchema } from "@/lib/consultation-schema";
 
@@ -148,12 +148,8 @@ export default function LegalProblemDetail() {
             <div className="mb-6 h-px w-20 bg-[#d5ae5d]" />
             <p className="mb-7 max-w-3xl font-serif text-xl italic leading-relaxed text-white/72 lg:text-2xl">{pageCopy.hero}</p>
             {matterSearch?.next && <p className="mb-6"><Link href={`${regionPrefix}/services/${matterSearch.next}`} className="text-white underline underline-offset-4">{matterSearch.link}</Link></p>}
-            {region === "sa" ? <SaudiServiceActions
-              isArabic={isRTL} position="problem-hero" generalHref={legalSupportHref}
-              representationHref={`${regionPrefix}/contact?service=${id}&problem=${encodeURIComponent(problem)}&work=representation#consultation-request`}
-              whatsappHref={legalSupportWhatsappUrl} price={consultationPrice} consultationHref={serviceContactHref}
-            /> : <>
-              {consultationPrice && <ConsultationPriceCard price={consultationPrice} isArabic={isRTL} />}
+            {consultationPrice && <ConsultationPriceCard price={consultationPrice} isArabic={isRTL} />}
+            {region === "sa" ? <SaudiDiscussionLink href={legalSupportHref} isArabic={isRTL} position="problem-hero" /> : <>
               <div className="flex flex-wrap gap-4">
                 <Link href={serviceContactHref} data-cta="contact" data-conversion-position="problem-hero" data-region={region} data-lang={isRTL ? "ar" : "en"} className="inline-flex items-center gap-2 bg-[#d5ae5d] px-5 py-3 font-bold text-[#0d3e2a] transition-colors hover:bg-[#e0bd73]">
                   <MessageSquareText size={18} /> {consultationPrice ? (isRTL ? "اطلب استشارتك أونلاين" : "Request your online consultation") : (isRTL ? "أرسل المسألة للمراجعة" : "Send your matter for review")}

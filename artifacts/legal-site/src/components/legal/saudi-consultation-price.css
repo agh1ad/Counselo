@@ -17,3 +17,29 @@
   .saudi-consultation-price { padding: 1rem; }
   .saudi-consultation-price .saudi-consultation-price-amount { font-size: 1.4rem; }
 }
+
+.saudi-consultation-price[data-region="sa"] {
+  background: #f7f7ef;
+  color: #143f30;
+  border-color: #d5cbb3;
+  border-inline-start-color: #d5ae5d;
+}
+.saudi-consultation-price[data-region="sa"] .saudi-consultation-price-label {
+  font-size: clamp(1.125rem, 1.6vw, 1.25rem);
+  color: #143f30;
+}
+.saudi-consultation-price[data-region="sa"] .saudi-consultation-price-category {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: #385448;
+}
+.saudi-consultation-price[data-region="sa"] .saudi-consultation-price-amount {
+  font-size: clamp(1.55rem, 2.3vw, 1.875rem);
+  color: #143f30;
+}
+.saudi-consultation-price[data-region="sa"] .saudi-consultation-price-scope {
+  font-size: 1.125rem;
+  line-height: 1.75;
+  font-weight: 500;
+  color: #243f33;
+}
