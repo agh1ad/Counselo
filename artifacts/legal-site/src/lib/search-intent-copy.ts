@@ -1,4 +1,6 @@
 import { SERVICE_INTAKE_CONTENT } from "./service-intake-content";
+import { saudiServiceSearch } from "./saudi-service-search";
+import { COUNSELO_BRAND } from "@workspace/api-zod/browser";
 import { siteSectionMeta } from "./site-section-meta";
 
 export const SEARCH_COPY_UPDATED_AT = "2026-09-07";
@@ -176,6 +178,16 @@ export const SEARCH_COUNTRIES = {
 } as const;
 
 export function serviceSearchCopy(id: string, region: Region, lang: Locale) {
+  const saudi = region === "sa" ? saudiServiceSearch(id, lang) : undefined;
+  if (saudi) {
+    return {
+      label: saudi.label,
+      heading: saudi.heading,
+      title: `${saudi.heading} | ${lang === "ar" ? COUNSELO_BRAND.designationAr : COUNSELO_BRAND.en}`,
+      summary: saudi.intro,
+      description: saudi.description,
+    };
+  }
   const regionalLabels: Record<string, Record<Locale, string>> = {
     "syr:tax-zakat": {ar: "الاعتراضات الضريبية ومنازعات الرسوم", en: "Tax objections and disputed assessments"},
     "uae:corporate-commercial": {ar: "تأسيس الشركات ونزاعات الشركاء", en: "Company formation and shareholder disputes"},

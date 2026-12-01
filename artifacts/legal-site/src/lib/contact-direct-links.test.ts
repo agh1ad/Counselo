@@ -89,3 +89,25 @@ test("urgent contact requests stay quoted and generic requests do not select a p
     assert.doesNotMatch(urgent.message, /SAR|AED|USD|ريال سعودي|درهم إماراتي|دولار أمريكي/);
   }
 });
+
+test("Saudi representation enquiries retain their case context without selecting a consultation", () => {
+  for (const isArabic of [false, true]) {
+    const query = "?service=family-law&problem=inheritance-and-family-settlements&work=representation";
+    const draft = getDirectContactDetails("sa", query, isArabic);
+    assert.equal(draft.representationRequested, true);
+    assert.equal(draft.consultationPrice, undefined);
+    assert.equal(draft.topicSlug, "inheritance-and-family-settlements");
+    assert.ok(draft.message.includes(draft.topicTitle!));
+    assert.match(draft.message, isArabic ? /توكيلكم لتمثيلي/ : /your lawyers to represent me/);
+    assert.equal(new URL(draft.whatsappUrl).searchParams.get("text"), draft.message);
+    assert.equal(new URL(draft.emailUrl).searchParams.get("body"), draft.message);
+    assert.match(new URL(draft.emailUrl).searchParams.get("subject")!, isArabic ? /طلب تمثيل قانوني/ : /Legal representation request/);
+    assert.match(getDirectContactDetails("sa", "", isArabic).message, isArabic ? /التواصل الأولي المجاني/ : /free initial discussion/);
+    const paid = getDirectContactDetails("sa", query + "&consultation=family-law", isArabic);
+    assert.equal(paid.consultationPrice?.amount, 250);
+    assert.equal(paid.representationRequested, false);
+    for (const otherRegion of ["syr", "uae"] as const) {
+      assert.deepEqual(getDirectContactDetails(otherRegion, "?work=representation", isArabic), getDirectContactDetails(otherRegion, "", isArabic));
+    }
+  }
+});

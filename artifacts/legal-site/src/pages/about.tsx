@@ -4,7 +4,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { useRegion } from "@/contexts/RegionContext";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { COUNSELO_FIRM_TEAM, COUNSELO_ORGANIZATION, OMAR_AL_BAGHDADI, OMAR_PORTRAIT, COOPERATING_OFFICES, COUNSELO_ENTITY_IDS } from "@workspace/api-zod/browser";
-import { ABOUT_UPDATED, aboutContent, aboutRegions } from "@/components/about/about-content";
+import { ABOUT_UPDATED, aboutContent, aboutRegions, saudiFirstDiscussion } from "@/components/about/about-content";
 import { RegionalAboutTeam } from "@/components/about/regional-about-team";
 import { EngagementStandards } from "@/components/legal/engagement-standards";
 import { AboutFounder } from "@/components/about/about-founder";
@@ -20,6 +20,7 @@ export default function About() {
   const language = isRTL ? "ar" : "en";
   const c = aboutContent[language];
   const local = aboutRegions[region][language];
+  const faqs = region === "sa" ? [...c.faqs, saudiFirstDiscussion[language]] : c.faqs;
   const regionPath = `/${region}${isRTL ? "/ar" : ""}`;
   const Arrow = isRTL ? ArrowLeft : ArrowRight;
   const countryCode = region === "uae" ? "AE" : region === "syr" ? "SY" : "SA";
@@ -55,7 +56,7 @@ export default function About() {
       "@type": "FAQPage",
       "@id": `https://counselo-legal.com${regionPath}/about#faq`,
       "inLanguage": `${language}-${countryCode}`,
-      "mainEntity": c.faqs.map(faq => ({
+      "mainEntity": faqs.map(faq => ({
         "@type": "Question",
         "name": faq.question,
         "acceptedAnswer": { "@type": "Answer", "text": faq.answer },
@@ -138,7 +139,7 @@ export default function About() {
     <section id="faq" className="about-faq about-shell" aria-labelledby="about-faq-heading">
       <h2 id="about-faq-heading">{c.faqTitle}</h2>
       <div className="about-faq__answers">
-        {c.faqs.map(faq => <article key={faq.question}>
+        {faqs.map(faq => <article key={faq.question}>
           <h3>{faq.question}</h3>
           <p>{faq.answer}</p>
         </article>)}

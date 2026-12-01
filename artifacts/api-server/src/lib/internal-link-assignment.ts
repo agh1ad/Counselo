@@ -2,12 +2,9 @@ import { blogPostsTable, db, workSamplesTable } from "@workspace/db";
 import { eq } from "drizzle-orm";
 import { logger } from "./logger.js";
 import { extractResponsesOutputText } from "./openai-response.js";
-import { SERVICE_REGISTRY } from "@workspace/api-zod";
+import { articleContextRegion, getServicesForRegion, SERVICE_REGISTRY, workJurisdictionRegion, type Region } from "@workspace/api-zod";
 
-const SERVICE_CATALOG = SERVICE_REGISTRY.map((service) => [
-  service.slug,
-  `${service.titleEn} ${service.titleAr} ${service.leadCategory}`,
-] as const);
+type ServiceCatalog = ReadonlyArray<readonly [string, string]>;
 
 export interface InternalLinkAssignment {
   relatedServiceSlugs: string[];
@@ -18,6 +15,7 @@ export interface InternalLinkAssignment {
 
 interface AssignmentTarget {
   kind: "blog" | "work";
+  region?: Region;
   slug: string;
   title: string;
   summary: string;
@@ -59,12 +57,13 @@ function rankCandidates(source: string, candidates: Candidate[], limit: number):
 
 function fallbackAssignment(
   target: AssignmentTarget,
+  catalog: ServiceCatalog,
   blogs: Candidate[],
   work: Candidate[],
 ): InternalLinkAssignment {
   const source = `${target.title} ${target.summary} ${target.body}`;
   const sourceWords = words(source);
-  const service = SERVICE_CATALOG
+  const service = catalog
     .map(([slug, keywords], index) => ({
       slug,
       index,
@@ -94,6 +93,7 @@ function uniqueAllowed(values: unknown, allowed: Set<string>, limit: number): st
 
 async function askOpenAI(
   target: AssignmentTarget,
+  catalog: ServiceCatalog,
   blogs: Candidate[],
   work: Candidate[],
 ): Promise<InternalLinkAssignment | null> {
@@ -129,7 +129,7 @@ async function askOpenAI(
                 summary: target.summary.slice(0, 900),
                 body: target.body.slice(0, 6_000),
               },
-              serviceCandidates: SERVICE_CATALOG.map(([slug, keywords]) => ({ slug, keywords })),
+              serviceCandidates: catalog.map(([slug, keywords]) => ({ slug, keywords })),
               blogCandidates: blogs.slice(0, 40),
               workCandidates: work.slice(0, 40),
             }),
@@ -180,7 +180,7 @@ async function askOpenAI(
     const parsed = JSON.parse(outputText) as Record<string, unknown>;
     const relatedServiceSlugs = uniqueAllowed(
       parsed.relatedServiceSlugs,
-      new Set(SERVICE_CATALOG.map(([slug]) => slug)),
+      new Set(catalog.map(([slug]) => slug)),
       2,
     );
     if (!relatedServiceSlugs.length) return null;
@@ -199,6 +199,9 @@ async function askOpenAI(
 }
 
 export async function assignInternalLinks(target: AssignmentTarget): Promise<InternalLinkAssignment> {
+  const saudi = target.region === "sa";
+  const services = saudi ? getServicesForRegion("sa").filter(service => service.kind !== "priority-intake") : SERVICE_REGISTRY;
+  const catalog: ServiceCatalog = services.map(service => [service.slug, `${service.titleEn} ${service.titleAr} ${service.leadCategory}`]);
   const [publishedBlogs, publishedWork] = await Promise.all([
     db.select({
       slug: blogPostsTable.slug,
@@ -206,6 +209,7 @@ export async function assignInternalLinks(target: AssignmentTarget): Promise<Int
       titleAr: blogPostsTable.titleAr,
       excerptEn: blogPostsTable.excerptEn,
       excerptAr: blogPostsTable.excerptAr,
+      jurisdiction: blogPostsTable.jurisdiction,
     }).from(blogPostsTable).where(eq(blogPostsTable.published, true)),
     db.select({
       slug: workSamplesTable.slug,
@@ -213,10 +217,13 @@ export async function assignInternalLinks(target: AssignmentTarget): Promise<Int
       titleAr: workSamplesTable.titleAr,
       summaryEn: workSamplesTable.summaryEn,
       summaryAr: workSamplesTable.summaryAr,
+      jurisdictionEn: workSamplesTable.jurisdictionEn,
+      jurisdictionAr: workSamplesTable.jurisdictionAr,
     }).from(workSamplesTable).where(eq(workSamplesTable.published, true)),
   ]);
 
   const blogs = publishedBlogs
+    .filter(item => !saudi || articleContextRegion(item) === "sa")
     .filter(({ slug }) => slug !== target.slug)
     .map((item) => ({
       slug: item.slug,
@@ -224,6 +231,7 @@ export async function assignInternalLinks(target: AssignmentTarget): Promise<Int
       summary: item.excerptEn || item.excerptAr,
     }));
   const work = publishedWork
+    .filter(item => !saudi || workJurisdictionRegion(item.jurisdictionEn, item.jurisdictionAr) === "sa")
     .filter(({ slug }) => slug !== target.slug)
     .map((item) => ({
       slug: item.slug,
@@ -231,5 +239,5 @@ export async function assignInternalLinks(target: AssignmentTarget): Promise<Int
       summary: item.summaryEn || item.summaryAr,
     }));
 
-  return (await askOpenAI(target, blogs, work)) ?? fallbackAssignment(target, blogs, work);
+  return (await askOpenAI(target, catalog, blogs, work)) ?? fallbackAssignment(target, catalog, blogs, work);
 }

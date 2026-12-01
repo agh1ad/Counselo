@@ -197,7 +197,7 @@ export default function Services() {
                             {service.title}
                           </h3>
                           <span className="line-clamp-3 block text-sm leading-6 text-[#52675e]">
-                            {serviceExperience(region, service.id, isRTL ? "ar" : "en").hero}
+                            {region === "sa" ? service.longDesc : serviceExperience(region, service.id, isRTL ? "ar" : "en").hero}
                           </span>
                           {consultationPrice && <span className="mt-3 block text-sm font-semibold text-[#0d4a31]">{isRTL ? "الاستشارة أونلاين: " : "Online consultation: "}<bdi>{consultationPriceLabel(consultationPrice, isRTL)}</bdi></span>}
                           {service.id === "urgent-legal-assistance" && <span className="mt-3 block text-sm font-semibold text-[#0d4a31]">{isRTL ? "تُحدَّد الأتعاب بحسب الحالة" : "Fees depend on the case"}</span>}
@@ -215,9 +215,9 @@ export default function Services() {
       <section id="services-final-cta" className="bg-[#073d2b] py-14 lg:py-20 text-white" aria-labelledby="services-final-title">
         <div className="premium-content-shell">
           <h2 id="services-final-title" className="font-serif text-3xl md:text-4xl mb-5">{isRTL ? `تحدث مع فريقنا بشأن مسألتك في ${country}` : `Speak to our team about your matter in ${country}`}</h2>
-          <p className="max-w-3xl text-white/80 leading-8 mb-6">{common.contactText}</p>
-          <Link href={`${regionPrefix}/contact`} data-cta="contact" data-conversion-position="services-final" data-region={region} data-lang={isRTL ? "ar" : "en"} className="inline-flex min-h-12 items-center justify-center gap-3 bg-[#d4ae5f] px-6 py-3 font-semibold text-[#073d2b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{common.primary}<ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" /></Link>
-          <p className="mt-5 max-w-3xl text-sm leading-7 text-white/75">{CONSULTATION_SCOPE[isRTL ? "ar" : "en"]}</p>
+          <p className="max-w-3xl text-white/80 leading-8 mb-6">{region === "sa" ? (isRTL ? "هل ترغب في توكيل كاونسلو في دعوى أو مفاوضات؟ أخبرنا بالنتيجة التي تريدها وأي موعد قريب لنحدّد معك العمل المطلوب وأتعابه." : "Would you like CounselO to act for you in a claim or negotiation? Tell us what you want to achieve and any deadline so we can agree the work and fees.") : common.contactText}</p>
+          <Link href={region === "sa" ? `${regionPrefix}/contact?work=representation#consultation-request` : `${regionPrefix}/contact`} data-cta="contact" data-conversion-position="services-final" data-region={region} data-lang={isRTL ? "ar" : "en"} className="inline-flex min-h-12 items-center justify-center gap-3 bg-[#d4ae5f] px-6 py-3 font-semibold text-[#073d2b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{region === "sa" ? (isRTL ? "اطلب تمثيلاً قانونياً" : "Request legal representation") : common.primary}<ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" /></Link>
+          {region !== "sa" && <p className="mt-5 max-w-3xl text-sm leading-7 text-white/75">{CONSULTATION_SCOPE[isRTL ? "ar" : "en"]}</p>}
         </div>
       </section>
     </div>

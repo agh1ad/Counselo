@@ -30,6 +30,7 @@ import {
   ARTICLE_CONTEXT,
   WORK_CONTEXT,
   WORK_PUBLICATION_COPY,
+  SAUDI_PUBLICATION_CONTACT,
   PORTFOLIO_PAGE_COPY,
   workJurisdictionRegion,
   WORK_READER_GUIDANCE,
@@ -281,12 +282,14 @@ export function buildDynamicBlogHtml(
     return label ? [`<li><a href="${esc(blogPath(slug, requestedLanguage))}">${esc(label[requestedLanguage])}</a></li>`] : [];
   });
   const articleContext = ARTICLE_CONTEXT[post.slug];
-  const relatedCases = (articleContext?.relatedWorkSlugs ?? []).flatMap(slug => {
+  const saudiService = articleRegion === "sa" ? post.relatedServiceSlugs?.map(slug => getServiceDefinition(slug, "sa")).find(Boolean) : undefined;
+  const relatedCases = (articleContext?.relatedWorkSlugs ?? (saudiService ? post.relatedWorkSlugs : []) ?? []).flatMap(slug => {
     const context = WORK_CONTEXT[slug];
+    if (!articleContext && (!saudiService || context?.region !== "sa" || !context.relatedServiceSlugs.includes(saudiService.slug))) return [];
     return context ? [`<li><a href="${isArabicPost ? "/ar" : ""}/our-work/${esc(slug)}">${esc(isArabicPost ? context.titleAr : context.titleEn)}</a></li>`] : [];
   });
-  const service = articleContext?.region ? getServiceDefinition(articleContext.serviceSlug, articleContext.region) : undefined;
-  const serviceLink = service && articleContext?.region ? `<li><a href="/${articleContext.region}${isArabicPost ? "/ar" : ""}/services/${esc(service.slug)}">${esc(isArabicPost ? service.titleAr : service.titleEn)}</a></li>` : "";
+  const service = articleContext?.region ? getServiceDefinition(articleContext.serviceSlug, articleContext.region) : saudiService;
+  const serviceLink = service && articleRegion ? `<li><a href="/${articleRegion}${isArabicPost ? "/ar" : ""}/services/${esc(service.slug)}">${esc(isArabicPost ? service.titleAr : service.titleEn)}</a></li>` : "";
   relatedArticles.push(...relatedCases, ...(serviceLink ? [serviceLink] : []));
   const relatedSection = relatedArticles.length ? `<nav aria-label="${isArabicPost ? "قراءات مرتبطة" : "Related reading"}"><h2>${isArabicPost ? "قراءات مرتبطة" : "Related reading"}</h2><ul>${relatedArticles.join("")}</ul></nav>` : "";
   const bodyWithArticle = body.replace("</article>", `<div id="article-content">${renderPublicBlogBody(post, requestedLanguage)}</div>${relatedSection}</article>`);
@@ -431,6 +434,7 @@ export function buildDynamicWorkHtml(sample: PublicWorkSample, language: "en" | 
     ? { "@type": "LegalService", "@id": COUNSELO_ENTITY_IDS.alBaghdadiOffice, name: "Baghdadi Law", alternateName: "البغدادي للمحاماة", url: "https://www.baghdadilaw.co" }
     : { "@type": "Organization", "@id": COUNSELO_ENTITY_IDS.organization, name: "CounselO Legal", alternateName: "كاونسلو للاستشارات القانونية", url: BASE_URL };
   const region = context ? context.region : workJurisdictionRegion(sample.jurisdictionEn, sample.jurisdictionAr);
+  const enquiry = region === "sa" ? SAUDI_PUBLICATION_CONTACT[language] : copy;
   const relatedServices = region ? (context?.relatedServiceSlugs ?? sample.relatedServiceSlugs ?? []).flatMap(slug => {
     const service = getServiceDefinition(slug, region);
     return service ? [service] : [];
@@ -524,7 +528,7 @@ export function buildDynamicWorkHtml(sample: PublicWorkSample, language: "en" | 
   const attribution = `<p>${esc(copy.publishedBy)}: <a href="${BASE_URL}">${esc(copy.publisherName)}</a></p><p>${esc(copy.preparedBy)}: ${preparedBy}</p>`;
   const updated = context ? `<p>${isArabic ? "تحديث المحتوى" : "Content updated"}: ${esc(workModifiedAt(sample.slug, sample.updatedAt, sample.date)?.slice(0, 10) ?? sample.date)}</p>` : "";
   const textLink = textPath ? `<p><a href="${BASE_URL}${esc(textPath)}">${isArabic ? "قراءة المستند كنص" : "Read document as text"}</a></p>` : "";
-  const body = `<main><article><h1>${esc(localized(sample.titleEn, sample.titleAr))}</h1>${attribution}${updated}<p>${esc(localized(sample.summaryEn, sample.summaryAr))}</p><p>${esc(localized(sample.workTypeEn, sample.workTypeAr))} · ${esc(localized(sample.jurisdictionEn, sample.jurisdictionAr))}</p>${resultSection}${evidenceNote}${sections}${readerGuidance}<section><h2>${esc(copy.privacy)}</h2><p>${esc(copy.privacyText)}</p></section>${related}<section><h2>${esc(copy.ctaTitle)}</h2><p>${esc(copy.ctaText)}</p><a href="${contactPath}">${esc(copy.cta)}</a></section>${sample.fileSize > 0 ? `<section><h2>${esc(copy.document)}</h2><a href="${fileUrl}">${esc(copy.open)}</a>${textLink}</section>` : ""}</article></main>`;
+  const body = `<main><article><h1>${esc(localized(sample.titleEn, sample.titleAr))}</h1>${attribution}${updated}<p>${esc(localized(sample.summaryEn, sample.summaryAr))}</p><p>${esc(localized(sample.workTypeEn, sample.workTypeAr))} · ${esc(localized(sample.jurisdictionEn, sample.jurisdictionAr))}</p>${resultSection}${evidenceNote}${sections}${readerGuidance}<section><h2>${esc(copy.privacy)}</h2><p>${esc(copy.privacyText)}</p></section>${related}<section><h2>${esc(enquiry.ctaTitle)}</h2><p>${esc(enquiry.ctaText)}</p><a href="${contactPath}">${esc(enquiry.cta)}</a></section>${sample.fileSize > 0 ? `<section><h2>${esc(copy.document)}</h2><a href="${fileUrl}">${esc(copy.open)}</a>${textLink}</section>` : ""}</article></main>`;
   if (!shell) return `<!doctype html><html lang="${isArabic ? "ar" : "en"}" dir="${isArabic ? "rtl" : "ltr"}"><head>${head}</head><body><div id="root">${body}</div></body></html>`;
   return shell.replace(/<html\b[^>]*>/i, `<html lang="${isArabic ? "ar" : "en"}" dir="${isArabic ? "rtl" : "ltr"}">`).replace("<!--app-head-->", head).replace(/<div id="root"><\/div>/, `<div id="root">${body}</div>`);
 }

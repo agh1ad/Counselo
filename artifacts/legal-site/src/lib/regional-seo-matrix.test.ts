@@ -2,6 +2,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import test from "node:test";
+import { saudiMatterSearch } from "./saudi-matter-search.js";
+import { serviceSearchCopy } from "./search-intent-copy.js";
+import { saudiServiceSearch } from "./saudi-service-search.js";
 import {
   getRegionalSeoMatrix,
   getRegionalSeoMatrixSummary,
@@ -32,6 +35,31 @@ test("every live region has a complete registry contract", () => {
   assert.equal(REGIONAL_SEO_INTENTS.length, 6);
 });
 
+test("Saudi practice owners publish their researched subject and unique bilingual lead", () => {
+  const rows = getRegionalSeoMatrix("sa").filter(row => row.intent === "service");
+  const currentSnapshot = checkedInMatrix.rows as typeof rows;
+  const searchTerms = new Set<string>();
+  for (const row of rows) {
+    assert.deepEqual(currentSnapshot.find(entry => entry.pathEn === row.pathEn && entry.intent === "service"), row);
+    for (const lang of ["ar", "en"] as const) {
+      const subject = saudiServiceSearch(row.slug, lang)!;
+      const rendered = serviceSearchCopy(row.slug, "sa", lang)!;
+      assert.equal(rendered.label, subject.label);
+      assert.equal(rendered.heading, subject.heading);
+      assert.equal(rendered.description, subject.description);
+      assert.ok(subject.description.length <= 170, `Saudi snippet would be cut mid-sentence: ${row.slug}/${lang}`);
+      if (lang === "en") assert.match(subject.description, /represent|defence|defense|file|draft|pursue/iu);
+      const terms = lang === "ar" ? [row.keywordAr, ...row.keywordVariantsAr] : [row.keywordEn, ...row.keywordVariantsEn];
+      assert.deepEqual(terms, subject.searches);
+      for (const term of terms) {
+        const key = term.toLowerCase();
+        assert.ok(!searchTerms.has(key), `Overlapping Saudi service search: ${term}`);
+        searchTerms.add(key);
+      }
+    }
+  }
+});
+
 test("keyword/content matrix covers every service, problem, language, and conversion route", () => {
   const matrix = getRegionalSeoMatrix();
   const summary = getRegionalSeoMatrixSummary();
@@ -56,9 +84,38 @@ test("keyword/content matrix covers every service, problem, language, and conver
       assert.match(row.pathAr, new RegExp(`^/${region}/ar/`));
       assert.ok(row.keywordEn.trim());
       assert.ok(row.keywordAr.trim());
-      assert.ok(row.keywordVariantsEn.length >= (row.intent === "problem" ? 12 : 2));
-      assert.ok(row.keywordVariantsAr.length >= (row.intent === "problem" ? 12 : 2));
+      const minimum = region !== "sa" && row.intent === "problem" ? 12 : 2;
+      assert.ok(row.keywordVariantsEn.length >= minimum, row.pathEn);
+      assert.ok(row.keywordVariantsAr.length >= minimum, row.pathAr);
       assert.ok(row.contentBrief.trim());
+    }
+  }
+});
+
+test("overlapping Saudi procurement and partner pages target different questions at existing URLs", () => {
+  const issues = [
+    ["administrative-law", "public-procurement-disputes", /before you bid/, /قبل تقديم العرض/],
+    ["business-law", "government-tender-dispute", /bid your company submitted/, /بعد تقديمه/],
+    ["administrative-law", "public-procurement-dispute", /bid excluded/, /استُبعد عرضك/],
+    ["business-law", "shareholder-and-partner-dispute", /partner contributed/, /الأرباح/],
+    ["companies-law", "shareholder-and-partner-disputes", /disputed vote/, /احتساب الأصوات/],
+  ] as const;
+  const rows = getRegionalSeoMatrix("sa");
+  const terms = new Set<string>();
+  for (const [service, issue, englishIntent, arabicIntent] of issues) {
+    const row = rows.find(item => item.serviceSlug === service && item.slug === issue && item.intent === "problem")!;
+    for (const lang of ["en", "ar"] as const) {
+      const search = saudiMatterSearch("sa", service, issue, lang)!;
+      const variants = lang === "en" ? row.keywordVariantsEn : row.keywordVariantsAr;
+      assert.deepEqual(variants, [search.label, search.question]);
+      assert.match(search.intro, lang === "en" ? englishIntent : arabicIntent);
+      assert.ok(search.work);
+      for (const term of variants) {
+        assert.ok(!terms.has(term), term);
+        terms.add(term);
+      }
+      assert.equal(saudiMatterSearch("syr", service, issue, lang), undefined);
+      assert.equal(saudiMatterSearch("uae", service, issue, lang), undefined);
     }
   }
 });

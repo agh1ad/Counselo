@@ -6,6 +6,8 @@ import { getMatterAnswer } from "./matter-answer";
 import { getMatterIntentBrief } from "./matter-intent-briefs";
 import { getMatterSupport } from "./matter-support-copy";
 import { serviceExperience, teamIntroduction } from "./service-experience-content";
+import { saudiServiceSearch, SAUDI_SERVICE_SEARCH_UPDATED_AT } from "./saudi-service-search";
+import { saudiMatterSearch } from "./saudi-matter-search";
 import { detailedServiceCoverage } from "./service-coverage-details";
 
 type Lang = "en" | "ar";
@@ -41,7 +43,7 @@ export function servicePageCopy(region: Region, service: string, lang: Lang, cov
   const country = experienceCountry(region, lang);
   return {
     ...closing(region, lang, topic, p.approach),
-    hero: p.hero,
+    hero: region === "sa" && service !== "urgent-legal-assistance" ? saudiServiceSearch(service, lang)?.intro ?? p.hero : p.hero,
     heading: lang === "ar" ? `${topic}: مشورة وصياغة وتمثيل قانوني` : `${topic}: advice, drafting and representation`,
     introduction: `${teamIntroduction(region, lang, topic)} ${p.hero}`,
     experience: p.approach,
@@ -80,25 +82,26 @@ const saudiContractReview = {
 export function problemPageCopy(page: LegalProblemPage, lang: Lang): ExperienceCopy & { hero: string; updatedAt?: string } {
   const sourceTitle = page.intentBriefTitle ?? page.titleEn;
   const brief = getMatterIntentBrief(sourceTitle);
-  const support = getMatterSupport(sourceTitle)[lang];
+  const matterSearch = saudiMatterSearch(page.region, page.parentServiceSlug, page.slug, lang);
+  const support = matterSearch?.work ?? getMatterSupport(sourceTitle)[lang];
   const [work, ...nextSteps] = support.split(/(?<=[.!?؟])\s+/u);
   const focus = reviewFocus(brief?.answer[lang] ?? page.heroSummary[lang], lang);
   const evidence = brief?.documents[lang] ?? (lang === "ar" ? page.documentsAr : page.documentsEn).join(lang === "ar" ? "، " : ", ");
   const country = experienceCountry(page.region, lang);
-  const topic = lang === "ar" ? page.titleAr : sentenceTopic(page.titleEn);
+  const topic = lang === "ar" ? matterSearch?.label ?? page.titleAr : sentenceTopic(matterSearch?.label ?? page.titleEn);
   const directAnswer = getMatterAnswer(page.region, page.parentServiceSlug, page.slug);
   const question = directAnswer?.question[lang] ?? brief?.question[lang] ?? page.keyQuestions[lang][0];
   const answer = directAnswer?.answer[lang] ?? brief?.answer[lang] ?? page.heroSummary[lang];
   const contractReview = page.region === "sa" && page.parentServiceSlug === "contracts" && page.slug === "contract-drafting-and-review" ? saudiContractReview : undefined;
   return {
     ...closing(page.region, lang, topic, support),
-    hero: lang === "ar" ? `دعم قانوني أونلاين من فريق كاونسلو بشأن ${topic} في ${country}. ${support.split(/(?<=[.!?؟])\s+/u)[0]}` : `Online legal support from CounselO’s team for ${topic} in ${country}. ${support.split(/(?<=[.!?؟])\s+/u)[0]}`,
+    hero: matterSearch?.intro ?? (lang === "ar" ? `دعم قانوني أونلاين من فريق كاونسلو بشأن ${topic} في ${country}. ${support.split(/(?<=[.!?؟])\s+/u)[0]}` : `Online legal support from CounselO’s team for ${topic} in ${country}. ${support.split(/(?<=[.!?؟])\s+/u)[0]}`),
     heading: lang === "ar" ? `دعم قانوني متخصص بشأن ${topic}` : `Legal support for ${topic}`,
     introduction: `${teamIntroduction(page.region, lang, topic)} ${work}`,
     experience: `${focus} ${nextSteps.join(" ")}`,
     coverageTitle: lang === "ar" ? `خدماتنا بشأن ${topic}` : `How we help with ${topic}`,
     coverageIntro: contractReview?.[lang],
-    updatedAt: contractReview?.updatedAt,
+    updatedAt: matterSearch ? SAUDI_SERVICE_SEARCH_UPDATED_AT : contractReview?.updatedAt,
     coverage: lang === "ar" ? [
       { title: "فحص الأدلة والمستندات", text: `تشمل المراجعة ${evidence}. نحدد ما يؤيد موقفك وما يحتاج إلى توضيح أو استكمال.` },
       { title: question, text: answer },

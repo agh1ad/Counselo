@@ -1,3 +1,5 @@
+import { saudiServiceSearch } from "../../lib/saudi-service-search";
+
 // Coverage checked against the Ministry of Justice's personal-status court remit
 // and the Personal Status Law implementing regulations. Team experience is
 // described through the legal work offered; no case outcomes are claimed.
@@ -9,7 +11,7 @@ export const SAUDI_FAMILY_COVERAGE_SOURCES = [
 
 export const saudiFamilyServiceCopy = {
   en: {
-    hero: "Protect your family’s rights with precise advice, well-prepared documents and a clear strategy for divorce, custody, maintenance and inheritance in Saudi Arabia.",
+    hero: saudiServiceSearch("family-law", "en")!.description,
     heading: "Family law in Saudi Arabia: advice, settlements and legal support",
     introduction: "CounselO’s experienced legal team advises on divorce, khulʿ, custody, maintenance and inheritance in Saudi Arabia, with professional support delivered online. Our team combines careful analysis of family records and financial evidence with practical experience in settlement drafting and preparation of family claims and responses.",
     experience: "We assess separation options, financial entitlements and children’s arrangements, draft family settlements, and prepare divorce, custody, maintenance and inheritance claims or responses. Our support can continue through negotiations, preparation for contested proceedings and review of enforcement options. Our Saudi-licensed lawyers are part of the CounselO team and handle representation and filings through the stages agreed with you.",
@@ -47,7 +49,7 @@ export const saudiFamilyServiceCopy = {
     problemGroups: ["Separation and support", "Children and family safety", "Marriage and family status", "Inheritance and estates"],
   },
   ar: {
-    hero: "احمِ حقوق أسرتك بمشورة دقيقة، ومستندات محكمة، واستراتيجية واضحة لمسائل الطلاق والحضانة والنفقة والميراث في السعودية.",
+    hero: saudiServiceSearch("family-law", "ar")!.description,
     heading: "قانون الأسرة في السعودية: مشورة وتسويات ودعم قانوني",
     introduction: "يقدم فريق كاونسلو القانوني المتمرس المشورة في الطلاق والخلع والحضانة والنفقة والميراث في السعودية، من خلال دعم مهني أونلاين. يجمع فريقنا بين التحليل الدقيق للسجلات الأسرية والأدلة المالية والخبرة العملية في صياغة التسويات وإعداد المطالبات الأسرية والردود عليها.",
     experience: "نقيّم خيارات الفرقة والاستحقاقات المالية وترتيبات الأطفال، ونصوغ التسويات الأسرية، ونعدّ مطالبات الطلاق والحضانة والنفقة والميراث أو الردود عليها. ويمكن أن يستمر دعمنا خلال التفاوض والإعداد للإجراءات عند النزاع ومراجعة خيارات التنفيذ. ويتولى محامونا المرخصون في السعودية، وهم جزء من فريق كاونسلو، التمثيل وتقديم الطلبات خلال المراحل المتفق عليها معك.",

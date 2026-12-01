@@ -26,6 +26,9 @@ export default function Contact() {
   useEffect(() => { setHydrated(true); }, []);
   const details = getDirectContactDetails(region, hydrated ? search : "", isRTL);
   const isConsultation = Boolean(details.consultationPrice);
+  const representationQuery = new URLSearchParams({ work: "representation" });
+  if (details.selectedService) representationQuery.set("service", details.selectedService);
+  if (details.topicSlug) representationQuery.set("problem", details.topicSlug);
   useEffect(() => {
     if (!hydrated || window.location.hash !== "#consultation-request") return;
     const frame = window.requestAnimationFrame(() => {
@@ -70,8 +73,8 @@ export default function Contact() {
             ? "احجز استشارة قانونية سوريا, تواصل مع محامي أونلاين سوريا, استشارة قانونية واتساب سوريا, استجابة خلال 24 ساعة, كاونسلو للاستشارات القانونية اتصل سوريا, استشارة قانونية إلكترونية سوريا"
             : "book legal consultation Syria, contact lawyer online Syria, WhatsApp legal consultation Syria, legal advice within 24 hours Syria, CounselO Legal contact Syria, book lawyer Syria")
           : (isRTL
-            ? "احجز استشارة قانونية السعودية, تواصل مع محامي أونلاين, استشارة قانونية واتساب السعودية, استجابة خلال 24 ساعة, كاونسلو للاستشارات القانونية اتصل, استشارة فورية السعودية"
-            : "book legal consultation Saudi Arabia, contact lawyer online KSA, WhatsApp legal consultation Saudi Arabia, legal advice within 24 hours, CounselO Legal contact, book lawyer KSA")}
+            ? "توكيل محامي في السعودية, تواصل مع محامي أونلاين, استشارة قانونية واتساب السعودية, كاونسلو للاستشارات القانونية اتصل, استشارة فورية السعودية"
+            : "Saudi lawyer contact, WhatsApp legal consultation Saudi Arabia, request Saudi legal representation, CounselO Legal contact")}
         schema={[
           {
             "@context": "https://schema.org",
@@ -110,7 +113,9 @@ export default function Contact() {
         <div className="premium-content-shell text-center">
           <h1 className="text-5xl md:text-6xl font-serif font-bold text-white mb-6">{c.hero.heading}</h1>
           <div className="premium-hero-rule mx-auto mb-8" />
-          <p className="text-xl text-white/75 max-w-2xl mx-auto leading-relaxed">{c.hero.subheading}</p>
+          <p className="text-xl text-white/75 max-w-2xl mx-auto leading-relaxed">{region === "sa"
+            ? (isRTL ? "راسل كاونسلو عبر واتساب أو البريد للاستشارة أو صياغة عقد أو التفاوض أو التمثيل في قضيتك. يتولى محامونا المرخّصون في السعودية التمثيل أمام المحاكم. اذكر موضوعك وأي موعد جلسة أو مهلة قريبة." : "Contact CounselO by WhatsApp or email for advice, drafting, negotiation or representation. We represent clients in Saudi courts through our licensed lawyers. Share a short summary and any hearing date or deadline.")
+            : c.hero.subheading}</p>
           <a href="#consultation-request" className="mt-7 inline-flex min-h-11 items-center gap-3 bg-[#d4af60] px-5 py-3 font-semibold text-[#003d22] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
             {isRTL ? "تواصل مباشرة مع فريقنا" : "Contact our team directly"}<ArrowRight size={18} className="rtl:rotate-180" aria-hidden="true" />
           </a>
@@ -121,11 +126,14 @@ export default function Contact() {
         <div className="premium-content-shell grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="min-w-0 lg:col-span-8">
             <h2 id="consultation-request-heading" className="mb-4 text-3xl font-serif font-bold text-foreground">{isRTL ? "ابدأ الحديث مع فريق كاونسلو" : "Speak directly with CounselO"}</h2>
-            <p className="mb-6 max-w-3xl text-muted-foreground leading-8">{isRTL
+            <p className="mb-6 max-w-3xl text-muted-foreground leading-8">{region === "sa"
+              ? (isRTL ? "التواصل الأولي مجاني لشرح حالتك وتحديد الأسئلة القانونية. نوضح لك أتعاب الاستشارة إذا طلبت رأياً قانونياً بشأن هذه الأسئلة. ونتفق معك على نطاق أي صياغة أو تفاوض أو تمثيل وأتعابه قبل البدء." : "The first discussion is free while we hear your situation and identify your legal questions. If you ask for a legal opinion, we explain the consultation fee. We agree the scope and fees for drafting, negotiation or representation with you before starting.")
+              : isRTL
               ? "تواصل عبر واتساب أو البريد الإلكتروني أو الهاتف. شارك تفاصيل مسألتك والمستندات ذات الصلة مع فريقنا مباشرة."
               : "Contact us by WhatsApp, email or phone. Share your matter and relevant documents directly with our team."}</p>
 
             <div aria-live="polite">
+              {details.representationRequested && <p className="mb-5 border-s-2 border-[#b4924a] ps-4 font-semibold text-foreground">{isRTL ? "طلب توكيل كاونسلو لتمثيلك" : "Request for CounselO to represent you"}</p>}
               {details.selectedField && <div className="mb-5 border-s-2 border-[#b4924a] ps-4">
                 <p className="text-sm text-muted-foreground">{isRTL ? "المجال القانوني" : "Legal field"}</p>
                 <p className="font-semibold text-foreground">{details.selectedField}</p>
@@ -157,10 +165,11 @@ export default function Contact() {
                 <Phone size={19} aria-hidden="true" />{isRTL ? "اتصل بنا" : "Call us"}
               </a>
             </div>
-            {!isConsultation && <p className="mt-5 max-w-3xl text-sm leading-7 text-muted-foreground">{isRTL
+            {region !== "sa" && !isConsultation && <p className="mt-5 max-w-3xl text-sm leading-7 text-muted-foreground">{isRTL
               ? "للاستشارات الأونلاين رسوم ثابتة منشورة. ويتولى فريق كاونسلو نفسه الصياغة والتمثيل وسائر الأعمال القانونية بأتعاب نتفق عليها قبل البدء."
               : "Online consultations have published fixed fees. The same CounselO team handles drafting, representation and other legal work at fees agreed before work begins."}</p>}
             <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+              {region === "sa" && !details.representationRequested && !details.urgentSelected && <Link href={`${regionPrefix}/contact?${representationQuery}#consultation-request`} className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">{isRTL ? "اطلب توكيل كاونسلو في قضيتك" : "Ask CounselO to represent you"}</Link>}
               <Link href={`${regionPrefix}/services#complete-service-directory`} className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">{isRTL ? "الخدمات وأسعار الاستشارات" : "Services and consultation fees"}</Link>
               {(isUae || isSyr) && <Link href={UAE_SYRIA_CONSULTATION_PATHS[isRTL ? "ar" : "en"]} className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">{isRTL ? "استشارة قانونية بين الإمارات وسوريا" : "UAE–Syria legal consultation"}</Link>}
               <Link href={`${regionPrefix}/privacy-policy`} className="inline-flex min-h-11 items-center text-muted-foreground underline underline-offset-4">{isRTL ? "سياسة الخصوصية" : "Privacy policy"}</Link>

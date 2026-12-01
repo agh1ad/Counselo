@@ -1,3 +1,4 @@
+import { articleContextRegion, workJurisdictionRegion } from "@workspace/api-zod";
 import { blogPostsTable, db, pool, workSamplesTable } from "@workspace/db";
 import { eq, isNull } from "drizzle-orm";
 import { assignInternalLinks } from "../lib/internal-link-assignment.js";
@@ -15,6 +16,7 @@ async function backfillBlogPosts() {
   for (const [index, post] of published.entries()) {
     const assignment = await assignInternalLinks({
       kind: "blog",
+      region: articleContextRegion(post),
       slug: post.slug,
       title: post.titleEn || post.titleAr,
       summary: post.excerptEn || post.excerptAr,
@@ -40,6 +42,7 @@ async function backfillWorkSamples() {
   for (const [index, sample] of published.entries()) {
     const assignment = await assignInternalLinks({
       kind: "work",
+      region: workJurisdictionRegion(sample.jurisdictionEn, sample.jurisdictionAr),
       slug: sample.slug,
       title: sample.titleEn || sample.titleAr,
       summary: sample.summaryEn || sample.summaryAr,

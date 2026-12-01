@@ -1,14 +1,14 @@
 # CounselO Legal SEO Validation Report
 
-_Generated: 2026-11-18 13:18:33 UTC_
+_Generated: 2026-12-01 20:56:18 UTC_
 
 ## Summary
 
 | Metric | Value |
 |--------|-------|
-| Pages validated | 1514 |
+| Pages validated | 1538 |
 | Redirect pages  | 327 |
-| ✅ Clean pages  | 1514 |
+| ✅ Clean pages  | 1538 |
 | ⚠️  Warn-only pages | 0 |
 | ❌ Error pages  | 0 |
 | Total errors    | 0 |
@@ -17,10 +17,12 @@ _Generated: 2026-11-18 13:18:33 UTC_
 
 > ✅ **No errors found.** All pages pass critical SEO checks.
 
-## ✅ Clean Pages (1514)
+## ✅ Clean Pages (1538)
 
-- `/` — schemas: WebSite, Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, Person, EducationalOrganization, AboutPage, WebPage
-- `/ar` — schemas: WebSite, Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, Person, EducationalOrganization, AboutPage, WebPage
+- `/` — schemas: WebSite, ImageObject, Organization, Country, ContactPoint, OfferCatalog, Offer, Service, LegalService, Person, EducationalOrganization, AboutPage, WebPage
+- `/about` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, WebSite, Person, EducationalOrganization, AboutPage, LegalService, BreadcrumbList, ListItem, FAQPage, Question, Answer
+- `/ar` — schemas: WebSite, ImageObject, Organization, Country, ContactPoint, OfferCatalog, Offer, Service, LegalService, Person, EducationalOrganization, AboutPage, WebPage
+- `/ar/about` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, WebSite, Person, EducationalOrganization, AboutPage, LegalService, BreadcrumbList, ListItem, FAQPage, Question, Answer
 - `/ar/legal-library` — schemas: CollectionPage, BreadcrumbList, ListItem
 - `/ar/our-work` — schemas: CollectionPage, ItemList, ListItem, BreadcrumbList
 - `/ar/our-work/adrah-almkhatr-fy-aqd-tamyny` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
@@ -34,8 +36,8 @@ _Generated: 2026-11-18 13:18:33 UTC_
 - `/ar/our-work/astsharh-fy-ahtyal-maly` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/ar/our-work/atfaqyh-atar-ltqdym-alkhdmat-altqnyh-whlwl-aldhka-alastnaay` — schemas: CreativeWork, WebPage, Thing, Organization, MediaObject, BreadcrumbList, ListItem
 - `/ar/our-work/darsh-qdyh-qbl-alnzaa` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
-- `/ar/our-work/dlyl-alamtyaz-altjary-fy-alsawdyh` — schemas: CreativeWork, WebPage, Thing, Organization, MediaObject, BreadcrumbList, ListItem
-- `/ar/our-work/drash-kawnslw-lhalh-lltan-balnqd` — schemas: CreativeWork, WebPage, Thing, Organization, MediaObject, BreadcrumbList, ListItem
+- `/ar/our-work/dlyl-alamtyaz-altjary-fy-alsawdyh` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
+- `/ar/our-work/drash-kawnslw-lhalh-lltan-balnqd` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/ar/our-work/drash-qanwnyh-llsb-abr-alrsayl-alalnyh-w-alkhash` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/ar/our-work/drash-qdyh-aqaryh-maqdh-fy-swrya` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/ar/our-work/drash-tan-amam-almhkmh-aladaryh-alalya` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
@@ -45,7 +47,8 @@ _Generated: 2026-11-18 13:18:33 UTC_
 - `/ar/our-work/hl-ymkn-tjawz-altqadm-brfa-dawa-alithra-bla-sbb` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/ar/our-work/hq-khas-rfd-mtalbh-malyh-dkhmh-wtayyd-alhkm-astynafya` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/ar/our-work/hyn-la-tnthy-alqdyh-balhkm-alawl-kyf-qlbt-kawnslw-msar-nzaa-amaly` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
-- `/ar/our-work/hyn-yhsm-alakhtsas-qbl-asl-alhq` — schemas: CreativeWork, WebPage, Thing, Organization, MediaObject, BreadcrumbList, ListItem
+- `/ar/our-work/hyn-yhsm-alakhtsas-qbl-asl-alhq` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
+- `/ar/our-work/hzmh-kawnslw-laqwd-widarh-msharya-almqawlat` — schemas: CreativeWork, WebPage, Thing, Organization, MediaObject, BreadcrumbList, ListItem
 - `/ar/our-work/ilgha-mtalbh-malyh-dd-mdyr-shrkh` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/ar/our-work/kawnslw-tdam-shrkh-lastrdad-448958-ryala-an-aqd-mqawlat` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/ar/our-work/kawnslw-w-tkhfyd-mtalbh-amwlh-tjaryh-mn-348-mlywn-ryal-ila-584-alf-ryal` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
@@ -53,27 +56,27 @@ _Generated: 2026-11-18 13:18:33 UTC_
 - `/ar/our-work/kyf-adart-kawnslw-mrajah-mhasbyh-hsash` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/ar/our-work/kyf-ashmt-kawnslw-fy-ithbat-btlan-aqd-tmwyl-rqmy-ithr-ahtyal-ilktrwny` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/ar/our-work/kyf-athbtt-kawnslw-alshrakh` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
-- `/ar/our-work/kyf-ghyr-altkyyf-alqanwny-lsbb-trk-alaml-ntyjh-alastynaf` — schemas: CreativeWork, WebPage, Thing, Organization, MediaObject, BreadcrumbList, ListItem
+- `/ar/our-work/kyf-ghyr-altkyyf-alqanwny-lsbb-trk-alaml-ntyjh-alastynaf` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/ar/our-work/kyf-qadt-astratyjyh-kawnslw-ila-rfd-dawa-fskh-aqd-bya-wtawydat-bmlayyn-alryalat` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/ar/our-work/kyf-rfdt-almhkmh-qdyh-malyh-dkhmh-rghm-thbwt-althwyl` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/ar/our-work/kyf-saadt-kawnslw-fy-astrdad-300000-ryal-abr-slh-qdayy-fy-nzaa-tjary` — schemas: CreativeWork, WebPage, Thing, Organization, MediaObject, BreadcrumbList, ListItem
-- `/ar/our-work/kyf-saadt-kawnslw-fy-ksb-mtalbh-taaqdyh-bqymh-754177-ryal` — schemas: CreativeWork, WebPage, Thing, Organization, MediaObject, BreadcrumbList, ListItem
+- `/ar/our-work/kyf-saadt-kawnslw-fy-ksb-mtalbh-taaqdyh-bqymh-754177-ryal` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/ar/our-work/kyf-sahmt-kawnslw-fy-anjah-mlf-thkymy-kaml` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/ar/our-work/kyf-sahmt-kawnslw-fy-tkhfyd-mtalbh-mn-500-alf-ryal-ila-227` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
-- `/ar/our-work/kyf-tkshf-almrajah-alqanwnyh-almbkrh-mkhatr-alaqd-qbl-an-tthwl-ila-nzaa` — schemas: CreativeWork, WebPage, Thing, Organization, MediaObject, BreadcrumbList, ListItem
+- `/ar/our-work/kyf-tkshf-almrajah-alqanwnyh-almbkrh-mkhatr-alaqd-qbl-an-tthwl-ila-nzaa` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/ar/our-work/maaljh-halh-khta-tby` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/ar/our-work/mn-alkhta-ala-altawyd-kyf-hddt-kawnslw-almswwl-almbashran-hadth` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
-- `/ar/our-work/mn-altathr-ila-alhkm-astrdad-16-mlywn-ryal-rghm-ghyab-almdaa-alyh` — schemas: CreativeWork, WebPage, Thing, Organization, MediaObject, BreadcrumbList, ListItem
+- `/ar/our-work/mn-altathr-ila-alhkm-astrdad-16-mlywn-ryal-rghm-ghyab-almdaa-alyh` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/ar/our-work/mn-atham-maly-maqd-ila-brah-qtayh` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/ar/our-work/mn-drash-almstndat-ila-alhkm-bjmya-altlbat` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
-- `/ar/our-work/mn-hw-alahq-balhdanh` — schemas: CreativeWork, WebPage, Thing, Organization, MediaObject, BreadcrumbList, ListItem
+- `/ar/our-work/mn-hw-alahq-balhdanh` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/ar/our-work/mnazah-tnfydh` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/ar/our-work/mnhj-kawnslw-fy-mrajah-alaqwd-altjaryh` — schemas: CreativeWork, WebPage, Thing, Organization, MediaObject, BreadcrumbList, ListItem
 - `/ar/our-work/msandh-kawnslw-fy-qdyh-aabrh-llhdwd` — schemas: CreativeWork, WebPage, Thing, Organization, MediaObject, BreadcrumbList, ListItem
-- `/ar/our-work/msthqat-mqawl-tayyd-alhkm-fy-alastynaf` — schemas: CreativeWork, WebPage, Thing, Organization, MediaObject, BreadcrumbList, ListItem
+- `/ar/our-work/msthqat-mqawl-tayyd-alhkm-fy-alastynaf` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/ar/our-work/mswwlyh-almqawlyn` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/ar/our-work/mta-tkwn-hyyh-althkym-ghyr-mkhtsh-athr-mkhalfh-shrt-althkym` — schemas: CreativeWork, WebPage, Thing, Organization, MediaObject, BreadcrumbList, ListItem
-- `/ar/our-work/nzaa-aqary-hyn-ykwn-dbt-ntaq-alaltzam-aqwa-mn-alinkar` — schemas: CreativeWork, WebPage, Thing, Organization, MediaObject, BreadcrumbList, ListItem
+- `/ar/our-work/nzaa-aqary-hyn-ykwn-dbt-ntaq-alaltzam-aqwa-mn-alinkar` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/ar/our-work/qdyh-mna-sfr-dd-aaml` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/ar/our-work/ray-fy-mshrwa-qanwn-alwsath-alswry-maaljh-10-thghrat` — schemas: CreativeWork, WebPage, Service, LegalService, MediaObject, BreadcrumbList, ListItem
 - `/ar/our-work/ray-qanwny-fy-tlb-aflas` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
@@ -83,113 +86,126 @@ _Generated: 2026-11-18 13:18:33 UTC_
 - `/ar/our-work/thlyl-mkhatr-nql-alaswl-walmsthqat-byn-alshrkat-almrtbth-athna-altsfyh` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/ar/our-work/thwyl-qdyh-mn-rfd-ala-qbwl-wtayyd` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/ar/our-work/tshyh-altkyyf-alqanwny-lanha-aqd-alaml` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
+- `/ar/uae-syria-legal-consultation` — schemas: Service, Country, BreadcrumbList, ListItem
 - `/ar/urgent-legal-assistance` — schemas: Service, ServiceChannel, BreadcrumbList, ListItem
 - `/blog` — schemas: CollectionPage, Blog, Organization, ItemList, ListItem, BreadcrumbList
 - `/blog/ar` — schemas: CollectionPage, Blog, Organization, ItemList, ListItem, BreadcrumbList
-- `/blog/ar/adarh-almkhatr-fy-alaqwd-wfq-alnzam-alsawdy` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/alahlyh-fy-altaaqd-fy-alqanwn-alswry` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/alaqd-fy-alqanwn-alswry` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/alaywb-alkhfyh-fy-alaqwd-wathrha-alqanwny` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/alfrq-byn-alfskh-waltawyd-fy-alaqwd-altjaryh` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/alhdanh-amam-alqda-alsawdy` — schemas: Article, WebPage, ImageObject, Organization, Person, BreadcrumbList, ListItem
-- `/blog/ar/almswwlyh-alaqdyh-fy-almaamlat-altjaryh` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/almswwlyh-alaqdyh-fy-alqanwn-alswry` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/almswwlyh-an-fal-alghyr` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/alrda-fy-alqanwn-alswry` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/alsnd-lamr-kadah-dman-mta-ythwl-ala-khtr-tnfydhy` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/altakhr-fy-alrwatb-aw-alamtnaa-an-dfaha` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/altawyd-an-alakhlal-balaqd-fy-alqanwn-alswry` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/altwqya-ala-byad` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/altwqya-ghla-byad-fy-alqanwn-alswry` — schemas: Article, WebPage, ImageObject, Organization, Person, BreadcrumbList, ListItem
-- `/blog/ar/altwsyat-alamlyh-lsyaghh-aqd-qwy` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/anha-aqd-alaml-bdwn-sbb-mshrwa` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/aqwd-alamtyaz-altjary-alfrnshayz-fy-alnzam-alsawdy` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/aqwd-almqawlat-fy-alnzam-alsawdy` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/aqwd-alwkalat-altjaryh-fy-alnzam-alsawd` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/athbat-alaqwd-amam-alqda-alsawdy` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/bna-astratyjyh-aldfaa-qbl-bd-alkhswmh` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/commercial-supply-contracts-in-saudi` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/consensual-formal-real-contracts-syrian-law` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/contract-interpretation-syrian-courts` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/contractual-liability-in-commercial-transactions` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/defects-of-will-syrian-law` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/e-contracts-legal-validity-saudi-arabia` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/formation-of-commercial-contracts-saudi-law` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/fskh-alaqd-altjary-fy-alnzam-alsawdy` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/hdwd-alymyn-alhasmh-fy-alathbat-almdny-swry` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/hl-ykfy-dkhwl-almal-ala-alhsab-lathbat-almswwlyh` — schemas: Article, WebPage, ImageObject, Organization, Person, BreadcrumbList, ListItem
-- `/blog/ar/hmayh-alamyl-mn-mswdh-alaqd-ala-altwqya` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/hwkmh-alshrkat-kdmanh-mwdwayh-lhmayh-hqwq-msahmy-alaqlyh` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/hyn-ykwn-alaqrar-aqwa-mn-alankar` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/khta-shkly-wahd-qd-yghlq-bab-alastynaf-balkaml` — schemas: Article, WebPage, ImageObject, Organization, Person, BreadcrumbList, ListItem
-- `/blog/ar/lys-kl-mblgh-ytalb-bh-yhkm-bh-kyf-tfkk-almtalbat-altjaryh-qbl-bna-aldfaa` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/mdhkrh-altfahm-byn-alshrkat-ma-albnwd-alty-la-ynbghy-aghfalha` — schemas: Article, WebPage, ImageObject, Organization, Person, BreadcrumbList, ListItem
-- `/blog/ar/mhl-alaqd-fy-alqanwn-alswry` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/mn-almtalbh-alwdyh-ala-alqda` — schemas: Article, WebPage, ImageObject, Organization, Person, BreadcrumbList, ListItem
-- `/blog/ar/mnhjyh-5why-fy-alaml-alqanwny` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/mta-yfqd-shrt-althkym-athrh-alamly-fy-alnzaa` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/mta-ykwn-alqrar-aladary-qabla-llalgha-amam-dywan-almzalm` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/mta-ykwn-alslh-afdl-mn-alastmrar-fy-alkhswmh` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/mta-yqbl-altmas-aaadh-alnzr-atjahat-qdayyh-mhmh` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/mta-ysbh-astamal-alhq-tasfa-fy-alnzam-alsawdy` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/mta-ysthq-alwsyt-altjary-kaml-amwlth` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/mta-ythwl-twqya-alaaml-ala-mhdr-almrajah-ala-aqrar-balmswwlyh` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/Penalty-clause-in-saudi` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/performance-of-contracts-in-good-faith-under-syrian-law` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/ar/snd-alamanh-byn-alns-walajthad-fy-alqanwn-alswry` — schemas: Article, WebPage, ImageObject, Organization, Person, BreadcrumbList, ListItem
-- `/blog/ar/syghh-mdhkrh-tfahm-qablh-lltadyl` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/adarh-almkhatr-fy-alaqwd-wfq-alnzam-alsawdy` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/alahlyh-fy-altaaqd-fy-alqanwn-alswry` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/alaqd-fy-alqanwn-alswry` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/alaywb-alkhfyh-fy-alaqwd-wathrha-alqanwny` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/alfrq-byn-alfskh-waltawyd-fy-alaqwd-altjaryh` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/alhdanh-amam-alqda-alsawdy` — schemas: Article, WebPage, ImageObject, Organization, Person, BreadcrumbList, ListItem
-- `/blog/en/almswwlyh-alaqdyh-fy-almaamlat-altjaryh` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/almswwlyh-alaqdyh-fy-alqanwn-alswry` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/almswwlyh-an-fal-alghyr` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/alrda-fy-alqanwn-alswry` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/alsnd-lamr-kadah-dman-mta-ythwl-ala-khtr-tnfydhy` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/altakhr-fy-alrwatb-aw-alamtnaa-an-dfaha` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/altawyd-an-alakhlal-balaqd-fy-alqanwn-alswry` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/altwqya-ala-byad` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/altwqya-ghla-byad-fy-alqanwn-alswry` — schemas: Article, WebPage, ImageObject, Organization, Person, BreadcrumbList, ListItem
-- `/blog/en/altwsyat-alamlyh-lsyaghh-aqd-qwy` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/anha-aqd-alaml-bdwn-sbb-mshrwa` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/aqwd-alamtyaz-altjary-alfrnshayz-fy-alnzam-alsawdy` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/aqwd-almqawlat-fy-alnzam-alsawdy` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/aqwd-alwkalat-altjaryh-fy-alnzam-alsawd` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/athbat-alaqwd-amam-alqda-alsawdy` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/bna-astratyjyh-aldfaa-qbl-bd-alkhswmh` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/commercial-supply-contracts-in-saudi` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/consensual-formal-real-contracts-syrian-law` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/contract-interpretation-syrian-courts` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/contractual-liability-in-commercial-transactions` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/defects-of-will-syrian-law` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/e-contracts-legal-validity-saudi-arabia` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/formation-of-commercial-contracts-saudi-law` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/fskh-alaqd-altjary-fy-alnzam-alsawdy` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/hdwd-alymyn-alhasmh-fy-alathbat-almdny-swry` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/hl-ykfy-dkhwl-almal-ala-alhsab-lathbat-almswwlyh` — schemas: Article, WebPage, ImageObject, Organization, Person, BreadcrumbList, ListItem
-- `/blog/en/hmayh-alamyl-mn-mswdh-alaqd-ala-altwqya` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/hwkmh-alshrkat-kdmanh-mwdwayh-lhmayh-hqwq-msahmy-alaqlyh` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/hyn-ykwn-alaqrar-aqwa-mn-alankar` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/khta-shkly-wahd-qd-yghlq-bab-alastynaf-balkaml` — schemas: Article, WebPage, ImageObject, Organization, Person, BreadcrumbList, ListItem
-- `/blog/en/lys-kl-mblgh-ytalb-bh-yhkm-bh-kyf-tfkk-almtalbat-altjaryh-qbl-bna-aldfaa` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/mdhkrh-altfahm-byn-alshrkat-ma-albnwd-alty-la-ynbghy-aghfalha` — schemas: Article, WebPage, ImageObject, Organization, Person, BreadcrumbList, ListItem
-- `/blog/en/mhl-alaqd-fy-alqanwn-alswry` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/mn-almtalbh-alwdyh-ala-alqda` — schemas: Article, WebPage, ImageObject, Organization, Person, BreadcrumbList, ListItem
-- `/blog/en/mnhjyh-5why-fy-alaml-alqanwny` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/mta-yfqd-shrt-althkym-athrh-alamly-fy-alnzaa` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/mta-ykwn-alqrar-aladary-qabla-llalgha-amam-dywan-almzalm` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/mta-ykwn-alslh-afdl-mn-alastmrar-fy-alkhswmh` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/mta-yqbl-altmas-aaadh-alnzr-atjahat-qdayyh-mhmh` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/mta-ysbh-astamal-alhq-tasfa-fy-alnzam-alsawdy` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/mta-ysthq-alwsyt-altjary-kaml-amwlth` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/mta-ythwl-twqya-alaaml-ala-mhdr-almrajah-ala-aqrar-balmswwlyh` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/Penalty-clause-in-saudi` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/performance-of-contracts-in-good-faith-under-syrian-law` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
-- `/blog/en/snd-alamanh-byn-alns-walajthad-fy-alqanwn-alswry` — schemas: Article, WebPage, ImageObject, Organization, Person, BreadcrumbList, ListItem
-- `/blog/en/syghh-mdhkrh-tfahm-qablh-lltadyl` — schemas: Article, WebPage, ImageObject, Organization, BreadcrumbList, ListItem
+- `/blog/ar/adarh-almkhatr-fy-alaqwd-wfq-alnzam-alsawdy` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/alahlyh-fy-altaaqd-fy-alqanwn-alswry` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/alaqd-fy-alqanwn-alswry` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/alaywb-alkhfyh-fy-alaqwd-wathrha-alqanwny` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/alfrq-byn-alfskh-waltawyd-fy-alaqwd-altjaryh` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/alhdanh-amam-alqda-alsawdy` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/almswwlyh-alaqdyh-fy-almaamlat-altjaryh` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/almswwlyh-alaqdyh-fy-alqanwn-alswry` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/almswwlyh-an-fal-alghyr` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/alrda-fy-alqanwn-alswry` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/alsnd-lamr-kadah-dman-mta-ythwl-ala-khtr-tnfydhy` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/altakhr-fy-alrwatb-aw-alamtnaa-an-dfaha` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/altawyd-an-alakhlal-balaqd-fy-alqanwn-alswry` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/altwqya-ala-byad` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/altwqya-ghla-byad-fy-alqanwn-alswry` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/altwsyat-alamlyh-lsyaghh-aqd-qwy` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/anha-aqd-alaml-bdwn-sbb-mshrwa` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/aqwd-alamtyaz-altjary-alfrnshayz-fy-alnzam-alsawdy` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/aqwd-almqawlat-fy-alnzam-alsawdy` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/aqwd-alwkalat-altjaryh-fy-alnzam-alsawd` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/athbat-alaqwd-amam-alqda-alsawdy` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/bna-astratyjyh-aldfaa-qbl-bd-alkhswmh` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/commercial-claim-readiness-saudi-arabia` — schemas: Article, WebPage, Organization, ImageObject, Thing, BreadcrumbList, ListItem
+- `/blog/ar/commercial-supply-contracts-in-saudi` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/consensual-formal-real-contracts-syrian-law` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/contract-interpretation-syrian-courts` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/contractual-liability-in-commercial-transactions` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/defects-of-will-syrian-law` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/e-contracts-legal-validity-saudi-arabia` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/formation-of-commercial-contracts-saudi-law` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/fskh-alaqd-altjary-fy-alnzam-alsawdy` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/hdwd-alymyn-alhasmh-fy-alathbat-almdny-swry` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/hl-shml-thdyth-rswm-alarady-albyda-ardk-fy-alryad-thlath-khtwat-qbl-3-dysmbr` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/hl-ykfy-dkhwl-almal-ala-alhsab-lathbat-almswwlyh` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/hmayh-alamyl-mn-mswdh-alaqd-ala-altwqya` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/hwkmh-alshrkat-kdmanh-mwdwayh-lhmayh-hqwq-msahmy-alaqlyh` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/hyn-ykwn-alaqrar-aqwa-mn-alankar` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/khta-shkly-wahd-qd-yghlq-bab-alastynaf-balkaml` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/lys-kl-mblgh-ytalb-bh-yhkm-bh-kyf-tfkk-almtalbat-altjaryh-qbl-bna-aldfaa` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/mdhkrh-altfahm-byn-alshrkat-ma-albnwd-alty-la-ynbghy-aghfalha` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/mhl-alaqd-fy-alqanwn-alswry` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/mn-almtalbh-alwdyh-ala-alqda` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/mnhjyh-5why-fy-alaml-alqanwny` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/mta-yfqd-shrt-althkym-athrh-alamly-fy-alnzaa` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/mta-ykwn-alqrar-aladary-qabla-llalgha-amam-dywan-almzalm` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/mta-ykwn-alslh-afdl-mn-alastmrar-fy-alkhswmh` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/mta-yqbl-altmas-aaadh-alnzr-atjahat-qdayyh-mhmh` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/mta-ysbh-astamal-alhq-tasfa-fy-alnzam-alsawdy` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/mta-ysthq-alwsyt-altjary-kaml-amwlth` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/mta-ythwl-twqya-alaaml-ala-mhdr-almrajah-ala-aqrar-balmswwlyh` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/Penalty-clause-in-saudi` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/performance-of-contracts-in-good-faith-under-syrian-law` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/saudi-franchise-online-orders-territorial-exclusivity` — schemas: Article, WebPage, Organization, ImageObject, Thing, BreadcrumbList, ListItem
+- `/blog/ar/saudi-labor-law-faq-private-sector` — schemas: Article, WebPage, Organization, ImageObject, Thing, BreadcrumbList, ListItem
+- `/blog/ar/saudi-medical-malpractice-insurance-defense-costs` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/saudi-securities-class-action-investor-compensation` — schemas: Article, WebPage, Organization, ImageObject, Thing, BreadcrumbList, ListItem
+- `/blog/ar/snd-alamanh-byn-alns-walajthad-fy-alqanwn-alswry` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/syghh-mdhkrh-tfahm-qablh-lltadyl` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/adarh-almkhatr-fy-alaqwd-wfq-alnzam-alsawdy` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/alahlyh-fy-altaaqd-fy-alqanwn-alswry` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/alaqd-fy-alqanwn-alswry` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/alaywb-alkhfyh-fy-alaqwd-wathrha-alqanwny` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/alfrq-byn-alfskh-waltawyd-fy-alaqwd-altjaryh` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/alhdanh-amam-alqda-alsawdy` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/almswwlyh-alaqdyh-fy-almaamlat-altjaryh` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/almswwlyh-alaqdyh-fy-alqanwn-alswry` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/almswwlyh-an-fal-alghyr` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/alrda-fy-alqanwn-alswry` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/alsnd-lamr-kadah-dman-mta-ythwl-ala-khtr-tnfydhy` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/altakhr-fy-alrwatb-aw-alamtnaa-an-dfaha` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/altawyd-an-alakhlal-balaqd-fy-alqanwn-alswry` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/altwqya-ala-byad` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/altwqya-ghla-byad-fy-alqanwn-alswry` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/altwsyat-alamlyh-lsyaghh-aqd-qwy` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/anha-aqd-alaml-bdwn-sbb-mshrwa` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/aqwd-alamtyaz-altjary-alfrnshayz-fy-alnzam-alsawdy` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/aqwd-almqawlat-fy-alnzam-alsawdy` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/aqwd-alwkalat-altjaryh-fy-alnzam-alsawd` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/athbat-alaqwd-amam-alqda-alsawdy` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/bna-astratyjyh-aldfaa-qbl-bd-alkhswmh` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/commercial-claim-readiness-saudi-arabia` — schemas: Article, WebPage, Organization, ImageObject, Thing, BreadcrumbList, ListItem
+- `/blog/en/commercial-supply-contracts-in-saudi` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/consensual-formal-real-contracts-syrian-law` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/contract-interpretation-syrian-courts` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/contractual-liability-in-commercial-transactions` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/defects-of-will-syrian-law` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/e-contracts-legal-validity-saudi-arabia` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/formation-of-commercial-contracts-saudi-law` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/fskh-alaqd-altjary-fy-alnzam-alsawdy` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/hdwd-alymyn-alhasmh-fy-alathbat-almdny-swry` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/hl-shml-thdyth-rswm-alarady-albyda-ardk-fy-alryad-thlath-khtwat-qbl-3-dysmbr` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/hl-ykfy-dkhwl-almal-ala-alhsab-lathbat-almswwlyh` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/hmayh-alamyl-mn-mswdh-alaqd-ala-altwqya` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/hwkmh-alshrkat-kdmanh-mwdwayh-lhmayh-hqwq-msahmy-alaqlyh` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/hyn-ykwn-alaqrar-aqwa-mn-alankar` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/khta-shkly-wahd-qd-yghlq-bab-alastynaf-balkaml` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/lys-kl-mblgh-ytalb-bh-yhkm-bh-kyf-tfkk-almtalbat-altjaryh-qbl-bna-aldfaa` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/mdhkrh-altfahm-byn-alshrkat-ma-albnwd-alty-la-ynbghy-aghfalha` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/mhl-alaqd-fy-alqanwn-alswry` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/mn-almtalbh-alwdyh-ala-alqda` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/mnhjyh-5why-fy-alaml-alqanwny` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/mta-yfqd-shrt-althkym-athrh-alamly-fy-alnzaa` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/mta-ykwn-alqrar-aladary-qabla-llalgha-amam-dywan-almzalm` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/mta-ykwn-alslh-afdl-mn-alastmrar-fy-alkhswmh` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/mta-yqbl-altmas-aaadh-alnzr-atjahat-qdayyh-mhmh` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/mta-ysbh-astamal-alhq-tasfa-fy-alnzam-alsawdy` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/mta-ysthq-alwsyt-altjary-kaml-amwlth` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/mta-ythwl-twqya-alaaml-ala-mhdr-almrajah-ala-aqrar-balmswwlyh` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/Penalty-clause-in-saudi` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/performance-of-contracts-in-good-faith-under-syrian-law` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/saudi-franchise-online-orders-territorial-exclusivity` — schemas: Article, WebPage, Organization, ImageObject, Thing, BreadcrumbList, ListItem
+- `/blog/en/saudi-labor-law-faq-private-sector` — schemas: Article, WebPage, Organization, ImageObject, Thing, BreadcrumbList, ListItem
+- `/blog/en/saudi-medical-malpractice-insurance-defense-costs` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/saudi-securities-class-action-investor-compensation` — schemas: Article, WebPage, Organization, ImageObject, Thing, BreadcrumbList, ListItem
+- `/blog/en/snd-alamanh-byn-alns-walajthad-fy-alqanwn-alswry` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/syghh-mdhkrh-tfahm-qablh-lltadyl` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
 - `/legal-library` — schemas: CollectionPage, BreadcrumbList, ListItem
 - `/our-work` — schemas: CollectionPage, ItemList, ListItem, BreadcrumbList
 - `/our-work/adrah-almkhatr-fy-aqd-tamyny` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
@@ -203,8 +219,8 @@ _Generated: 2026-11-18 13:18:33 UTC_
 - `/our-work/astsharh-fy-ahtyal-maly` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/our-work/atfaqyh-atar-ltqdym-alkhdmat-altqnyh-whlwl-aldhka-alastnaay` — schemas: CreativeWork, WebPage, Thing, Organization, MediaObject, BreadcrumbList, ListItem
 - `/our-work/darsh-qdyh-qbl-alnzaa` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
-- `/our-work/dlyl-alamtyaz-altjary-fy-alsawdyh` — schemas: CreativeWork, WebPage, Thing, Organization, MediaObject, BreadcrumbList, ListItem
-- `/our-work/drash-kawnslw-lhalh-lltan-balnqd` — schemas: CreativeWork, WebPage, Thing, Organization, MediaObject, BreadcrumbList, ListItem
+- `/our-work/dlyl-alamtyaz-altjary-fy-alsawdyh` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
+- `/our-work/drash-kawnslw-lhalh-lltan-balnqd` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/our-work/drash-qanwnyh-llsb-abr-alrsayl-alalnyh-w-alkhash` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/our-work/drash-qdyh-aqaryh-maqdh-fy-swrya` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/our-work/drash-tan-amam-almhkmh-aladaryh-alalya` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
@@ -214,7 +230,8 @@ _Generated: 2026-11-18 13:18:33 UTC_
 - `/our-work/hl-ymkn-tjawz-altqadm-brfa-dawa-alithra-bla-sbb` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/our-work/hq-khas-rfd-mtalbh-malyh-dkhmh-wtayyd-alhkm-astynafya` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/our-work/hyn-la-tnthy-alqdyh-balhkm-alawl-kyf-qlbt-kawnslw-msar-nzaa-amaly` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
-- `/our-work/hyn-yhsm-alakhtsas-qbl-asl-alhq` — schemas: CreativeWork, WebPage, Thing, Organization, MediaObject, BreadcrumbList, ListItem
+- `/our-work/hyn-yhsm-alakhtsas-qbl-asl-alhq` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
+- `/our-work/hzmh-kawnslw-laqwd-widarh-msharya-almqawlat` — schemas: CreativeWork, WebPage, Thing, Organization, MediaObject, BreadcrumbList, ListItem
 - `/our-work/ilgha-mtalbh-malyh-dd-mdyr-shrkh` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/our-work/kawnslw-tdam-shrkh-lastrdad-448958-ryala-an-aqd-mqawlat` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/our-work/kawnslw-w-tkhfyd-mtalbh-amwlh-tjaryh-mn-348-mlywn-ryal-ila-584-alf-ryal` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
@@ -222,27 +239,27 @@ _Generated: 2026-11-18 13:18:33 UTC_
 - `/our-work/kyf-adart-kawnslw-mrajah-mhasbyh-hsash` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/our-work/kyf-ashmt-kawnslw-fy-ithbat-btlan-aqd-tmwyl-rqmy-ithr-ahtyal-ilktrwny` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/our-work/kyf-athbtt-kawnslw-alshrakh` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
-- `/our-work/kyf-ghyr-altkyyf-alqanwny-lsbb-trk-alaml-ntyjh-alastynaf` — schemas: CreativeWork, WebPage, Thing, Organization, MediaObject, BreadcrumbList, ListItem
+- `/our-work/kyf-ghyr-altkyyf-alqanwny-lsbb-trk-alaml-ntyjh-alastynaf` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/our-work/kyf-qadt-astratyjyh-kawnslw-ila-rfd-dawa-fskh-aqd-bya-wtawydat-bmlayyn-alryalat` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/our-work/kyf-rfdt-almhkmh-qdyh-malyh-dkhmh-rghm-thbwt-althwyl` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/our-work/kyf-saadt-kawnslw-fy-astrdad-300000-ryal-abr-slh-qdayy-fy-nzaa-tjary` — schemas: CreativeWork, WebPage, Thing, Organization, MediaObject, BreadcrumbList, ListItem
-- `/our-work/kyf-saadt-kawnslw-fy-ksb-mtalbh-taaqdyh-bqymh-754177-ryal` — schemas: CreativeWork, WebPage, Thing, Organization, MediaObject, BreadcrumbList, ListItem
+- `/our-work/kyf-saadt-kawnslw-fy-ksb-mtalbh-taaqdyh-bqymh-754177-ryal` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/our-work/kyf-sahmt-kawnslw-fy-anjah-mlf-thkymy-kaml` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/our-work/kyf-sahmt-kawnslw-fy-tkhfyd-mtalbh-mn-500-alf-ryal-ila-227` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
-- `/our-work/kyf-tkshf-almrajah-alqanwnyh-almbkrh-mkhatr-alaqd-qbl-an-tthwl-ila-nzaa` — schemas: CreativeWork, WebPage, Thing, Organization, MediaObject, BreadcrumbList, ListItem
+- `/our-work/kyf-tkshf-almrajah-alqanwnyh-almbkrh-mkhatr-alaqd-qbl-an-tthwl-ila-nzaa` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/our-work/maaljh-halh-khta-tby` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/our-work/mn-alkhta-ala-altawyd-kyf-hddt-kawnslw-almswwl-almbashran-hadth` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
-- `/our-work/mn-altathr-ila-alhkm-astrdad-16-mlywn-ryal-rghm-ghyab-almdaa-alyh` — schemas: CreativeWork, WebPage, Thing, Organization, MediaObject, BreadcrumbList, ListItem
+- `/our-work/mn-altathr-ila-alhkm-astrdad-16-mlywn-ryal-rghm-ghyab-almdaa-alyh` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/our-work/mn-atham-maly-maqd-ila-brah-qtayh` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/our-work/mn-drash-almstndat-ila-alhkm-bjmya-altlbat` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
-- `/our-work/mn-hw-alahq-balhdanh` — schemas: CreativeWork, WebPage, Thing, Organization, MediaObject, BreadcrumbList, ListItem
+- `/our-work/mn-hw-alahq-balhdanh` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/our-work/mnazah-tnfydh` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/our-work/mnhj-kawnslw-fy-mrajah-alaqwd-altjaryh` — schemas: CreativeWork, WebPage, Thing, Organization, MediaObject, BreadcrumbList, ListItem
 - `/our-work/msandh-kawnslw-fy-qdyh-aabrh-llhdwd` — schemas: CreativeWork, WebPage, Thing, Organization, MediaObject, BreadcrumbList, ListItem
-- `/our-work/msthqat-mqawl-tayyd-alhkm-fy-alastynaf` — schemas: CreativeWork, WebPage, Thing, Organization, MediaObject, BreadcrumbList, ListItem
+- `/our-work/msthqat-mqawl-tayyd-alhkm-fy-alastynaf` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/our-work/mswwlyh-almqawlyn` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/our-work/mta-tkwn-hyyh-althkym-ghyr-mkhtsh-athr-mkhalfh-shrt-althkym` — schemas: CreativeWork, WebPage, Thing, Organization, MediaObject, BreadcrumbList, ListItem
-- `/our-work/nzaa-aqary-hyn-ykwn-dbt-ntaq-alaltzam-aqwa-mn-alinkar` — schemas: CreativeWork, WebPage, Thing, Organization, MediaObject, BreadcrumbList, ListItem
+- `/our-work/nzaa-aqary-hyn-ykwn-dbt-ntaq-alaltzam-aqwa-mn-alinkar` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/our-work/qdyh-mna-sfr-dd-aaml` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/our-work/ray-fy-mshrwa-qanwn-alwsath-alswry-maaljh-10-thghrat` — schemas: CreativeWork, WebPage, Service, LegalService, MediaObject, BreadcrumbList, ListItem
 - `/our-work/ray-qanwny-fy-tlb-aflas` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
@@ -252,13 +269,15 @@ _Generated: 2026-11-18 13:18:33 UTC_
 - `/our-work/thlyl-mkhatr-nql-alaswl-walmsthqat-byn-alshrkat-almrtbth-athna-altsfyh` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/our-work/thwyl-qdyh-mn-rfd-ala-qbwl-wtayyd` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/our-work/tshyh-altkyyf-alqanwny-lanha-aqd-alaml` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
-- `/sa` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, WebSite, ServiceChannel, BreadcrumbList, ListItem
+- `/sa` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, Person, EducationalOrganization, AboutPage, WebSite, ServiceChannel, BreadcrumbList, ListItem
 - `/sa/about` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, Person, EducationalOrganization, AboutPage, ProfilePage, WebPage, BreadcrumbList, ListItem, LegalService, FAQPage, Question, Answer
-- `/sa/ar` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, WebSite, ServiceChannel, BreadcrumbList, ListItem
+- `/sa/about/abdullah-al-anzi` — schemas: ProfilePage, BreadcrumbList, ListItem, LegalService, Country, Person, EducationalOccupationalCredential
+- `/sa/ar` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, Person, EducationalOrganization, AboutPage, WebSite, ServiceChannel, BreadcrumbList, ListItem
 - `/sa/ar/about` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, Person, EducationalOrganization, AboutPage, ProfilePage, WebPage, BreadcrumbList, ListItem, LegalService, FAQPage, Question, Answer
-- `/sa/ar/contact` — schemas: ContactPage, Organization, Person, EducationalOrganization, AboutPage, Country, ContactPoint, BreadcrumbList, ListItem
+- `/sa/ar/about/abdullah-al-anzi` — schemas: ProfilePage, BreadcrumbList, ListItem, LegalService, Country, Person, EducationalOccupationalCredential
+- `/sa/ar/contact` — schemas: ContactPage, Country, Organization, ImageObject, ContactPoint, OfferCatalog, Offer, Service, BreadcrumbList, ListItem
 - `/sa/ar/privacy-policy` — schemas: WebPage, WebSite, BreadcrumbList, ListItem
-- `/sa/ar/services` — schemas: CollectionPage, ItemList, ListItem, Service, Country, ServiceChannel, OfferCatalog, Offer, Organization, ImageObject, ContactPoint, BreadcrumbList
+- `/sa/ar/services` — schemas: CollectionPage, ItemList, ListItem, Service, Country, ServiceChannel, OfferCatalog, Offer, Organization, ImageObject, ContactPoint, Person, EducationalOrganization, AboutPage, BreadcrumbList
 - `/sa/ar/services/administrative-law` — schemas: Service, Country, ServiceChannel, BreadcrumbList, ListItem, WebPage, Offer
 - `/sa/ar/services/administrative-law/administrative-objections-and-appeals` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
 - `/sa/ar/services/administrative-law/board-of-grievances-appeal-against-an-administrative-judgment` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
@@ -496,9 +515,9 @@ _Generated: 2026-11-18 13:18:33 UTC_
 - `/sa/ar/services/tax-zakat/zatca-e-invoicing-compliance-problem` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
 - `/sa/ar/services/urgent-legal-assistance` — schemas: Service, ServiceChannel, BreadcrumbList, ListItem
 - `/sa/ar/terms-of-service` — schemas: WebPage, BreadcrumbList, ListItem
-- `/sa/contact` — schemas: ContactPage, Organization, Person, EducationalOrganization, AboutPage, Country, ContactPoint, BreadcrumbList, ListItem
+- `/sa/contact` — schemas: ContactPage, Country, Organization, ImageObject, ContactPoint, OfferCatalog, Offer, Service, BreadcrumbList, ListItem
 - `/sa/privacy-policy` — schemas: WebPage, WebSite, BreadcrumbList, ListItem
-- `/sa/services` — schemas: CollectionPage, ItemList, ListItem, Service, Country, ServiceChannel, OfferCatalog, Offer, Organization, ImageObject, ContactPoint, BreadcrumbList
+- `/sa/services` — schemas: CollectionPage, ItemList, ListItem, Service, Country, ServiceChannel, OfferCatalog, Offer, Organization, ImageObject, ContactPoint, Person, EducationalOrganization, AboutPage, BreadcrumbList
 - `/sa/services/administrative-law` — schemas: Service, Country, ServiceChannel, BreadcrumbList, ListItem, WebPage, Offer
 - `/sa/services/administrative-law/administrative-objections-and-appeals` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
 - `/sa/services/administrative-law/board-of-grievances-appeal-against-an-administrative-judgment` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
@@ -736,13 +755,17 @@ _Generated: 2026-11-18 13:18:33 UTC_
 - `/sa/services/tax-zakat/zatca-e-invoicing-compliance-problem` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
 - `/sa/services/urgent-legal-assistance` — schemas: Service, ServiceChannel, BreadcrumbList, ListItem
 - `/sa/terms-of-service` — schemas: WebPage, BreadcrumbList, ListItem
-- `/syr` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, WebSite, ServiceChannel, BreadcrumbList, ListItem
+- `/syr` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, Person, EducationalOrganization, AboutPage, WebSite, ServiceChannel, BreadcrumbList, ListItem
 - `/syr/about` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, Person, EducationalOrganization, AboutPage, ProfilePage, WebPage, BreadcrumbList, ListItem, LegalService, FAQPage, Question, Answer
-- `/syr/ar` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, WebSite, ServiceChannel, BreadcrumbList, ListItem
+- `/syr/about/baghdadi-law` — schemas: ProfilePage, BreadcrumbList, ListItem, LegalService
+- `/syr/about/omar-al-abdullah` — schemas: ProfilePage, BreadcrumbList, ListItem, LegalService, Country, Person
+- `/syr/ar` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, Person, EducationalOrganization, AboutPage, WebSite, ServiceChannel, BreadcrumbList, ListItem
 - `/syr/ar/about` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, Person, EducationalOrganization, AboutPage, ProfilePage, WebPage, BreadcrumbList, ListItem, LegalService, FAQPage, Question, Answer
-- `/syr/ar/contact` — schemas: ContactPage, Organization, Person, EducationalOrganization, AboutPage, Country, ContactPoint, BreadcrumbList, ListItem
+- `/syr/ar/about/baghdadi-law` — schemas: ProfilePage, BreadcrumbList, ListItem, LegalService
+- `/syr/ar/about/omar-al-abdullah` — schemas: ProfilePage, BreadcrumbList, ListItem, LegalService, Country, Person
+- `/syr/ar/contact` — schemas: ContactPage, Country, Organization, ImageObject, ContactPoint, OfferCatalog, Offer, Service, BreadcrumbList, ListItem
 - `/syr/ar/privacy-policy` — schemas: WebPage, WebSite, BreadcrumbList, ListItem
-- `/syr/ar/services` — schemas: CollectionPage, ItemList, ListItem, Service, Country, ServiceChannel, OfferCatalog, Offer, Organization, ImageObject, ContactPoint, BreadcrumbList
+- `/syr/ar/services` — schemas: CollectionPage, ItemList, ListItem, Service, Country, ServiceChannel, OfferCatalog, Offer, Organization, ImageObject, ContactPoint, Person, EducationalOrganization, AboutPage, BreadcrumbList
 - `/syr/ar/services/administrative-law` — schemas: Service, Country, ServiceChannel, BreadcrumbList, ListItem, WebPage, Offer
 - `/syr/ar/services/administrative-law/administrative-compensation-claim` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
 - `/syr/ar/services/administrative-law/administrative-objections-and-appeals` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
@@ -999,9 +1022,9 @@ _Generated: 2026-11-18 13:18:33 UTC_
 - `/syr/ar/services/tax-zakat/vat-refund-and-registration-dispute` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
 - `/syr/ar/services/urgent-legal-assistance` — schemas: Service, ServiceChannel, BreadcrumbList, ListItem
 - `/syr/ar/terms-of-service` — schemas: WebPage, BreadcrumbList, ListItem
-- `/syr/contact` — schemas: ContactPage, Organization, Person, EducationalOrganization, AboutPage, Country, ContactPoint, BreadcrumbList, ListItem
+- `/syr/contact` — schemas: ContactPage, Country, Organization, ImageObject, ContactPoint, OfferCatalog, Offer, Service, BreadcrumbList, ListItem
 - `/syr/privacy-policy` — schemas: WebPage, WebSite, BreadcrumbList, ListItem
-- `/syr/services` — schemas: CollectionPage, ItemList, ListItem, Service, Country, ServiceChannel, OfferCatalog, Offer, Organization, ImageObject, ContactPoint, BreadcrumbList
+- `/syr/services` — schemas: CollectionPage, ItemList, ListItem, Service, Country, ServiceChannel, OfferCatalog, Offer, Organization, ImageObject, ContactPoint, Person, EducationalOrganization, AboutPage, BreadcrumbList
 - `/syr/services/administrative-law` — schemas: Service, Country, ServiceChannel, BreadcrumbList, ListItem, WebPage, Offer
 - `/syr/services/administrative-law/administrative-compensation-claim` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
 - `/syr/services/administrative-law/administrative-objections-and-appeals` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
@@ -1258,13 +1281,14 @@ _Generated: 2026-11-18 13:18:33 UTC_
 - `/syr/services/tax-zakat/vat-refund-and-registration-dispute` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
 - `/syr/services/urgent-legal-assistance` — schemas: Service, ServiceChannel, BreadcrumbList, ListItem
 - `/syr/terms-of-service` — schemas: WebPage, BreadcrumbList, ListItem
-- `/uae` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, WebSite, ServiceChannel, BreadcrumbList, ListItem
+- `/uae` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, Person, EducationalOrganization, AboutPage, WebSite, ServiceChannel, BreadcrumbList, ListItem
+- `/uae-syria-legal-consultation` — schemas: Service, Country, BreadcrumbList, ListItem
 - `/uae/about` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, Person, EducationalOrganization, AboutPage, ProfilePage, WebPage, BreadcrumbList, ListItem, FAQPage, Question, Answer
-- `/uae/ar` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, WebSite, ServiceChannel, BreadcrumbList, ListItem
+- `/uae/ar` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, Person, EducationalOrganization, AboutPage, WebSite, ServiceChannel, BreadcrumbList, ListItem
 - `/uae/ar/about` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, Person, EducationalOrganization, AboutPage, ProfilePage, WebPage, BreadcrumbList, ListItem, FAQPage, Question, Answer
-- `/uae/ar/contact` — schemas: ContactPage, Organization, Person, EducationalOrganization, AboutPage, Country, ContactPoint, BreadcrumbList, ListItem
+- `/uae/ar/contact` — schemas: ContactPage, Country, Organization, ImageObject, ContactPoint, OfferCatalog, Offer, Service, BreadcrumbList, ListItem
 - `/uae/ar/privacy-policy` — schemas: WebPage, WebSite, BreadcrumbList, ListItem
-- `/uae/ar/services` — schemas: CollectionPage, ItemList, ListItem, Service, Country, ServiceChannel, OfferCatalog, Offer, Organization, ImageObject, ContactPoint, BreadcrumbList
+- `/uae/ar/services` — schemas: CollectionPage, ItemList, ListItem, Service, Country, ServiceChannel, OfferCatalog, Offer, Organization, ImageObject, ContactPoint, Person, EducationalOrganization, AboutPage, BreadcrumbList
 - `/uae/ar/services/administrative-regulatory` — schemas: Service, Country, ServiceChannel, BreadcrumbList, ListItem, WebPage, Offer
 - `/uae/ar/services/administrative-regulatory/government-penalty-challenge` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
 - `/uae/ar/services/administrative-regulatory/licence-refusal-or-cancellation` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
@@ -1397,9 +1421,9 @@ _Generated: 2026-11-18 13:18:33 UTC_
 - `/uae/ar/services/wills-estates/foreign-will-recognition-and-probate` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
 - `/uae/ar/services/wills-estates/inheritance-distribution-dispute` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
 - `/uae/ar/terms-of-service` — schemas: WebPage, BreadcrumbList, ListItem
-- `/uae/contact` — schemas: ContactPage, Organization, Person, EducationalOrganization, AboutPage, Country, ContactPoint, BreadcrumbList, ListItem
+- `/uae/contact` — schemas: ContactPage, Country, Organization, ImageObject, ContactPoint, OfferCatalog, Offer, Service, BreadcrumbList, ListItem
 - `/uae/privacy-policy` — schemas: WebPage, WebSite, BreadcrumbList, ListItem
-- `/uae/services` — schemas: CollectionPage, ItemList, ListItem, Service, Country, ServiceChannel, OfferCatalog, Offer, Organization, ImageObject, ContactPoint, BreadcrumbList
+- `/uae/services` — schemas: CollectionPage, ItemList, ListItem, Service, Country, ServiceChannel, OfferCatalog, Offer, Organization, ImageObject, ContactPoint, Person, EducationalOrganization, AboutPage, BreadcrumbList
 - `/uae/services/administrative-regulatory` — schemas: Service, Country, ServiceChannel, BreadcrumbList, ListItem, WebPage, Offer
 - `/uae/services/administrative-regulatory/government-penalty-challenge` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
 - `/uae/services/administrative-regulatory/licence-refusal-or-cancellation` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem

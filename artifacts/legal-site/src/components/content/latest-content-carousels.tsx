@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/carousel";
 import { type WorkSamplePublic, localized, workSamplePath } from "@/lib/work-samples";
 import { fetchPublicJson } from "@/lib/public-api";
-import { blogPath } from "@workspace/api-zod/browser";
+import { articleContextRegion, blogPath } from "@workspace/api-zod/browser";
 import { workJurisdictionRegion } from "@/lib/work-jurisdiction";
 import { HomeLatestContent } from "./home-latest-content";
 import "./latest-content-carousels.css";
@@ -162,7 +162,7 @@ export function LatestContentCarousels({
   const latestPosts = useMemo(() => {
     const regionalPosts = posts
       .filter((post) => post.published !== false)
-      .filter((post) => matchesRegion(
+      .filter((post) => region === "sa" && serviceSlug ? articleContextRegion(post) === "sa" : matchesRegion(
         `${post.slug} ${post.titleEn} ${post.titleAr} ${post.excerptEn} ${post.excerptAr}`,
         region,
       ));
@@ -190,11 +190,12 @@ export function LatestContentCarousels({
   );
 
   const isService = Boolean(serviceSlug);
+  const descriptiveLinks = region === "sa" && isService;
   const testimonialWork = serviceSlug
     ? latestWork.filter((sample) => sample.testimonials?.some((testimonial) => testimonial.text.trim()))
     : [];
-  const visibleWork = isService && testimonialWork.length > 0 ? testimonialWork : latestWork;
-  const showingTestimonials = isService && testimonialWork.length > 0;
+  const visibleWork = region !== "sa" && isService && testimonialWork.length > 0 ? testimonialWork : latestWork;
+  const showingTestimonials = region !== "sa" && isService && testimonialWork.length > 0;
   const articleLabel = isArabic ? "أحدث المقالات" : "latest articles";
   const workLabel = isArabic ? "أحدث الأعمال" : "latest work";
 
@@ -331,7 +332,7 @@ export function LatestContentCarousels({
                           </span>
                         </div>
                         <h4 className="latest-content__card-title">
-                          {useArabic ? post.titleAr : post.titleEn}
+                          {descriptiveLinks ? <Link className="underline decoration-primary/40 underline-offset-4 hover:decoration-primary" href={blogPath(post.slug, useArabic ? "ar" : "en")}>{useArabic ? post.titleAr : post.titleEn}</Link> : (useArabic ? post.titleAr : post.titleEn)}
                         </h4>
                         <p className="latest-content__summary">
                           {useArabic ? post.excerptAr : post.excerptEn}
@@ -340,9 +341,9 @@ export function LatestContentCarousels({
                           <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>{post.readTime} {isArabic ? "دقائق قراءة" : "min read"}</span>
                         </div>
-                        <CardLink href={blogPath(post.slug, useArabic ? "ar" : "en")} isArabic={isArabic}>
+                        {!descriptiveLinks && <CardLink href={blogPath(post.slug, useArabic ? "ar" : "en")} isArabic={isArabic}>
                           {isArabic ? "اقرأ المقال" : "Read article"}
-                        </CardLink>
+                        </CardLink>}
                       </article>
                     </CarouselItem>
                   );
@@ -384,7 +385,7 @@ export function LatestContentCarousels({
                         </span>
                       </div>
                       <h4 className="latest-content__card-title">
-                        {localized(sample.titleEn, sample.titleAr, isArabic ? "ar" : "en")}
+                        {descriptiveLinks ? <Link className="underline decoration-primary/40 underline-offset-4 hover:decoration-primary" href={workSamplePath(sample, isArabic)}>{localized(sample.titleEn, sample.titleAr, isArabic ? "ar" : "en")}</Link> : localized(sample.titleEn, sample.titleAr, isArabic ? "ar" : "en")}
                       </h4>
                       {isService && sample.testimonials?.find((testimonial) => testimonial.text.trim())?.text ? (
                         <blockquote className="mb-6 border-s-2 border-[#b4924a] bg-[#f8faf8] px-4 py-3 text-sm italic leading-6 text-foreground/80">
@@ -409,9 +410,9 @@ export function LatestContentCarousels({
                           </span>
                         </div>
                       )}
-                      <CardLink href={workSamplePath(sample, isArabic)} isArabic={isArabic}>
+                      {!descriptiveLinks && <CardLink href={workSamplePath(sample, isArabic)} isArabic={isArabic}>
                         {isArabic ? "عرض نموذج العمل" : "View work sample"}
-                      </CardLink>
+                      </CardLink>}
                     </article>
                   </CarouselItem>
                 ))}

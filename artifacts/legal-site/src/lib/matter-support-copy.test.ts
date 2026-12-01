@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { getServicesForRegion } from "@workspace/api-zod/browser";
 import { LEGAL_PROBLEM_PAGES } from "./legal-problem-pages";
+import { saudiMatterSearch } from "./saudi-matter-search";
 import { getMatterSupport, MATTER_SUPPORT } from "./matter-support-copy";
 import { experienceCountry, problemPageCopy, sentenceTopic, servicePageCopy, reviewFocus } from "./experience-page-copy";
 
@@ -12,13 +13,14 @@ test("every published issue names the matter and supplies an explicit service of
     const offer = getMatterSupport(page.intentBriefTitle ?? page.titleEn);
     for (const lang of locales) {
       const copy = problemPageCopy(page, lang);
-      const topic = lang === "ar" ? page.titleAr : sentenceTopic(page.titleEn);
+      const search = saudiMatterSearch(page.region, page.parentServiceSlug, page.slug, lang);
+      const topic = lang === "ar" ? search?.label ?? page.titleAr : sentenceTopic(search?.label ?? page.titleEn);
       for (const field of [copy.heading, copy.introduction, copy.invitation, copy.contactTitle]) {
         assert.ok(field.includes(topic), `${page.region}/${page.slug}/${lang}: missing matter name`);
       }
       assert.ok(copy.introduction.includes(experienceCountry(page.region, lang)));
       const overview = `${copy.introduction} ${copy.experience}`;
-      for (const sentence of offer[lang].split(/(?<=[.!?؟])\s+/u)) assert.ok(overview.includes(sentence), `${page.slug}/${lang}: service work or next-stage support lost`);
+      for (const sentence of (search?.work ?? offer[lang]).split(/(?<=[.!?؟])\s+/u)) assert.ok(overview.includes(sentence), `${page.slug}/${lang}: service work or next-stage support lost`);
       assert.doesNotMatch(overview, /support for your matter|Experienced support for your family|دعماً مهنياً أونلاين لمسألتك/);
       assert.match(copy.introduction, /CounselO[’']s.*team|فريق كاونسلو|محامو كاونسلو.*فريق/);
       assert.doesNotMatch(copy.introduction, /Omar|عمر البغدادي|1996|30\+|20,000/);

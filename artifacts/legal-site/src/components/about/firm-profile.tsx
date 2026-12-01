@@ -22,8 +22,8 @@ const practices = {
       licence: SAUDI_PARTNER_LICENCE,
     },
     meta: {
-      en: "Meet Abdullah Al-Anzi Law Office in Dammam and Jubail, its team of licensed Saudi lawyers and its place within CounselO Legal. Read the firm’s professional background and registration.",
-      ar: "تعرّف إلى مكتب المحامي عبدالله العنزي في الدمام والجبيل ومحاميه المرخّصين ضمن فريق كاونسلو، واطّلع على الهوية المهنية للمكتب وسجلّه لدى الهيئة السعودية للمحامين.",
+      en: "Abdullah Al-Anzi Law Office in Dammam and Jubail is part of CounselO Legal. Its Saudi-licensed lawyers prepare cases and represent clients before Saudi courts.",
+      ar: "مكتب المحامي عبدالله العنزي في الدمام والجبيل عضو في فريق كاونسلو. يتولى محاموه المرخّصون إعداد الدعاوى والمرافعة عن الموكلين أمام المحاكم السعودية.",
     },
   },
   alAbdullah: {
@@ -103,7 +103,8 @@ export function FirmProfile({ practice }: { practice: keyof typeof practices }) 
           <h1>{name}</h1>
           <p className="firm-profile__lead">{c.lead}</p>
           {lawyer && <p className="firm-profile__hero-licence" id="lawyer">
-            {lawyer.licenceLabel[lang]} <bdi dir="ltr">{lawyer.licence}</bdi>
+            {saudi ? <a className="underline underline-offset-4" href={SAUDI_LAWYER_DIRECTORY[lang]}>{lawyer.licenceLabel[lang]} <bdi dir="ltr">{lawyer.licence}</bdi></a>
+              : <>{lawyer.licenceLabel[lang]} <bdi dir="ltr">{lawyer.licence}</bdi></>}
           </p>}
         </div>
         <div className="firm-profile__mark">
@@ -123,6 +124,11 @@ export function FirmProfile({ practice }: { practice: keyof typeof practices }) 
       <aside className="firm-profile__people" aria-labelledby="firm-team">
         <h2 id="firm-team">{isRTL ? "المكتب وفريق كاونسلو" : "The firm’s place in CounselO"}</h2>
         <p>{COUNSELO_FIRM_TEAM[lang]}</p>
+        {saudi && <p className="mt-4">{isRTL ? <>
+          يذكر مؤسس كاونسلو <a className="underline" href="https://omarbaghdadi.com/ar/companies-and-organizations">عمر البغدادي في سجله المهني</a> عمله مستشاراً أول لدى مكتب العنزي. ويذكر <a className="underline" href="https://www.baghdadilaw.co/ar/who-we-are">مكتب البغدادي للمحاماة</a>، الذي يقوده عمر، مكتب العنزي ضمن مكاتبه الشريكة في السعودية.
+        </> : <>
+          CounselO founder <a className="underline" href="https://omarbaghdadi.com/companies-and-organizations">Omar Al-Baghdadi’s professional record</a> lists his senior counsel role at Al-Anzi’s office. <a className="underline" href="https://www.baghdadilaw.co/who-we-are">Baghdadi Law</a>, which Omar leads, also lists Al-Anzi’s office among its Saudi partners.
+        </>}</p>}
       </aside>
     </div>
   </article>;

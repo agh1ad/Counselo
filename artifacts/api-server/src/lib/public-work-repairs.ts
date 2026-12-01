@@ -1,10 +1,11 @@
 import { currentBrandRecord, currentWorkTeamRecord } from "@workspace/api-zod";
 import { correctWorkIntentFields } from "./work-intent-corrections.js";
+import { repairSaudiServiceAssignment } from "./saudi-service-assignment.js";
 import { createHash } from "node:crypto";
 import { correctPublicWorkFields } from "./work-editorial-corrections.js";
-import { WORK_CONTEXT } from "@workspace/api-zod";
+import { WORK_CONTEXT, workJurisdictionRegion } from "@workspace/api-zod";
 
-type PublicWorkRecord = { slug: string; titleEn?: string | null; titleAr?: string | null; summaryEn?: string | null };
+type PublicWorkRecord = { slug: string; titleEn?: string | null; titleAr?: string | null; summaryEn?: string | null; jurisdictionEn?: string | null; jurisdictionAr?: string | null; relatedServiceSlugs?: string[] };
 
 const COMMISSION_TRANSLATION = {
   titleEn: "Reducing a Commercial Commission Claim from SAR 3.48 Million to SAR 584,131",
@@ -23,6 +24,7 @@ const COMMISSION_TRANSLATION = {
 function applyWorkRepairs<T extends PublicWorkRecord>(sample: T): T {
   sample = correctPublicWorkFields(sample);
   const context = WORK_CONTEXT[sample.slug];
+  if (!context && workJurisdictionRegion(sample.jurisdictionEn, sample.jurisdictionAr) === "sa") sample = repairSaudiServiceAssignment(sample);
   if (context) sample = { ...sample, relatedServiceSlugs: context.relatedServiceSlugs, relatedBlogSlugs: context.relatedBlogSlugs, relatedWorkSlugs: context.relatedWorkSlugs };
   if (sample.slug === "kawnslw-w-tkhfyd-mtalbh-amwlh-tjaryh-mn-348-mlywn-ryal-ila-584-alf-ryal" && !sample.titleEn?.trim() && createHash("sha256").update(String((sample as Record<string, unknown>).summaryAr ?? "")).digest("hex") === "36ef4552956789766938afbd806631d8d0afe38fbfd53db0cd6f5dbf64fbe214") {
     const additions = Object.fromEntries(Object.entries(COMMISSION_TRANSLATION).filter(([key]) => {

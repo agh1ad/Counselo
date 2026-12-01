@@ -10,7 +10,7 @@ import { Router } from "wouter";
 import { ABDULLAH_PROFILE_PATHS, COOPERATING_OFFICES, COUNSELO_ENTITY_IDS, OMAR_OFFICIAL_PROFILE_URL, OMAR_PORTRAIT, PUBLIC_BASE_URL } from "@workspace/api-zod/browser";
 import { GlobalTeamDirectory } from "../components/about/global-team-directory";
 import { RegionalAboutTeam } from "../components/about/regional-about-team";
-import { ABOUT_UPDATED, aboutContent, aboutRegions, syrianPartners } from "../components/about/about-content";
+import { ABOUT_UPDATED, aboutContent, aboutRegions, saudiFirstDiscussion, syrianPartners } from "../components/about/about-content";
 import { LanguageContext, type Translations } from "../contexts/LanguageContextCore";
 import { RegionProvider } from "../contexts/RegionContext";
 import { latestPageUpdate } from "./site-content-dates";
@@ -75,7 +75,8 @@ test("Regional About retains the founder and directory redesign within the origi
         const renderedOffices = documents.map(node => node["@id"]).filter(id => officeIds.some(expected => id === expected));
         assert.deepEqual(renderedOffices.sort(), offices[region].map(office => office["@id"]).sort());
         const faq = documents.find(node => node["@type"] === "FAQPage");
-        assert.deepEqual(faq?.mainEntity, copy.faqs.map(({ question, answer }) => {
+        const expectedFaqs = region === "sa" ? [...copy.faqs, saudiFirstDiscussion[lang]] : copy.faqs;
+        assert.deepEqual(faq?.mainEntity, expectedFaqs.map(({ question, answer }) => {
           assert.ok(body.includes(question) && body.includes(answer));
           return { "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } };
         }));

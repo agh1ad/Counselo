@@ -1,4 +1,4 @@
-import { SAUDI_LAWYER_DIRECTORY } from "./about-content";
+import { regionalCredentialLookup } from "./about-content";
 
 // Firm identity and team membership are confirmed by CounselO Legal.
 // The Saudi Bar Association's firm record is https://eservice.sba.gov.sa/en/directory/855.
@@ -6,23 +6,23 @@ export const firmProfileContent = {
   alAnzi: {
     en: {
       location: "Dammam and Jubail, Saudi Arabia",
-      lead: "Abdullah Al-Anzi Law Office has two offices in Saudi Arabia’s Eastern Province, one in Dammam and one in Jubail. The firm and its licensed lawyers are members of CounselO Legal’s Saudi team.",
+      lead: "Abdullah Al-Anzi Law Office has two offices in Saudi Arabia’s Eastern Province, one in Dammam and one in Jubail. The firm is part of CounselO Legal. Its Saudi-licensed lawyers prepare claims and defences, represent clients at hearings and follow up on court proceedings.",
       sections: [
         {
           title: "The Saudi Bar Association record",
           text: "The Saudi Bar Association lists the practice as Abdullah Moghthi Qaid Al-Anazi Law Firm and identifies Dammam as the seat of its main office.",
-          source: { href: SAUDI_LAWYER_DIRECTORY.en, label: "View Abdullah Al-Anzi’s Saudi Bar Association record" },
+          source: { href: regionalCredentialLookup.sa.en.directory.url, label: regionalCredentialLookup.sa.en.directory.label },
         },
       ],
     },
     ar: {
       location: "الدمام والجبيل، المملكة العربية السعودية",
-      lead: "لمكتب المحامي عبدالله العنزي مقرّان في المنطقة الشرقية، أحدهما في الدمام والآخر في الجبيل. وينتمي المكتب ومحاموه المرخّصون إلى فريق كاونسلو للاستشارات القانونية في المملكة العربية السعودية.",
+      lead: "لمكتب المحامي عبدالله العنزي مقرّان في المنطقة الشرقية، أحدهما في الدمام والآخر في الجبيل. والمكتب عضو في فريق كاونسلو للاستشارات القانونية. يتولى محاموه المرخّصون في المملكة إعداد الدعاوى ومذكرات الدفاع وتمثيل الموكلين في الجلسات ومتابعة قضاياهم.",
       sections: [
         {
           title: "هوية المكتب في السجل المهني",
           text: "يرد المكتب في دليل الهيئة السعودية للمحامين باسمه الكامل «مكتب عبدالله مغثي قاعد العنزي للمحاماة»، ويتّخذ من الدمام مقراً رئيسياً له.",
-          source: { href: SAUDI_LAWYER_DIRECTORY.ar, label: "سجل المحامي عبدالله العنزي لدى الهيئة السعودية للمحامين" },
+          source: { href: regionalCredentialLookup.sa.ar.directory.url, label: regionalCredentialLookup.sa.ar.directory.label },
         },
       ],
     },

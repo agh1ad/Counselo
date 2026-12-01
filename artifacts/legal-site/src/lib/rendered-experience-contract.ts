@@ -1,7 +1,7 @@
 import { servicePageCopy } from "./experience-page-copy";
 import { serviceLegalOverview } from "./service-legal-overviews";
 import { BILINGUAL_SERVICE_COVERAGE } from "./service-intake-content";
-import { alignSearchIntentCopy } from "./search-intent-copy";
+import { alignSearchIntentCopy, serviceSearchCopy } from "./search-intent-copy";
 import { qualifyProfessionalRoleCopy } from "./professional-role-scope";
 import { qualifyEeatCopy } from "./eeat-scope";
 import { saudiUrgentCopy } from "./urgent-legal-assistance";
@@ -28,7 +28,8 @@ export function regionalServiceStatements(region: Region, service: string, langu
   if (service === "urgent-legal-assistance") {
     const copy = servicePageCopy(region, service, language, []);
     const urgent = saudiUrgentCopy[language];
-    return [copy.hero, copy.heading, copy.introduction, copy.experience, urgent.scopeTitle, ...urgent.services.flat()];
+    const hero = region === "sa" ? serviceSearchCopy(service, region, language)?.summary : undefined;
+    return [hero ?? copy.hero, copy.heading, copy.introduction, copy.experience, urgent.scopeTitle, ...urgent.services.flat()];
   }
   const key = `${region}:${language}`;
   if (!translations.has(key)) translations.set(key, qualifyEeatCopy(qualifyProfessionalRoleCopy(alignSearchIntentCopy(locales[region][language], region, language))));

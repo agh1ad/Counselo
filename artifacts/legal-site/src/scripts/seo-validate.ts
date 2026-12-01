@@ -203,12 +203,22 @@ function validatePage(filepath: string): PageResult {
   if (sectionMeta && (t !== sectionMeta.title || desc !== sectionMeta.description)) {
     issues.push({ severity: "error", rule: "section-metadata-mismatch", detail: "Rendered section title and description must match the current bilingual page identity" });
   }
+  const header = html.match(/<header\b[^>]*>([\s\S]*?)<\/header>/i)?.[1] ?? "";
+  if (isSa) {
+    if (meta(html, "property", "og:locale") !== (isAr ? "ar_SA" : "en_SA") || meta(html, "property", "og:locale:alternate") !== (isAr ? "en_SA" : "ar_SA")) {
+      issues.push({ severity: "error", rule: "saudi-social-locale", detail: "Saudi social metadata must match both regional editions" });
+    }
+    const alternate = isAr ? route.replace(/^\/sa\/ar(?=\/|$)/, "/sa") : route.replace(/^\/sa(?=\/|$)/, "/sa/ar");
+    const links = [...header.matchAll(/<a\b[^>]*>/gi)].map(match => match[0]);
+    if (!links.some(link => link.includes(`href="${alternate}"`) && link.toLowerCase().includes(`hreflang="${isAr ? "en" : "ar"}"`))) {
+      issues.push({ severity: "error", rule: "saudi-language-switch-link", detail: `The header must link to ${alternate} in the server-rendered HTML` });
+    }
+  }
   if (sectionMeta) {
     const prefix = route.match(/^\/(?:sa|syr|uae)(?:\/ar)?/)?.[0];
     const expectedLinks = prefix
       ? [prefix, `${prefix}/services`, `${prefix}/contact`, `${prefix}/about`]
       : [isAr ? "/ar" : "/", `${isAr ? "/ar" : ""}/about`, `${isAr ? "/ar" : ""}/our-work`, `${isAr ? "/ar" : ""}/legal-library`];
-    const header = html.match(/<header\b[^>]*>([\s\S]*?)<\/header>/i)?.[1] ?? "";
     const navigation = header.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/i)?.[1] ?? "";
     const actualLinks = [...navigation.matchAll(/<a\b[^>]*\bhref="([^"]*)"/gi)].map(match => decode(match[1]));
     if (JSON.stringify(actualLinks) !== JSON.stringify(expectedLinks)) {

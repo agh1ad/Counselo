@@ -27,6 +27,11 @@ export function SaudiConsultationStart({ isArabic, region = "sa" }: { isArabic: 
 }
 
 export function saudiContactHref(channel: "whatsapp" | "email", isArabic: boolean, region: Region = "sa"): string {
+  if (region === "sa") {
+    const subject = isArabic ? "مسألة قانونية في السعودية" : "Saudi legal matter";
+    const message = isArabic ? "مرحباً كاونسلو، أود شرح مسألتي في السعودية وتحديد أسئلتي القانونية معكم في التواصل الأولي المجاني." : "Hello CounselO, I would like to explain my Saudi matter and identify my legal questions with you in a free initial discussion.";
+    return channel === "whatsapp" ? `https://wa.me/966594850247?text=${encodeURIComponent(message)}` : `mailto:info@counselo-legal.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+  }
   const country = ({ sa: ["السعودية", "Saudi Arabia"], syr: ["سوريا", "Syria"], uae: ["الإمارات", "the UAE"] })[region][isArabic ? 0 : 1];
   const subject = isArabic ? `طلب استشارة قانونية في ${country}` : `Legal consultation request for ${country}`;
   const message = isArabic ? `مرحباً كاونسلو، أرغب في استشارة قانونية مكتوبة بشأن مسألة في ${country} بالرسوم المنشورة للمجال المناسب.` : `Hello CounselO, I would like a written legal consultation about a matter in ${country} at the published fee for the relevant category.`;

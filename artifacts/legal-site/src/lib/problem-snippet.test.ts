@@ -116,6 +116,13 @@ test("title shortening retains the leading legal subject", () => {
 
 test("internal keyword research candidates remain unique and bilingual", () => {
   for (const page of LEGAL_PROBLEM_PAGES) {
+    if (page.region === "sa") {
+      assert.equal(page.searchVariantsEn[0], page.titleEn);
+      assert.equal(page.searchVariantsAr[0], page.titleAr);
+      assert.doesNotMatch(page.searchVariantsEn.join("|"), /free medical negligence lawyers|lawyer near me/i);
+      assert.doesNotMatch(page.searchVariantsAr.join("|"), /قريب مني/);
+      continue;
+    }
     assert.ok(page.searchVariantsEn.length >= 30, `${page.titleEn}: expected at least 30 English variants`);
     assert.ok(page.searchVariantsAr.length >= 30, `${page.titleAr}: expected at least 30 Arabic variants`);
     assert.equal(new Set(page.searchVariantsEn.map((value) => value.toLocaleLowerCase("en"))).size, page.searchVariantsEn.length);

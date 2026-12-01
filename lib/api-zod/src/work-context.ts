@@ -15,6 +15,16 @@ export type WorkContext = {
 
 /** Relationships selected from each published case account, not automatic topic guesses. */
 export const WORK_CONTEXT: Readonly<Record<string, WorkContext>> = {
+  "mn-hw-alahq-balhdanh": {
+    region: "sa", relatedServiceSlugs: ["family-law"], relatedBlogSlugs: ["alhdanh-amam-alqda-alsawdy"],
+    relatedWorkSlugs: ["drash-kawnslw-lhalh-lltan-balnqd"],
+    titleEn: "Who Has the Stronger Custody Claim?", titleAr: "من هو الأحق بالحضانة؟", editorialUpdatedAt: "2026-12-02",
+  },
+  "drash-kawnslw-lhalh-lltan-balnqd": {
+    region: "sa", relatedServiceSlugs: ["family-law"], relatedBlogSlugs: ["alhdanh-amam-alqda-alsawdy"],
+    relatedWorkSlugs: ["mn-hw-alahq-balhdanh"],
+    titleEn: "Case study of a custody cassation appeal", titleAr: "دراسة قضية حضانة في مرحلة الطعن بالنقض", editorialUpdatedAt: "2026-12-02",
+  },
   "kyf-rfdt-almhkmh-qdyh-malyh-dkhmh-rghm-thbwt-althwyl": {
     region: "sa",
     relatedServiceSlugs: ["employment-law", "contracts"],
@@ -682,14 +692,12 @@ export const WORK_CONTEXT: Readonly<Record<string, WorkContext>> = {
       "medical-malpractice"
     ],
     "relatedBlogSlugs": [
-      "almswwlyh-an-fal-alghyr"
+      "saudi-medical-malpractice-insurance-defense-costs"
     ],
-    "relatedWorkSlugs": [
-      "mn-alkhta-ala-altawyd-kyf-hddt-kawnslw-almswwl-almbashran-hadth"
-    ],
+    "relatedWorkSlugs": [],
     "titleEn": "Handling a Medical Malpractice Case",
     "titleAr": "معالجة حالة خطأ طبي",
-    "editorialUpdatedAt": "2026-09-07"
+    "editorialUpdatedAt": "2026-12-02"
   },
   "ray-qanwny-fy-tswyh-aabrh-llhdwd": {
     "region": "sa",

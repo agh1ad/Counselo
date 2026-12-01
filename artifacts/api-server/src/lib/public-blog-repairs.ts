@@ -1,4 +1,5 @@
-import { currentBrandRecord } from "@workspace/api-zod";
+import { articleContextRegion, currentBrandRecord } from "@workspace/api-zod";
+import { repairSaudiServiceAssignment } from "./saudi-service-assignment.js";
 import { createHash } from "node:crypto";
 import { ARTICLE_CONTEXT, containsPublishingPlaceholder } from "@workspace/api-zod";
 import { correctArticleSnippets } from "./article-snippet-corrections.js";
@@ -7,6 +8,7 @@ import { CLAIM_EVIDENCE_ARTICLE } from "./article-claim-evidence.js";
 
 type PublicBlogRecord = {
   slug: string;
+  relatedServiceSlugs?: string[];
   bodyEn?: string | null;
   bodyAr?: string | null;
   contentEn?: Array<{ heading?: string; body?: string }> | null;
@@ -149,6 +151,7 @@ function repairBlogEditorialContent<T extends PublicBlogRecord>(post: T): T {
   }
   post = correctArticleSnippets(post);
   const context = ARTICLE_CONTEXT[post.slug];
+  if (!context && articleContextRegion(post) === "sa") post = repairSaudiServiceAssignment(post);
   if (context) post = {
     ...post,
     relatedServiceSlugs: [context.serviceSlug],

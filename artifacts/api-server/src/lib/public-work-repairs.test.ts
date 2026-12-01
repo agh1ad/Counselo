@@ -51,7 +51,7 @@ test("case copy preserves outcome stages and removes actual publication defects"
 });
 
 test("all curated work relationships refer to retained records and valid regional services", () => {
-  assert.equal(Object.keys(WORK_CONTEXT).length, 46);
+  assert.equal(Object.keys(WORK_CONTEXT).length, 48);
   for (const [slug, context] of Object.entries(WORK_CONTEXT)) {
     assert.ok(context.titleEn.trim() && context.titleAr.trim(), slug);
     for (const service of context.relatedServiceSlugs) assert.ok(context.region && getServiceDefinition(service, context.region), `${slug}: ${service}`);
@@ -99,4 +99,11 @@ test("financial-claim English completion follows the recorded Arabic source and 
   assert.deepEqual(repairPublicWorkSample(fixed), fixed);
   assert.equal(repairPublicWorkSample({ ...input, titleEn: "Later authored title" }).titleEn, "Later authored title");
   assert.equal(repairPublicWorkSample({ ...input, summaryAr: "Changed source" }).titleEn, input.titleEn);
+});
+
+test("Saudi case studies with a foreign service tag resolve to an applicable Saudi service", () => {
+  const sample = { slug: "msthqat-mqawl-tayyd-alhkm-fy-alastynaf", jurisdictionEn: "Saudi Arabia", relatedServiceSlugs: ["real-estate-construction"] };
+  assert.deepEqual(repairPublicWorkSample(sample).relatedServiceSlugs, ["contracts"]);
+  assert.deepEqual(repairPublicWorkSample({ ...sample, relatedServiceSlugs: ["business-law"] }).relatedServiceSlugs, ["business-law"]);
+  assert.deepEqual(repairPublicWorkSample({ ...sample, jurisdictionEn: "Saudi Arabia and Syria" }).relatedServiceSlugs, ["real-estate-construction"]);
 });

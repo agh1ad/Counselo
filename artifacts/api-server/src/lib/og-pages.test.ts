@@ -99,7 +99,7 @@ test("dynamic article index and detail reflect the global Articles hierarchy in 
 
 test("an editorial correction reports modification without inventing professional approval", () => {
   const html = buildDynamicBlogHtml({ ...futurePost, slug: "alsnd-lamr-kadah-dman-mta-ythwl-ala-khtr-tnfydhy", date: "2026-08-20", updatedAt: new Date("2026-08-20"), lastSubstantiveReviewAt: "2026-08-20" }, "en", shell);
-  assert.match(html, /Content updated: 2026-09-06/);
+  assert.match(html, /Content updated: 2026-12-01/);
   assert.match(html, /Legal leadership/);
   assert.doesNotMatch(html, /name="reviewed-by"|"reviewedBy"|legal article reviewed by/);
 });

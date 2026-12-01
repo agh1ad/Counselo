@@ -1,8 +1,8 @@
 import { SAUDI_EXPANDED_SERVICE_BRIEFS } from "./saudi-service-briefs-expanded";
 import { SAUDI_WORKSHEETS_UPDATED_AT } from "./saudi-review-worksheets";
+import { saudiServiceSearch } from "./saudi-service-search";
 
 export type Brief = {
-  intro: string;
   overview: [string, string, string];
   choices: { path: string; label: string }[];
 };
@@ -15,7 +15,6 @@ const briefs: Record<string, { ar: Brief; en: Brief }> = {
   ...SAUDI_EXPANDED_SERVICE_BRIEFS,
   contracts: {
     ar: {
-      intro: "خدمة لصياغة العقود أو مراجعتها وتعديلها، وتقييم الخلافات على تنفيذها. نوضح الالتزامات والمخاطر ونقدم الصياغة أو الملاحظات المكتوبة وفق طلبك ونطاق الاتفاق.",
       overview: [
         "أرسل المسودة والملاحق وهدفك وموعد التوقيع، مع نوع العقد وحجمه ولغته.",
         "نحدد البنود المؤثرة والمخاطر والأسئلة أو التعديلات المقترحة في ملاحظات مكتوبة.",
@@ -27,7 +26,6 @@ const briefs: Record<string, { ar: Brief; en: Brief }> = {
       ],
     },
     en: {
-      intro: "Contract drafting, review and amendment, plus advice on disputes over performance. We explain obligations and risks, and provide a draft or written comments to match your request and agreed scope.",
       overview: [
         "Send the draft, schedules, objective and signing date, with the contract type, length and language.",
         "Receive written observations on material clauses, risks, questions and proposed changes.",
@@ -41,7 +39,6 @@ const briefs: Record<string, { ar: Brief; en: Brief }> = {
   },
   "employment-law": {
     ar: {
-      intro: "نراجع الأجور وإنهاء العمل والتسويات والمستحقات للعامل أو صاحب العمل استناداً إلى العقد والسجلات.",
       overview: [
         "اذكر صفتك ومكان العمل وهل العلاقة مستمرة أم انتهت. أرسل العقد وكشوف الأجر والإشعارات.",
         "نراجع المطلوب والمبالغ المسددة والمتنازع عليها وأي تسوية أو مخالصة.",
@@ -53,7 +50,6 @@ const briefs: Record<string, { ar: Brief; en: Brief }> = {
       ],
     },
     en: {
-      intro: "Review wages, termination, settlements and final dues for workers or employers using the contract and employment records.",
       overview: [
         "State your role, work location and whether employment has ended. Send the contract, pay records and notices.",
         "We review your request, paid and disputed amounts, and any settlement or release.",
@@ -67,7 +63,6 @@ const briefs: Record<string, { ar: Brief; en: Brief }> = {
   },
   "business-law": {
     ar: {
-      intro: "نراجع المطالبات التجارية والفواتير غير المسددة وخلافات التوريد لتحديد الأدلة والخيارات المتاحة.",
       overview: [
         "أرسل العقد والفواتير وإثبات التسليم والاعتراضات، مع المبلغ والعملة.",
         "نقيّم مستندات المطالبة وما ينقصها قبل اختيار الخطوة التالية.",
@@ -79,7 +74,6 @@ const briefs: Record<string, { ar: Brief; en: Brief }> = {
       ],
     },
     en: {
-      intro: "Review business claims, unpaid invoices and supply disputes to identify supporting evidence and available options.",
       overview: [
         "Send the contract, invoices, delivery evidence and objections, with the amount and currency.",
         "We assess the claim documents and gaps before identifying next steps.",
@@ -93,7 +87,6 @@ const briefs: Record<string, { ar: Brief; en: Brief }> = {
   },
   enforcement: {
     ar: {
-      intro: "نراجع الحكم أو السند وإشعارات التنفيذ، سواء كنت طالب التنفيذ أو المنفذ ضده.",
       overview: [
         "أرسل السند كاملاً وآخر إشعار أو قرار، مع المرحلة والمواعيد والمبالغ المسددة.",
         "نراجع الطلب والاعتراض والمستندات الناقصة؛ وجود سند لا يحسم استيفاء شروط التنفيذ.",
@@ -105,7 +98,6 @@ const briefs: Record<string, { ar: Brief; en: Brief }> = {
       ],
     },
     en: {
-      intro: "Review a judgment, instrument or enforcement notice, whether you are seeking enforcement or responding to it.",
       overview: [
         "Send the complete instrument and latest notice or decision, with the stage, dates and payments.",
         "We review the application, objections and missing records; possession alone does not establish enforceability.",
@@ -120,7 +112,9 @@ const briefs: Record<string, { ar: Brief; en: Brief }> = {
 };
 
 export function saudiServiceBrief(region: string, service: string, language: "ar" | "en") {
-  return region === "sa" ? briefs[service]?.[language] : undefined;
+  if (region !== "sa" || !Object.hasOwn(briefs, service)) return undefined;
+  const search = saudiServiceSearch(service, language);
+  return search ? { ...briefs[service][language], intro: search.intro } : undefined;
 }
 
 export function saudiServiceBriefModifiedAt(service: string) {

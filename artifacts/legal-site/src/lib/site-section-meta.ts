@@ -22,6 +22,18 @@ export function siteSectionMeta(path: string) {
   const sectionLabels: Record<Section, string> = ar
     ? { home: "الرئيسية", services: "الخدمات", contact: "تواصل معنا", about: "من نحن" }
     : { home: "Home", services: "Services", contact: "Contact Us", about: "About Us" };
+  if (region === "sa" && (section === "home" || section === "services")) {
+    const copy = section === "home"
+      ? {
+          ar: { title: `استشارات قانونية وتمثيل أمام المحاكم في السعودية | ${COUNSELO_BRAND.ar}`, description: "تحدّث مجاناً مع فريق كاونسلو لتحديد أسئلتك القانونية. يقدم فريقنا الاستشارات ويصوغ العقود ويفاوض ويمثّلك أمام المحاكم السعودية بمحاميه المرخّصين." },
+          en: { title: `Legal Advice and Representation in Saudi Arabia | ${COUNSELO_BRAND.en}`, description: "Discuss your Saudi legal matter in Arabic or English. Our team advises, drafts contracts and negotiates settlements. Our Saudi-licensed lawyers represent you in court." },
+        }
+      : {
+          ar: { title: `الخدمات القانونية في السعودية للأفراد والشركات | ${COUNSELO_BRAND.ar}`, description: "اختر خدمة لقضية تجارية أو عمالية أو أسرية أو لدعوى خطأ طبي. يقدم فريقنا الاستشارة والصياغة والتفاوض والتمثيل أمام القضاء السعودي، ويبيّن أتعاب كل عمل قبل البدء." },
+          en: { title: `Saudi Legal Services for Individuals and Businesses | ${COUNSELO_BRAND.en}`, description: "Find the right Saudi legal service for a contract, employment dispute, family case or medical claim. Explore consultation fees and representation by our licensed lawyers." },
+        };
+    return { ...copy[language], label: sectionLabels[section], section, region, language };
+  }
   const titles: Record<Section, string> = ar ? {
     home: `استشارات أونلاين وتمثيل قانوني في ${country} | كاونسلو`,
     services: `الخدمات القانونية في ${country} | كاونسلو`,
@@ -33,6 +45,13 @@ export function siteSectionMeta(path: string) {
     contact: `Contact Us Online | CounselO Legal in ${country}`,
     about: `About Us | CounselO Legal in ${country}`,
   };
+  if (region === "sa" && section === "contact") {
+    const title = ar ? "تواصل مع كاونسلو في السعودية عبر واتساب أو البريد" : "Contact CounselO Legal in Saudi Arabia | WhatsApp and Email";
+    const description = ar
+      ? "راسل فريقنا عبر واتساب أو البريد لشرح حالتك وتحديد أسئلتك مجاناً. اطلب استشارة أو صياغة عقد أو تمثيلاً من محامينا المرخّصين في السعودية."
+      : "Message our Saudi team by WhatsApp or email for a free first discussion to identify your questions. Ask about legal advice, drafting or representation by our licensed lawyers.";
+    return { title, description, label: sectionLabels[section], section, region, language };
+  }
   const descriptions: Record<Section, string> = ar ? {
     home: `استشر فريق كاونسلو أونلاين في ${country} وراجع مستنداتك وتابع ملفك من منزلك. فريق واحد من الاستشارة والعقود إلى التمثيل القانوني ومتابعة الإجراءات.`,
     services: `خدمات كاونسلو في ${country}: استشارات ومراجعة عقود أونلاين، وتفاوض وتمثيل قانوني ضمن الفريق نفسه. تواصل وتابع ملفك عن بُعد بالعربية أو الإنجليزية.`,

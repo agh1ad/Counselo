@@ -7,6 +7,7 @@ import { canonicalPublicUrl, getRegionalSeoRegion, getServiceDefinition, getServ
 import { getMatterEditorial } from "./matter-editorial.js";
 import { matterTopic, SPECIALIST_PROFILES } from "./matter-topic-routing.js";
 import { getMatterIntentBrief } from "./matter-intent-briefs/index.js";
+import { SAUDI_MATTER_CONNECTIONS } from "./saudi-matter-connections.js";
 
 export type LocalizedText = { en: string; ar: string };
 export type LocalizedList = { en: string[]; ar: string[] };
@@ -194,31 +195,18 @@ function intentSearchVariants(titleEn: string, titleAr: string, country: Localiz
  * deliberately excluded.
  */
 export const OBSERVED_SEARCH_QUERY_ALIASES: Readonly<Record<string, LocalizedList>> = {
-  "sa:Medical negligence claims": {
-    en: ["medical malpractice lawyer", "medical liability attorneys", "medical malpractice lawyers near me", "medical law attorney", "medical injury lawyer", "medical legal consultant", "healthcare lawyer", "free medical negligence lawyers"],
-    ar: [],
-  },
   "syr:Misdiagnosis and delayed diagnosis": { en: ["lawyer medical negligence"], ar: ["سوء تشخيص"] },
-  "sa:Commercial debt recovery": {
-    en: ["debt collection in saudi arabia", "debt recovery lawyer", "debt collection lawyer", "debt collection attorney", "debt collection agency saudi arabia", "debt recovery services", "debt collection saudi arabia", "debt recovery saudi arabia", "debt collection attorney in riyadh", "debt collection agency in saudi arabia", "collection attorneys"],
-    ar: [],
-  },
   "syr:Commercial debt recovery": { en: ["debt collection in syria"], ar: [] },
   "sa:Wrongful termination": { en: ["wrongful termination lawyer", "wrongful termination lawyer ksa", "unfair termination lawyers"], ar: ["فصل تعسفي"] },
-  "sa:Employment contract review": { en: ["employment lawyer", "employment law attorney", "employment attorney", "employment law firm", "employment lawyers", "employment dispute lawyer", "employment law specialist"], ar: [] },
   "sa:Unpaid wages and benefits": { en: ["pay disputes", "salary delay in saudi arabia", "how to complaint salary delay in saudi arabia", "unpaid leave in saudi arabia", "payroll laws"], ar: [] },
-  "sa:Contract drafting and review": { en: ["contract lawyer", "legal contract lawyer", "contracts lawyer", "contracts law firm"], ar: [] },
   "syr:Contract drafting and review": { en: [], ar: ["شرح قانون العقود السوري", "عقد سوري"] },
   "sa:Breach of contract": { en: ["breach of contract in saudi arabia"], ar: [] },
   "syr:Penalty and compensation clauses": { en: [], ar: ["الشرط الجزائي", "ما هو الشرط الجزائي", "صيغة الشرط الجزائي في العقود"] },
   "syr:Sale and purchase contract disputes": { en: [], ar: ["أركان عقد البيع في القانون السوري", "شروط صحة عقد البيع في القانون السوري"] },
   "sa:Commercial arbitration": { en: ["arbitration services", "arbitral tribunal"], ar: [] },
   "sa:Challenge to arbitration jurisdiction": { en: ["jurisdiction of arbitral tribunal", "competence of arbitral tribunal", "competence of arbitral tribunal to rule on its jurisdiction"], ar: [] },
-  "sa:Bank and customer disputes": { en: ["banking litigation lawyer", "banking lawyer", "bank lawyer", "lawyer for banking issues", "lawyer for bank disputes", "bank dispute lawyer", "bank lawyer in saudi", "banking lawyer in saudi", "lawyers that deal with bank issues", "banking & finance lawyers"], ar: [] },
   "sa:Loan default and restructuring": { en: ["loan default in saudi arabia", "personal loan lawyer", "default on funds lawyer"], ar: [] },
-  "sa:Coverage and policy interpretation": { en: ["insurance lawyer", "insurance disputes lawyer", "insurance coverage lawyer", "insurance regulatory lawyer", "health insurance lawyer"], ar: [] },
-  "sa:Traffic accident liability and compensation": { en: ["car insurance lawyer", "auto insurance lawyer near me"], ar: [] },
-  "sa:Tax and zakat assessments": { en: ["tax lawyer", "tax lawyer in saudi arabia", "tax attorney", "tax attorneys", "zakat tax consultancy", "zatca taxation advisory services in saudi arabia"], ar: [] },
+  "sa:Traffic accident liability and compensation": { en: ["car insurance lawyer"], ar: [] },
   "sa:VAT and customs issues": { en: ["vat dispute resolution", "vat"], ar: [] },
   "sa:Trademark opposition and cancellation": { en: [], ar: [] },
   "uae:Trademark opposition and cancellation": { en: ["trademark opposition uae"], ar: [] },
@@ -240,11 +228,21 @@ export const OBSERVED_SEARCH_QUERY_ALIASES: Readonly<Record<string, LocalizedLis
 };
 
 function searchVariants(region: Region, titleEn: string, titleAr: string, serviceTitleEn: string, serviceTitleAr: string): LocalizedList {
+  const observed = OBSERVED_SEARCH_QUERY_ALIASES[`${region}:${titleEn}`] ?? { en: [], ar: [] };
+  if (region === "sa") {
+    // Child pages answer individual questions. Commercial lawyer searches belong to the
+    // practice hubs; a page does not need a quota of permutations of its title.
+    const question = getMatterIntentBrief(titleEn)?.question;
+    const editorial = getMatterEditorial(titleEn);
+    return {
+      en: uniqueVariants([titleEn, ...(question ? [question.en] : []), ...(editorial?.questions.en ?? []), ...observed.en]),
+      ar: uniqueVariants([titleAr, ...(question ? [question.ar] : []), ...(editorial?.questions.ar ?? []), ...observed.ar]),
+    };
+  }
   const country = countryName(region);
   const title = titleEn.toLowerCase();
   const arabicTitle = titleAr;
   const intent = intentSearchVariants(titleEn, titleAr, country);
-  const observed = OBSERVED_SEARCH_QUERY_ALIASES[`${region}:${titleEn}`] ?? { en: [], ar: [] };
   return {
     en: uniqueVariants([
       `${titleEn} lawyer in ${country.en}`,
@@ -1237,7 +1235,7 @@ export function getLegalProblemPage(region: Region, parentServiceSlug: string, s
 function relatedProblemTokens(value: string): Set<string> {
   const ignored = new Set([
     "a", "an", "and", "for", "in", "of", "or", "the", "to", "with",
-    "claim", "dispute", "matter", "problem", "request",
+    "claim", "dispute", "matter", "problem", "request", "saudi", "arabia", "against", "before", "after", "from", "by", "on", "under", "when", "legal",
   ]);
   return new Set(
     value
@@ -1254,6 +1252,23 @@ function relatedProblemScore(source: LegalProblemPage, candidate: LegalProblemPa
   let overlap = 0;
   for (const token of sourceTokens) if (candidateTokens.has(token)) overlap += 1;
   return overlap / Math.max(1, new Set([...sourceTokens, ...candidateTokens]).size);
+}
+
+/** Keep the selected next question alongside up to three topical siblings. */
+export function getTopicalLegalProblemPages(page: LegalProblemPage): LegalProblemPage[] {
+  const siblings = getLegalProblemPages(page.region, page.parentServiceSlug)
+    .filter(candidate => candidate.slug !== page.slug)
+    .map(candidate => {
+      const sharedTopic = page.editorialTopic && candidate.editorialTopic === page.editorialTopic;
+      return { candidate, score: relatedProblemScore(page, candidate) + (sharedTopic ? 1 : 0) };
+    })
+    .filter(item => item.score > 0)
+    .sort((left, right) => right.score - left.score)
+    .slice(0, 3)
+    .map(item => item.candidate);
+  const target = page.region === "sa" ? SAUDI_MATTER_CONNECTIONS[`${page.parentServiceSlug}/${page.slug}`] : undefined;
+  const next = target && getLegalProblemPage(page.region, target[0], target[1]);
+  return next && !siblings.includes(next) ? [next, ...siblings] : siblings;
 }
 
 /**

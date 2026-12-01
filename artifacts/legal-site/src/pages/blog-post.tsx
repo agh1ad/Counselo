@@ -7,6 +7,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { TrustSignals } from "@/components/seo/TrustSignals";
+import { workJurisdictionRegion } from "@/lib/work-jurisdiction";
 import { type WorkSamplePublic, localized, workSamplePath } from "@/lib/work-samples";
 import { fetchPublicJson, isMissingPublicContent } from "@/lib/public-api";
 import { ContentRecovery } from "@/components/content/content-recovery";
@@ -15,6 +16,7 @@ import {
   articleContextRegion,
   articleModifiedAt,
   ARTICLE_CONTEXT,
+  SAUDI_PUBLICATION_CONTACT,
   assignArticleProvenance,
   articleProvenanceSchema,
   BLOG_REVIEWER_ATTRIBUTION,
@@ -246,6 +248,7 @@ export default function BlogPost() {
   const curatedContext = ARTICLE_CONTEXT[post.slug];
   const editorialUpdatedAt = curatedContext?.editorialUpdatedAt ? articleModifiedAt(curatedContext.editorialUpdatedAt, post.updatedAt, post.date) : undefined;
   const articleRegion = articleContextRegion(post);
+  const saudiEnquiry = articleRegion === "sa" ? SAUDI_PUBLICATION_CONTACT[effectiveLanguage] : undefined;
   const articleRegionPrefix = `${articleRegion ? `/${articleRegion}` : ""}${useAr ? "/ar" : ""}`;
   const articleContactPath = articleRegion ? `${articleRegionPrefix}/contact` : `${useAr ? "/ar" : "/"}#contact`;
   const contentType = post.contentType ?? "professional-commentary";
@@ -281,9 +284,10 @@ export default function BlogPost() {
       .filter((candidate) => candidate.slug !== post.slug && candidate.published !== false)
       .filter((candidate) => articleServiceSlug && articleContextRegion(candidate) === articleRegion && candidate.relatedServiceSlugs?.includes(articleServiceSlug))
       .slice(0, 3);
-  const relatedWork = (curatedContext?.relatedWorkSlugs ?? [])
+  const relatedWork = (curatedContext?.relatedWorkSlugs ?? (articleRegion === "sa" ? post.relatedWorkSlugs : []) ?? [])
     .map((relatedSlug) => allWork.find((candidate) => candidate.slug === relatedSlug))
-    .filter((candidate): candidate is WorkSamplePublic => Boolean(candidate));
+    .filter((candidate): candidate is WorkSamplePublic => Boolean(candidate && candidate.published !== false))
+    .filter(candidate => curatedContext || (workJurisdictionRegion(candidate.jurisdictionEn, candidate.jurisdictionAr) === "sa" && articleServiceSlug && candidate.relatedServiceSlugs?.includes(articleServiceSlug)));
 
   const canonicalArticlePath = blogPath(post.slug, effectiveLanguage);
   const canonicalArticleUrl = `https://counselo-legal.com${canonicalArticlePath}`;
@@ -463,9 +467,6 @@ export default function BlogPost() {
             <div className="mt-10 p-4 bg-muted/50 border border-border text-xs text-muted-foreground leading-relaxed">
               {ui.disclaimer}
             </div>
-            <div className="mt-4 text-xs text-muted-foreground text-center font-medium" dir="rtl">
-              حقوق النشر والملكية محفوظة لكاونسيلو
-            </div>
             <div className="mt-8">
               <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-7">
                 <Link href={useAr ? "/blog/ar" : "/blog"} className="inline-flex items-center gap-2 text-primary font-medium hover:underline text-sm">
@@ -489,8 +490,8 @@ export default function BlogPost() {
             <div className="sticky top-28">
               <div className="bg-primary text-white p-6 mb-6">
                 <MessageCircle className="h-6 w-6 text-white/70 mb-3" />
-                <h3 className="text-lg font-serif font-bold text-white mb-2">{ui.consultHeading}</h3>
-                <p className="text-white/90 text-sm leading-relaxed mb-5">{ui.consultDesc}</p>
+                <h3 className="text-lg font-serif font-bold text-white mb-2">{saudiEnquiry?.ctaTitle ?? ui.consultHeading}</h3>
+                <p className="text-white/90 text-sm leading-relaxed mb-5">{saudiEnquiry?.ctaText ?? ui.consultDesc}</p>
                 <div className="flex flex-col gap-3">
                   <a
                     href="https://wa.me/966594850247"
@@ -511,7 +512,7 @@ export default function BlogPost() {
                     data-lang={useAr ? "ar" : "en"}
                     className="flex items-center justify-center gap-2 bg-white/10 border border-white/20 text-white font-semibold py-2.5 text-sm hover:bg-white/20 transition-colors"
                   >
-                    {ui.consultation}
+                    {saudiEnquiry?.cta ?? ui.consultation}
                   </Link>
                 </div>
               </div>
@@ -552,7 +553,7 @@ export default function BlogPost() {
                       data-region={articleRegion}
                       data-lang={lang}
                     >
-                      {lang === "en" ? "Book a Consultation →" : "← احجز استشارة"}
+                      {saudiEnquiry?.cta ?? (lang === "en" ? "Book a Consultation →" : "← احجز استشارة")}
                     </Link>
                   </div>
                 );

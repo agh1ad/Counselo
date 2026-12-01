@@ -6,10 +6,30 @@ import {
   getLegalProblemPages,
   getLegalProblemPaths,
   getRelatedLegalProblemPages,
+  getTopicalLegalProblemPages,
   legalProblemPath,
   LEGAL_PROBLEM_REDIRECTS,
 } from "./legal-problem-pages.js";
 import { getServicesForRegion } from "@workspace/api-zod";
+import { SAUDI_MATTER_CONNECTIONS } from "./saudi-matter-connections.js";
+
+test("reviewed Saudi matter links use existing bilingual destinations and add at most one next question", () => {
+  const pages = getLegalProblemPages("sa");
+  const byPath = new Map(pages.map(page => [page.parentServiceSlug + "/" + page.slug, page]));
+  const rendered = readFileSync(new URL("../pages/legal-problem-detail.tsx", import.meta.url), "utf8");
+  assert.match(rendered, /legalProblemPath\(region, isRTL \? "ar" : "en", matter.parentServiceSlug, matter.slug\)/);
+  for (const [source, [practice, slug]] of Object.entries(SAUDI_MATTER_CONNECTIONS)) {
+    const page = byPath.get(source);
+    const target = byPath.get(practice + "/" + slug);
+    assert.ok(page && target, `Dangling matter connection: ${source} → ${practice}/${slug}`);
+    assert.notEqual(page, target);
+    const links = getTopicalLegalProblemPages(page);
+    assert.ok(links.includes(target), source);
+    assert.equal(new Set(links).size, links.length, source);
+    assert.ok(links.length <= 4, source);
+    assert.ok(target.titleEn && target.titleAr, source);
+  }
+});
 
 test("problem-page registry covers every served region and language", () => {
   for (const region of ["sa", "syr", "uae"] as const) {
@@ -23,7 +43,8 @@ test("problem-page registry covers every served region and language", () => {
     assert.ok(pages.every((page) => page.keyQuestions.en.length >= 5 && page.keyQuestions.ar.length >= 5));
     assert.ok(pages.every((page) => page.deliverables.en.length >= 5 && page.process.en.length === 4 && page.process.ar.length === 4));
     assert.ok(pages.every((page) => page.experience.en.length > 120 && page.faqs.en.length >= 5 && page.faqs.ar.length >= 5));
-    assert.ok(pages.every((page) => page.searchVariantsEn.length >= 12 && page.searchVariantsAr.length >= 12));
+    const minimum = region === "sa" ? 2 : 12;
+    assert.ok(pages.every((page) => page.searchVariantsEn.length >= minimum && page.searchVariantsAr.length >= minimum));
     assert.ok(pages.every((page) => page.legalAccuracy.reviewedAt === "2026-09-05"));
     assert.ok(pages.every((page) => page.legalAccuracy.status === "framework-verified-matter-review-required"));
     assert.ok(pages.every((page) => page.legalAccuracy.checks.en.length === 3 && page.legalAccuracy.checks.ar.length === 3));
@@ -158,6 +179,13 @@ test("problem inventories do not contain duplicate slugs or duplicate search tar
       assert.equal(new Set(pages.map((page) => page.slug)).size, pages.length, `${region}/${service.slug} has duplicate slugs`);
       const normalizedTitles = pages.map((page) => page.titleEn.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
       assert.equal(new Set(normalizedTitles).size, normalizedTitles.length, `${region}/${service.slug} has duplicate English problem targets`);
+      if (region === "sa") {
+        for (const page of pages) {
+          assert.ok(page.searchVariantsEn.some(variant => variant.endsWith("?")), page.slug);
+          assert.ok(page.searchVariantsAr.some(variant => variant.endsWith("؟")), page.slug);
+        }
+        continue;
+      }
       assert.ok(pages.every((page) => page.searchVariantsEn.some((variant) => variant.includes("lawyer"))), `${region}/${service.slug} is missing lawyer-intent variants`);
       assert.ok(pages.every((page) => page.searchVariantsEn.some((variant) => variant.includes("documents"))), `${region}/${service.slug} is missing document-intent variants`);
       assert.ok(pages.every((page) => page.searchVariantsEn.some((variant) => variant.includes("urgent"))), `${region}/${service.slug} is missing urgent-intent variants`);

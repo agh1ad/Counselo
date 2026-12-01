@@ -6,7 +6,7 @@ import { parsePositiveId } from "../lib/blog-input.js";
 import { WorkInputError, parseWorkSampleInput } from "../lib/work-input.js";
 import { notifyWorkPublished, notifyWorkRemoved } from "../lib/google-indexing.js";
 import { assignInternalLinks } from "../lib/internal-link-assignment.js";
-import { selectPublicTestimonials } from "@workspace/api-zod";
+import { selectPublicTestimonials, workJurisdictionRegion } from "@workspace/api-zod";
 import {
   ContentTranslationError,
   hasCompleteWorkTranslation,
@@ -127,6 +127,7 @@ router.post("/admin/work", requireAdmin, async (req, res) => {
       }
       const assignment = await assignInternalLinks({
         kind: "work",
+        region: workJurisdictionRegion(values.jurisdictionEn, values.jurisdictionAr),
         slug: values.slug,
         title: values.titleEn || values.titleAr || "",
         summary: values.summaryEn || values.summaryAr || "",
@@ -205,6 +206,7 @@ router.put("/admin/work/:id", requireAdmin, async (req, res) => {
       if (!before.published) {
         const assignment = await assignInternalLinks({
           kind: "work",
+          region: workJurisdictionRegion(values.jurisdictionEn, values.jurisdictionAr),
           slug: values.slug,
           title: values.titleEn || values.titleAr || "",
           summary: values.summaryEn || values.summaryAr || "",

@@ -208,10 +208,21 @@ export const aboutContent = {
   },
 } as const;
 
+export const saudiFirstDiscussion = {
+  en: {
+    question: "Is there a charge for the first discussion?",
+    answer: "The initial discussion is free. You can describe your situation and we will identify the legal questions with you. Before our lawyers advise you on those questions, we confirm the relevant consultation fee and ask for your agreement.",
+  },
+  ar: {
+    question: "هل أدفع عند التواصل الأول مع الفريق؟",
+    answer: "الحديث الأولي معنا مجاني. تشرح لنا وضعك ونحدّد معك الأسئلة القانونية التي تريد الإجابة عنها. وقبل أن يقدّم محامونا الرأي القانوني في هذه الأسئلة، نوضّح لك أتعاب الاستشارة المناسبة ونطلب موافقتك عليها.",
+  },
+} as const;
+
 export const aboutRegions: Record<Region, { en: { country: string; focus: string; partnerTitle: string; partnerText: string }; ar: { country: string; focus: string; partnerTitle: string; partnerText: string } }> = {
   sa: {
-    en: { country: "Saudi Arabia", focus: "For Saudi matters, we assess family, employment, property, commercial and investment questions against the relevant Saudi rules and documents, with online support available throughout the Kingdom.", partnerTitle: COOPERATING_OFFICES.saudi.name, partnerText: "Abdullah Al-Anzi Law Office is an established Saudi firm with two offices in the Eastern Province, one in Dammam and one in Jubail. The Saudi Bar Association lists the firm’s Dammam office. Abdullah Moghthi Qaid Al-Anazi and his fellow licensed lawyers are members of CounselO Legal’s Saudi team." },
-    ar: { country: "السعودية", focus: "في المسائل السعودية، نراجع شؤون الأسرة والعمل والعقارات والتجارة والاستثمار في ضوء الأنظمة والمستندات ذات الصلة، مع إتاحة الدعم أونلاين في جميع أنحاء المملكة.", partnerTitle: COOPERATING_OFFICES.saudi.alternateName, partnerText: "مكتب المحامي عبدالله العنزي مكتب محاماة سعودي راسخ، له مقرّان في المنطقة الشرقية، أحدهما في الدمام والآخر في الجبيل. وتُدرج الهيئة السعودية للمحامين مكتب الدمام في سجلّ المنشآت القانونية. ويشكّل المحامي عبدالله مغثي قاعد العنزي وزملاؤه المحامون المرخّصون جزءاً من فريق كاونسلو السعودي." },
+    en: { country: "Saudi Arabia", focus: "We handle Saudi family, employment, property, commercial and investment matters. Our lawyers prepare contracts and negotiate settlements. When a dispute goes to court, our Saudi-licensed team members file the claim or defence, attend hearings and follow the case.", partnerTitle: COOPERATING_OFFICES.saudi.name, partnerText: "Abdullah Al-Anzi Law Office is an established Saudi firm with two offices in the Eastern Province, one in Dammam and one in Jubail. The Saudi Bar Association lists the firm’s Dammam office. Abdullah Moghthi Qaid Al-Anazi and his fellow licensed lawyers are members of CounselO Legal’s Saudi team." },
+    ar: { country: "السعودية", focus: "نتولى في السعودية مسائل الأسرة والعمل والعقارات والتجارة والاستثمار. نصوغ العقود ونتفاوض على التسويات، وإذا وصل النزاع إلى القضاء يتولى محامو فريقنا المرخّصون في المملكة رفع الدعوى أو تقديم الدفاع وحضور الجلسات ومتابعة القضية.", partnerTitle: COOPERATING_OFFICES.saudi.alternateName, partnerText: "مكتب المحامي عبدالله العنزي مكتب محاماة سعودي راسخ، له مقرّان في المنطقة الشرقية، أحدهما في الدمام والآخر في الجبيل. وتُدرج الهيئة السعودية للمحامين مكتب الدمام في سجلّ المنشآت القانونية. ويشكّل المحامي عبدالله مغثي قاعد العنزي وزملاؤه المحامون المرخّصون جزءاً من فريق كاونسلو السعودي." },
   },
   syr: {
     en: { country: "Syria", focus: "For Syrian matters, we review family and inheritance questions, property records, civil obligations and commercial disputes, and prepare advice and documents around the relevant Syrian law and procedural stage.", partnerTitle: "Law firms on our team in Syria", partnerText: "Two established law firms belong to CounselO Legal’s Syrian team, each with its own history and group of licensed lawyers." },

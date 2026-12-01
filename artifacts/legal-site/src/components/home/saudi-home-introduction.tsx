@@ -1,27 +1,27 @@
 import { Link } from "wouter";
 import { ArrowRight, MapPin, Clock3, MonitorSmartphone, MessagesSquare } from "lucide-react";
-import type { Region } from "@workspace/api-zod/browser";
+import { ABDULLAH_PROFILE_PATHS, type Region } from "@workspace/api-zod/browser";
 import "./saudi-home-introduction.css";
 
 export const saudiHomeCopy = {
   en: {
-    title: "CounselO Saudi Arabia",
-    heroLead: "Protect your rights. Strengthen your contracts. Move your business forward.",
-    heroText: "Start online with one CounselO team for Saudi legal services, from everyday advice to complex disputes. The same team handles your online communication in Arabic or English, documents, contracts, negotiation, court representation and follow-up.",
+    title: "Legal advice and representation in Saudi Arabia",
+    heroLead: "Our Saudi legal team advises you, drafts contracts, negotiates settlements and represents you in court.",
+    heroText: "Tell us about your matter in Arabic or English. The first discussion is free while we identify your legal questions. We explain the fee for any legal opinion you request. If you want us to act for you, we agree the work and fees before our licensed team members take it on.",
     heading: "Legal experience.\nA practical understanding of Saudi Arabia.",
-    introduction: "CounselO Saudi Arabia puts an experienced legal team within reach online, wherever you are in the Kingdom or abroad. We handle everyday questions and substantial matters across family, employment, property, contracts, companies and commercial disputes, bringing advice, drafting and representation together within our team.",
+    introduction: "CounselO Legal advises individuals and businesses on Saudi law, whether you live in the Kingdom or abroad. Our team reviews your contract or dispute documents with you and explains which issues may be settled and which may require a claim or representation in court.",
     experience: "Our legal team works on straightforward matters and complex disputes involving multiple parties, substantial documents or more than one country. We examine the evidence, develop the legal strategy and prepare opinions, agreements, settlement proposals, claims and defence memoranda, with follow-up through the agreed stages of the matter.",
-    localWork: "From your first consultation to legal representation, the CounselO team stays with you. Our team comprises lawyers and law offices licensed in Saudi Arabia, handling court proceedings, preparation and follow-up within the work agreed with you.",
+    localWork: "If you instruct us to act, our lawyers licensed in Saudi Arabia prepare and file claims, attend hearings and follow up on judgments within the authority you give them.",
     profile: "Meet our Saudi legal team",
   },
   ar: {
-    title: "كاونسلو السعودية",
-    heroLead: "احمِ حقوقك. اضبط عقودك. وامضِ بأعمالك بثقة.",
-    heroText: "ابدأ أونلاين مع فريق كاونسلو للخدمات القانونية السعودية، من المشورة اليومية إلى النزاعات المعقدة. يتولى الفريق نفسه التواصل معك أونلاين بالعربية أو الإنجليزية، والمستندات والعقود والتفاوض والتمثيل أمام المحاكم والمتابعة.",
+    title: "استشارات قانونية وتمثيل أمام المحاكم في السعودية",
+    heroLead: "يقدّم فريق كاونسلو الاستشارات القانونية، ويصوغ العقود ويفاوض على التسويات ويمثّلك أمام المحاكم السعودية.",
+    heroText: "اشرح لنا مسألتك بالعربية أو الإنجليزية. التواصل الأولي لشرح الحالة وتحديد أسئلتك القانونية مجاني. نوضح لك أتعاب الاستشارة عند طلب رأي قانوني. وإذا رغبت في توكيلنا، نتفق معك على نطاق العمل وأتعابه قبل أن يتولاه محامونا المرخّصون.",
     heading: "خبرة قانونية راسخة.\nومعرفة عملية بالسعودية.",
-    introduction: "تضع كاونسلو السعودية فريقاً قانونياً متمرساً في متناولك أونلاين، سواء كنت داخل المملكة أو خارجها. نتولى الأسئلة اليومية والمسائل الواسعة في الأسرة والعمل والعقارات والعقود والشركات والمنازعات التجارية، ونجمع المشورة والصياغة والتمثيل ضمن فريقنا.",
+    introduction: "تقدّم كاونسلو (CounselO Legal) المشورة للأفراد والشركات في المسائل الخاضعة للأنظمة السعودية، سواء كنت داخل المملكة أو خارجها. يراجع فريقنا عقدك أو مستندات النزاع معك، ويوضح ما يمكن تسويته وما قد يحتاج إلى مطالبة أو تمثيل أمام المحكمة.",
     experience: "يعمل فريقنا القانوني على المسائل المباشرة والنزاعات المعقدة التي تتعدد أطرافها أو تتسع مستنداتها أو ترتبط بأكثر من دولة. نفحص الأدلة، ونضع الاستراتيجية القانونية، ونعدّ الآراء والاتفاقيات ومقترحات التسوية والمطالبات ومذكرات الدفاع، مع المتابعة خلال مراحل العمل المتفق عليها.",
-    localWork: "من استشارتك الأولى إلى التمثيل القانوني، يبقى فريق كاونسلو معك. يتولى فريقنا المكوّن من محامين ومكاتب مرخّصة في السعودية الإجراءات القضائية والإعداد والمتابعة ضمن العمل المتفق عليه معك.",
+    localWork: "عند توكيلنا، يتولى محامونا المرخّصون في السعودية إعداد الدعوى وتقديمها وحضور الجلسات ومتابعة الأحكام في حدود الوكالة والعمل المتفق عليه.",
     profile: "تعرّف على فريقنا القانوني في السعودية",
   },
 } as const;
@@ -32,6 +32,7 @@ export function regionalHomeCopy(region: Region, isArabic: boolean) {
   const country = region === "syr" ? (isArabic ? "سوريا" : "Syria") : (isArabic ? "الإمارات" : "the UAE");
   return {
     ...base,
+    heroLead: isArabic ? "احمِ حقوقك. اضبط عقودك. وامضِ بأعمالك بثقة." : "Protect your rights. Strengthen your contracts. Move your business forward.",
     title: isArabic ? `كاونسلو ${country}` : `CounselO ${region === "syr" ? "Syria" : "UAE"}`,
     heading: isArabic ? `خبرة قانونية راسخة.\nدعم مهني لمسألتك في ${country}.` : `Experienced legal support.\nFor your matter in ${country}.`,
     heroText: isArabic ? `ابدأ استشارتك أونلاين وتابع مسألتك عن بُعد مع فريق كاونسلو في ${country}. فريق واحد للاستشارة والعقود والتفاوض والتمثيل أمام المحاكم والمتابعة، مع التواصل بالعربية أو الإنجليزية.` : `Start your consultation online and follow your matter remotely with CounselO in ${country}. One team handles advice, contracts, negotiation, court representation and follow-up, with communication in Arabic or English.`,
@@ -72,7 +73,7 @@ export function SaudiHomeIntroduction({ isArabic, region = "sa" }: { isArabic: b
         <h2 id="sa-home-introduction-title">{c.heading}</h2>
         <p className="sa-home-introduction__lead">{c.introduction}</p>
         <p>{c.experience}</p>
-        <p>{c.localWork}</p>
+        <p>{c.localWork}{region === "sa" && <> {isArabic ? "ومن مكاتب الفريق " : "Our Saudi team includes "}<Link className="underline" href={ABDULLAH_PROFILE_PATHS[isArabic ? "ar" : "en"]}>{isArabic ? "مكتب المحامي عبدالله العنزي" : "Abdullah Al-Anzi Law Office"}</Link>.</>}</p>
         <Link className="sa-home-introduction__link" href={`/${region}${isArabic ? "/ar" : ""}/about`}>{c.profile}<ArrowRight size={18} aria-hidden="true" /></Link>
         <p><Link className="sa-home-introduction__link" href={isArabic ? "/ar/our-work" : "/our-work"}>{isArabic ? "اطّلع على دراسات القضايا والمستندات في أعمالنا" : "Explore case studies and documents in Our Work"}<ArrowRight size={18} aria-hidden="true" /></Link></p>
       </div>

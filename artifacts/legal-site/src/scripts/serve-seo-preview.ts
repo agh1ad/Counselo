@@ -2,6 +2,7 @@ import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { gzipSync } from "node:zlib";
+import { articleContextRegion } from "@workspace/api-zod";
 import { repairPublicBlogPost } from "../../../api-server/src/lib/public-blog-repairs";
 import { repairPublicWorkSample } from "../../../api-server/src/lib/public-work-repairs";
 
@@ -28,7 +29,7 @@ createServer(async (req, res) => {
     // Match the production discovery route: bodies and provenance are not sent
     // to listing consumers. Keep this explicit so preview timings are useful.
     const fields = ["id", "slug", "date", "updatedAt", "categoryEn", "categoryAr", "readTime", "titleEn", "titleAr", "excerptEn", "excerptAr", "seoTitleEn", "seoTitleAr", "seoDescriptionEn", "seoDescriptionAr", "relatedServiceSlugs", "relatedBlogSlugs", "relatedWorkSlugs"];
-    return json(posts.map((post: any) => ({ ...Object.fromEntries(fields.map(key => [key, post[key]])), published: true, bilingual: true })));
+    return json(posts.map((post: any) => ({ ...Object.fromEntries(fields.map(key => [key, post[key]])), jurisdiction: articleContextRegion(post), published: true, bilingual: true })));
   }
   if (url.pathname === "/api/work") return json(work);
   const article = url.pathname.match(/^\/api\/blog\/posts\/([^/]+)$/);

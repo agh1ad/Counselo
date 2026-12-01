@@ -1,5 +1,9 @@
 /** Labels for the individually reviewed published article routes. */
 export const ARTICLE_LINK_LABELS: Readonly<Record<string, { en: string; ar: string }>> = {
+  "saudi-medical-malpractice-insurance-defense-costs": {
+    en: "Does malpractice insurance cover a doctor's defense fees?", ar: "هل يغطي تأمين الأخطاء الطبية أتعاب الدفاع عن الطبيب؟",
+  },
+  "alhdanh-amam-alqda-alsawdy": { en: "Child custody before Saudi courts", ar: "الحضانة أمام القضاء السعودي" },
   "mta-ykwn-alslh-afdl-mn-alastmrar-fy-alkhswmh": {
     "en": "When Is Settlement Better Than Continuing Litigation?",
     "ar": "متى يكون الصلح أفضل من الاستمرار في الخصومة؟"

@@ -23,14 +23,18 @@ test("editorial source additions remain singular after public sanitization and r
   }
 });
 
-test("new enforcement legislation is not presented as operative merely because it was published", () => {
+test("Saudi enforcement article explains commencement and transitional relief for existing paper", () => {
   const slug = "alsnd-lamr-kadah-dman-mta-ythwl-ala-khtr-tnfydhy";
   const en = '<p><span>The modern Saudi Enforcement Law has also included <strong>registered notes</strong>.</span></p><p>Keep this independent explanation.</p>';
   const ar = '<p><span>كما أن نظام التنفيذ السعودي الحديث أدرج <strong>السندات</strong>.</span></p><p>فقرة مستقلة محفوظة.</p>';
   const fixedEn = correctArticleBody(slug, "en", en)!;
   const fixedAr = correctArticleBody(slug, "ar", ar)!;
-  assert.match(fixedEn, /180 days after publication/);
-  assert.match(fixedAr, /180 يوماً/);
+  assert.match(fixedEn, /29 October 2026/);
+  assert.match(fixedAr, /29 أكتوبر 2026/);
+  assert.match(fixedEn, /one year from commencement/);
+  assert.match(fixedAr, /السنة الأولى من النفاذ/);
+  assert.match(correctArticleBody(slug, "en", "<p>The new Enforcement Law published on 1 May 2026 includes electronically registered bills.</p>")!, /29 October 2026/);
+  assert.match(correctArticleBody(slug, "ar", "<p>يتضمن نظام التنفيذ الجديد المنشور في 1 مايو 2026 الأوراق التجارية المسجلة.</p>")!, /29 أكتوبر 2026/);
   assert.match(fixedEn, /uqn\.gov\.sa/);
   assert.ok(fixedEn.endsWith("<p>Keep this independent explanation.</p>"));
   assert.ok(fixedAr.endsWith("<p>فقرة مستقلة محفوظة.</p>"));

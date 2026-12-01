@@ -1,5 +1,6 @@
 import { ServiceExperience, ServiceContact } from "@/components/legal/service-experience";
 import { servicePageCopy } from "@/lib/experience-page-copy";
+import { serviceSearchCopy } from "@/lib/search-intent-copy";
 import { Helmet } from "react-helmet-async";
 import { Link, useLocation } from "wouter";
 import { ArrowRight, ArrowUpRight, Clock3, FileText, FilePenLine, MessageSquareText, Mail, MessageCircle, Globe2, ShieldCheck, ClipboardList, Copy, Check, Plus, BookOpen } from "lucide-react";
@@ -15,14 +16,15 @@ export default function UrgentLegalAssistance() {
   const { region, regionPrefix } = useRegion();
   const [location] = useLocation();
   const regional = /^\/(sa|syr|uae)\//.test(location);
+  const saudiSearch = regional && region === "sa" ? serviceSearchCopy("urgent-legal-assistance", region, lang) : undefined;
   const c = saudiUrgentCopy[lang];
   const jurisdiction = urgentJurisdictions[region][lang];
   const path = urgentPath(isRTL, regional ? region : undefined);
   const url = `https://counselo-legal.com${path}`;
-  const title = regional ? `${c.title} ${isRTL ? "في" : "in"} ${jurisdiction[0]}` : c.title;
-  const description = isRTL
+  const title = saudiSearch?.heading ?? (regional ? `${c.title} ${isRTL ? "في" : "in"} ${jurisdiction[0]}` : c.title);
+  const description = saudiSearch?.description ?? (isRTL
     ? `اطلب ${c.title}${regional ? ` في ${jurisdiction[0]}` : " لأي اختصاص"}: إعداد مذكرة قانونية أو لائحة دعوى وتدقيق عقد أو اتفاقية. أرسل المستندات والموعد عبر واتساب أو البريد.`
-    : `Request urgent legal assistance${regional ? ` in ${jurisdiction[0]}` : " for any jurisdiction"}: legal memoranda, statements of claim and existing contract review. Send documents via WhatsApp or email.`;
+    : `Request urgent legal assistance${regional ? ` in ${jurisdiction[0]}` : " for any jurisdiction"}: legal memoranda, statements of claim and existing contract review. Send documents via WhatsApp or email.`);
   const contacts = urgentContactLinks(isRTL, regional ? jurisdiction[0] : undefined);
   const alternates = buildHreflangLinks(path).filter(value => !value.startsWith("x-default|")).map(value => {
     const [hrefLang, href] = value.split("|");
@@ -58,7 +60,7 @@ export default function UrgentLegalAssistance() {
 
   return <div className={`urgent-page service-reading-page legal-experience-page${regional && region === "sa" ? " saudi-reading-page" : ""}`} dir={isRTL ? "rtl" : "ltr"}>
     <Helmet>{regional && <meta name="geo.region" content={{ sa: "SA", syr: "SY", uae: "AE" }[region]} />}</Helmet>
-    <SEOHead title={title} description={description} canonical={path} noRegionPrefix
+    <SEOHead title={saudiSearch?.title ?? title} description={description} canonical={path} noRegionPrefix
       contentLanguage={lang} regionalLanguageAlternates={alternates}
       sharedLanguageAlternates={{ en: urgentPath(false), ar: urgentPath(true), xDefault: urgentPath(false) }}
       ogImageAlt={isRTL ? "كاونسلو للاستشارات القانونية — المساعدة القانونية العاجلة" : "CounselO Legal — Urgent Legal Assistance"}
@@ -74,7 +76,10 @@ export default function UrgentLegalAssistance() {
           <div className="urgent-hero-copy">
             <p className="urgent-eyebrow"><Clock3 aria-hidden="true" />{c.eyebrow}</p>
             <h1>{title}</h1>
-            <p className="urgent-intro">{pageCopy.hero}</p>
+            <p className="urgent-intro">{saudiSearch?.summary ?? pageCopy.hero}</p>
+            {saudiSearch && <p className="urgent-delivery-condition">{isRTL
+              ? "المناقشة الأولى مجانية لتحديد المطلوب والأسئلة القانونية. نؤكد أتعاب المشورة أو الصياغة قبل البدء، ويتولى محامو كاونسلو المرخّصون في السعودية الإيداع والتمثيل وفق نطاق العمل المتفق عليه."
+              : "The initial discussion is free so we can identify your legal questions and the document you need. We agree fees before advising or drafting. CounselO’s Saudi-licensed lawyers handle filing and representation within the agreed scope."}</p>}
             <div className="urgent-delivery-proposition"><span>{isRTL ? "هدف التسليم خلال" : "Target delivery within"}</span><strong>{isRTL ? "٣ ساعات" : "3 hours"}</strong></div>
             <p className="urgent-delivery-condition">{isRTL ? "بعد قبول الطلب واكتمال المستندات وتأكيد السداد." : "After acceptance, complete documents and confirmed payment."}</p>
             <a className="urgent-hero-explore" href="#service-covers-heading">{isRTL ? "اختر المساعدة التي تحتاجها" : "Find the assistance you need"}<ArrowRight aria-hidden="true" /></a>
@@ -91,7 +96,7 @@ export default function UrgentLegalAssistance() {
       </div>
     </section>
     <div className="urgent-shell py-12 lg:py-16">
-      <ServiceExperience copy={pageCopy} isArabic={isRTL} region={region} service="urgent-legal-assistance" contactHref={contactHref} />
+      <ServiceExperience copy={pageCopy} isArabic={isRTL} region={region} service="urgent-legal-assistance" contactHref={contactHref} showSaudiOffice={regional && region === "sa"} />
       {!regional && <nav className="urgent-jurisdictions mb-10" aria-label={isRTL ? "اختر دولة المسألة" : "Choose the country for your matter"}>
         {(["sa", "syr", "uae"] as const).map(r => <Link key={r} href={urgentPath(isRTL, r)}><span>{urgentJurisdictions[r][lang][0]}</span><ArrowUpRight aria-hidden="true" /></Link>)}
       </nav>}

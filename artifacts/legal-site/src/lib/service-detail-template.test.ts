@@ -13,6 +13,7 @@ import { getUaeService } from "../data/uae-legal-services";
 import { serviceLegalOverview } from "./service-legal-overviews";
 import { saudiFamilyServiceCopy } from "../components/legal/saudi-family-service-content";
 import { saudiUrgentCopy } from "./urgent-legal-assistance";
+import { saudiMatterSearch } from "./saudi-matter-search";
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
 const component = read("../components/legal/service-experience.tsx");
@@ -86,7 +87,9 @@ test("every issue displays its evidence, central question and complete answer in
       const copy = problemPageCopy(page, lang);
       assert.match(copy.introduction, /CounselO[’']s.*team|فريق كاونسلو|محامو كاونسلو.*فريق/);
       assert.doesNotMatch(copy.introduction, /Omar|عمر البغدادي|1996|30\+|20,000/);
-      assert.ok(copy.hero.includes(lang === "en" ? sentenceTopic(page.titleEn) : page.titleAr));
+      const matterSearch = saudiMatterSearch(page.region, page.parentServiceSlug, page.slug, lang);
+      if (matterSearch) assert.equal(copy.hero, matterSearch.intro);
+      else assert.ok(copy.hero.includes(lang === "en" ? sentenceTopic(page.titleEn) : page.titleAr));
       const coverage = copy.coverage.map(item => `${item.title} ${item.text}`).join(" ");
       if (brief) {
         assert.ok(coverage.includes(brief.documents[lang]), `${page.slug}: evidence lost`);
@@ -114,6 +117,25 @@ test("service and issue journeys offer general support alongside the priced cons
     assert.match(template, /<Link href=\{serviceContactHref\}[^>]+data-conversion-position="(?:service|problem)-hero"/);
     assert.match(template, /&consultation=\$\{consultationPrice.id\}/);
   }
+});
+
+test("Saudi service and issue heroes offer free discussion and representation before the optional paid advice", () => {
+  const actions = read("../components/legal/saudi-service-actions.tsx");
+  for (const template of templates.slice(0, 2)) {
+    assert.match(template, /region === "sa" \? <SaudiServiceActions/);
+    assert.match(template, /generalHref=\{legalSupportHref\}/);
+    assert.match(template, /representationHref=\{[^\n]+&work=representation#consultation-request/);
+    assert.match(template, /whatsappHref=\{legalSupportWhatsappUrl\} price=\{consultationPrice\} consultationHref=\{serviceContactHref\}/);
+  }
+  assert.match(actions, /initial discussion is free/);
+  assert.match(actions, /المناقشة الأولى مجانية/);
+  assert.match(actions, /We represent you through our Saudi-licensed lawyers/);
+  assert.match(actions, /نمثّلك من خلال محامينا المرخّصين في السعودية/);
+  assert.ok(actions.indexOf("href={generalHref}") < actions.indexOf("<ConsultationPriceCard"));
+  assert.ok(actions.indexOf("href={representationHref}") < actions.indexOf("<ConsultationPriceCard"));
+  const card = read("../components/legal/consultation-price.tsx");
+  assert.match(card, /request written legal advice at this fee/);
+  assert.match(card, /طلب رأي قانوني مكتوب بهذا السعر/);
 });
 
 test("every service and issue explains one team, online contact and required local attendance", () => {

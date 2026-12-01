@@ -1,0 +1,224 @@
+{
+  "verifiedAt": "2026-12-02T00:58:14+04:00",
+  "urlInspection": {
+    "ar": {
+      "statuses": {
+        "Submitted and indexed": 198,
+        "URL is unknown to Google": 32,
+        "Discovered - currently not indexed": 13
+      },
+      "selectedSelf": 198,
+      "selectedOther": {},
+      "practiceLandings": 18,
+      "lastCrawlBeforePublishedPracticeLastmod": 18
+    },
+    "en": {
+      "statuses": {
+        "Submitted and indexed": 202,
+        "Crawled - currently not indexed": 20,
+        "URL is unknown to Google": 11,
+        "Discovered - currently not indexed": 10
+      },
+      "selectedSelf": 222,
+      "selectedOther": {},
+      "practiceLandings": 18,
+      "lastCrawlBeforePublishedPracticeLastmod": 11
+    }
+  },
+  "httpAndGraph": {
+    "live": {
+      "origin": "https://counselo-legal.com",
+      "sitemaps": [
+        "/sitemap-core.xml",
+        "/sitemap-uae-services.xml",
+        "/sitemap-sa-services.xml",
+        "/sitemap-syr-services.xml",
+        "/sitemap-blog.xml",
+        "/sitemap-work.xml"
+      ],
+      "sitemapSaudiURLs": 486,
+      "additionalAlternateOrLinkTargets": 172,
+      "duplicateSitemapSaudiURLs": [],
+      "missingFromSitemap": [],
+      "extraInSitemap": [],
+      "linkedSaudiPathsOutsideSitemap": [],
+      "issues": {
+        "Saudi og:locale": 243,
+        "header language link": 486,
+        "Saudi alternate og:locale": 243
+      },
+      "byLanguage": {
+        "ar": {
+          "all": {
+            "pages": 243,
+            "sameLanguageIncomingLinksFromMatterPages": 5014,
+            "oneSaudiInbound": 219,
+            "oneSameLanguageInbound": 219,
+            "pagesWithSameLanguageMatterInbound": 23,
+            "medianSaudiInbound": 1
+          },
+          "matters": {
+            "pages": 218,
+            "sameLanguageIncomingLinksFromMatterPages": 0,
+            "oneSaudiInbound": 218,
+            "oneSameLanguageInbound": 218,
+            "pagesWithSameLanguageMatterInbound": 0,
+            "medianSaudiInbound": 1.0
+          }
+        },
+        "en": {
+          "all": {
+            "pages": 243,
+            "sameLanguageIncomingLinksFromMatterPages": 5014,
+            "oneSaudiInbound": 219,
+            "oneSameLanguageInbound": 219,
+            "pagesWithSameLanguageMatterInbound": 23,
+            "medianSaudiInbound": 1
+          },
+          "matters": {
+            "pages": 218,
+            "sameLanguageIncomingLinksFromMatterPages": 0,
+            "oneSaudiInbound": 218,
+            "oneSameLanguageInbound": 218,
+            "pagesWithSameLanguageMatterInbound": 0,
+            "medianSaudiInbound": 1.0
+          }
+        }
+      }
+    },
+    "local": {
+      "origin": "http://127.0.0.1:24597",
+      "sitemaps": [
+        "/sitemap-core.xml",
+        "/sitemap-uae-services.xml",
+        "/sitemap-sa-services.xml",
+        "/sitemap-syr-services.xml",
+        "/sitemap-blog.xml",
+        "/sitemap-work.xml"
+      ],
+      "sitemapSaudiURLs": 486,
+      "additionalAlternateOrLinkTargets": 166,
+      "duplicateSitemapSaudiURLs": [],
+      "missingFromSitemap": [],
+      "extraInSitemap": [],
+      "linkedSaudiPathsOutsideSitemap": [],
+      "issues": {},
+      "byLanguage": {
+        "ar": {
+          "all": {
+            "pages": 243,
+            "sameLanguageIncomingLinksFromMatterPages": 5483,
+            "oneSaudiInbound": 0,
+            "oneSameLanguageInbound": 0,
+            "pagesWithSameLanguageMatterInbound": 241,
+            "medianSaudiInbound": 4
+          },
+          "matters": {
+            "pages": 218,
+            "sameLanguageIncomingLinksFromMatterPages": 469,
+            "oneSaudiInbound": 0,
+            "oneSameLanguageInbound": 0,
+            "pagesWithSameLanguageMatterInbound": 218,
+            "medianSaudiInbound": 4.0
+          }
+        },
+        "en": {
+          "all": {
+            "pages": 243,
+            "sameLanguageIncomingLinksFromMatterPages": 5483,
+            "oneSaudiInbound": 0,
+            "oneSameLanguageInbound": 0,
+            "pagesWithSameLanguageMatterInbound": 241,
+            "medianSaudiInbound": 4
+          },
+          "matters": {
+            "pages": 218,
+            "sameLanguageIncomingLinksFromMatterPages": 469,
+            "oneSaudiInbound": 0,
+            "oneSameLanguageInbound": 0,
+            "pagesWithSameLanguageMatterInbound": 218,
+            "medianSaudiInbound": 4.0
+          }
+        }
+      }
+    }
+  },
+  "submittedSitemaps": [
+    {
+      "path": "https://counselo-legal.com/sitemap.xml",
+      "lastSubmitted": "2026-11-29T10:07:36.045Z",
+      "lastDownloaded": "2026-11-29T10:07:37.084Z",
+      "isPending": false,
+      "errors": "0",
+      "warnings": "0"
+    },
+    {
+      "path": "https://counselo-legal.com/sitemap-sa-services.xml",
+      "lastSubmitted": "2026-11-29T10:07:35.849Z",
+      "lastDownloaded": "2026-11-29T10:07:38.079Z",
+      "isPending": false,
+      "errors": "0",
+      "warnings": "0"
+    },
+    {
+      "path": "https://counselo-legal.com/sitemap-work.xml",
+      "lastSubmitted": "2026-11-29T10:07:35.849Z",
+      "lastDownloaded": "2026-11-29T10:07:38.062Z",
+      "isPending": false,
+      "errors": "0",
+      "warnings": "0"
+    },
+    {
+      "path": "https://counselo-legal.com/sitemap-blog.xml",
+      "lastSubmitted": "2026-11-29T10:07:35.848Z",
+      "lastDownloaded": "2026-11-29T10:07:37.914Z",
+      "isPending": false,
+      "errors": "0",
+      "warnings": "0"
+    },
+    {
+      "path": "https://counselo-legal.com/sitemap-core.xml",
+      "lastSubmitted": "2026-11-29T10:07:35.845Z",
+      "lastDownloaded": "2026-11-29T10:07:37.264Z",
+      "isPending": false,
+      "errors": "0",
+      "warnings": "0"
+    },
+    {
+      "path": "https://counselo-legal.com/sitemap-syr-services.xml",
+      "lastSubmitted": "2026-11-29T10:07:35.842Z",
+      "lastDownloaded": "2026-11-29T10:07:37.187Z",
+      "isPending": false,
+      "errors": "0",
+      "warnings": "0"
+    },
+    {
+      "path": "https://counselo-legal.com/sitemap-uae-services.xml",
+      "lastSubmitted": "2026-11-29T10:07:35.842Z",
+      "lastDownloaded": "2026-11-29T10:07:38.471Z",
+      "isPending": false,
+      "errors": "0",
+      "warnings": "0"
+    },
+    {
+      "path": "https://counselo-legal.com/sitemap-legal-updates.xml",
+      "lastSubmitted": "2026-11-03T10:21:47.738Z",
+      "lastDownloaded": "2026-11-03T10:21:50.200Z",
+      "isPending": false,
+      "errors": "1",
+      "warnings": "0"
+    },
+    {
+      "path": "https://counselo-legal.com/feed.xml",
+      "lastSubmitted": "2026-09-16T22:54:12.947Z",
+      "lastDownloaded": "2026-12-01T19:16:24.997Z",
+      "isPending": false,
+      "errors": "0",
+      "warnings": "0"
+    }
+  ],
+  "releaseSaudiLastmodDates": {
+    "2026-12-02": 482,
+    "2026-11-18": 4
+  }
+}

@@ -18,6 +18,7 @@ import {
 import { assignInternalLinks } from "../lib/internal-link-assignment.js";
 import {
   ARTICLE_CONTEXT,
+  articleContextRegion,
   articleLegalReviewFields,
   assignArticleProvenance,
   confirmedArticleReviewDate,
@@ -99,6 +100,7 @@ router.get("/blog/posts/discovery", async (_req, res) => {
         seoDescriptionEn: post.seoDescriptionEn,
         seoDescriptionAr: post.seoDescriptionAr,
         relatedServiceSlugs: post.relatedServiceSlugs,
+        jurisdiction: articleContextRegion(post),
         relatedBlogSlugs: post.relatedBlogSlugs,
         relatedWorkSlugs: post.relatedWorkSlugs,
         published: true,
@@ -178,6 +180,7 @@ router.post("/admin/blog/posts", requireAdmin, async (req, res) => {
       }
       const assignment = await assignInternalLinks({
         kind: "blog",
+        region: articleContextRegion(values),
         slug: values.slug,
         title: values.titleEn || values.titleAr || "",
         summary: values.excerptEn || values.excerptAr || "",
@@ -277,6 +280,7 @@ router.put("/admin/blog/posts/:id", requireAdmin, async (req, res) => {
       if (!before.published) {
         const assignment = await assignInternalLinks({
           kind: "blog",
+          region: articleContextRegion(values),
           slug: values.slug,
           title: values.titleEn || values.titleAr || "",
           summary: values.excerptEn || values.excerptAr || "",

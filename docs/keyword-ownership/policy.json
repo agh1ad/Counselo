@@ -45,12 +45,12 @@
     },
     {
       "key": "sa:ar:debt-collection",
-      "url": "https://counselo-legal.com/sa/ar/services/enforcement/commercial-debt-recovery",
+      "url": "https://counselo-legal.com/sa/ar/services/enforcement",
       "status": "existing"
     },
     {
       "key": "sa:en:debt-collection",
-      "url": "https://counselo-legal.com/sa/services/enforcement/commercial-debt-recovery",
+      "url": "https://counselo-legal.com/sa/services/enforcement",
       "status": "existing"
     },
     {
@@ -699,18 +699,18 @@
       "reason": "Contracts hub supports discovery; the drafting-and-review page owns the review task."
     },
     {
-      "url": "https://counselo-legal.com/sa/ar/services/enforcement",
+      "url": "https://counselo-legal.com/sa/ar/services/enforcement/commercial-debt-recovery",
       "prohibited_primary_keys": [
         "sa:ar:debt-collection"
       ],
-      "reason": "Enforcement hub supports discovery; commercial-debt-recovery owns commercial collection."
+      "reason": "The Saudi enforcement practice owns the general collection enquiry. The trade-debt matter supports the narrower question of proving the balance before enforcement."
     },
     {
-      "url": "https://counselo-legal.com/sa/services/enforcement",
+      "url": "https://counselo-legal.com/sa/services/enforcement/commercial-debt-recovery",
       "prohibited_primary_keys": [
         "sa:en:debt-collection"
       ],
-      "reason": "Enforcement hub supports discovery; commercial-debt-recovery owns commercial collection."
+      "reason": "The Saudi enforcement practice owns the general collection enquiry. The trade-debt matter supports the narrower question of proving the balance before enforcement."
     },
     {
       "url": "https://counselo-legal.com/syr/ar/services/employment-law/unpaid-wages-and-benefits",

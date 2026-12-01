@@ -1,7 +1,8 @@
 import { Link, useLocation } from "wouter";
 import { Menu, X, ArrowRight, Globe2, Search, ChevronDown, House, BookOpen, BriefcaseBusiness, Users, Mail, Scale, FileText, Clock3, Check } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
+import { saudiServiceSearch } from "@/lib/saudi-service-search";
 import { COUNSELO_ABOUT_PATHS, UAE_SYRIA_CONSULTATION_PATHS, getServicesForRegion } from "@workspace/api-zod/browser";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useRegion } from "@/contexts/RegionContext";
@@ -28,7 +29,10 @@ export function Navbar() {
   const home = isSharedPath ? (ar ? "/ar" : "/") : regionPrefix;
   const about = isSharedPath ? COUNSELO_ABOUT_PATHS[lang] : `${regionPrefix}/about`;
   const sharedLanguagePaths = [COUNSELO_ABOUT_PATHS, UAE_SYRIA_CONSULTATION_PATHS].find(paths => paths[lang] === location);
-  const alternatePage = sharedLanguagePaths?.[ar ? "en" : "ar"];
+  const isSaudiPage = location === "/sa" || location.startsWith("/sa/");
+  const alternatePage = isSaudiPage
+    ? `/sa${ar ? "" : "/ar"}${location.slice(regionPrefix.length)}`
+    : sharedLanguagePaths?.[ar ? "en" : "ar"];
   const library = ar ? "/ar/legal-library" : "/legal-library";
   const blog = ar ? "/blog/ar" : "/blog";
   const work = ar ? "/ar/our-work" : "/our-work";
@@ -75,6 +79,14 @@ export function Navbar() {
   const active = (href: string) => location === href || (href !== home && location.startsWith(`${href}/`));
   const close = () => setOpen(false);
   const changeLanguage = () => { close(); toggleLang(); };
+  const followLanguageLink = (event: MouseEvent<HTMLAnchorElement>) => {
+    close();
+    // The link works in raw HTML. Keep filters and fragments on client navigation.
+    if (isSaudiPage && (window.location.search || window.location.hash)) {
+      event.preventDefault();
+      toggleLang();
+    }
+  };
   useEffect(() => { setOpen(false); setServicesExpanded(false); setQuery(""); }, [location, lang]);
   useEffect(() => { if (!open) { setQuery(""); setServicesExpanded(false); } }, [open]);
 
@@ -100,7 +112,7 @@ export function Navbar() {
         </nav>
         <div className="counselo-header__controls">
           {alternatePage ? (
-            <Link href={alternatePage} hrefLang={ar ? "en" : "ar"} className="counselo-language grid place-items-center" aria-label={label.language}><span lang={ar ? "en" : "ar"}>{ar ? "EN" : "ع"}</span></Link>
+            <Link href={alternatePage} hrefLang={ar ? "en" : "ar"} onClick={followLanguageLink} className="counselo-language grid place-items-center" aria-label={label.language}><span lang={ar ? "en" : "ar"}>{ar ? "EN" : "ع"}</span></Link>
           ) : (
             <button type="button" onClick={changeLanguage} className="counselo-language" aria-label={label.language}><span lang={ar ? "en" : "ar"}>{ar ? "EN" : "ع"}</span></button>
           )}
@@ -136,7 +148,7 @@ export function Navbar() {
                   <p className="counselo-menu__hint">{label.servicesHint}</p>
                   <label className="counselo-menu__search"><Search aria-hidden="true" /><span className="sr-only">{label.search}</span><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder={label.placeholder} />{query && <button type="button" aria-label={label.clear} onClick={() => setQuery("")}><X aria-hidden="true" /></button>}</label>
                   {query && <p className="counselo-menu__result-count" role="status">{label.found}: {matches.length}</p>}
-                  <nav className="counselo-menu__service-grid" aria-label={label.services}>{matches.map(service => <Link key={service.slug} href={`${serviceIndex}/${service.slug}`} onClick={close} data-active={active(`${serviceIndex}/${service.slug}`)}>{ar ? service.titleAr : service.titleEn}<ArrowRight className="counselo-nav-arrow" aria-hidden="true" /></Link>)}</nav>
+                  <nav className="counselo-menu__service-grid" aria-label={label.services}>{matches.map(service => <Link key={service.slug} href={`${serviceIndex}/${service.slug}`} onClick={close} data-active={active(`${serviceIndex}/${service.slug}`)}>{(region === "sa" ? saudiServiceSearch(service.slug, lang)?.label : undefined) ?? (ar ? service.titleAr : service.titleEn)}<ArrowRight className="counselo-nav-arrow" aria-hidden="true" /></Link>)}</nav>
                   {!matches.length && <div className="counselo-menu__empty"><p>{label.noResults}</p><button type="button" onClick={() => setQuery("")}>{label.reset}</button></div>}
                   <Link href={serviceIndex} className="counselo-menu__all-services" onClick={close}>{label.all}<ArrowRight className="counselo-nav-arrow" aria-hidden="true" /></Link>
                 </div>
@@ -147,7 +159,7 @@ export function Navbar() {
           <div className="counselo-menu__footer">
             <nav className="counselo-menu__countries" aria-label={label.country}><span><Globe2 aria-hidden="true" />{label.country}</span><div>{countries.map(item => <Link key={item.id} href={regionHome(item.id)} onClick={close} aria-current={!isSharedPath && region === item.id ? "location" : undefined}>{item[lang]}{!isSharedPath && region === item.id && <Check aria-hidden="true" />}</Link>)}</div></nav>
             {alternatePage ? (
-              <Link href={alternatePage} hrefLang={ar ? "en" : "ar"} className="counselo-menu__language" onClick={close} aria-label={label.language}><span lang={ar ? "en" : "ar"}>{ar ? "English" : "العربية"}</span><ArrowRight className="counselo-nav-arrow" aria-hidden="true" /></Link>
+              <Link href={alternatePage} hrefLang={ar ? "en" : "ar"} className="counselo-menu__language" onClick={followLanguageLink} aria-label={label.language}><span lang={ar ? "en" : "ar"}>{ar ? "English" : "العربية"}</span><ArrowRight className="counselo-nav-arrow" aria-hidden="true" /></Link>
             ) : (
               <button type="button" className="counselo-menu__language" onClick={changeLanguage} aria-label={label.language}><span lang={ar ? "en" : "ar"}>{ar ? "English" : "العربية"}</span><ArrowRight className="counselo-nav-arrow" aria-hidden="true" /></button>
             )}

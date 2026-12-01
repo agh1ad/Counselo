@@ -1,4 +1,5 @@
 import { ABDULLAH_PROFILE_PATHS, BAGHDADI_LAW_PROFILE_PATHS, COUNSELO_ABOUT_PATHS, OMAR_ABDULLAH_PROFILE_PATHS, UAE_SYRIA_CONSULTATION_PATHS } from "@workspace/api-zod/browser";
+import { SAUDI_SERVICE_SEARCH_UPDATED_AT, saudiServiceSearch } from "./saudi-service-search";
 
 // Editorial revisions, not build dates. Keep older dates for content that was
 // not revised, including CMS articles/work and policy pages.
@@ -13,8 +14,18 @@ const brandAndConsultationPages = new Set([
   "/uae/contact", "/uae/ar/contact", "/syr/contact", "/syr/ar/contact",
 ]);
 
+const revisedSaudiPages = new Set(["", "/services", "/contact", "/about", "/about/abdullah-al-anzi"]);
+
 export function latestPageUpdate(path: string, previous?: string): string | undefined {
   const pathname = path.startsWith("http") ? new URL(path).pathname : path || "/";
+  const saudiPath = pathname.match(/^\/sa(?:\/ar)?(?=\/|$)(.*)$/)?.[1];
+  if (saudiPath !== undefined) {
+    // Every existing Saudi matter gained a cited official source in the body.
+    const practice = saudiPath.match(/^\/services\/([^/]+)(?:\/[^/]+)?$/)?.[1];
+    if (revisedSaudiPages.has(saudiPath) || (practice && saudiServiceSearch(practice, "en"))) {
+      return [previous ?? "", SAUDI_SERVICE_SEARCH_UPDATED_AT].sort().at(-1);
+    }
+  }
   if (brandAndConsultationPages.has(pathname)) return [previous ?? "", BRAND_PROFILE_UPDATED].sort().at(-1);
   const entityContentUpdated = /^(?:\/(?:sa|syr|uae)(?:\/ar)?(?:\/about)?|\/sa(?:\/ar)?\/services\/contracts\/contract-drafting-and-review)$/.test(pathname);
   if (entityContentUpdated) return [previous ?? "", "2026-11-24"].sort().at(-1);

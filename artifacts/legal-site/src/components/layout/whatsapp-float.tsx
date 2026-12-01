@@ -28,10 +28,11 @@ export function WhatsAppFloat() {
   const buttonRef = useRef<HTMLAnchorElement>(null);
   const { region, lang, isSharedPath } = useRegion();
   const isRTL = lang === "ar";
-  const label = isRTL ? "ابدأ استشارة قانونية عبر واتساب" : "Start a legal consultation on WhatsApp";
-  const promptTitle = isRTL ? "هل تحتاج إلى استشارة قانونية؟" : "Need legal advice?";
-  const promptAction = isRTL ? "ابدأ استشارتك عبر واتساب" : "Start your consultation on WhatsApp";
-  const promptLabel = isRTL ? "دعوة لبدء استشارة عبر واتساب" : "Start a legal consultation through WhatsApp";
+  const saudiPage = region === "sa" && !isSharedPath;
+  const label = saudiPage ? (isRTL ? "تحدث مع فريق كاونسلو عبر واتساب" : "Speak with CounselO on WhatsApp") : isRTL ? "ابدأ استشارة قانونية عبر واتساب" : "Start a legal consultation on WhatsApp";
+  const promptTitle = saudiPage ? (isRTL ? "هل تحتاج إلى محامٍ في السعودية؟" : "Need a lawyer in Saudi Arabia?") : isRTL ? "هل تحتاج إلى استشارة قانونية؟" : "Need legal advice?";
+  const promptAction = saudiPage ? (isRTL ? "ابدأ التواصل الأولي المجاني" : "Start a free first discussion") : isRTL ? "ابدأ استشارتك عبر واتساب" : "Start your consultation on WhatsApp";
+  const promptLabel = saudiPage ? label : isRTL ? "دعوة لبدء استشارة عبر واتساب" : "Start a legal consultation through WhatsApp";
   const dismissLabel = isRTL ? "إغلاق رسالة واتساب" : "Close WhatsApp message";
 
   const dismissPrompt = () => {

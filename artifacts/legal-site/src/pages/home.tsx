@@ -1,5 +1,6 @@
 import { regionalServiceDirectoryEntity, COUNSELO_ORGANIZATION, COUNSELO_WEBSITE, OMAR_AL_BAGHDADI } from "@workspace/api-zod/browser";
 import { PracticeDirectory } from "@/components/home/practice-directory";
+import { siteSectionMeta } from "@/lib/site-section-meta";
 import { PlatformFacts } from "@/components/legal/platform-facts";
 import { saudiContactHref } from "@/components/home/saudi-consultation-start";
 import { SaudiHomeIntroduction, SaudiHomeStrengths, regionalHomeCopy } from "@/components/home/saudi-home-introduction";
@@ -48,7 +49,7 @@ function RegionalReferenceHero({ h, regionPrefix, isRTL, region }: { h: Translat
           <p className="sa-home-hero-lead">{saudiCopy.heroLead}</p>
           <p className="uae-reference-hero__lede">{saudiCopy.heroText}</p>
           <div className="uae-reference-hero__actions">
-            <Link href={`${regionPrefix}/contact`} className="uae-reference-button uae-reference-button--primary">{h.hero.bookBtn}<ArrowRight aria-hidden="true" /></Link>
+            <Link href={`${regionPrefix}/contact`} className="uae-reference-button uae-reference-button--primary">{region === "sa" ? (isRTL ? "اشرح مسألتك لفريقنا" : "Discuss your matter with us") : h.hero.bookBtn}<ArrowRight aria-hidden="true" /></Link>
             <Link href={`${regionPrefix}/services`} className="uae-reference-button uae-reference-button--secondary">{region === "sa" ? (isRTL ? "استكشف خدماتنا" : "Explore our services") : h.hero.servicesBtn}<ArrowRight aria-hidden="true" /></Link>
           </div>
         </m.div>
@@ -67,12 +68,13 @@ export default function Home() {
   const h = t.home;
   const c = homepageContent[isRTL ? "ar" : "en"];
   const country = c.countryNames[region === "sa" ? 0 : region === "syr" ? 1 : 2];
-  const description = isRTL ? `فريق كاونسلو وجهتك للاستشارة والعقود والمنازعات والتمثيل القانوني في ${country}، مع متابعة متكاملة بالعربية والإنجليزية.` : `One CounselO team for consultation, contracts, disputes and legal representation in ${country}, with continuing support in Arabic and English.`;
+  const saudiMeta = region === "sa" ? siteSectionMeta(regionPrefix) : undefined;
+  const description = saudiMeta?.description ?? (isRTL ? `فريق كاونسلو وجهتك للاستشارة والعقود والمنازعات والتمثيل القانوني في ${country}، مع متابعة متكاملة بالعربية والإنجليزية.` : `One CounselO team for consultation, contracts, disputes and legal representation in ${country}, with continuing support in Arabic and English.`);
   const comprehensiveConsultation = getConsultationProduct("comprehensive-consultation");
   return (
     <div className="regional-home-page w-full flex flex-col">
       <SEOHead
-        title={isRTL ? `كاونسلو للاستشارات القانونية | استشارات قانونية في ${country}` : `CounselO Legal | Legal Consultation for ${country}`}
+        title={saudiMeta?.title ?? (isRTL ? `كاونسلو للاستشارات القانونية | استشارات قانونية في ${country}` : `CounselO Legal | Legal Consultation for ${country}`)}
         description={description}
         canonical="/"
         schema={[
@@ -113,15 +115,17 @@ export default function Home() {
               {isRTL ? "تحدث مع فريقك القانوني أونلاين." : "Speak with your legal team online."}
             </h2>
             <p className="max-w-2xl text-base leading-7 text-[#d2e1d8]">
-              {isRTL
+              {region === "sa"
+                ? (isRTL ? "هل تريد توكيلنا في قضيتك؟ أرسل ملخصاً وأي موعد جلسة. نتفق معك على نطاق الوكالة وأتعابها قبل مباشرة العمل." : "Would you like CounselO to represent you? Send a brief account of your case and any hearing date. We will agree the scope of our work and our fees with you before we begin.")
+                : isRTL
                 ? "أرسل سؤالك أو مستنداتك إلى فريقنا القانوني لتحصل على مشورة واضحة بالعربية أو الإنجليزية، دون زيارة مكتب."
                 : "Share your question or documents with our legal team for clear advice in Arabic or English, without an office visit."}
             </p>
           </div>
           <div className="flex flex-col gap-2 md:min-w-56">
             <Button asChild className="h-auto min-h-12 rounded-md bg-[#d4af60] px-5 py-3 text-base font-semibold text-[#173f30] hover:bg-[#e0c078]">
-              <Link href={`${regionPrefix}/contact`} data-cta="contact" data-conversion-position="sa-home-footer" data-region={region} data-lang={isRTL ? "ar" : "en"}>
-                {isRTL ? "تواصل مع فريقنا" : "Contact our team"}
+              <Link href={region === "sa" ? `${regionPrefix}/contact?work=representation#consultation-request` : `${regionPrefix}/contact`} data-cta="contact" data-conversion-position="sa-home-footer" data-region={region} data-lang={isRTL ? "ar" : "en"}>
+                {region === "sa" ? (isRTL ? "اطلب تمثيلاً قانونياً" : "Request legal representation") : (isRTL ? "تواصل مع فريقنا" : "Contact our team")}
                 <ArrowRight aria-hidden="true" className="ms-2 h-4 w-4 rtl:rotate-180" />
               </Link>
             </Button>

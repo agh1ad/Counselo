@@ -77,6 +77,7 @@ export interface InitialBlogPost {
    *  correct article URLs without needing the full body fields in discovery data. */
   bilingual?: boolean;
   published: boolean;
+  jurisdiction?: string | null;
   relatedServiceSlugs?: string[];
   relatedBlogSlugs?: string[];
   relatedWorkSlugs?: string[];

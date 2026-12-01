@@ -8,7 +8,7 @@ import { type WorkSamplePublic, documentLanguageLabel, formatWorkDate, localized
 import { fetchPublicJson, publicApiUrl, isMissingPublicContent } from "@/lib/public-api";
 import { PdfDocumentPreview } from "@/components/content/pdf-document-preview";
 import { ContentRecovery } from "@/components/content/content-recovery";
-import { workAttachmentPath, publicWorkDocumentTextPath, WORK_CONTEXT, WORK_PUBLICATION_COPY, WORK_READER_GUIDANCE, workModifiedAt, COUNSELO_ENTITY_IDS, getServiceDefinition, getServicesForRegion } from "@workspace/api-zod/browser";
+import { ARTICLE_LINK_LABELS, blogPath, workAttachmentPath, publicWorkDocumentTextPath, WORK_CONTEXT, WORK_PUBLICATION_COPY, SAUDI_PUBLICATION_CONTACT, WORK_READER_GUIDANCE, workModifiedAt, COUNSELO_ENTITY_IDS, getServiceDefinition, getServicesForRegion } from "@workspace/api-zod/browser";
 
 declare global {
   interface Window {
@@ -59,6 +59,7 @@ export default function WorkSample() {
   const jurisdiction = localized(sample.jurisdictionEn, sample.jurisdictionAr, lang);
   const context = WORK_CONTEXT[sample.slug];
   const region = context ? context.region : workJurisdictionRegion(sample.jurisdictionEn, sample.jurisdictionAr);
+  const enquiry = region === "sa" ? SAUDI_PUBLICATION_CONTACT[lang] : ui;
   const modifiedAt = workModifiedAt(sample.slug, sample.updatedAt, sample.date);
   const creator = context?.creator === "baghdadi-law"
     ? { "@type": "LegalService", "@id": COUNSELO_ENTITY_IDS.alBaghdadiOffice, name: "Baghdadi Law", alternateName: "البغدادي للمحاماة" }
@@ -79,9 +80,16 @@ export default function WorkSample() {
   const relatedServiceSlugs = (context?.relatedServiceSlugs ?? sample.relatedServiceSlugs ?? [])
     .filter((serviceSlug) => validServiceSlugs.has(serviceSlug))
     .slice(0, 2);
-  const relatedService = region && relatedServiceSlugs[0]
-    ? getServiceDefinition(relatedServiceSlugs[0], region)
-    : undefined;
+  const relatedServices = region ? relatedServiceSlugs.flatMap(slug => getServiceDefinition(slug, region) ?? []) : [];
+  const relatedService = relatedServices[0];
+  const saudiReading = region === "sa" ? [
+    ...relatedServices.map(service => ({ href: `${regionPrefix}/services/${service.slug}`, text: localized(service.titleEn, service.titleAr, lang) })),
+    ...(context?.relatedBlogSlugs ?? []).flatMap(slug => ARTICLE_LINK_LABELS[slug] ? [{ href: blogPath(slug, lang), text: ARTICLE_LINK_LABELS[slug][lang] }] : []),
+    ...(context?.relatedWorkSlugs ?? []).flatMap(slug => {
+      const work = WORK_CONTEXT[slug];
+      return work ? [{ href: `${workBasePath}/${slug}`, text: localized(work.titleEn, work.titleAr, lang) }] : [];
+    }),
+  ] : [];
   const schema = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
@@ -158,6 +166,10 @@ export default function WorkSample() {
             {outcome && <article><h2 className="text-2xl font-serif font-bold mb-4">{ui.outcome}</h2><p className="text-muted-foreground leading-8 whitespace-pre-line">{outcome}</p></article>}
             {context?.evidenceNote && <section aria-labelledby="work-evidence-heading" className="border-s-4 border-primary bg-muted/40 p-5"><h2 id="work-evidence-heading" className="text-xl font-serif font-bold mb-3">{ui.resultContext}</h2><p className="text-muted-foreground leading-8">{context.evidenceNote[lang]}</p></section>}
             {[[ui.matter, challenge], [ui.approach, approach]].filter(([, value]) => value).map(([heading, value]) => <article key={heading}><h2 className="text-2xl font-serif font-bold mb-4">{heading}</h2><p className="text-muted-foreground leading-8 whitespace-pre-line">{value}</p></article>)}
+            {saudiReading.length > 0 && <nav aria-labelledby="work-reading-heading">
+              <h2 id="work-reading-heading" className="text-2xl font-serif font-bold mb-4">{ar ? "خدمات وقراءات مرتبطة بالقضية" : "Services and reading for this case"}</h2>
+              <ul className="list-disc ms-5 space-y-2">{saudiReading.map(link => <li key={link.href}><Link href={link.href} className="text-primary underline underline-offset-4">{link.text}</Link></li>)}</ul>
+            </nav>}
             {WORK_READER_GUIDANCE[sample.slug]?.[lang].map(answer => <section key={answer.q}><h2 className="text-2xl font-serif font-bold mb-4">{answer.q}</h2><p className="text-muted-foreground leading-8">{answer.a}</p></section>)}
           </div>
 
@@ -176,7 +188,7 @@ export default function WorkSample() {
         </div>
       </section>
 
-      <section className="bg-muted border-y border-border px-4 py-14 text-center"><h2 className="text-3xl font-serif font-bold mb-4">{ui.ctaTitle}</h2><p className="mx-auto max-w-2xl text-muted-foreground mb-6">{ui.ctaText}</p><Link href={contactPath} className="inline-flex items-center gap-2 bg-primary text-white px-7 py-3 font-semibold hover:bg-primary/90">{ui.cta}<ArrowRight className={`h-4 w-4 ${ar ? "rotate-180" : ""}`} /></Link></section>
+      <section className="bg-muted border-y border-border px-4 py-14 text-center"><h2 className="text-3xl font-serif font-bold mb-4">{enquiry.ctaTitle}</h2><p className="mx-auto max-w-2xl text-muted-foreground mb-6">{enquiry.ctaText}</p><Link href={contactPath} className="inline-flex items-center gap-2 bg-primary text-white px-7 py-3 font-semibold hover:bg-primary/90">{enquiry.cta}<ArrowRight className={`h-4 w-4 ${ar ? "rotate-180" : ""}`} /></Link></section>
     </div>
   );
 }

@@ -622,13 +622,15 @@ function correctArticlePassages(slug: string, lang: "en" | "ar", html: string | 
     ]);
   }
   if (slug !== "alsnd-lamr-kadah-dman-mta-ythwl-ala-khtr-tnfydhy") return html;
+  const transition = `<a href="https://www.uqn.gov.sa/decisions-and-regulations/council-of-ministers-decisions/4000867">${lang === "ar" ? "البند خامساً من قرار الموافقة" : "paragraph five of the approval decision"}</a>`;
+  const commencement = `<a href="https://spa.gov.sa/N2708525">${lang === "ar" ? "29 أكتوبر 2026" : "29 October 2026"}</a>`;
   const source = `<a href="${ENFORCEMENT_SOURCE}" target="_blank" rel="noopener noreferrer">${lang === "ar" ? "أم القرى: نظام التنفيذ، المادتان 7 و65" : "Umm Al-Qura: Enforcement Law, Articles 7 and 65"}</a>`;
   return replaceParagraphs(html, lang === "en" ? [
-    [/The modern Saudi Enforcement Law/, `<p>The new Enforcement Law published on 1 May 2026 includes electronically registered bills and promissory notes in Article 7. Article 65 delays commencement until 180 days after publication; publication alone does not make that requirement operative. ${source}.</p>`],
+    [/The modern Saudi Enforcement Law|The new Enforcement Law published on 1 May 2026/, `<p>The Saudi Execution Law and its regulations took effect on ${commencement}. Article 7 requires national electronic platform registration for bills of exchange and promissory notes to qualify as enforceable instruments. For one year from commencement, ${transition} preserves execution status for earlier bills and notes that meet the other legal requirements. ${source}.</p>`],
     [/With recent developments in the Enforcement Law/, "<p>Before relying on an electronic-registration requirement, verify the law in force for the filing date, the implementing rules and any transitional provisions applicable to the instrument.</p>"],
     [/Official sources: The Saudi Enforcement Law/, `<p>Source for the new law and its commencement provision: ${source}. The Commercial Papers Law and the rules applicable to the particular instrument must also be checked.</p>`],
   ] : [
-    [/كما أن نظام التنفيذ السعودي الحديث/, `<p>يتضمن نظام التنفيذ الجديد المنشور في 1 مايو 2026 الأوراق التجارية المسجلة إلكترونياً في المادة 7. وتؤخر المادة 65 العمل به إلى ما بعد مضي 180 يوماً من النشر؛ فلا يجعل النشر وحده المتطلب نافذاً. ${source}.</p>`],
+    [/كما أن نظام التنفيذ السعودي الحديث|يتضمن نظام التنفيذ الجديد المنشور في 1 مايو 2026/, `<p>بدأ العمل بنظام التنفيذ ولائحته في ${commencement}. وتشترط المادة السابعة تسجيل الكمبيالة والسند لأمر في المنصات الإلكترونية الوطنية لاكتساب صفة السند التنفيذي. وخلال السنة الأولى من النفاذ، يستثني ${transition} الأوراق الصادرة قبله من شرط التسجيل إذا استوفت الشروط النظامية الأخرى. ${source}.</p>`],
     [/ومع التطورات الحديثة في نظام التنفيذ/, "<p>قبل الاستناد إلى متطلب التسجيل الإلكتروني، تحقّق من النظام النافذ بتاريخ الطلب ولائحته وأي أحكام انتقالية تنطبق على السند.</p>"],
     [/المصادر الرسمية: نظام التنفيذ السعودي/, `<p>مصدر النظام الجديد وحكم بدء العمل به: ${source}. ويلزم كذلك فحص نظام الأوراق التجارية والقواعد المنطبقة على السند المحدد.</p>`],
   ]);

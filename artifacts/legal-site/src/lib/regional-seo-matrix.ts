@@ -6,6 +6,8 @@ import {
   type Region,
 } from "@workspace/api-zod/browser";
 import { getLegalProblemPages, legalProblemPath } from "./legal-problem-pages";
+import { saudiServiceSearch } from "./saudi-service-search";
+import { saudiMatterSearch } from "./saudi-matter-search";
 
 export type RegionalSeoMatrixRow = {
   region: Region;
@@ -32,9 +34,26 @@ const regionKeywordModifier = {
 function serviceRows(region: Region): RegionalSeoMatrixRow[] {
   const profile = getRegionalSeoRegion(region);
   const modifier = regionKeywordModifier[region];
-  return getRegionalSeoServices(region).flatMap((service) => {
+  return getRegionalSeoServices(region).flatMap<RegionalSeoMatrixRow>((service) => {
     const pathEn = `${regionalSeoRoutePrefix(region)}/services/${service.slug}`;
     const pathAr = `${regionalSeoRoutePrefix(region, "ar")}/services/${service.slug}`;
+    if (region === "sa") {
+      const en = saudiServiceSearch(service.slug, "en");
+      const ar = saudiServiceSearch(service.slug, "ar");
+      if (!en || !ar) throw new Error(`Missing Saudi practice search brief: ${service.slug}`);
+      const subject = {
+        region, serviceSlug: service.slug, slug: service.slug,
+        keywordEn: en.searches[0], keywordAr: ar.searches[0],
+        keywordVariantsEn: en.searches.slice(1), keywordVariantsAr: ar.searches.slice(1),
+      };
+      return [
+        { ...subject, pathEn, pathAr, intent: "service" as const, pageType: "service" as const,
+          publishStatus: "live" as const, contentBrief: en.description },
+        { ...subject, intent: "conversion" as const, pageType: "conversion" as const, publishStatus: "funnel" as const,
+          pathEn: `/sa/contact?service=${service.slug}`, pathAr: `/sa/ar/contact?service=${service.slug}`,
+          contentBrief: "Attribute contact, WhatsApp and email enquiries to the originating Saudi practice or matter. The canonical service owns the search intent." },
+      ];
+    }
     return [
       {
         region,
@@ -84,21 +103,25 @@ function serviceRows(region: Region): RegionalSeoMatrixRow[] {
 
 function problemRows(region: Region): RegionalSeoMatrixRow[] {
   const modifier = regionKeywordModifier[region];
-  return getLegalProblemPages(region).map((page) => ({
-    region,
-    intent: "problem" as const,
-    pageType: "problem" as const,
-    serviceSlug: page.parentServiceSlug,
-    slug: page.slug,
-    pathEn: legalProblemPath(region, "en", page.parentServiceSlug, page.slug),
-    pathAr: legalProblemPath(region, "ar", page.parentServiceSlug, page.slug),
-    keywordEn: `${page.titleEn} lawyer ${modifier.en}`,
-    keywordAr: `${page.titleAr} محامي ${modifier.ar}`,
-    keywordVariantsEn: page.searchVariantsEn,
-    keywordVariantsAr: page.searchVariantsAr,
-    contentBrief: `Answer the specific ${page.titleEn} problem in ${modifier.en}: facts, documents, process, jurisdiction limits, expected deliverables, FAQs, related service, and consultation CTA.`,
-    publishStatus: "live" as const,
-  }));
+  return getLegalProblemPages(region).map((page) => {
+    const matterEn = saudiMatterSearch(region, page.parentServiceSlug, page.slug, "en");
+    const matterAr = saudiMatterSearch(region, page.parentServiceSlug, page.slug, "ar");
+    return {
+      region,
+      intent: "problem" as const,
+      pageType: "problem" as const,
+      serviceSlug: page.parentServiceSlug,
+      slug: page.slug,
+      pathEn: legalProblemPath(region, "en", page.parentServiceSlug, page.slug),
+      pathAr: legalProblemPath(region, "ar", page.parentServiceSlug, page.slug),
+      keywordEn: matterEn?.label ?? (region === "sa" ? page.searchVariantsEn[0] : `${page.titleEn} lawyer ${modifier.en}`),
+      keywordAr: matterAr?.label ?? (region === "sa" ? page.searchVariantsAr[0] : `${page.titleAr} محامي ${modifier.ar}`),
+      keywordVariantsEn: matterEn ? [matterEn.label, ...(matterEn.question ? [matterEn.question] : page.searchVariantsEn.slice(1))] : page.searchVariantsEn,
+      keywordVariantsAr: matterAr ? [matterAr.label, ...(matterAr.question ? [matterAr.question] : page.searchVariantsAr.slice(1))] : page.searchVariantsAr,
+      contentBrief: matterEn?.intro ?? `Answer the specific ${page.titleEn} problem in ${modifier.en}: facts, documents, process, jurisdiction limits, expected deliverables, FAQs, related service, and consultation CTA.`,
+      publishStatus: "live" as const,
+    };
+  });
 }
 
 export function getRegionalSeoMatrix(region?: Region): RegionalSeoMatrixRow[] {

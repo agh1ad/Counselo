@@ -10,6 +10,7 @@ import { localizeLegacySyriaSchema } from "../../lib/regional-schema.js";
  * <Helmet> so they appear in the prerendered HTML source.
  */
 
+import { useLayoutEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useRegion } from "@/contexts/RegionContext";
@@ -210,6 +211,20 @@ export function SEOHead({
     ? `https://counselo-legal.com${basePath}`
     : (metaOverride?.canonicalOverride ?? `https://counselo-legal.com${prefixedPath}`);
 
+  useLayoutEffect(() => {
+    // React can adopt the prerendered head or mount a fresh one after a
+    // suspended route renders. Only retire the server copy in the latter case,
+    // after the current page has actually committed its replacement canonical.
+    const head = document.head;
+    if (!head.querySelector('link[data-rh][rel="canonical"]')) return;
+    const current = head.querySelector<HTMLLinkElement>('link[rel="canonical"]:not([data-rh])');
+    if (current?.href !== canonicalUrl) return;
+    head.querySelectorAll(
+      'title[data-rh], meta[data-rh], link[data-rh][rel="canonical"], ' +
+      'link[data-rh][hreflang], script[data-rh][type="application/ld+json"]',
+    ).forEach(element => element.remove());
+  }, [canonicalUrl]);
+
   // Maps SA blog slugs → Syria-canonical slugs for hreflang.
   // SA blog pages must point en-SY/ar-SY hreflang at the correct Syria slug,
   // not the non-existent Saudi-worded URL under /syr/.
@@ -320,8 +335,9 @@ export function SEOHead({
   const socialImageAlt = ogImageAlt ?? (noRegionPrefix
     ? (isArabic ? "كاونسلو للاستشارات القانونية — مكتبة قانونية بالعربية والإنجليزية" : "CounselO Legal — Arabic and English legal resources")
     : geo.imgAlt);
-  const locale = isArabic ? geo.ogLocaleAr : geo.ogLocaleEn;
-  const alternateLocale = isArabic ? geo.ogLocaleEn : geo.ogLocaleAr;
+  const englishLocale = /^\/sa(?:\/|$)/.test(prefixedPath) ? "en_SA" : geo.ogLocaleEn;
+  const locale = isArabic ? geo.ogLocaleAr : englishLocale;
+  const alternateLocale = isArabic ? englishLocale : geo.ogLocaleAr;
 
   const defaultKeywordsEn =
     region === "uae"

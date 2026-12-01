@@ -117,15 +117,8 @@ const ROUTES: string[] = [...getPublicRouteInventory(), ...getLegalProblemPaths(
 export { routeToFlatFilename } from "@workspace/api-zod";
 
 /**
- * Tag every SSR-injected head element with data-rh="true" so that
- * react-helmet-async can recognise and remove them on client mount/hydration
- * before it inserts its own managed copies. Without this attribute, Helmet
- * cannot tell that the static prerendered tags were placed by a previous
- * Helmet render, so it leaves them in place and appends a second set —
- * producing the "multiple conflicting canonical URLs" SEO warning.
- *
- * Covers both paired tags (title, script, style, noscript) and void/self-
- * closing tags (meta, link, base).
+ * Mark route-owned server tags so SEOHead can retire stale metadata if React
+ * mounts a fresh head instead of adopting the server copy during hydration.
  */
 function addDataRh(head: string): string {
   return head
@@ -211,6 +204,7 @@ function writeRoute(
     // correct article URLs without needing body fields in the discovery payload.
     bilingual: true,
     published: post.published,
+    jurisdiction: post.jurisdiction,
     relatedServiceSlugs: post.relatedServiceSlugs,
     relatedBlogSlugs: post.relatedBlogSlugs,
     relatedWorkSlugs: post.relatedWorkSlugs,
@@ -231,8 +225,6 @@ function writeRoute(
     // Patch the static <html lang="en"> to the correct lang + dir for this route.
     .replace('<html lang="en">', htmlTag(route))
     // Inject per-route head tags (title, meta, canonical, OG, schemas).
-    // Each tag gets data-rh="true" so react-helmet-async cleans them up on
-    // client mount, preventing duplicate canonical / og:url / title tags.
     // unescapeHeadEntities restores & from React's &amp; escaping in title
     // and meta content so SEO crawlers see the intended character.
     .replace(

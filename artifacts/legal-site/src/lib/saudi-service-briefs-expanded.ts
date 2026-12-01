@@ -18,8 +18,7 @@ export const SAUDI_EXPANDED_SERVICE_BRIEFS: Record<string, { ar: Brief; en: Brie
           "path": "family-law/child-custody-and-visitation",
           "label": "المسألة تتعلق بالحضانة أو الزيارة"
         }
-      ],
-      "intro": "نراجع مسائل النفقة والحضانة والزيارة والانفصال والتركات لتحديد المستندات والخيارات والخطوة التالية."
+      ]
     },
     "en": {
       "overview": [
@@ -36,8 +35,7 @@ export const SAUDI_EXPANDED_SERVICE_BRIEFS: Record<string, { ar: Brief; en: Brie
           "path": "family-law/child-custody-and-visitation",
           "label": "My matter concerns custody or visitation"
         }
-      ],
-      "intro": "Review maintenance, custody, visitation, separation or estate matters, with clear documents, options and next steps."
+      ]
     }
   },
   "real-estate": {
@@ -56,8 +54,7 @@ export const SAUDI_EXPANDED_SERVICE_BRIEFS: Record<string, { ar: Brief; en: Brie
           "path": "real-estate/lease-and-eviction-matters",
           "label": "المسألة تتعلق بالإيجار أو الإخلاء"
         }
-      ],
-      "intro": "نراجع عقود البيع والإيجار والتسليم ونزاعات الملكية، مع تحديد المستندات والالتزامات محل الخلاف."
+      ]
     },
     "en": {
       "overview": [
@@ -74,8 +71,7 @@ export const SAUDI_EXPANDED_SERVICE_BRIEFS: Record<string, { ar: Brief; en: Brie
           "path": "real-estate/lease-and-eviction-matters",
           "label": "My issue concerns a lease or eviction"
         }
-      ],
-      "intro": "Review property sales, leases, handover and ownership disputes, focusing on documents and disputed obligations."
+      ]
     }
   },
   "foreign-investment": {
@@ -94,8 +90,7 @@ export const SAUDI_EXPANDED_SERVICE_BRIEFS: Record<string, { ar: Brief; en: Brie
           "path": "foreign-investment/investment-licence-refusal-or-cancellation",
           "label": "لدي رفض أو إلغاء يتعلق بالترخيص الاستثماري"
         }
-      ],
-      "intro": "نراجع هيكل الاستثمار والنشاط والمستندات المطلوبة لدخول السوق السعودي أو تعديل استثمار قائم."
+      ]
     },
     "en": {
       "overview": [
@@ -112,8 +107,7 @@ export const SAUDI_EXPANDED_SERVICE_BRIEFS: Record<string, { ar: Brief; en: Brie
           "path": "foreign-investment/investment-licence-refusal-or-cancellation",
           "label": "I have an investment-licensing refusal or cancellation"
         }
-      ],
-      "intro": "Review your investment structure, activity and documents for Saudi market entry or changes to an existing investment."
+      ]
     }
   },
   "administrative-law": {
@@ -132,8 +126,7 @@ export const SAUDI_EXPANDED_SERVICE_BRIEFS: Record<string, { ar: Brief; en: Brie
           "path": "administrative-law/government-contract-disputes",
           "label": "لدي نزاع يتعلق بعقد حكومي"
         }
-      ],
-      "intro": "نراجع القرارات الحكومية والتظلمات والمستندات لتقييم المسار المتاح والمواعيد التي تحتاج إلى تحقق."
+      ]
     },
     "en": {
       "overview": [
@@ -150,8 +143,7 @@ export const SAUDI_EXPANDED_SERVICE_BRIEFS: Record<string, { ar: Brief; en: Brie
           "path": "administrative-law/government-contract-disputes",
           "label": "My dispute concerns a government contract"
         }
-      ],
-      "intro": "Review government decisions, grievances and supporting records to assess possible routes and deadlines requiring verification."
+      ]
     }
   },
   "arbitration": {
@@ -170,8 +162,7 @@ export const SAUDI_EXPANDED_SERVICE_BRIEFS: Record<string, { ar: Brief; en: Brie
           "path": "arbitration/recognition-and-enforcement-of-awards",
           "label": "صدر حكم وأحتاج إلى مراجعة الاعتراف به أو تنفيذه"
         }
-      ],
-      "intro": "نراجع شرط التحكيم أو النزاع أو الحكم الصادر، مع تحديد المرحلة والأسئلة والمستندات اللازمة."
+      ]
     },
     "en": {
       "overview": [
@@ -188,8 +179,7 @@ export const SAUDI_EXPANDED_SERVICE_BRIEFS: Record<string, { ar: Brief; en: Brie
           "path": "arbitration/recognition-and-enforcement-of-awards",
           "label": "An award has been issued and I need recognition or enforcement reviewed"
         }
-      ],
-      "intro": "Review an arbitration clause, dispute or award, with a clear assessment of the stage, questions and documents."
+      ]
     }
   },
   "companies-law": {
@@ -208,8 +198,7 @@ export const SAUDI_EXPANDED_SERVICE_BRIEFS: Record<string, { ar: Brief; en: Brie
           "path": "companies-law/shareholder-and-partner-disputes",
           "label": "لدي خلاف بين الشركاء أو بشأن إدارة الشركة"
         }
-      ],
-      "intro": "نراجع وثائق الشركات وحقوق الشركاء والقرارات والتغييرات المقترحة، من التأسيس إلى الخروج أو النزاع."
+      ]
     },
     "en": {
       "overview": [
@@ -226,8 +215,7 @@ export const SAUDI_EXPANDED_SERVICE_BRIEFS: Record<string, { ar: Brief; en: Brie
           "path": "companies-law/shareholder-and-partner-disputes",
           "label": "I have a shareholder or company-management dispute"
         }
-      ],
-      "intro": "Review company documents, shareholder rights, decisions and proposed changes, from formation to exit or dispute."
+      ]
     }
   },
   "criminal-law": {
@@ -246,8 +234,7 @@ export const SAUDI_EXPANDED_SERVICE_BRIEFS: Record<string, { ar: Brief; en: Brie
           "path": "criminal-law/trial-and-appeal-preparation",
           "label": "الملف في المحاكمة أو يتطلب مراجعة حكم"
         }
-      ],
-      "intro": "يدرس محامونا في فريق كاونسلو المستندات الجنائية ومرحلة القضية ويحددون خطة المشورة والدفاع والتمثيل المناسبة."
+      ]
     },
     "en": {
       "overview": [
@@ -264,8 +251,7 @@ export const SAUDI_EXPANDED_SERVICE_BRIEFS: Record<string, { ar: Brief; en: Brie
           "path": "criminal-law/trial-and-appeal-preparation",
           "label": "The matter is at trial or requires judgment review"
         }
-      ],
-      "intro": "CounselO’s lawyers review the criminal-case documents and procedural stage, and develop an appropriate plan for advice, defence and representation."
+      ]
     }
   },
   "banking-finance": {
@@ -284,8 +270,7 @@ export const SAUDI_EXPANDED_SERVICE_BRIEFS: Record<string, { ar: Brief; en: Brie
           "path": "banking-finance/financing-agreement-review",
           "label": "أحتاج إلى مراجعة اتفاق تمويل أو التزاماته"
         }
-      ],
-      "intro": "نراجع نزاعات التمويل والضمانات والتحويلات والحسابات بمقارنة الاتفاق والسجلات وردود الجهة المالية."
+      ]
     },
     "en": {
       "overview": [
@@ -302,8 +287,7 @@ export const SAUDI_EXPANDED_SERVICE_BRIEFS: Record<string, { ar: Brief; en: Brie
           "path": "banking-finance/financing-agreement-review",
           "label": "I need a financing agreement or its obligations reviewed"
         }
-      ],
-      "intro": "Review financing, guarantee, transfer and account disputes against the agreement, records and provider responses."
+      ]
     }
   },
   "intellectual-property": {
@@ -322,8 +306,7 @@ export const SAUDI_EXPANDED_SERVICE_BRIEFS: Record<string, { ar: Brief; en: Brie
           "path": "intellectual-property/copyright-infringement-online",
           "label": "المسألة تتعلق باستخدام مصنف على الإنترنت"
         }
-      ],
-      "intro": "نراجع مستندات حقوق الملكية الفكرية والتسجيل والاعتراضات أو استخدام الغير للحق محل النزاع."
+      ]
     },
     "en": {
       "overview": [
@@ -340,8 +323,7 @@ export const SAUDI_EXPANDED_SERVICE_BRIEFS: Record<string, { ar: Brief; en: Brie
           "path": "intellectual-property/copyright-infringement-online",
           "label": "My matter concerns use of a copyrighted work online"
         }
-      ],
-      "intro": "Review intellectual-property records, registration issues, oppositions or disputed third-party use."
+      ]
     }
   },
   "tax-zakat": {
@@ -360,8 +342,7 @@ export const SAUDI_EXPANDED_SERVICE_BRIEFS: Record<string, { ar: Brief; en: Brie
           "path": "tax-zakat/vat-penalty-and-late-registration-dispute",
           "label": "لدي جزاء متعلق بضريبة القيمة المضافة أو التسجيل"
         }
-      ],
-      "intro": "نراجع التقديرات والغرامات والاعتراضات الضريبية والزكوية، مع ربط البنود المتنازع عليها بمستنداتها."
+      ]
     },
     "en": {
       "overview": [
@@ -378,8 +359,7 @@ export const SAUDI_EXPANDED_SERVICE_BRIEFS: Record<string, { ar: Brief; en: Brie
           "path": "tax-zakat/vat-penalty-and-late-registration-dispute",
           "label": "I have a VAT or registration-penalty dispute"
         }
-      ],
-      "intro": "Review tax and zakat assessments, penalties and objections, connecting disputed items with their supporting documents."
+      ]
     }
   },
   "cyber-law": {
@@ -398,8 +378,7 @@ export const SAUDI_EXPANDED_SERVICE_BRIEFS: Record<string, { ar: Brief; en: Brie
           "path": "cyber-law/personal-data-breach-response",
           "label": "أحتاج إلى مراجعة واقعة تتعلق بالبيانات الشخصية"
         }
-      ],
-      "intro": "نراجع الحوادث الرقمية والمحتوى ومعالجة البيانات والمستندات لتحديد الأسئلة القانونية والخطوات الممكنة."
+      ]
     },
     "en": {
       "overview": [
@@ -416,8 +395,7 @@ export const SAUDI_EXPANDED_SERVICE_BRIEFS: Record<string, { ar: Brief; en: Brie
           "path": "cyber-law/personal-data-breach-response",
           "label": "I need a personal-data incident reviewed"
         }
-      ],
-      "intro": "Review digital incidents, online content, data-processing concerns and records to identify legal questions and possible next steps."
+      ]
     }
   },
   "medical-malpractice": {
@@ -436,8 +414,7 @@ export const SAUDI_EXPANDED_SERVICE_BRIEFS: Record<string, { ar: Brief; en: Brie
           "path": "medical-malpractice/treatment-injury-and-compensation-claim",
           "label": "أريد تقييم أوراق مطالبة تتعلق بضرر علاجي"
         }
-      ],
-      "intro": "نراجع مستندات العلاج والشكوى لتحديد المسائل القانونية والأسئلة التي تحتاج إلى رأي طبي مختص."
+      ]
     },
     "en": {
       "overview": [
@@ -454,8 +431,7 @@ export const SAUDI_EXPANDED_SERVICE_BRIEFS: Record<string, { ar: Brief; en: Brie
           "path": "medical-malpractice/treatment-injury-and-compensation-claim",
           "label": "I need documents for a treatment-injury claim assessed"
         }
-      ],
-      "intro": "Review treatment and complaint records to identify legal issues and questions requiring specialist medical opinion."
+      ]
     }
   },
   "insurance-law": {
@@ -474,8 +450,7 @@ export const SAUDI_EXPANDED_SERVICE_BRIEFS: Record<string, { ar: Brief; en: Brie
           "path": "insurance-law/coverage-and-policy-interpretation",
           "label": "الخلاف يتعلق بالتغطية أو تفسير الوثيقة"
         }
-      ],
-      "intro": "نراجع رفض المطالبة أو تخفيض التعويض بمقارنة قرار شركة التأمين بالوثيقة والوقائع المثبتة."
+      ]
     },
     "en": {
       "overview": [
@@ -492,8 +467,7 @@ export const SAUDI_EXPANDED_SERVICE_BRIEFS: Record<string, { ar: Brief; en: Brie
           "path": "insurance-law/coverage-and-policy-interpretation",
           "label": "My dispute concerns coverage or policy interpretation"
         }
-      ],
-      "intro": "Review a rejected or reduced insurance claim against the policy wording and documented facts."
+      ]
     }
   }
 };

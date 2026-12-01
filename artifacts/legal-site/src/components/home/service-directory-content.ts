@@ -3,8 +3,8 @@ import type { Region } from "@workspace/api-zod/browser";
 export const serviceDirectoryContent: Record<Region, Record<"en" | "ar", { intro: string; introLead?: string; framework: string; points: [string, string][]; preparation: string }>> = {
   sa: {
     en: {
-      introLead: "Experienced counsel. Precise contracts. A clear strategy for your dispute.",
-      intro: `CounselO’s team of lawyers and law offices licensed in Saudi Arabia handles your family, employment, property and commercial matters, from consultation and contracts to negotiation and court representation, with online communication throughout your matter.`,
+      introLead: "Find a Saudi lawyer for your contract, claim or court case.",
+      intro: "Choose a practice area to see how our team advises, drafts and negotiates, and how our Saudi-licensed lawyers can represent you. An initial discussion to identify your legal questions is free. Each service lists its written consultation fee. We agree the work and fees for drafting, negotiation or representation before we begin.",
       framework: "How the Saudi legal framework shapes your matter",
       points: [
         ["Applicable law and documents", "The assessment starts with the type of relationship, relevant Saudi rules, contract terms and dates. Employment, family, company, property and commercial matters require different documents and legal checks."],
@@ -14,8 +14,8 @@ export const serviceDirectoryContent: Record<Region, Record<"en" | "ar", { intro
       preparation: "Start with a short chronology, your objective and any deadline. Identify the contract, notice, decision or case reference if available. We confirm the necessary documents before you send the full file.",
     },
     ar: {
-      introLead: "خبرة قانونية راسخة. عقود دقيقة. واستراتيجية واضحة لنزاعك.",
-      intro: `يتولى فريق كاونسلو، المكوّن من محامين ومكاتب مرخّصة في السعودية، مسائل الأسرة والعمل والعقارات والتجارة، من الاستشارة والعقود إلى التفاوض والتمثيل أمام المحاكم، مع التواصل أونلاين طوال مسألتك.`,
+      introLead: "اختر المحامي المناسب لعقدك أو مطالبتك أو قضيتك في السعودية.",
+      intro: "اختر مجال مسألتك لتتعرّف على ما يقدّمه فريقنا من استشارات وصياغة وتفاوض وتمثيل أمام القضاء بأعضائه المرخّصين في السعودية. التواصل الأولي لتحديد أسئلتك القانونية مجاني. تجد أتعاب الاستشارة المكتوبة في صفحة كل خدمة، ونتفق معك على نطاق الصياغة أو التفاوض أو التمثيل وأتعابه قبل البدء.",
       framework: "كيف يحدد الإطار القانوني السعودي مسار مسألتك؟",
       points: [
         ["النظام المنطبق والمستندات", "يبدأ التقييم بنوع العلاقة والأنظمة السعودية ذات الصلة وشروط العقد والتواريخ. وتحتاج مسائل العمل والأسرة والشركات والعقارات والتجارة إلى مستندات وفحوص قانونية مختلفة."],

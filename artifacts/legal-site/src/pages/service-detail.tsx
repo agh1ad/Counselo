@@ -5,6 +5,7 @@ import { SAUDI_FAMILY_COVERAGE_SOURCES } from "@/components/legal/saudi-family-s
 import { serviceLegalOverview } from "@/lib/service-legal-overviews";
 import { serviceFrameworkSources } from "@/lib/service-framework-sources";
 import { serviceSearchCopy } from "@/lib/search-intent-copy";
+import { SAUDI_SERVICE_SEARCH_UPDATED_AT, saudiServiceSearch } from "@/lib/saudi-service-search";
 import * as m from "framer-motion/m";
 import { useParams, Link } from "wouter";
 import { Button } from "@/components/ui/button";
@@ -19,6 +20,7 @@ import { getRegionalLegalSources } from "@/lib/regional-legal-sources";
 import { sourceBackedSearchGuidance } from "@/lib/source-backed-search-guidance";
 import { getLegalProblemPages } from "@/lib/legal-problem-pages";
 import { COUNSELO_ENTITY_IDS, getConsultationPrice, CONSULTATION_PRICES_UPDATED_AT } from "@workspace/api-zod/browser";
+import { SaudiServiceActions } from "@/components/legal/saudi-service-actions";
 import { ConsultationPriceCard, consultationPriceLabel } from "@/components/legal/consultation-price";
 import { consultationSchema } from "@/lib/consultation-schema";
 
@@ -62,7 +64,10 @@ export default function ServiceDetail() {
       ? "ضريبة الشركات والقيمة المضافة"
       : data.title;
 
-  const seoTitle = isUae
+  const lang = isRTL ? "ar" : "en";
+  const searchCopy = serviceSearchCopy(id, region, lang);
+  const saudiSearch = region === "sa" ? saudiServiceSearch(id, lang) : undefined;
+  const seoTitle = saudiSearch && searchCopy ? searchCopy.title : isUae
     ? (isRTL
       ? `${uaeArabicSeoTitle} | الإمارات`
       : `${data.title} | UAE`)
@@ -74,13 +79,12 @@ export default function ServiceDetail() {
         ? (dataSeoTitle ?? `${data.title} Lawyer in Syria | Online Legal Consultation | CounselO Legal`)
         : `${data.title} Lawyer in ${isUae ? "the UAE" : "Saudi Arabia"} | Online Legal Consultation | CounselO Legal`);
 
-  const seoKeywords = isUae && dataSeoKeywords
+  const seoKeywords = saudiSearch ? saudiSearch.searches.join(", ") : isUae && dataSeoKeywords
     ? dataSeoKeywords
     : isRTL
       ? (syrSeo?.kwAr ?? `${data.title} محامي ${isSyr ? "سوريا" : "المملكة العربية السعودية"}, استشارة قانونية أونلاين`)
       : (syrSeo?.kw ?? `${data.title} lawyer ${isSyr ? "Syria" : "Saudi Arabia"}, online legal consultation`);
 
-  const lang = isRTL ? "ar" : "en";
   const isJurisdictionSafe = (value: string) => {
     if (isUae) return !/(Saudi|KSA|SAMA|ZATCA|MISA|SAIP|Vision 2030|Syria|Syrian|السعود|ساما|هيئة الزكاة|سوريا|السوري)/i.test(value);
     if (isSyr) return !/(Saudi|KSA|SAMA|CMA|ZATCA|MISA|SAIP|CITC|Vision 2030|UAE|Emirates|DIFC|ADGM|السعود|ساما|هيئة الزكاة|الإمارات|مركز دبي المالي|أبوظبي العالمي)/i.test(value);
@@ -88,7 +92,7 @@ export default function ServiceDetail() {
   };
   const displayCovers = (!isUae && BILINGUAL_SERVICE_COVERAGE[id] ? BILINGUAL_SERVICE_COVERAGE[id][lang] : data.covers).filter(isJurisdictionSafe);
   const pageCopy = servicePageCopy(region, id, lang, displayCovers, serviceLegalOverview(region, id, lang));
-  const seoDesc = truncateMeta(pageCopy.hero);
+  const seoDesc = saudiSearch?.description ?? truncateMeta(pageCopy.hero);
   const countryName = isRTL ? (isSyr ? "سوريا" : isUae ? "الإمارات" : "السعودية") : (isSyr ? "Syria" : isUae ? "the UAE" : "Saudi Arabia");
   const problemPages = getLegalProblemPages(region, id);
   const frameworkSources = serviceFrameworkSources(region, id);
@@ -148,7 +152,7 @@ export default function ServiceDetail() {
       "name": seoTitle,
       "description": seoDesc,
       "inLanguage": inLanguage,
-      "dateModified": consultationPrice ? CONSULTATION_PRICES_UPDATED_AT : SERVICE_EXPERIENCE_UPDATED_AT,
+      "dateModified": saudiSearch ? SAUDI_SERVICE_SEARCH_UPDATED_AT : consultationPrice ? CONSULTATION_PRICES_UPDATED_AT : SERVICE_EXPERIENCE_UPDATED_AT,
       "citation": [...new Set([...legalSources.map(source => source.href), ...(region === "sa" && id === "family-law" ? SAUDI_FAMILY_COVERAGE_SOURCES : [])])],
       "publisher": {
         "@id": COUNSELO_ENTITY_IDS.organization,
@@ -182,20 +186,26 @@ export default function ServiceDetail() {
 
           <m.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }} className="max-w-4xl">
             <h1 className="mb-6 max-w-4xl font-serif text-5xl font-medium leading-[1.02] tracking-[-0.035em] text-white lg:text-7xl">
-              {serviceSearchCopy(id, region, isRTL ? "ar" : "en")?.heading ?? data.title}
+              {searchCopy?.heading ?? data.title}
             </h1>
             <div className="mb-6 h-px w-20 bg-[#d5ae5d]" />
             <p className="mb-7 max-w-3xl font-serif text-xl italic leading-relaxed text-white/72 lg:text-2xl">{pageCopy.hero}</p>
-            {consultationPrice && <ConsultationPriceCard price={consultationPrice} isArabic={isRTL} />}
-            <div className="flex flex-wrap gap-4">
-              <Link href={serviceContactHref} data-cta="contact" data-conversion-position="service-hero" data-region={region} data-lang={isRTL ? "ar" : "en"} className="inline-flex items-center gap-2 bg-[#d5ae5d] px-5 py-3 font-bold text-[#0d3e2a] transition-colors hover:bg-[#e0bd73]">
-                <MessageSquareText size={18} /> {consultationPrice ? (isRTL ? "اطلب استشارتك أونلاين" : "Request your online consultation") : (isRTL ? "أرسل المسألة للمراجعة" : "Send your matter for review")}
-              </Link>
-              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" data-cta="whatsapp" data-conversion-position="service-hero" data-region={region} data-lang={isRTL ? "ar" : "en"} className="inline-flex items-center gap-2 border border-white/45 px-5 py-3 font-semibold text-white transition-colors hover:bg-white/10">
-                <Phone size={18} /> WhatsApp
-              </a>
-            </div>
-            <p className="mt-4 max-w-3xl text-xs leading-5 text-white/58">{consultationPrice ? (isRTL ? "أرسل تفاصيل مسألتك والمستندات ذات الصلة وأي موعد قريب لبدء استشارتك بالسعر المعلن." : "Send your matter details, relevant documents and any approaching deadline to start your consultation at the published fee.") : (isRTL ? "اذكر الدولة وأي ميعاد قريب والنتيجة المطلوبة. نؤكد النطاق والرسوم قبل بدء العمل المدفوع." : "State the jurisdiction, any urgent date and the outcome you need. Scope and fee are confirmed before paid work begins.")}</p>
+            {region === "sa" ? <SaudiServiceActions
+              isArabic={isRTL} position="service-hero" generalHref={legalSupportHref}
+              representationHref={`${regionPrefix}/contact?service=${id}&work=representation#consultation-request`}
+              whatsappHref={legalSupportWhatsappUrl} price={consultationPrice} consultationHref={serviceContactHref}
+            /> : <>
+              {consultationPrice && <ConsultationPriceCard price={consultationPrice} isArabic={isRTL} />}
+              <div className="flex flex-wrap gap-4">
+                <Link href={serviceContactHref} data-cta="contact" data-conversion-position="service-hero" data-region={region} data-lang={isRTL ? "ar" : "en"} className="inline-flex items-center gap-2 bg-[#d5ae5d] px-5 py-3 font-bold text-[#0d3e2a] transition-colors hover:bg-[#e0bd73]">
+                  <MessageSquareText size={18} /> {consultationPrice ? (isRTL ? "اطلب استشارتك أونلاين" : "Request your online consultation") : (isRTL ? "أرسل المسألة للمراجعة" : "Send your matter for review")}
+                </Link>
+                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" data-cta="whatsapp" data-conversion-position="service-hero" data-region={region} data-lang={isRTL ? "ar" : "en"} className="inline-flex items-center gap-2 border border-white/45 px-5 py-3 font-semibold text-white transition-colors hover:bg-white/10">
+                  <Phone size={18} /> WhatsApp
+                </a>
+              </div>
+              <p className="mt-4 max-w-3xl text-xs leading-5 text-white/58">{consultationPrice ? (isRTL ? "أرسل تفاصيل مسألتك والمستندات ذات الصلة وأي موعد قريب لبدء استشارتك بالسعر المعلن." : "Send your matter details, relevant documents and any approaching deadline to start your consultation at the published fee.") : (isRTL ? "اذكر الدولة وأي ميعاد قريب والنتيجة المطلوبة. نؤكد النطاق والرسوم قبل بدء العمل المدفوع." : "State the jurisdiction, any urgent date and the outcome you need. Scope and fee are confirmed before paid work begins.")}</p>
+            </>}
           </m.div>
           </div>
       </section>
@@ -203,7 +213,7 @@ export default function ServiceDetail() {
       <div className="premium-content-shell saudi-service-body py-12 lg:py-16">
         <div className="saudi-service-layout grid gap-12 lg:grid-cols-12 xl:gap-16">
           <div className="saudi-service-main lg:col-span-8 xl:col-span-9">
-            <ServiceExperience copy={pageCopy} isArabic={isRTL} region={region} service={id} contactHref={legalSupportHref} problems={problemPages} />
+            <ServiceExperience copy={pageCopy} isArabic={isRTL} region={region} service={id} contactHref={legalSupportHref} problems={problemPages} officialReference={region === "sa" ? frameworkSources[0] : undefined} />
             <ServiceContact copy={pageCopy} isArabic={isRTL} region={region} contactHref={legalSupportHref} whatsappHref={legalSupportWhatsappUrl} />
           </div>
 
