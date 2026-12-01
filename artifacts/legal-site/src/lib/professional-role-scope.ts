@@ -17,7 +17,7 @@ export function qualifyProfessionalRoleCopy<T>(value: T): T {
       .replace(/\blicensed lawyers across three jurisdictions\b/gi, "lawyers across three jurisdictions")
       .replace(/Legal Consultant Omar Al-Baghdadi/g, "Legal Counsel Omar Al-Baghdadi")
       .replace(/نحن نمثل/g, "يمثل محامو فريقنا المرخصون محلياً")
-      .replace(/تمثل كاونسلو للاستشارات القانونية/g, "يمثل فريق كاونسلو من المحامين المرخصين محلياً")
+      .replace(/تمثل كاونسلو(?: للاستشارات القانونية)?/g, "يمثل فريق كاونسلو من المحامين المرخصين محلياً")
       .replace(/نمثل عملاء/g, "يمثل محامو فريقنا المرخصون محلياً عملاء")
       .replace(/محامياً مرخصاً في ثلاث ولايات قضائية/g, "محامياً في ثلاث ولايات قضائية");
 

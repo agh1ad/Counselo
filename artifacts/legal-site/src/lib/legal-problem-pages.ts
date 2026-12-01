@@ -868,11 +868,11 @@ function legalAccuracyBoundary(region: Region): LegalAccuracyBoundary {
     checks: regionalChecks,
     urgentWarning: {
       en: "If you have a hearing, detention, notice, appeal, limitation or filing date, state the exact date in your first message and seek immediate advice. Contacting CounselO Legal does not suspend or extend a deadline.",
-      ar: "إذا كان لديك توقيف أو جلسة أو إخطار أو ميعاد اعتراض أو تقادم أو قيد، فاذكر التاريخ الدقيق في أول رسالة واطلب المشورة فوراً. التواصل مع كاونسلو للاستشارات القانونية لا يوقف الميعاد ولا يمدده.",
+      ar: "إذا كان لديك توقيف أو جلسة أو إخطار أو ميعاد اعتراض أو تقادم أو قيد، فاذكر التاريخ الدقيق في أول رسالة واطلب المشورة فوراً. التواصل مع كاونسلو لا يوقف الميعاد ولا يمدده.",
     },
     engagementWarning: {
       en: "This page identifies issues for intake; it does not determine entitlement, liability, forum, deadline or outcome. Sending information does not by itself create an engagement. Matter-specific advice begins only after CounselO Legal accepts the scope and confirms the service terms.",
-      ar: "تحدد هذه الصفحة مسائل الفحص الأولي ولا تحسم الاستحقاق أو المسؤولية أو الاختصاص أو الميعاد أو النتيجة. ولا ينشئ إرسال المعلومات وحده علاقة تكليف. تبدأ المشورة الخاصة بالملف بعد قبول كاونسلو للاستشارات القانونية للنطاق وتأكيد شروط الخدمة.",
+      ar: "تحدد هذه الصفحة مسائل الفحص الأولي ولا تحسم الاستحقاق أو المسؤولية أو الاختصاص أو الميعاد أو النتيجة. ولا ينشئ إرسال المعلومات وحده علاقة تكليف. تبدأ المشورة الخاصة بالملف بعد قبول كاونسلو للنطاق وتأكيد شروط الخدمة.",
     },
     intakeChecklist: {
       en: [
@@ -925,7 +925,7 @@ function buildDetailedContent({
     documentsAr: [profile.evidenceAr],
     heroSummary: {
       en: brief?.answer.en ?? editorial?.summaryEn ?? `For ${titleEn.toLowerCase()}, the immediate task is to ${intent.actionEn}. CounselO Legal checks the facts and the legal framework applicable in ${country.en} before confirming the legal position.`,
-      ar: brief?.answer.ar ?? editorial?.summaryAr ?? `في مسألة ${titleAr} تتمثل المهمة العاجلة في ${intent.actionAr}. وتتحقق كاونسلو للاستشارات القانونية من الوقائع والإطار النافذ في ${country.ar} قبل تأكيد المركز القانوني.`,
+      ar: brief?.answer.ar ?? editorial?.summaryAr ?? `في مسألة ${titleAr} تتمثل المهمة العاجلة في ${intent.actionAr}. وتتحقق كاونسلو من الوقائع والإطار النافذ في ${country.ar} قبل تأكيد المركز القانوني.`,
     },
     atAGlance: {
       en: [
@@ -941,7 +941,7 @@ function buildDetailedContent({
     },
     overview: {
       en: editorial ? `${editorial.summaryEn} The assessment for ${country.en} examines ${profile.factsEn}. Provide ${profile.evidenceEn}; the next step is to ${profile.outcomeEn}.` : `${titleEn} sits within ${serviceTitleEn.toLowerCase()} and concerns ${profile.factsEn}. The practical risk is ${intent.riskEn}. In ${country.en}, CounselO Legal therefore checks the competent authority, evidence, operative rule and deadline before advising whether and how to ${profile.outcomeEn}.`,
-      ar: editorial ? `${editorial.summaryAr} يتناول التقييم في ${country.ar} ${profile.factsAr}. قدّم ${profile.evidenceAr}؛ ويستهدف التقييم ${profile.outcomeAr}.` : `تندرج مسألة ${titleAr} ضمن ${serviceTitleAr} وتتعلق بـ${profile.factsAr}. ويتمثل الخطر العملي في ${intent.riskAr}. لذلك تتحقق كاونسلو للاستشارات القانونية في ${country.ar} من الجهة المختصة والأدلة والنص النافذ والميعاد قبل تقديم المشورة بشأن ${profile.outcomeAr}.`,
+      ar: editorial ? `${editorial.summaryAr} يتناول التقييم في ${country.ar} ${profile.factsAr}. قدّم ${profile.evidenceAr}؛ ويستهدف التقييم ${profile.outcomeAr}.` : `تندرج مسألة ${titleAr} ضمن ${serviceTitleAr} وتتعلق بـ${profile.factsAr}. ويتمثل الخطر العملي في ${intent.riskAr}. لذلك تتحقق كاونسلو في ${country.ar} من الجهة المختصة والأدلة والنص النافذ والميعاد قبل تقديم المشورة بشأن ${profile.outcomeAr}.`,
     },
     keyQuestions: {
       en: [
@@ -986,8 +986,8 @@ function buildDetailedContent({
       ],
       ar: [
         { title: "1. ترسل المسألة", desc: `أرسل الوقائع والنتيجة المطلوبة وأي إخطار أو ميعاد والمستندات الأساسية المتعلقة بـ${titleAr} عبر واتساب أو البريد الإلكتروني.` },
-        { title: "2. تدرس كاونسلو للاستشارات القانونية وتؤكد النطاق", desc: `نراجع المعلومات المرتبطة بـ${titleAr}، ونحدد المستندات الناقصة ونؤكد موضوع الاستشارة. نقدم لك استشارة قانونية مهنية مكتوبة ومفصلة أونلاين بالرسوم الثابتة المنشورة للمجال القانوني.` },
-        { title: "3. تدفع ونبدأ العمل", desc: "بعد تأكيد موضوع الاستشارة وسداد الرسوم الثابتة المنشورة، تبدأ كاونسلو للاستشارات القانونية المراجعة القانونية." },
+        { title: "2. تدرس كاونسلو وتؤكد النطاق", desc: `نراجع المعلومات المرتبطة بـ${titleAr}، ونحدد المستندات الناقصة ونؤكد موضوع الاستشارة. نقدم لك استشارة قانونية مهنية مكتوبة ومفصلة أونلاين بالرسوم الثابتة المنشورة للمجال القانوني.` },
+        { title: "3. تدفع ونبدأ العمل", desc: "بعد تأكيد موضوع الاستشارة وسداد الرسوم الثابتة المنشورة، تبدأ كاونسلو المراجعة القانونية." },
         { title: "4. تتلقى الرد القانوني", desc: `تتلقى استشارة مهنية مكتوبة ومفصلة وخطوات عملية عبر واتساب أو البريد الإلكتروني، مع التركيز على ${profile.outcomeAr}. وتشمل الرسوم مناقشة الاستشارة والإجابة عن أسئلتك في موضوعها نفسه. وإذا طلبت التمثيل القانوني، يتولاه فريق كاونسلو نفسه بأتعاب نتفق عليها بصورة منفصلة.` },
       ],
     },
@@ -1021,23 +1021,23 @@ function buildDetailedContent({
       ar: [
         {
           q: `ما أول خطوة في مسألة ${titleAr}؟`,
-          a: `احفظ ${profile.evidenceAr} وأعد تسلسلاً زمنياً مؤرخاً وحدد أي إخطار أو ميعاد. أرسل هذه المواد إلى كاونسلو للاستشارات القانونية لتقييم أولي للوقائع والاختصاص والخيارات في ${country.ar}.`,
+          a: `احفظ ${profile.evidenceAr} وأعد تسلسلاً زمنياً مؤرخاً وحدد أي إخطار أو ميعاد. أرسل هذه المواد إلى كاونسلو لتقييم أولي للوقائع والاختصاص والخيارات في ${country.ar}.`,
         },
         {
           q: `ما المستندات المفيدة لتقييم ${titleAr}؟`,
           a: `ابدأ بـ${profile.evidenceAr}، وأضف ملخصاً زمنياً مختصراً وحدد أي إخطار أو ميعاد. وتختلف القائمة النهائية بحسب الوقائع.`,
         },
         {
-          q: `هل يمكن أن تراجع كاونسلو للاستشارات القانونية مسألة ${titleAr} أونلاين؟`,
+          q: `هل يمكن أن تراجع كاونسلو مسألة ${titleAr} أونلاين؟`,
           a: `نعم. يمكن بدء التقييم ومراجعة المستندات عبر واتساب أو البريد الإلكتروني بالعربية أو الإنجليزية. ويتولى فريق كاونسلو نفسه القيد والحضور والتمثيل بأعضائه المرخصين في ${country.ar} وفق العمل المتفق عليه معك.`,
         },
         {
-          q: `كيف تساعد كاونسلو للاستشارات القانونية في ${titleAr}؟`,
-          a: brief ? `تتناول المراجعة السؤال: ${brief.question.ar} وتفحص كاونسلو للاستشارات القانونية ${profile.evidenceAr} وتتحقق من الإطار والجهة المختصة وتوضح الخيارات المؤيدة وما بقي غير محسوم ضمن النطاق المتفق عليه.` : `تركز كاونسلو للاستشارات القانونية على ${profile.factsAr} وتراجع ${profile.evidenceAr} وتحدد الإطار المحتمل والجهة المختصة وتتحقق من النصوص النافذة ضمن النطاق المتفق عليه وتقدم مشورة موجهة إلى ${profile.outcomeAr}.`,
+          q: `كيف تساعد كاونسلو في ${titleAr}؟`,
+          a: brief ? `تتناول المراجعة السؤال: ${brief.question.ar} وتفحص كاونسلو ${profile.evidenceAr} وتتحقق من الإطار والجهة المختصة وتوضح الخيارات المؤيدة وما بقي غير محسوم ضمن النطاق المتفق عليه.` : `تركز كاونسلو على ${profile.factsAr} وتراجع ${profile.evidenceAr} وتحدد الإطار المحتمل والجهة المختصة وتتحقق من النصوص النافذة ضمن النطاق المتفق عليه وتقدم مشورة موجهة إلى ${profile.outcomeAr}.`,
         },
         {
           q: "متى يصل الرد المهني؟",
-          a: "تستهدف كاونسلو للاستشارات القانونية رداً مهنياً خلال 24 ساعة بحسب نطاق المسألة ودرجة الاستعجال واكتمال المعلومات وتوفر الخدمة. ولا يمثل ذلك ضماناً لنتيجة قانونية أو لموعد قيد محدد.",
+          a: "تستهدف كاونسلو رداً مهنياً خلال 24 ساعة بحسب نطاق المسألة ودرجة الاستعجال واكتمال المعلومات وتوفر الخدمة. ولا يمثل ذلك ضماناً لنتيجة قانونية أو لموعد قيد محدد.",
         },
       ],
     },

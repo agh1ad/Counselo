@@ -40,7 +40,7 @@ const practices = {
     },
     meta: {
       en: "Meet Omar Al-Abdullah Law Office in Damascus, its licensed Syrian lawyers and the professional experience they bring to CounselO Legal as a member firm.",
-      ar: "تعرّف إلى مكتب المحامي عمر العبد الله في دمشق وفريقه من المحامين السوريين المرخّصين وخبرتهم المهنية ضمن فريق كاونسلو للاستشارات القانونية.",
+      ar: "تعرّف إلى مكتب المحامي عمر العبد الله في دمشق وفريقه من المحامين السوريين المرخّصين وخبرتهم المهنية ضمن فريق كاونسلو.",
     },
   },
   alBaghdadi: {
@@ -125,9 +125,9 @@ export function FirmProfile({ practice }: { practice: keyof typeof practices }) 
         <h2 id="firm-team">{isRTL ? "المكتب وفريق كاونسلو" : "The firm’s place in CounselO"}</h2>
         <p>{COUNSELO_FIRM_TEAM[lang]}</p>
         {saudi && <p className="mt-4">{isRTL ? <>
-          يذكر مؤسس كاونسلو <a className="underline" href="https://omarbaghdadi.com/ar/companies-and-organizations">عمر البغدادي في سجله المهني</a> عمله مستشاراً أول لدى مكتب العنزي. ويذكر <a className="underline" href="https://www.baghdadilaw.co/ar/who-we-are">مكتب البغدادي للمحاماة</a>، الذي يقوده عمر، مكتب العنزي ضمن مكاتبه الشريكة في السعودية.
+          يشير عمر البغدادي، مؤسس كاونسلو، في <a className="underline" href="https://omarbaghdadi.com/ar/companies-and-organizations">سجله المهني</a> إلى دوره مستشاراً أول لدى المكتب. ويُدرج <a className="underline" href="https://www.baghdadilaw.co/ar/who-we-are">مكتب البغدادي للمحاماة</a>، الذي يقوده عمر، هذا المكتب ضمن شركائه في السعودية.
         </> : <>
-          CounselO founder <a className="underline" href="https://omarbaghdadi.com/companies-and-organizations">Omar Al-Baghdadi’s professional record</a> lists his senior counsel role at Al-Anzi’s office. <a className="underline" href="https://www.baghdadilaw.co/who-we-are">Baghdadi Law</a>, which Omar leads, also lists Al-Anzi’s office among its Saudi partners.
+          In his <a className="underline" href="https://omarbaghdadi.com/companies-and-organizations">professional record</a>, CounselO founder Omar Al-Baghdadi describes his role as senior counsel to the firm. <a className="underline" href="https://www.baghdadilaw.co/who-we-are">Baghdadi Law</a>, which he leads, lists the firm among its Saudi partners.
         </>}</p>}
       </aside>
     </div>

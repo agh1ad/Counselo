@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { ArrowRight, UsersRound, MonitorSmartphone, Languages, ShieldCheck, ClipboardCheck, MessagesSquare, MessageCircle } from "lucide-react";
-import { ABDULLAH_PROFILE_PATHS, CONSULTATION_SCOPE, type Region } from "@workspace/api-zod/browser";
+import { CONSULTATION_SCOPE, type Region } from "@workspace/api-zod/browser";
 import { saudiMatterSearch } from "@/lib/saudi-matter-search";
 import { saudiServiceBrief } from "@/lib/saudi-service-briefs";
 import type { LegalSource } from "@/lib/regional-legal-sources";
@@ -45,8 +45,8 @@ export function CounselOFeatures({ isArabic, fixedConsultation = false }: { isAr
   </section>;
 }
 
-export function ServiceExperience({ copy: c, isArabic, region, service, contactHref, officialReference, showSaudiOffice = false, problems = [] }: {
-  copy: ExperienceCopy; isArabic: boolean; region: Region; service: string; contactHref: string; officialReference?: LegalSource; showSaudiOffice?: boolean; problems?: Problem[];
+export function ServiceExperience({ copy: c, isArabic, region, service, contactHref, officialReference, problems = [] }: {
+  copy: ExperienceCopy; isArabic: boolean; region: Region; service: string; contactHref: string; officialReference?: LegalSource; problems?: Problem[];
 }) {
   const lang = isArabic ? "ar" : "en";
   const brief = problems.length ? saudiServiceBrief(region, service, lang) : undefined;
@@ -66,7 +66,7 @@ export function ServiceExperience({ copy: c, isArabic, region, service, contactH
       <h2 id="service-overview-heading">{c.heading}</h2>
       <p className="legal-experience-introduction__lead">{c.introduction}</p>
       <p>{c.experience}</p>
-      <p>{c.invitation}{region === "sa" && (problems.length > 0 || showSaudiOffice) && <> {isArabic ? "من مكاتب فريقنا في السعودية " : "Our Saudi team includes "}<Link href={ABDULLAH_PROFILE_PATHS[lang]} className="font-semibold underline underline-offset-4">{isArabic ? "مكتب المحامي عبدالله العنزي" : "Abdullah Al-Anzi Law Office"}</Link>.</>}</p>
+      <p>{c.invitation}</p>
       <ContactLink href={contactHref} className="legal-experience-contact" data-cta={contactHref.startsWith("mailto:") ? "email" : "contact"} data-conversion-position="service-introduction" data-region={region} data-lang={isArabic ? "ar" : "en"}>
         {c.contact}<ArrowRight size={18} aria-hidden="true" />
       </ContactLink>

@@ -1,5 +1,5 @@
 import type { InsertWorkSample, WorkSample } from "@workspace/db";
-import { selectPublicTestimonials, testimonialMetadataSchema, type TestimonialMetadata } from "@workspace/api-zod";
+import { COUNSELO_BRAND, currentBrandText, selectPublicTestimonials, testimonialMetadataSchema, type TestimonialMetadata } from "@workspace/api-zod";
 
 import { getWorkTranslationGaps } from "./content-translation.js";
 
@@ -51,9 +51,11 @@ function truncate(text: string, max: number): string {
 
 function brandedTitle(title: string, arabic: boolean): string {
   if (!title) return "";
-  if (/(?:CounselO Legal|كاونسلو للاستشارات القانونية)$/i.test(title)) return truncate(title, 70);
-  const suffix = arabic ? " | كاونسلو للاستشارات القانونية" : " | CounselO Legal";
-  return `${truncate(title, 70 - suffix.length)}${suffix}`;
+  const name = arabic ? COUNSELO_BRAND.ar : COUNSELO_BRAND.en;
+  const displayed = currentBrandText(title, arabic ? "ar" : "en");
+  if (displayed.endsWith(name)) return truncate(displayed, 70);
+  const suffix = ` | ${name}`;
+  return `${truncate(displayed, 70 - suffix.length)}${suffix}`;
 }
 
 export function parseWorkSampleInput(

@@ -56,7 +56,7 @@ export default function LegalLibrary() {
   }];
 
   return <div className="legal-library-page library-page" dir={isRTL ? "rtl" : "ltr"}>
-    <SEOHead title={ar ? "مكتبة كاونسلو القانونية | مقالات وتحليلات ونماذج أعمال" : "CounselO Legal Library | Articles, Analysis & Work Samples"}
+    <SEOHead title={ar ? "المكتبة القانونية من كاونسلو | مقالات وتحليلات ونماذج أعمال" : "CounselO Legal Library | Articles, Analysis & Work Samples"}
       description={c.description} canonical={libraryPath} noRegionPrefix sharedLanguageAlternates={{ en: "/legal-library", ar: "/ar/legal-library" }} contentLanguage={lang} schema={schemas} />
     <section className="library-hero" aria-labelledby="library-title">
       <div className="library-shell">

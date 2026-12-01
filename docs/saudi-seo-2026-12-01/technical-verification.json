@@ -109,7 +109,7 @@
             "pages": 243,
             "sameLanguageIncomingLinksFromMatterPages": 5483,
             "oneSaudiInbound": 0,
-            "oneSameLanguageInbound": 0,
+            "oneSameLanguageInbound": 1,
             "pagesWithSameLanguageMatterInbound": 241,
             "medianSaudiInbound": 4
           },
@@ -127,7 +127,7 @@
             "pages": 243,
             "sameLanguageIncomingLinksFromMatterPages": 5483,
             "oneSaudiInbound": 0,
-            "oneSameLanguageInbound": 0,
+            "oneSameLanguageInbound": 1,
             "pagesWithSameLanguageMatterInbound": 241,
             "medianSaudiInbound": 4
           },
@@ -140,7 +140,8 @@
             "medianSaudiInbound": 4.0
           }
         }
-      }
+      },
+      "regionalLinksMeasuredAt": "2026-12-02T01:55:26+04:00"
     }
   },
   "submittedSitemaps": [

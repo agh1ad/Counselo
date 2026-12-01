@@ -116,7 +116,7 @@ test("sends a polished bilingual confirmation to the customer", async () => {
     assert.equal(body.reply_to, "team@example.com");
     assert.match(body.subject, /تم استلام طلب استشارتك/);
     assert.match(body.text, /Thank you for choosing CounselO/);
-    assert.match(body.text, /شكراً لاختيارك كاونسلو للاستشارات القانونية/);
+    assert.match(body.text, /شكراً لاختيارك كاونسلو/);
     assert.match(body.html, /\/logo\.png/);
     assert.match(body.html, /<img[^>]+width="80"[^>]+height="80"/);
     assert.match(body.html, /including spam or junk/);

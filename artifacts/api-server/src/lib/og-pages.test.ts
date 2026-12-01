@@ -47,7 +47,7 @@ const futurePost = {
   contentType: "professional-commentary",
   aiLinksAssignedAt: null,
   primaryAuthorName: "CounselO Legal Team",
-  primaryAuthorNameAr: "فريق كاونسلو للاستشارات القانونية",
+  primaryAuthorNameAr: "فريق كاونسلو",
   primaryAuthorUrl: "/sa/about",
   legalReviewerName: "stale value that must not control attribution",
   legalReviewerNameAr: "قيمة قديمة يجب ألا تتحكم في اسم المراجع",
@@ -76,7 +76,7 @@ test("dynamic article index and detail reflect the global Articles hierarchy in 
     const index = `https://counselo-legal.com${language === "ar" ? "/blog/ar" : "/blog"}`;
     const indexHtml = buildDynamicBlogIndex([], language, shell);
     const heading = language === "ar" ? "مقالات قانونية وأدلة عملية" : "Legal articles and practical guides";
-    const brand = language === "ar" ? "كاونسلو للاستشارات القانونية" : "CounselO Legal";
+    const brand = language === "ar" ? "كاونسلو" : "CounselO Legal";
     assert.ok(indexHtml.includes(`<title>${heading} | ${brand}</title>`));
     assert.ok(indexHtml.includes(`<h1>${heading}</h1>`));
     assert.ok(indexHtml.includes(`<meta property="og:image:alt" content="${heading} | ${brand}">`));
@@ -84,7 +84,7 @@ test("dynamic article index and detail reflect the global Articles hierarchy in 
     const collectionGraph = schemas(indexHtml);
     const collection = collectionGraph.find(item => item["@type"]?.includes("CollectionPage"));
     assert.equal(collection.description, language === "ar"
-      ? "منصة كاونسلو للاستشارات القانونية المشتركة لمقالات قانونية وأدلة عملية حول قوانين السعودية وسوريا والإمارات، مع تحديد الاختصاص القانوني لكل مقال بوضوح."
+      ? "منصة كاونسلو المشتركة لمقالات قانونية وأدلة عملية حول قوانين السعودية وسوريا والإمارات، مع تحديد الاختصاص القانوني لكل مقال بوضوح."
       : "CounselO Legal's shared publication for legal articles and guides covering Saudi, Syrian and UAE law, with each article's jurisdiction clearly identified.");
     assert.equal(collection.isPartOf["@id"], "https://counselo-legal.com/#website");
     assert.deepEqual(collectionGraph.find(item => item["@type"] === "BreadcrumbList").itemListElement.map((item: { item: string }) => item.item), [home, index]);

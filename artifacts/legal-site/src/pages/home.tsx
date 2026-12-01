@@ -74,14 +74,14 @@ export default function Home() {
   return (
     <div className="regional-home-page w-full flex flex-col">
       <SEOHead
-        title={saudiMeta?.title ?? (isRTL ? `كاونسلو للاستشارات القانونية | استشارات قانونية في ${country}` : `CounselO Legal | Legal Consultation for ${country}`)}
+        title={saudiMeta?.title ?? (isRTL ? `كاونسلو | استشارات قانونية في ${country}` : `CounselO Legal | Legal Consultation for ${country}`)}
         description={description}
         canonical="/"
         schema={[
           { "@context": "https://schema.org", ...COUNSELO_ORGANIZATION },
           { "@context": "https://schema.org", ...OMAR_AL_BAGHDADI },
           { "@context": "https://schema.org", ...COUNSELO_WEBSITE },
-          { "@context": "https://schema.org", ...regionalServiceDirectoryEntity(region, isRTL ? "ar" : "en", isRTL ? `كاونسلو للاستشارات القانونية — ${country}` : `CounselO Legal — ${country}`, description, t.services.items) },
+          { "@context": "https://schema.org", ...regionalServiceDirectoryEntity(region, isRTL ? "ar" : "en", isRTL ? `كاونسلو — ${country}` : `CounselO Legal — ${country}`, description, t.services.items) },
         ]}
         extraSchemas={[{
           "@context": "https://schema.org",

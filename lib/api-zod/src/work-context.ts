@@ -54,7 +54,7 @@ export const WORK_CONTEXT: Readonly<Record<string, WorkContext>> = {
       "ray-qanwny-fy-tswyh-aabrh-llhdwd"
     ],
     "titleEn": "How CounselO Legal Recovered SAR 300,000 Through a Judicial Settlement in a Commercial Dispute",
-    "titleAr": "كيف ساعدت كاونسلو للاستشارات القانونية في استرداد 300,000 ريال عبر صلح قضائي في نزاع تجاري؟",
+    "titleAr": "كيف ساعدت كاونسلو في استرداد 300,000 ريال عبر صلح قضائي في نزاع تجاري؟",
     "editorialUpdatedAt": "2026-09-07"
   },
   "kawnslw-w-tkhfyd-mtalbh-amwlh-tjaryh-mn-348-mlywn-ryal-ila-584-alf-ryal": {
@@ -77,7 +77,7 @@ export const WORK_CONTEXT: Readonly<Record<string, WorkContext>> = {
       "mnhj-kawnslw-fy-mrajah-alaqwd-altjaryh"
     ],
     "titleEn": "Reducing a Commercial Commission Claim from SAR 3.48 Million to SAR 584,131",
-    "titleAr": "كاونسلو للاستشارات القانونية و تخفيض مطالبة عمولة تجارية من 3.48 مليون ريال إلى 584 ألف ريال",
+    "titleAr": "كاونسلو و تخفيض مطالبة عمولة تجارية من 3.48 مليون ريال إلى 584 ألف ريال",
     "editorialUpdatedAt": "2026-09-07"
   },
   "kyf-sahmt-kawnslw-fy-tkhfyd-mtalbh-mn-500-alf-ryal-ila-227": {
@@ -136,7 +136,7 @@ export const WORK_CONTEXT: Readonly<Record<string, WorkContext>> = {
       "fskh-aqd-snaay-wastrdad-aldfah-almqdmh"
     ],
     "titleEn": "How CounselO Legal Defeated a Sale Contract Rescission Claim",
-    "titleAr": "كيف قادت استراتيجية كاونسلو للاستشارات القانونية إلى رفض دعوى فسخ عقد بيع وتعويضات بملايين الريالات؟",
+    "titleAr": "كيف قادت استراتيجية كاونسلو إلى رفض دعوى فسخ عقد بيع وتعويضات بملايين الريالات؟",
     "editorialUpdatedAt": "2026-09-07"
   },
   "msandh-kawnslw-fy-qdyh-aabrh-llhdwd": {
@@ -151,7 +151,7 @@ export const WORK_CONTEXT: Readonly<Record<string, WorkContext>> = {
       "thwyl-qdyh-mn-rfd-ala-qbwl-wtayyd"
     ],
     "titleEn": "CounselO Legal’s Support in a Cross-Border Dispute",
-    "titleAr": "مسانده كاونسلو للاستشارات القانونية في قضية عابرة للحدود",
+    "titleAr": "مسانده كاونسلو في قضية عابرة للحدود",
     "editorialUpdatedAt": "2026-09-07"
   },
   "astratyjyh-kawnslw-lastrdad-sndat-lamr-bqymh-17-mlywn-ryal": {
@@ -191,7 +191,7 @@ export const WORK_CONTEXT: Readonly<Record<string, WorkContext>> = {
       "andma-la-ykwn-alnzaa-hwl-alwaya-anma-altkyyf"
     ],
     "titleEn": "CounselO Legal and Legal Settlement of Financial Balances",
-    "titleAr": "كاونسلو للاستشارات القانونية وتسوية الارصدة المالية قانونا",
+    "titleAr": "كاونسلو وتسوية الارصدة المالية قانونا",
     "editorialUpdatedAt": "2026-09-07"
   },
   "mnhj-kawnslw-fy-mrajah-alaqwd-altjaryh": {
@@ -207,7 +207,7 @@ export const WORK_CONTEXT: Readonly<Record<string, WorkContext>> = {
       "atfaqyh-atar-ltqdym-alkhdmat-altqnyh-whlwl-aldhka-alastnaay"
     ],
     "titleEn": "CounselO Legal’s Approach to Commercial Contract Review",
-    "titleAr": "منهج كاونسلو للاستشارات القانونية في مراجعة العقود التجارية",
+    "titleAr": "منهج كاونسلو في مراجعة العقود التجارية",
     "editorialUpdatedAt": "2026-09-07"
   },
   "kyf-adart-kawnslw-mrajah-mhasbyh-hsash": {
@@ -224,7 +224,7 @@ export const WORK_CONTEXT: Readonly<Record<string, WorkContext>> = {
       "mn-atham-maly-maqd-ila-brah-qtayh"
     ],
     "titleEn": "How CounselO Legal Managed a Sensitive Accounting Review",
-    "titleAr": "كيف أدارت كاونسلو للاستشارات القانونية مراجعة محاسبية حساسة.",
+    "titleAr": "كيف أدارت كاونسلو مراجعة محاسبية حساسة.",
     "editorialUpdatedAt": "2026-09-07"
   },
   "algha-mkhalfat-aldfaa-almdny-bhkm-qdayy": {
@@ -274,7 +274,7 @@ export const WORK_CONTEXT: Readonly<Record<string, WorkContext>> = {
       "maaljh-halh-khta-tby"
     ],
     "titleEn": "From Error to Compensation: How CounselO Legal Identified the Directly Responsible Party in an Accident",
-    "titleAr": "من الخطأ الى التعويض: كيف حددت كاونسلو للاستشارات القانونية المسؤول المباشرعن حادث",
+    "titleAr": "من الخطأ الى التعويض: كيف حددت كاونسلو المسؤول المباشرعن حادث",
     "editorialUpdatedAt": "2026-09-07"
   },
   "thwyl-qdyh-mn-rfd-ala-qbwl-wtayyd": {
@@ -384,7 +384,7 @@ export const WORK_CONTEXT: Readonly<Record<string, WorkContext>> = {
       "almttlbat-alqanwnyh-walhwkmh-aldakhlyh"
     ],
     "titleEn": "How CounselO Legal Proved the Partnership",
-    "titleAr": "كيف اثبتت كاونسلو للاستشارات القانونية الشراكه",
+    "titleAr": "كيف اثبتت كاونسلو الشراكه",
     "editorialUpdatedAt": "2026-09-07"
   },
   "kyf-sahmt-kawnslw-fy-anjah-mlf-thkymy-kaml": {
@@ -780,7 +780,7 @@ export const WORK_CONTEXT: Readonly<Record<string, WorkContext>> = {
       "qdyh-mna-sfr-dd-aaml"
     ],
     "titleEn": "When the First Judgment Is Not the End: How CounselO Legal Reversed an Employment Dispute",
-    "titleAr": "حين لا تنتهي القضية بالحكم الأول: كيف قلبت كاونسلو للاستشارات القانونية مسار نزاع عمالي؟",
+    "titleAr": "حين لا تنتهي القضية بالحكم الأول: كيف قلبت كاونسلو مسار نزاع عمالي؟",
     "editorialUpdatedAt": "2026-09-07"
   },
   "drash-tan-amam-almhkmh-aladaryh-alalya": {

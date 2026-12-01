@@ -30,7 +30,7 @@ export const libraryContent = {
     standard: "About this collection", standardText: "Our articles explain legal issues and professional practice. Work samples show our approach to drafting, document review and disputes, with confidential details removed. Each resource sets out its own context; authorship, updates and any stated review appear on the detail page.",
   },
   ar: {
-    title: "مكتبة كاونسلو القانونية",
+    title: "المكتبة القانونية لكاونسلو",
     browseArticles: "تصفح المقالات", browseWork: "استكشف أعمالنا",
     articleDescription: "تحليلات قانونية في العقود وشؤون الأسرة والعمل والنزاعات التجارية.",
     workDescription: "دراسات قضايا واتفاقيات ومستندات منشورة من أعمال فريقنا القانوني.",

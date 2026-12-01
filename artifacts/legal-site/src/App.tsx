@@ -1,5 +1,5 @@
 import RemovedPage from "@/pages/removed";
-import { ABDULLAH_PROFILE_PATHS, BAGHDADI_LAW_PROFILE_PATHS, COUNSELO_ABOUT_PATHS, OMAR_ABDULLAH_PROFILE_PATHS, UAE_SYRIA_CONSULTATION_PATHS, isRetiredPublicPath } from "@workspace/api-zod/browser";
+import { ABDULLAH_PROFILE_PATHS, BAGHDADI_LAW_PROFILE_PATHS, COUNSELO_ABOUT_PATHS, COUNSELO_BRAND, OMAR_ABDULLAH_PROFILE_PATHS, UAE_SYRIA_CONSULTATION_PATHS, isRetiredPublicPath } from "@workspace/api-zod/browser";
 import "@/components/legal/public-readability.css";
 import { legalUpdatesData, type LegalUpdatesData } from "@workspace/api-zod/browser";
 import {
@@ -175,18 +175,18 @@ function RegionIdentityBar() {
 
   const details = {
     sa: {
-      en: "CounselO Legal Saudi Arabia",
-      ar: "كاونسلو للاستشارات القانونية المملكة العربية السعودية",
+      en: "Saudi Arabia",
+      ar: "السعودية",
       flag: "/images/optimized/saudi-arabia-flag.webp",
     },
     syr: {
-      en: "CounselO Legal Syria",
-      ar: "كاونسلو للاستشارات القانونية سوريا",
+      en: "Syria",
+      ar: "سوريا",
       flag: "/images/optimized/syria-flag.webp",
     },
     uae: {
-      en: "CounselO Legal United Arab Emirates",
-      ar: "كاونسلو للاستشارات القانونية الإمارات العربية المتحدة",
+      en: "United Arab Emirates",
+      ar: "الإمارات",
       flag: "/images/optimized/uae-flag.svg",
     },
   } as const;
@@ -198,7 +198,7 @@ function RegionIdentityBar() {
         <div className="region-identity-bar__inner">
           <span>
             <img src={current.flag} alt="" width="24" height="16" />
-            <strong>{current[lang]}</strong>
+            <strong>{lang === "ar" ? `${COUNSELO_BRAND.ar} في ${current.ar}` : `${COUNSELO_BRAND.en} ${current.en}`}</strong>
             <small>{lang === "ar" ? "محتوى وخدمات وفق قانون هذه الدولة" : "Country-specific legal content and services"}</small>
           </span>
           <Link href={lang === "ar" ? "/ar" : "/"}>{lang === "ar" ? "تغيير الاختصاص" : "Change jurisdiction"}</Link>

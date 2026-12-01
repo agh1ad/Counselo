@@ -66,7 +66,7 @@ export default function GlobalAbout() {
   ];
 
   return <div className="about-platform-page global-about-page" dir={isRTL ? "rtl" : "ltr"}>
-    <SEOHead title={c.label} description={c.description} canonical={pagePath} schema={schema}
+    <SEOHead title={isRTL ? "فريق المحامين ومكاتب المحاماة" : c.label} description={c.description} canonical={pagePath} schema={schema}
       noRegionPrefix sharedLanguageAlternates={COUNSELO_ABOUT_PATHS} contentLanguage={language} ogImageUrl={`${ENTITY_BASE_URL}/og-image.png`} />
 
     <section className="about-hero" aria-labelledby="about-title">

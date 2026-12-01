@@ -109,12 +109,12 @@ export default function Blog() {
         heroArtwork="platform"
         title={
           isRTL
-            ? "مقالات قانونية وأدلة عملية | كاونسلو للاستشارات القانونية"
+            ? "مقالات قانونية وأدلة عملية | كاونسلو"
             : "Legal articles and practical guides | CounselO Legal"
         }
         description={
           isRTL
-            ? "منصة كاونسلو للاستشارات القانونية المشتركة لمقالات قانونية وأدلة عملية حول قوانين السعودية وسوريا والإمارات، مع تحديد الاختصاص القانوني لكل مقال بوضوح."
+            ? "منصة كاونسلو المشتركة لمقالات قانونية وأدلة عملية حول قوانين السعودية وسوريا والإمارات، مع تحديد الاختصاص القانوني لكل مقال بوضوح."
             : "CounselO Legal's shared publication for legal articles and guides covering Saudi, Syrian and UAE law, with each article's jurisdiction clearly identified."
         }
         canonical={isRTL ? "/blog/ar" : "/blog"}
@@ -122,7 +122,7 @@ export default function Blog() {
         sharedLanguageAlternates={{ en: "/blog", ar: "/blog/ar", xDefault: "/blog" }}
         keywords={
           isRTL
-            ? "رؤى قانونية, مقالات قانونية, قانون الإمارات, القانون السعودي, القانون السوري, قانون العمل, القانون التجاري, كاونسلو للاستشارات القانونية"
+            ? "رؤى قانونية, مقالات قانونية, قانون الإمارات, القانون السعودي, القانون السوري, قانون العمل, القانون التجاري, كاونسلو"
             : "global legal insights, Saudi law articles, Syrian law articles, UAE law articles, employment law, commercial law, CounselO Legal"
         }
         schema={[
@@ -130,7 +130,7 @@ export default function Blog() {
             "@context": "https://schema.org",
             "@type": ["CollectionPage", "Blog"],
             "@id": `https://counselo-legal.com${isRTL ? "/blog/ar" : "/blog"}#collection`,
-            name: isRTL ? "مقالات كاونسلو القانونية" : "CounselO Legal Articles",
+            name: isRTL ? "مقالات قانونية من كاونسلو" : "CounselO Legal Articles",
             description: isRTL
               ? "مقالات قانونية وأدلة عملية تغطي قوانين السعودية وسوريا والإمارات"
               : "A shared legal publication covering Saudi, Syrian and UAE law",
@@ -140,7 +140,7 @@ export default function Blog() {
               "@type": "Organization",
               "@id": COUNSELO_ENTITY_IDS.organization,
               name: "CounselO Legal",
-              alternateName: "كاونسلو للاستشارات القانونية",
+              alternateName: "كاونسلو",
               url: "https://counselo-legal.com",
             },
             inLanguage: isRTL ? "ar" : "en",
@@ -149,7 +149,7 @@ export default function Blog() {
             "@context": "https://schema.org",
             "@type": "ItemList",
             "@id": `https://counselo-legal.com${isRTL ? "/blog/ar" : "/blog"}#item-list`,
-            name: isRTL ? "مقالات كاونسلو للاستشارات القانونية" : "CounselO Legal articles",
+            name: isRTL ? "مقالات كاونسلو" : "CounselO Legal articles",
             url: `https://counselo-legal.com${isRTL ? "/blog/ar" : "/blog"}`,
             itemListElement: posts.slice(0, 50).map((post, index) => ({
               "@type": "ListItem",

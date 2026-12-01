@@ -3,7 +3,7 @@ export const COUNSELO_BRAND = {
   en: "CounselO Legal",
   ar: "كاونسلو",
   designationEn: "CounselO Legal",
-  designationAr: "كاونسلو للاستشارات القانونية",
+  designationAr: "كاونسلو",
   taglineEn: "Legal services. Online access. One team.",
   taglineAr: "خدمات قانونية. تواصل أونلاين. فريق واحد.",
 } as const;
@@ -14,8 +14,9 @@ export const COUNSELO_ABOUT_PATHS = { en: "/about", ar: "/ar/about" } as const;
 export function currentBrandText(value: string, language?: "en" | "ar"): string {
   return value.split(/((?:https?:\/\/|mailto:)[^\s<>"']+|[\w.+-]+@[\w.-]+|@[\w]+)/g)
     .map((part, index) => index % 2 ? part : part
+      .replace(/\bCounselO Legal (?:Consultancy(?=\s*(?:$|[.,:;!?|]))|(?:Consultancy|Consulting)(?=\s+Team\b))/gi, COUNSELO_BRAND.en)
       .replace(/(?<![\w/.-])CounselO(?: Legal)?(?![\w/@-]|\.[a-z])/gi, language === "ar" ? COUNSELO_BRAND.ar : COUNSELO_BRAND.en)
-      .replace(/كاونسلو(?! للاستشارات القانونية)/g, COUNSELO_BRAND.ar))
+      .replace(/كاونسلو(?:(?:\s|&nbsp;|&#160;)+للاستشارات)?(?:\s|&nbsp;|&#160;)+القانونية(?![\p{L}\p{M}])/gu, COUNSELO_BRAND.ar))
     .join("");
 }
 
@@ -39,7 +40,7 @@ export function currentBrandHtml(value: string, language?: "en" | "ar"): string 
 export function currentBrandRecord<T extends object>(record: T): T {
   const out = { ...record } as Record<string, unknown>;
   for (const key of Object.keys(out)) {
-    if (/^(?:title|excerpt|summary|seoTitle|seoDescription|body|challenge|approach|outcome|author|primaryAuthorName|contentMethodology)(?:En|Ar)?$/.test(key) && typeof out[key] === "string") {
+    if (/^(?:title|excerpt|summary|seoTitle|seoDescription|body|challenge|approach|outcome|author|primaryAuthorName|keyLegalUpdateNote|contentMethodology)(?:En|Ar)?$/.test(key) && typeof out[key] === "string") {
       out[key] = currentBrandHtml(out[key] as string, key.endsWith("Ar") ? "ar" : undefined);
     }
     if (/^content(?:En|Ar)$/.test(key) && Array.isArray(out[key])) {

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { currentBrandText } from "@workspace/api-zod/browser";
 import { AlertTriangle, ArrowLeft, BriefcaseBusiness, CheckCircle2, Edit2, Eye, FileCheck2, Plus, Save, Trash2, Upload, X } from "lucide-react";
 
 const API = "/api";
@@ -74,9 +75,11 @@ function truncate(value: string, max: number): string {
 }
 
 function autoSeoTitle(value: string, arabic: boolean): string {
-  if (!value) return "";
-  const suffix = arabic ? " | أعمال كاونسلو للاستشارات القانونية" : " | CounselO Legal Work";
-  return `${truncate(value, 70 - suffix.length)}${suffix}`;
+  const title = currentBrandText(value, arabic ? "ar" : "en").trim();
+  if (!title) return "";
+  const suffix = arabic ? " | أعمال كاونسلو" : " | CounselO Legal Work";
+  if (title.endsWith(suffix)) return truncate(title, 70);
+  return `${truncate(title, 70 - suffix.length)}${suffix}`;
 }
 
 async function fileToBase64(file: File): Promise<string> {

@@ -5,7 +5,7 @@ Use the following copy for the platform’s company profiles and directory descr
 | Public field | Copy |
 | --- | --- |
 | English name | CounselO Legal |
-| Arabic name | كاونسلو للاستشارات القانونية |
+| Arabic name | كاونسلو |
 | Website | [English homepage](https://counselo-legal.com/) · [Arabic homepage](https://counselo-legal.com/ar) |
 | Organization profile | [About in English](https://counselo-legal.com/about) · [من نحن](https://counselo-legal.com/ar/about) |
 | Contact | info@counselo-legal.com · +966 59 485 0247 |
@@ -19,11 +19,11 @@ Use the following copy for the platform’s company profiles and directory descr
 
 **English description**
 
-CounselO Legal is an online legal platform founded by lawyer and legal counsel Omar Al-Baghdadi. Its member law firms serve Saudi Arabia, the United Arab Emirates and Syria. Each firm has a team of licensed lawyers who are part of CounselO Legal. The platform and its founder independently verify those lawyers’ professional experience. Clients consult in Arabic or English, share documents and follow their matters online. Locally licensed lawyers handle representation in the relevant jurisdiction.
+CounselO Legal is an online legal platform founded by lawyer and legal counsel Omar Al-Baghdadi. Its member law firms serve Saudi Arabia, the United Arab Emirates and Syria. Each firm has a team of licensed lawyers who are part of CounselO Legal. The platform and its founder independently verify those lawyers’ professional experience. Clients can discuss their matter in Arabic or English, share documents and follow their case online. CounselO advises clients, drafts contracts, negotiates settlements and represents clients through its lawyers licensed in the relevant jurisdiction.
 
 **Arabic description**
 
-كاونسلو للاستشارات القانونية (CounselO Legal) منصة أسّسها المحامي والمستشار القانوني عمر البغدادي. تخدم مكاتب المحاماة الأعضاء عملاء المنصة في السعودية والإمارات وسوريا. ويضم كل مكتب مجموعة من المحامين المرخّصين، وجميعهم جزء من فريق كاونسلو. وتتحقق المنصة ومؤسسها بصورة مستقلة من الخبرة المهنية لهؤلاء المحامين. يمكن للعملاء طلب الاستشارة بالعربية أو الإنجليزية، وإرسال المستندات ومتابعة مسائلهم عن بُعد. ويتولى التمثيل محامون مرخّصون في الدولة المعنية.
+كاونسلو (CounselO Legal) منصة أسّسها المحامي والمستشار القانوني عمر البغدادي. تخدم مكاتب المحاماة الأعضاء عملاء المنصة في السعودية والإمارات وسوريا. ويضم كل مكتب مجموعة من المحامين المرخّصين، وجميعهم جزء من فريق كاونسلو. وتتحقق المنصة ومؤسسها بصورة مستقلة من الخبرة المهنية لهؤلاء المحامين. يمكن للعملاء مناقشة مسائلهم بالعربية أو الإنجليزية، وإرسال المستندات ومتابعة قضاياهم عن بُعد. تقدّم كاونسلو المشورة وتصوغ العقود وتتفاوض على التسويات وتمثّل عملاءها من خلال محاميها المرخّصين في الدولة المعنية.
 
 ## External profiles and listings
 
@@ -42,4 +42,4 @@ If you’d like to share feedback about your experience with CounselO Legal, you
 
 **دعوة للتقييم بالعربية**
 
-إذا رغبت في مشاركة تجربتك مع كاونسلو للاستشارات القانونية، يمكنك كتابة تقييمك عبر [رابط التقييم]. يُرجى الحفاظ على خصوصية الأسماء والمستندات وتفاصيل مسألتك القانونية.
+إذا رغبت في مشاركة تجربتك مع كاونسلو، يمكنك كتابة تقييمك عبر [رابط التقييم]. يُرجى الحفاظ على خصوصية الأسماء والمستندات وتفاصيل مسألتك القانونية.

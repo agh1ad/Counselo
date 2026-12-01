@@ -339,7 +339,7 @@ try {
         slug: post.slug,
         date: articleModifiedAt(ARTICLE_CONTEXT[post.slug]?.editorialUpdatedAt, post.updatedAt, post.date)?.slice(0, 10) || post.date,
         title: post.titleAr?.trim() || post.slug,
-        excerpt: post.excerptAr?.trim() || "رؤية قانونية من كاونسلو للاستشارات القانونية",
+        excerpt: post.excerptAr?.trim() || "رؤية قانونية من كاونسلو",
         url: arUrl,
       });
     }

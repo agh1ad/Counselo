@@ -33,10 +33,10 @@ export function buildBlogSocialMetaTags(input: {
   const description = escapeMeta(input.description);
   const canonical = escapeMeta(input.canonical);
   const articleAuthor = escapeMeta(input.authorUrl ?? `https://counselo-legal.com${COUNSELO_ABOUT_PATHS[input.language]}`);
-  const siteName = input.language === "ar" ? COUNSELO_BRAND.designationAr : COUNSELO_BRAND.en;
+  const siteName = COUNSELO_BRAND[input.language];
   const reviewerName = input.reviewerName ? escapeMeta(input.reviewerName) : undefined;
   const imageAlt = escapeMeta(!input.reviewerName ? input.title : input.language === "ar"
-    ? `مقال قانوني من كاونسلو للاستشارات القانونية، راجعه ${input.reviewerName}`
+    ? `مقال قانوني من كاونسلو، راجعه ${input.reviewerName}`
     : `CounselO Legal article reviewed by ${input.reviewerName}`);
 
   return [

@@ -63,7 +63,7 @@ export default function UrgentLegalAssistance() {
     <SEOHead title={saudiSearch?.title ?? title} description={description} canonical={path} noRegionPrefix
       contentLanguage={lang} regionalLanguageAlternates={alternates}
       sharedLanguageAlternates={{ en: urgentPath(false), ar: urgentPath(true), xDefault: urgentPath(false) }}
-      ogImageAlt={isRTL ? "كاونسلو للاستشارات القانونية — المساعدة القانونية العاجلة" : "CounselO Legal — Urgent Legal Assistance"}
+      ogImageAlt={isRTL ? "كاونسلو — المساعدة القانونية العاجلة" : "CounselO Legal — Urgent Legal Assistance"}
       keywords={isRTL ? "مساعدة قانونية عاجلة، إعداد مذكرة قانونية، إعداد لائحة دعوى، تدقيق عقد، تدقيق اتفاقية" : "urgent legal assistance, urgent contract review, agreement review, legal memorandum, statement of claim"}
       schema={schema} />
     <section className="urgent-hero">
@@ -96,7 +96,7 @@ export default function UrgentLegalAssistance() {
       </div>
     </section>
     <div className="urgent-shell py-12 lg:py-16">
-      <ServiceExperience copy={pageCopy} isArabic={isRTL} region={region} service="urgent-legal-assistance" contactHref={contactHref} showSaudiOffice={regional && region === "sa"} />
+      <ServiceExperience copy={pageCopy} isArabic={isRTL} region={region} service="urgent-legal-assistance" contactHref={contactHref} />
       {!regional && <nav className="urgent-jurisdictions mb-10" aria-label={isRTL ? "اختر دولة المسألة" : "Choose the country for your matter"}>
         {(["sa", "syr", "uae"] as const).map(r => <Link key={r} href={urgentPath(isRTL, r)}><span>{urgentJurisdictions[r][lang][0]}</span><ArrowUpRight aria-hidden="true" /></Link>)}
       </nav>}

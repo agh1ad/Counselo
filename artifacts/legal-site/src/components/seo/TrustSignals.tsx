@@ -44,7 +44,7 @@ export function TrustSignals({ isArabic, regionPrefix, compact = false }: TrustS
             {isArabic ? "الثقة والشفافية" : "Trust and transparency"}
           </p>
           <h2 id="trust-signals-heading" className="text-3xl font-serif font-bold text-foreground mb-3">
-            {isArabic ? "لماذا يختار العملاء كاونسلو للاستشارات القانونية؟" : "Why clients choose CounselO Legal"}
+            {isArabic ? "لماذا يختار العملاء كاونسلو؟" : "Why clients choose CounselO Legal"}
           </h2>
           <p className="text-muted-foreground leading-relaxed">
             {isArabic ? "معلومات واضحة عن الخبرة وطريقة تقديم الخدمة والسرية ونطاق العمل من الاستشارة إلى التمثيل." : "Clear information about experience, service delivery, confidentiality, and the work from consultation through representation."}
@@ -70,7 +70,7 @@ export function TrustSignals({ isArabic, regionPrefix, compact = false }: TrustS
             {isArabic ? "شروط ونطاق الخدمة" : "Terms and service scope"}
           </Link></>}
           <Link href={regional ? `${regionPrefix}/contact` : `${sharedHome}#contact`} className="text-primary hover:underline">
-            {regional ? isArabic ? "تواصل مع كاونسلو للاستشارات القانونية" : "Contact CounselO Legal" : isArabic ? "اختر الاختصاص ونطاق الخدمة" : "Choose your jurisdiction and service scope"}
+            {regional ? isArabic ? "تواصل مع كاونسلو" : "Contact CounselO Legal" : isArabic ? "اختر الاختصاص ونطاق الخدمة" : "Choose your jurisdiction and service scope"}
           </Link>
         </nav>
       </div>

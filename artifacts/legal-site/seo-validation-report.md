@@ -1,6 +1,6 @@
 # CounselO Legal SEO Validation Report
 
-_Generated: 2026-12-01 20:56:18 UTC_
+_Generated: 2026-12-01 22:03:12 UTC_
 
 ## Summary
 

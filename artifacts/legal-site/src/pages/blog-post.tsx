@@ -341,7 +341,7 @@ export default function BlogPost() {
         } : undefined}
         contentLanguage={useAr ? "ar" : "en"}
         keywords={useAr
-          ? `${category}, مقالات قانونية, إرشادات قانونية مجانية, كاونسلو للاستشارات القانونية, مدونة كاونسلو للاستشارات القانونية, استشارة قانونية أونلاين`
+          ? `${category}, مقالات قانونية, إرشادات قانونية مجانية, كاونسلو, مدونة كاونسلو, استشارة قانونية أونلاين`
           : `${category}, legal articles, free legal guides, CounselO Legal blog, online legal advice, CounselO Legal`}
         ogType="article"
         articlePublishedTime={post.date}
@@ -351,7 +351,7 @@ export default function BlogPost() {
         articleSection={category}
         reviewedBy={reviewDate ? reviewerAttribution : undefined}
         ogImageAlt={!reviewDate ? title : useAr
-          ? `مقال قانوني من كاونسلو للاستشارات القانونية، راجعه ${reviewerAttribution}`
+          ? `مقال قانوني من كاونسلو، راجعه ${reviewerAttribution}`
           : `CounselO Legal article reviewed by ${reviewerAttribution}`}
         extraSchemas={[articleSchema, breadcrumbSchema]}
       />

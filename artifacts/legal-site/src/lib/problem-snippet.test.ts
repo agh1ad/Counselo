@@ -29,7 +29,7 @@ const examples = [
 
 test("foreign VAT titles for Syrian transactions do not imply a domestic VAT procedure", () => {
   assert.equal(buildEnglishProblemTitle({ titleEn: "Foreign VAT invoice correction for a Syrian transaction", serviceTitleEn: "Tax and Zakat", countryNameEn: "Syria" }), "Foreign VAT invoice correction for a Syrian transaction | CounselO Legal");
-  assert.equal(buildArabicProblemTitle({ titleAr: "تصحيح فاتورة ضريبة قيمة مضافة أجنبية لمعاملة سورية", serviceTitleAr: "الضرائب والزكاة", countryNameAr: "سوريا" }), "تصحيح فاتورة ضريبة قيمة مضافة أجنبية لمعاملة سورية | كاونسلو للاستشارات القانونية");
+  assert.equal(buildArabicProblemTitle({ titleAr: "تصحيح فاتورة ضريبة قيمة مضافة أجنبية لمعاملة سورية", serviceTitleAr: "الضرائب والزكاة", countryNameAr: "سوريا" }), "تصحيح فاتورة ضريبة قيمة مضافة أجنبية لمعاملة سورية | كاونسلو");
 });
 
 test("an explicit corporate-tax matter does not repeat the full tax-service title", () => {
@@ -38,15 +38,15 @@ test("an explicit corporate-tax matter does not repeat the full tax-service titl
     serviceTitleAr: "ضريبة الشركات وضريبة القيمة المضافة والمنازعات الضريبية",
     countryNameAr: "الإمارات",
   });
-  assert.equal(title, "مشكلة التسجيل والإقرار بضريبة الشركات في الإمارات | كاونسلو للاستشارات القانونية");
+  assert.equal(title, "مشكلة التسجيل والإقرار بضريبة الشركات في الإمارات | كاونسلو");
   assert.equal((title.match(/ضريبة الشركات/g) ?? []).length, 1);
 });
 
 test("ambiguous appeal and travel matters retain concise service context", () => {
   const appeal = buildArabicProblemTitle({ titleAr: "مشكلة ميعاد الطعن والقيد", serviceTitleAr: "أصول المحاكمات المدنية", countryNameAr: "سوريا" });
-  assert.equal(appeal, "مشكلة ميعاد الطعن والقيد | الدعاوى المدنية في سوريا | كاونسلو للاستشارات القانونية");
+  assert.equal(appeal, "مشكلة ميعاد الطعن والقيد | الدعاوى المدنية في سوريا | كاونسلو");
   const criminal = buildArabicProblemTitle({ titleAr: "مشكلة منع السفر أو التوقيف", serviceTitleAr: "القانون الجزائي والتحقيقات والإجراءات", countryNameAr: "الإمارات" });
-  assert.equal(criminal, "مشكلة منع السفر أو التوقيف | القضايا الجزائية في الإمارات | كاونسلو للاستشارات القانونية");
+  assert.equal(criminal, "مشكلة منع السفر أو التوقيف | القضايا الجزائية في الإمارات | كاونسلو");
   assert.doesNotMatch(criminal, /التحقيقات والإجراءات/);
 });
 
@@ -59,12 +59,12 @@ test("Arabic problem snippets preserve intent, jurisdiction, and safe positionin
     assert.doesNotMatch(title, /…/);
     assert.ok(description.includes(input.titleAr), description);
     assert.match(title, new RegExp(input.countryNameAr));
-    assert.match(title, /كاونسلو للاستشارات القانونية/);
+    assert.match(title, /كاونسلو/);
     assert.match(title, /في /);
     assert.match(description, /المستندات المطلوبة/);
     assert.match(description, /بشأن حالتك/);
     assert.match(description, /أونلاين/);
-    assert.match(description, /كاونسلو للاستشارات القانونية/);
+    assert.match(description, /كاونسلو/);
     assert.match(description, /[.؟]$/);
     assert.doesNotMatch(`${title} ${description}`, /\s(?:أمام|أو|إلى|بين|بشأن|ضد|ضمن|على|عن|غير|في|لدى|مع|من)(?:\s*\||[.؟])$/);
     assert.doesNotMatch(`${title} ${description}`, /مضمون|نضمن|تمثيل أمام|محامي مرخص/);
@@ -173,5 +173,5 @@ test("self-describing Arabic tax topics do not repeat the entire service label",
     serviceTitleAr: "ضريبة الشركات وضريبة القيمة المضافة والمنازعات الضريبية",
     countryNameAr: "الإمارات",
   });
-  assert.equal(title, "مشكلة التسجيل والإقرار بضريبة الشركات في الإمارات | كاونسلو للاستشارات القانونية");
+  assert.equal(title, "مشكلة التسجيل والإقرار بضريبة الشركات في الإمارات | كاونسلو");
 });

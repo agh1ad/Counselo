@@ -44,13 +44,13 @@ export default function Contact() {
       <SEOHead
         heroArtwork="platform"
         title={region === "uae"
-          ? (isRTL ? "تواصل مع فريق كاونسلو في الإمارات | كاونسلو للاستشارات القانونية" : "Contact CounselO’s UAE Legal Team | CounselO Legal")
+          ? (isRTL ? "تواصل مع فريق كاونسلو في الإمارات | كاونسلو" : "Contact CounselO’s UAE Legal Team | CounselO Legal")
           : region === "syr"
           ? (isRTL
-            ? "تواصل مع فريق كاونسلو في سوريا | كاونسلو للاستشارات القانونية"
+            ? "تواصل مع فريق كاونسلو في سوريا | كاونسلو"
             : "Contact CounselO’s Syria Legal Team | CounselO Legal")
           : (isRTL
-            ? "تواصل مع فريق كاونسلو في السعودية | كاونسلو للاستشارات القانونية"
+            ? "تواصل مع فريق كاونسلو في السعودية | كاونسلو"
             : "Contact CounselO’s Saudi Legal Team | CounselO Legal")}
         description={isUae
           ? (isRTL
@@ -66,14 +66,14 @@ export default function Contact() {
         canonical="/contact"
         keywords={isUae
           ? (isRTL
-            ? "احجز استشارة قانونية الإمارات, استشارة قانونية واتساب الإمارات, كاونسلو للاستشارات القانونية الإمارات"
+            ? "احجز استشارة قانونية الإمارات, استشارة قانونية واتساب الإمارات, كاونسلو في الإمارات"
             : "book UAE legal consultation, UAE lawyer consultation online, CounselO Legal UAE contact")
           : isSyr
           ? (isRTL
-            ? "احجز استشارة قانونية سوريا, تواصل مع محامي أونلاين سوريا, استشارة قانونية واتساب سوريا, استجابة خلال 24 ساعة, كاونسلو للاستشارات القانونية اتصل سوريا, استشارة قانونية إلكترونية سوريا"
+            ? "احجز استشارة قانونية سوريا, تواصل مع محامي أونلاين سوريا, استشارة قانونية واتساب سوريا, استجابة خلال 24 ساعة, كاونسلو اتصل سوريا, استشارة قانونية إلكترونية سوريا"
             : "book legal consultation Syria, contact lawyer online Syria, WhatsApp legal consultation Syria, legal advice within 24 hours Syria, CounselO Legal contact Syria, book lawyer Syria")
           : (isRTL
-            ? "توكيل محامي في السعودية, تواصل مع محامي أونلاين, استشارة قانونية واتساب السعودية, كاونسلو للاستشارات القانونية اتصل, استشارة فورية السعودية"
+            ? "توكيل محامي في السعودية, تواصل مع محامي أونلاين, استشارة قانونية واتساب السعودية, كاونسلو اتصل, استشارة فورية السعودية"
             : "Saudi lawyer contact, WhatsApp legal consultation Saudi Arabia, request Saudi legal representation, CounselO Legal contact")}
         schema={[
           {
@@ -83,7 +83,7 @@ export default function Contact() {
             "mainEntity": { "@id": COUNSELO_ENTITY_IDS.organization },
             "spatialCoverage": { "@type": "Country", "name": countryName },
             "dateModified": latestPageUpdate(pageUrl, "2026-11-18"),
-            "name": isRTL ? "تواصل مع كاونسلو للاستشارات القانونية" : "Contact CounselO Legal",
+            "name": isRTL ? "تواصل مع كاونسلو" : "Contact CounselO Legal",
             "description": isUae
               ? (isRTL
                 ? "تواصل أونلاين مع فريق كاونسلو للاستشارة والعقود والتمثيل القانوني في الإمارات، بالعربية أو الإنجليزية."

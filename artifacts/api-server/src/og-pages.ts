@@ -75,7 +75,6 @@ function findLegalDist(): string {
 const LEGAL_DIST = findLegalDist();
 const LEGAL_TEMPLATE = path.resolve(LEGAL_DIST, "../ssr-template.html");
 const DEFAULT_OG_IMAGE = BLOG_SOCIAL_IMAGE.url;
-const SITE_NAME = "CounselO Legal";
 
 let indexHtmlCache: string | null = null;
 let shellHtmlCache: string | null = null;
@@ -186,12 +185,11 @@ export function buildDynamicBlogHtml(
   shellOverride?: string | null,
 ): string {
   const isArabicPost = requestedLanguage === "ar";
+  const siteName = COUNSELO_BRAND[requestedLanguage];
   const title = isArabicPost
-    ? safeSeoTitle(post.seoTitleAr, post.titleAr) || safeSeoTitle(post.seoTitleEn, post.titleEn) || SITE_NAME
-    : safeSeoTitle(post.seoTitleEn, post.titleEn) || safeSeoTitle(post.seoTitleAr, post.titleAr) || SITE_NAME;
-  const brandedTitle = /(?:CounselO Legal|كاونسلو للاستشارات القانونية)$/i.test(title)
-    ? title
-    : `${title} | ${isArabicPost ? "كاونسلو للاستشارات القانونية" : "CounselO Legal"}`;
+    ? safeSeoTitle(post.seoTitleAr, post.titleAr) || safeSeoTitle(post.seoTitleEn, post.titleEn) || siteName
+    : safeSeoTitle(post.seoTitleEn, post.titleEn) || safeSeoTitle(post.seoTitleAr, post.titleAr) || siteName;
+  const brandedTitle = title.endsWith(siteName) ? title : `${title} | ${siteName}`;
   const description = normalizeDescription(
     isArabicPost ? post.seoDescriptionAr || post.seoDescriptionEn || "" : post.seoDescriptionEn || post.seoDescriptionAr || "",
     isArabicPost ? post.excerptAr || post.excerptEn || "Online legal guidance from CounselO Legal." : post.excerptEn || post.excerptAr || "Online legal guidance from CounselO Legal.",
@@ -308,7 +306,7 @@ export function buildDynamicBlogIndex(
   template?: string,
 ): string {
   const isArabic = language === "ar";
-  const visiblePosts = posts.filter(hasQualityBilingualBlogContent);
+  const visiblePosts = posts.map(repairPublicBlogPost).filter(hasQualityBilingualBlogContent);
   const discoveryPosts = visiblePosts.map((post) => ({
     id: post.id,
     slug: post.slug,
@@ -333,17 +331,17 @@ export function buildDynamicBlogIndex(
   }));
   const shell = template ?? getShellHtml() ?? getIndexHtml();
   const title = isArabic
-    ? "مقالات قانونية وأدلة عملية | كاونسلو للاستشارات القانونية"
+    ? "مقالات قانونية وأدلة عملية | كاونسلو"
     : "Legal articles and practical guides | CounselO Legal";
   const description = isArabic
-    ? "منصة كاونسلو للاستشارات القانونية المشتركة لمقالات قانونية وأدلة عملية حول قوانين السعودية وسوريا والإمارات، مع تحديد الاختصاص القانوني لكل مقال بوضوح."
+    ? "منصة كاونسلو المشتركة لمقالات قانونية وأدلة عملية حول قوانين السعودية وسوريا والإمارات، مع تحديد الاختصاص القانوني لكل مقال بوضوح."
     : "CounselO Legal's shared publication for legal articles and guides covering Saudi, Syrian and UAE law, with each article's jurisdiction clearly identified.";
   const canonical = `${BASE_URL}${isArabic ? "/blog/ar" : "/blog"}`;
   const collection = safeJson({
     "@context": "https://schema.org",
     "@type": ["CollectionPage", "Blog"],
     "@id": `${canonical}#collection`,
-    name: isArabic ? "مقالات كاونسلو القانونية" : "CounselO Legal Articles",
+    name: isArabic ? "مقالات قانونية من كاونسلو" : "CounselO Legal Articles",
     description,
     url: canonical,
     inLanguage: language,
@@ -432,7 +430,7 @@ export function buildDynamicWorkHtml(sample: PublicWorkSample, language: "en" | 
   const copy = WORK_PUBLICATION_COPY[language];
   const creator = context?.creator === "baghdadi-law"
     ? { "@type": "LegalService", "@id": COUNSELO_ENTITY_IDS.alBaghdadiOffice, name: "Baghdadi Law", alternateName: "البغدادي للمحاماة", url: "https://www.baghdadilaw.co" }
-    : { "@type": "Organization", "@id": COUNSELO_ENTITY_IDS.organization, name: "CounselO Legal", alternateName: "كاونسلو للاستشارات القانونية", url: BASE_URL };
+    : { "@type": "Organization", "@id": COUNSELO_ENTITY_IDS.organization, name: "CounselO Legal", alternateName: "كاونسلو", url: BASE_URL };
   const region = context ? context.region : workJurisdictionRegion(sample.jurisdictionEn, sample.jurisdictionAr);
   const enquiry = region === "sa" ? SAUDI_PUBLICATION_CONTACT[language] : copy;
   const relatedServices = region ? (context?.relatedServiceSlugs ?? sample.relatedServiceSlugs ?? []).flatMap(slug => {
@@ -829,7 +827,7 @@ export function registerOgPageRoutes(app: Express): void {
     const posts = await publishedBlogs();
     res.type("html");
     res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.dynamicHtml);
-    res.send(buildDynamicBlogIndex(posts.map(repairPublicBlogPost), "ar"));
+    res.send(buildDynamicBlogIndex(posts, "ar"));
   });
 
   app.get(["/blog/en/:slug", "/blog/ar/:slug"], async (req, res) => {
@@ -871,7 +869,7 @@ export function registerOgPageRoutes(app: Express): void {
     const posts = await publishedBlogs();
     res.type("html");
     res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.dynamicHtml);
-    res.send(buildDynamicBlogIndex(posts.map(repairPublicBlogPost), "en"));
+    res.send(buildDynamicBlogIndex(posts, "en"));
   });
 
   /**

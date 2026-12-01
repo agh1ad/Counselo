@@ -126,9 +126,9 @@ function customerEmailText(input: ContactInput, reference: string): string {
     "",
     `مرحباً ${input.name}،`,
     "",
-    "شكراً لاختيارك كاونسلو للاستشارات القانونية.",
+    "شكراً لاختيارك كاونسلو.",
     `الخدمة المطلوبة: ${product?.titleAr ?? "دعم قانوني شامل"}`,
-    "تم استلام طلبك، وسيقوم فريقنا القانوني بمراجعته قريباً. تستهدف كاونسلو للاستشارات القانونية الرد خلال 24 ساعة بحسب النطاق والاستعجال واكتمال المعلومات وتوفر الخدمة.",
+    "تم استلام طلبك، وسيقوم فريقنا القانوني بمراجعته قريباً. تستهدف كاونسلو الرد خلال 24 ساعة بحسب النطاق والاستعجال واكتمال المعلومات وتوفر الخدمة.",
     "يتولى فريق كاونسلو نفسه التواصل معك أونلاين والعمل القانوني والتمثيل، بما يشمل الحضور المطلوب أمام المحاكم بأعضائه المرخصين في الدولة المعنية. رسوم الاستشارات منشورة، وللأعمال الأخرى أتعاب مستقلة نتفق عليها قبل البدء.",
     "",
     "يرجى متابعة:",
@@ -142,7 +142,7 @@ function customerEmailText(input: ContactInput, reference: string): string {
     "",
     "هذا البريد تأكيد لاستلام الطلب ولا يُعد استشارة قانونية. يتم التعامل مع معلوماتك بسرية.",
     "",
-    "فريق كاونسلو للاستشارات القانونية",
+    "فريق كاونسلو",
   ].join("\n");
 }
 
@@ -202,9 +202,9 @@ function customerEmailHtml(
               <td style="padding:22px 38px 32px;" dir="rtl" lang="ar">
                 <div style="border-top:1px solid #e1e8e4;padding-top:26px;text-align:right;font-family:Tahoma,Arial,sans-serif;">
                   <div style="display:inline-block;background:#e8f3ed;color:#176044;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;">تم استلام الطلب</div>
-                  <h2 style="margin:18px 0 12px;font-size:25px;line-height:1.45;color:#123d32;">شكراً لاختيارك كاونسلو للاستشارات القانونية</h2>
+                  <h2 style="margin:18px 0 12px;font-size:25px;line-height:1.45;color:#123d32;">شكراً لاختيارك كاونسلو</h2>
                   <p style="margin:0 0 14px;font-size:16px;line-height:1.9;">مرحباً ${name}،</p>
-                  <p style="margin:0 0 18px;font-size:16px;line-height:1.9;">تم استلام طلبك، وسيقوم فريقنا القانوني بمراجعته قريباً. تستهدف كاونسلو للاستشارات القانونية الرد <strong>خلال 24 ساعة</strong> بحسب النطاق والاستعجال واكتمال المعلومات وتوفر الخدمة.</p>
+                  <p style="margin:0 0 18px;font-size:16px;line-height:1.9;">تم استلام طلبك، وسيقوم فريقنا القانوني بمراجعته قريباً. تستهدف كاونسلو الرد <strong>خلال 24 ساعة</strong> بحسب النطاق والاستعجال واكتمال المعلومات وتوفر الخدمة.</p>
                   <p style="margin:0 0 18px;font-size:15px;line-height:1.9;">يتولى فريق كاونسلو نفسه التواصل معك أونلاين والعمل القانوني والتمثيل، بما يشمل الحضور المطلوب أمام المحاكم بأعضائه المرخصين في الدولة المعنية. رسوم الاستشارات منشورة، وللأعمال الأخرى أتعاب مستقلة نتفق عليها قبل البدء.</p>
                   <p style="margin:0 0 18px;font-size:15px;line-height:1.9;"><strong>المنطقة:</strong> ${escapeHtml(getRegionLabel(input.region))}</p>
                   <p style="margin:0 0 18px;font-size:15px;line-height:1.9;"><strong>الخدمة المطلوبة:</strong> ${productAr}</p>
@@ -225,7 +225,7 @@ function customerEmailHtml(
               <td align="center" style="background:#eef2ef;padding:20px 30px;color:#687a73;font-size:12px;line-height:1.7;">
                 This email confirms receipt and is not legal advice. Your information is handled confidentially.<br>
                 هذا البريد تأكيد لاستلام الطلب ولا يُعد استشارة قانونية. يتم التعامل مع معلوماتك بسرية.<br>
-                <strong style="color:#123d32;">CounselO Legal Team · فريق كاونسلو للاستشارات القانونية</strong>
+                <strong style="color:#123d32;">CounselO Legal Team · فريق كاونسلو</strong>
               </td>
             </tr>
           </table>

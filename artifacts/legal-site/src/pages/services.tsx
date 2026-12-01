@@ -99,10 +99,10 @@ export default function Services() {
       "@type": "ItemList",
       "@id": `${baseUrl}/services#service-list`,
       "name": region === "uae"
-        ? (isRTL ? `${areaCount} خدمة قانونية — كاونسلو للاستشارات القانونية الإمارات` : `${areaCount} Legal Services — CounselO Legal UAE`)
+        ? (isRTL ? `${areaCount} خدمة قانونية — كاونسلو في الإمارات` : `${areaCount} Legal Services — CounselO Legal UAE`)
         : region === "syr"
-        ? (isRTL ? `${areaCount} خدمة قانونية — كاونسلو للاستشارات القانونية سوريا` : `${areaCount} Legal Services — CounselO Legal Syria`)
-        : (isRTL ? `${areaCount} خدمة قانونية — كاونسلو للاستشارات القانونية السعودية` : `${areaCount} Legal Services — CounselO Legal Saudi Arabia`),
+        ? (isRTL ? `${areaCount} خدمة قانونية — كاونسلو في سوريا` : `${areaCount} Legal Services — CounselO Legal Syria`)
+        : (isRTL ? `${areaCount} خدمة قانونية — كاونسلو في السعودية` : `${areaCount} Legal Services — CounselO Legal Saudi Arabia`),
       "url": `${baseUrl}/services`,
       "numberOfItems": areaCount,
       "itemListElement": s.items.map((item, index) => ({
@@ -112,7 +112,7 @@ export default function Services() {
         "url": `${baseUrl}/services/${item.id}`,
       })),
     },
-    { "@context": "https://schema.org", ...regionalServiceDirectoryEntity(region, isRTL ? "ar" : "en", isRTL ? "خدمات كاونسلو القانونية" : "CounselO Legal services", seoDesc, s.items) },
+    { "@context": "https://schema.org", ...regionalServiceDirectoryEntity(region, isRTL ? "ar" : "en", isRTL ? "الخدمات القانونية من كاونسلو" : "CounselO Legal services", seoDesc, s.items) },
     { "@context": "https://schema.org", ...COUNSELO_ORGANIZATION },
     { "@context": "https://schema.org", ...OMAR_AL_BAGHDADI },
     {

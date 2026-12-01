@@ -113,7 +113,7 @@ test("known high-risk claim contradictions are absent from the public shell copy
     resolve(process.cwd(), "src/translations/en.ts"),
   ];
   const copy = files.map((file) => readFileSync(file, "utf8")).join("\n");
-  assert.doesNotMatch(copy, /Guaranteed Response|never shared|never share|يضمن كاونسلو للاستشارات القانونية|لا تُشارَك/);
+  assert.doesNotMatch(copy, /Guaranteed Response|never shared|never share|يضمن كاونسلو|لا تُشارَك/);
 });
 
 test("unsupported Vision 2030 partnership and endorsement wording is absent", () => {

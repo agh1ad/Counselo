@@ -75,8 +75,7 @@ export async function fetchPublicJson<T>(path: string): Promise<T> {
     // Keep rolling deployments and older cached public records consistent with SSR.
     if (/^\/api\/(?:blog\/posts|work)(?:[/?]|$)/.test(path)) {
       const normalize = (record: Record<string, unknown>) => {
-        const branded = currentBrandRecord(record);
-        return /^\/api\/work(?:[/?]|$)/.test(path) ? currentWorkTeamRecord(branded) : branded;
+        return currentBrandRecord(/^\/api\/work(?:[/?]|$)/.test(path) ? currentWorkTeamRecord(record) : record);
       };
       return (Array.isArray(data) ? data.map(normalize) : data && typeof data === "object" ? normalize(data) : data) as T;
     }

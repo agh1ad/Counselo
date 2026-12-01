@@ -6,7 +6,7 @@ CounselO Legal provides comprehensive legal support for individuals, families, b
 
 ## Official brand image
 
-- [CounselO Legal logo](https://counselo-legal.com/logo.png): PNG, 512 × 512 pixels; the logo of CounselO Legal (كاونسلو للاستشارات القانونية), identified by `https://counselo-legal.com/#logo`.
+- [CounselO Legal logo](https://counselo-legal.com/logo.png): PNG, 512 × 512 pixels; the logo of CounselO Legal (كاونسلو), identified by `https://counselo-legal.com/#logo`.
 
 ## Founder and professional identity
 

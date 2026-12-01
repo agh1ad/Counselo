@@ -14,7 +14,7 @@ test("core CounselO Legal entities have stable IDs and canonical names", () => {
   assert.equal(COUNSELO_ORGANIZATION["@id"], "https://counselo-legal.com/#organization");
   assert.equal(COUNSELO_WEBSITE["@id"], "https://counselo-legal.com/#website");
   assert.equal(COUNSELO_ORGANIZATION.name, "CounselO Legal");
-  assert.deepEqual(COUNSELO_ORGANIZATION.alternateName, ["كاونسلو للاستشارات القانونية", "CounselO", "كاونسلو"]);
+  assert.deepEqual(COUNSELO_ORGANIZATION.alternateName, ["كاونسلو", "CounselO"]);
   assert.match(COUNSELO_ORGANIZATION.description, /integrated legal services through one team/i);
   assert.deepEqual(COUNSELO_ORGANIZATION.areaServed.map((country) => country.name), COUNSELO_PLATFORM_POSITIONING.jurisdictions);
   assert.deepEqual(COUNSELO_ORGANIZATION.contactPoint.availableLanguage, ["Arabic", "English"]);

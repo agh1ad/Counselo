@@ -78,3 +78,26 @@ test("summary repairs complete legacy snippets and preserve later field edits", 
   const title = { slug: "contractual-liability-in-commercial-transactions", seoTitleAr: "عنوان جديد كتبه المؤلف" };
   assert.equal(repairPublicBlogPost(title).seoTitleAr, title.seoTitleAr);
 });
+
+test("legacy CMS brands normalize in published copy while names, evidence and consultation products retain their meaning", () => {
+  const stored = {
+    slug: "unchanged-article-id",
+    titleAr: "مقال من كاونسلو للاستشارات القانونية",
+    bodyAr: '<p>نشرته كاونسلو القانونية.</p><blockquote>كاونسلو القانونية</blockquote><a href="/archive/old">فريق كاونسلو&nbsp;للاستشارات القانونية</a>',
+    bodyEn: "<p><strong>CounselO Legal Consultancy</strong></p><p>Prepared by: CounselO Legal Consulting Team</p><p>Prepared by: CounselO Legal Consultancy Team</p><p>CounselO Legal consultation fees</p>",
+    seoTitleAr: "العقود | كاونسلو القانونية",
+    contentMethodologyAr: "راجعت كاونسلو للاستشارات القانونية النص.",
+    primaryAuthorName: "Al-Baghdadi Law Firm", primaryAuthorNameAr: "البغدادي للمحاماة", primaryAuthorUrl: "https://www.baghdadilaw.co/",
+  };
+  const result = repairPublicBlogPost(stored);
+  assert.equal(result.titleAr, "مقال من كاونسلو");
+  assert.equal(result.bodyAr, '<p>نشرته كاونسلو.</p><blockquote>كاونسلو القانونية</blockquote><a href="/archive/old">فريق كاونسلو</a>');
+  assert.equal(result.bodyEn, "<p><strong>CounselO Legal</strong></p><p>Prepared by: CounselO Legal Team</p><p>Prepared by: CounselO Legal Team</p><p>CounselO Legal consultation fees</p>");
+  assert.equal(result.seoTitleAr, "العقود | كاونسلو");
+  assert.equal(result.contentMethodologyAr, "راجعت كاونسلو النص.");
+  assert.equal(result.primaryAuthorNameAr, stored.primaryAuthorNameAr);
+  assert.equal(result.primaryAuthorUrl, stored.primaryAuthorUrl);
+  assert.equal(result.slug, stored.slug);
+  assert.deepEqual(repairPublicBlogPost(result), result);
+  assert.equal(stored.titleAr, "مقال من كاونسلو للاستشارات القانونية");
+});

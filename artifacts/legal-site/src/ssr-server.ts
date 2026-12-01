@@ -49,6 +49,7 @@ import {
   articleProvenanceSchema,
   BLOG_SOCIAL_IMAGE,
   buildBlogSocialMetaTags,
+  COUNSELO_BRAND,
   COUNSELO_ENTITY_IDS,
   getServiceDefinition,
   type BlogLanguage,
@@ -237,16 +238,9 @@ export function buildBlogHtmlFromTemplate(template: string, slug: string, post: 
 
   const canonical = `https://counselo-legal.com/blog/${slug}`;
   const primaryTitle = seoTitleEn || seoTitleAr;
-  const titleWithoutLegacyBrand = primaryTitle.replace(
-    /\s*\|\s*(?:CounselO|كاونسلو)$/i,
-    "",
-  );
+  const brand = isArabicPost ? COUNSELO_BRAND.ar : COUNSELO_BRAND.en;
   const brandedTitle = limitSeoTitle(
-    /(?:CounselO Legal|كاونسلو للاستشارات القانونية)$/i.test(primaryTitle)
-      ? primaryTitle
-      : `${titleWithoutLegacyBrand} | ${
-          isArabicPost ? "كاونسلو للاستشارات القانونية" : "CounselO Legal"
-        }`,
+    primaryTitle.endsWith(brand) ? primaryTitle : `${primaryTitle.replace(/\s*\|\s*(?:CounselO|كاونسلو)$/i, "")} | ${brand}`,
   );
   const primaryDesc = normalizeSeoDescription(
     seoDescEn ||
@@ -900,7 +894,7 @@ app.get("/ar/our-work/:slug", async (req: Request, res: Response) => {
 
   if (result.status === "notfound") {
     res.setHeader("Cache-Control", "no-store");
-    return res.status(404).send(spaShell("صفحة غير موجودة | كاونسلو للاستشارات القانونية", "noindex, nofollow"));
+    return res.status(404).send(spaShell("صفحة غير موجودة | كاونسلو", "noindex, nofollow"));
   }
 
   if (result.status === "found") {

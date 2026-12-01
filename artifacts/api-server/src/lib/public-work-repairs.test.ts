@@ -107,3 +107,17 @@ test("Saudi case studies with a foreign service tag resolve to an applicable Sau
   assert.deepEqual(repairPublicWorkSample({ ...sample, relatedServiceSlugs: ["business-law"] }).relatedServiceSlugs, ["business-law"]);
   assert.deepEqual(repairPublicWorkSample({ ...sample, jurisdictionEn: "Saudi Arabia and Syria" }).relatedServiceSlugs, ["real-estate-construction"]);
 });
+
+test("reviewed work copy recognizes previous brand spellings and still requires the complete original field", () => {
+  const source = bySlug("fskh-aqd-iyjar-tjary-bsbb-khta-byanat-mnsh-iyjar");
+  const evidence = [{ quote: "كاونسلو القانونية" }];
+  const original = { ...source, approachAr: String(source.approachAr).replace("كاونسلو", "كاونسلو القانونية"), testimonials: evidence };
+  const fixed = repairPublicWorkSample(original);
+  assert.match(fixed.approachAr, /ممثل المدعية ضمن فريقنا/);
+  assert.doesNotMatch(fixed.approachAr, /كاونسلو (?:القانونية|للاستشارات القانونية)/);
+  assert.deepEqual(fixed.testimonials, evidence);
+  assert.deepEqual(repairPublicWorkSample(fixed), fixed);
+  const newer = repairPublicWorkSample({ ...original, approachAr: original.approachAr + " تطور جديد في القضية." });
+  assert.match(newer.approachAr, /تطور جديد في القضية/);
+  assert.doesNotMatch(newer.approachAr, /ممثل المدعية ضمن فريقنا/);
+});

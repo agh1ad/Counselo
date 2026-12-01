@@ -74,8 +74,8 @@ export default function TermsOfService() {
       ctaBtn: "Contact Us Now",
     },
     ar: {
-      seoTitle: "شروط الخدمة | الاستشارة والتمثيل القانوني | كاونسلو للاستشارات القانونية",
-      seoDesc: `شروط خدمات كاونسلو القانونية في ${countryAr}: فريق واحد من الاستشارة إلى التمثيل، مع الاتفاق على العمل والأتعاب والتفويض قبل البدء.`,
+      seoTitle: "شروط الخدمة | الاستشارة والتمثيل القانوني | كاونسلو",
+      seoDesc: `شروط الخدمات القانونية من كاونسلو في ${countryAr}: فريق واحد من الاستشارة إلى التمثيل، مع الاتفاق على العمل والأتعاب والتفويض قبل البدء.`,
       eyebrow: "شروط الخدمات القانونية",
       heading: "شروط الخدمة",
       subheading:
@@ -107,7 +107,7 @@ export default function TermsOfService() {
       terms: [
         {
           title: "السرية",
-          desc: "تُعامل المعلومات التي تشاركها مع كاونسلو للاستشارات القانونية وفق التزامات السرية وحماية البيانات المنطبقة. ولا نُفصح عنها دون موافقتك إلا إذا كان الإفصاح مطلوباً أو مسموحاً به بموجب القانون المنطبق.",
+          desc: "تُعامل المعلومات التي تشاركها مع كاونسلو وفق التزامات السرية وحماية البيانات المنطبقة. ولا نُفصح عنها دون موافقتك إلا إذا كان الإفصاح مطلوباً أو مسموحاً به بموجب القانون المنطبق.",
         },
         {
           title: "نطاق الاستشارة",
@@ -123,7 +123,7 @@ export default function TermsOfService() {
         },
         {
           title: "تعديل الشروط",
-          desc: "يحق لكاونسلو للاستشارات القانونية تعديل هذه الشروط في أي وقت. والشروط المعمول بها عند طلبك الخدمة هي السارية على العمل القانوني المتفق عليه معك.",
+          desc: "يحق لكاونسلو تعديل هذه الشروط في أي وقت. والشروط المعمول بها عند طلبك الخدمة هي السارية على العمل القانوني المتفق عليه معك.",
         },
       ],
       ctaHeading: "مستعد للبدء؟",
@@ -141,7 +141,7 @@ export default function TermsOfService() {
         canonical="/terms-of-service"
         keywords={isUae
           ? (isRTL
-            ? "شروط خدمة كاونسلو للاستشارات القانونية الإمارات, آلية الاستشارة القانونية أونلاين الإمارات, رسوم الاستشارة القانونية, استشارة واتساب الإمارات"
+            ? "شروط خدمة كاونسلو في الإمارات, آلية الاستشارة القانونية أونلاين الإمارات, رسوم الاستشارة القانونية, استشارة واتساب الإمارات"
             : "CounselO Legal UAE terms of service, UAE online legal consultation process, UAE legal consultation fees, legal advice WhatsApp UAE")
           : region === "syr"
           ? (isRTL
@@ -156,7 +156,7 @@ export default function TermsOfService() {
             "@type": "WebPage",
             "dateModified": CONSULTATION_PRICES_UPDATED_AT,
             "@id": `${pageUrl}#webpage`,
-            "name": isRTL ? "شروط الخدمة | كاونسلو للاستشارات القانونية" : "Terms of Service | CounselO Legal",
+            "name": isRTL ? "شروط الخدمة | كاونسلو" : "Terms of Service | CounselO Legal",
             "description": content.seoDesc,
             "url": pageUrl,
             "isPartOf": { "@id": COUNSELO_ENTITY_IDS.website },

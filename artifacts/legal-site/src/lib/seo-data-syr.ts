@@ -16,7 +16,7 @@ export const SYR_SEO_DATA: Record<string, {
     desc: "Administrative decision appeal lawyer in Syria — challenging government & regulatory decisions before Syrian Administrative Courts and State Council. From online advice to representation—one CounselO team.",
     descAr: "محامٍ استئناف قرارات إدارية في سوريا — الطعن في قرارات الجهات الحكومية والتنظيمية أمام المحاكم الإدارية ومجلس الدولة السوري. من الاستشارة أونلاين إلى التمثيل، فريق كاونسلو معك.",
     kw: "administrative appeal Syria, government decision challenge Syria, State Council Syria, regulatory appeal lawyer Syria, administrative court Damascus",
-    kwAr: "استئناف إداري سوريا, الطعن في القرارات الحكومية سوريا, محكمة إدارية دمشق, مجلس الدولة سوريا, كاونسلو للاستشارات القانونية سوريا",
+    kwAr: "استئناف إداري سوريا, الطعن في القرارات الحكومية سوريا, محكمة إدارية دمشق, مجلس الدولة سوريا, كاونسلو سوريا",
   },
   "government-contracts": {
     desc: "Government contract dispute lawyer in Syria — payment delays, breach of public contracts & claims before Syrian Administrative Courts. From online advice to representation—one CounselO team.",
@@ -38,7 +38,7 @@ export const SYR_SEO_DATA: Record<string, {
   },
   "customs-tax-disputes": {
     desc: "Customs & tax dispute lawyer in Syria — General Tax Authority (GTA) claims, customs duty disputes & income tax objections. From online advice to representation—one CounselO team.",
-    descAr: "محامٍ نزاعات جمركية وضريبية في سوريا — دعاوى الهيئة العامة للضرائب ونزاعات الجمارك والاعتراض على ضريبة الدخل. كاونسلو للاستشارات القانونية.",
+    descAr: "محامٍ نزاعات جمركية وضريبية في سوريا — دعاوى الهيئة العامة للضرائب ونزاعات الجمارك والاعتراض على ضريبة الدخل. كاونسلو.",
     kw: "tax dispute lawyer Syria, General Tax Authority Syria, GTA appeal Syria, customs dispute Syria, income tax objection Syria, Syrian customs lawyer",
     kwAr: "محامي ضرائب سوريا, الهيئة العامة للضرائب سوريا, اعتراض ضريبي سوريا, نزاع جمركي سوريا",
   },
@@ -64,7 +64,7 @@ export const SYR_SEO_DATA: Record<string, {
   },
   "mediation-adr": {
     desc: "Commercial mediation & ADR legal advice in Syria — mediation, conciliation and settlement agreements under Syrian law. From online advice to representation—one CounselO team.",
-    descAr: "استشارة قانونية في الوساطة التجارية وحل النزاعات بديلاً في سوريا — الوساطة والتوفيق واتفاقيات التسوية. كاونسلو للاستشارات القانونية.",
+    descAr: "استشارة قانونية في الوساطة التجارية وحل النزاعات بديلاً في سوريا — الوساطة والتوفيق واتفاقيات التسوية. كاونسلو.",
     kw: "mediation lawyer Syria, commercial ADR Syria, dispute resolution Syria, settlement agreement Syria, conciliation Syria, mediation Damascus",
     kwAr: "محامي وساطة سوريا, حل نزاعات بديل سوريا, وساطة تجارية سوريا, اتفاقية تسوية سوريا, توفيق دمشق",
   },
@@ -108,7 +108,7 @@ export const SYR_SEO_DATA: Record<string, {
   },
   "financial-regulatory": {
     desc: "Financial regulatory lawyer in Syria — Central Bank of Syria compliance, banking licence disputes & regulatory enforcement. From online advice to representation—one CounselO team.",
-    descAr: "محامٍ تنظيم مالي في سوريا — الامتثال لمصرف سوريا المركزي ونزاعات الترخيص المصرفي والتطبيق التنظيمي. كاونسلو للاستشارات القانونية.",
+    descAr: "محامٍ تنظيم مالي في سوريا — الامتثال لمصرف سوريا المركزي ونزاعات الترخيص المصرفي والتطبيق التنظيمي. كاونسلو.",
     kw: "financial regulatory lawyer Syria, Central Bank Syria compliance, banking licence Syria, financial regulation Damascus, Syrian financial law",
     kwAr: "محامي تنظيم مالي سوريا, امتثال مصرف سوريا المركزي, ترخيص مصرفي سوريا, قانون مالي سوريا",
   },
@@ -132,7 +132,7 @@ export const SYR_SEO_DATA: Record<string, {
   },
   "investment-disputes": {
     desc: "Investment dispute lawyer in Syria — securities, fund and investment contract disputes under Syrian civil and commercial law. From online advice to representation—one CounselO team.",
-    descAr: "محامٍ نزاعات استثمارية في سوريا — نزاعات الأوراق المالية والصناديق وعقود الاستثمار وفق القانون المدني والتجاري السوري. كاونسلو للاستشارات القانونية.",
+    descAr: "محامٍ نزاعات استثمارية في سوريا — نزاعات الأوراق المالية والصناديق وعقود الاستثمار وفق القانون المدني والتجاري السوري. كاونسلو.",
     kw: "investment dispute lawyer Syria, securities dispute Syria, fund dispute Syria, investment contract Syria, financial litigation Damascus, Syrian investment law",
     kwAr: "محامي نزاعات استثمار سوريا, نزاع أوراق مالية سوريا, نزاع صندوق استثمار سوريا, قانون الاستثمار السوري",
   },
@@ -178,7 +178,7 @@ export const SYR_SEO_DATA: Record<string, {
   // ── Companies Law ──────────────────────────────────────────────────────
   "company-formation-disputes": {
     desc: "Company formation dispute & incorporation nullity legal advice in Syria — under Syrian Companies Law (Legislative Decree No. 29/2011). From online advice to representation—one CounselO team.",
-    descAr: "استشارة في نزاعات تأسيس الشركات وبطلان التأسيس في سوريا — وفق قانون الشركات السوري (المرسوم التشريعي رقم 29/2011). كاونسلو للاستشارات القانونية.",
+    descAr: "استشارة في نزاعات تأسيس الشركات وبطلان التأسيس في سوريا — وفق قانون الشركات السوري (المرسوم التشريعي رقم 29/2011). كاونسلو.",
     kw: "company formation dispute Syria, incorporation nullity Syria, Syrian Companies Law 29/2011, founding dispute Damascus, company lawyer Syria",
     kwAr: "نزاع تأسيس شركة سوريا, بطلان تأسيس شركة سوريا, قانون الشركات السوري 29/2011, محامي شركات دمشق",
   },
@@ -190,7 +190,7 @@ export const SYR_SEO_DATA: Record<string, {
   },
   "partner-shareholder-disputes": {
     desc: "Partner & shareholder dispute lawyer in Syria — deadlocks, minority rights & partnership conflicts under Syrian Companies Law. From online advice to representation—one CounselO team.",
-    descAr: "محامٍ نزاعات شركاء ومساهمين في سوريا — حالات الجمود وحقوق الأقلية وصراعات الشراكة وفق قانون الشركات السوري. كاونسلو للاستشارات القانونية.",
+    descAr: "محامٍ نزاعات شركاء ومساهمين في سوريا — حالات الجمود وحقوق الأقلية وصراعات الشراكة وفق قانون الشركات السوري. كاونسلو.",
     kw: "shareholder dispute lawyer Syria, partner conflict Syria, minority rights Syria, deadlock Syria, Syrian Companies Law shareholder",
     kwAr: "محامي نزاعات مساهمين سوريا, صراع شركاء سوريا, حقوق أقلية سوريا, جمود إدارة شركة سوريا",
   },
@@ -202,7 +202,7 @@ export const SYR_SEO_DATA: Record<string, {
   },
   "general-assembly-disputes": {
     desc: "General assembly & shareholders' meeting dispute lawyer in Syria — challenging resolutions & AGM irregularities under Syrian Companies Law. From online advice to representation—one CounselO team.",
-    descAr: "محامٍ نزاعات الجمعية العمومية في سوريا — الطعن في القرارات وعدم انتظام الاجتماعات وفق قانون الشركات السوري. كاونسلو للاستشارات القانونية.",
+    descAr: "محامٍ نزاعات الجمعية العمومية في سوريا — الطعن في القرارات وعدم انتظام الاجتماعات وفق قانون الشركات السوري. كاونسلو.",
     kw: "general assembly dispute Syria, AGM challenge Syria, shareholder resolution Syria, Syrian Companies Law meeting, general meeting dispute",
     kwAr: "نزاع جمعية عمومية سوريا, الطعن في قرار الجمعية سوريا, اجتماع عام شركة سوريا, قانون الشركات السوري",
   },
@@ -238,7 +238,7 @@ export const SYR_SEO_DATA: Record<string, {
   },
   "company-records-access": {
     desc: "Company records & documents access legal advice in Syria — shareholder rights to inspect books under Syrian Companies Law. From online advice to representation—one CounselO team.",
-    descAr: "استشارة في حق الوصول إلى سجلات الشركة في سوريا — حق المساهم في الاطلاع على الدفاتر والوثائق وفق قانون الشركات السوري. كاونسلو للاستشارات القانونية.",
+    descAr: "استشارة في حق الوصول إلى سجلات الشركة في سوريا — حق المساهم في الاطلاع على الدفاتر والوثائق وفق قانون الشركات السوري. كاونسلو.",
     kw: "company records access Syria, shareholder inspection rights Syria, book access Syria, Syrian Companies Law records, corporate transparency Syria",
     kwAr: "حق الاطلاع على سجلات الشركة سوريا, حق مساهم فحص دفاتر سوريا, شفافية شركات سوريا",
   },
@@ -280,7 +280,7 @@ export const SYR_SEO_DATA: Record<string, {
   },
   "family-company-disputes": {
     desc: "Family business dispute lawyer in Syria — succession conflicts, family shareholder disputes & governance under Syrian law. From online advice to representation—one CounselO team.",
-    descAr: "محامٍ نزاعات الشركات العائلية في سوريا — صراعات الخلافة ونزاعات المساهمين من العائلة والحوكمة وفق القانون السوري. كاونسلو للاستشارات القانونية.",
+    descAr: "محامٍ نزاعات الشركات العائلية في سوريا — صراعات الخلافة ونزاعات المساهمين من العائلة والحوكمة وفق القانون السوري. كاونسلو.",
     kw: "family business dispute Syria, family company Syria, succession conflict Syria, family shareholder Syria, governance Syria, family business Damascus",
     kwAr: "نزاع شركة عائلية سوريا, صراع خلافة عائلية سوريا, مساهمون عائلة سوريا, حوكمة شركة عائلية سوريا",
   },
@@ -386,7 +386,7 @@ export const SYR_SEO_DATA: Record<string, {
   },
   "public-order": {
     desc: "Public order & security offence defence lawyer in Syria — representation against public order charges under Syrian Penal Code. From online advice to representation—one CounselO team.",
-    descAr: "محامٍ دفاع عن جرائم النظام العام في سوريا — تمثيل في تهم الإخلال بالنظام العام وفق قانون العقوبات السوري. كاونسلو للاستشارات القانونية.",
+    descAr: "محامٍ دفاع عن جرائم النظام العام في سوريا — تمثيل في تهم الإخلال بالنظام العام وفق قانون العقوبات السوري. كاونسلو.",
     kw: "public order offence Syria, security offence Syria, public order lawyer Syria, Syrian Penal Code public order, order breach defence Damascus",
     kwAr: "جريمة إخلال بالنظام العام سوريا, جريمة أمنية سوريا, محامي نظام عام سوريا, قانون عقوبات سوريا",
   },
@@ -494,13 +494,13 @@ export const SYR_SEO_DATA: Record<string, {
   },
   "travel-bans": {
     desc: "Travel ban & exit ban legal advice in Syria — challenging court-imposed travel restrictions & requesting judicial lifting. From online advice to representation—one CounselO team.",
-    descAr: "استشارة في منع السفر وحظر الخروج في سوريا — الطعن في قيود السفر القضائية وطلب رفعها. استشارة قانونية أونلاين. كاونسلو للاستشارات القانونية.",
+    descAr: "استشارة في منع السفر وحظر الخروج في سوريا — الطعن في قيود السفر القضائية وطلب رفعها. استشارة قانونية أونلاين. كاونسلو.",
     kw: "travel ban Syria, exit ban Syria, travel restriction lawyer Syria, lift travel ban Syria, border ban Syria, travel restriction Damascus",
     kwAr: "منع سفر سوريا, حظر خروج سوريا, رفع منع سفر سوريا, قيود سفر سوريا, محامي منع سفر سوريا",
   },
   "enforcement-against-government": {
     desc: "Enforcement against government & public bodies in Syria — executing judgments against state entities under Syrian administrative and civil law. From online advice to representation—one CounselO team.",
-    descAr: "تنفيذ ضد الحكومة والجهات العامة في سوريا — تنفيذ الأحكام ضد الجهات الحكومية وفق القانون الإداري والمدني السوري. كاونسلو للاستشارات القانونية.",
+    descAr: "تنفيذ ضد الحكومة والجهات العامة في سوريا — تنفيذ الأحكام ضد الجهات الحكومية وفق القانون الإداري والمدني السوري. كاونسلو.",
     kw: "enforcement against government Syria, execute judgment against state Syria, government debt Syria, administrative execution Syria, state liability Syria",
     kwAr: "تنفيذ ضد الحكومة سوريا, تنفيذ حكم ضد الدولة سوريا, دين حكومي سوريا, تنفيذ إداري سوريا",
   },
@@ -546,7 +546,7 @@ export const SYR_SEO_DATA: Record<string, {
   // ── Foreign Investment ─────────────────────────────────────────────────
   "investment-appeals": {
     desc: "Investment decision appeal lawyer in Syria — challenging Syrian Investment Commission decisions & investor rights disputes. From online advice to representation—one CounselO team.",
-    descAr: "محامٍ طعن في قرارات الاستثمار في سوريا — الطعن في قرارات هيئة الاستثمار السورية ونزاعات حقوق المستثمرين. كاونسلو للاستشارات القانونية.",
+    descAr: "محامٍ طعن في قرارات الاستثمار في سوريا — الطعن في قرارات هيئة الاستثمار السورية ونزاعات حقوق المستثمرين. كاونسلو.",
     kw: "investment appeal Syria, Syrian Investment Commission appeal, investor rights Syria, investment decision challenge Syria",
     kwAr: "طعن في قرار استثماري سوريا, هيئة الاستثمار السورية, حقوق مستثمر سوريا",
   },
@@ -558,13 +558,13 @@ export const SYR_SEO_DATA: Record<string, {
   },
   "license-renewal": {
     desc: "Investment licence renewal legal advice in Syria — renewing investment approvals, compliance & regulatory disputes. From online advice to representation—one CounselO team.",
-    descAr: "استشارة في تجديد ترخيص الاستثمار في سوريا — تجديد موافقات الاستثمار والامتثال والنزاعات التنظيمية. كاونسلو للاستشارات القانونية.",
+    descAr: "استشارة في تجديد ترخيص الاستثمار في سوريا — تجديد موافقات الاستثمار والامتثال والنزاعات التنظيمية. كاونسلو.",
     kw: "investment licence renewal Syria, renew investment approval Syria, investment compliance Syria, Syrian investment regulatory",
     kwAr: "تجديد ترخيص استثماري سوريا, تجديد موافقة استثمار سوريا, امتثال استثماري سوريا",
   },
   "license-cancellation": {
     desc: "Investment licence revocation defence lawyer in Syria — challenging revocation of investment approvals before Syrian authorities. From online advice to representation—one CounselO team.",
-    descAr: "محامٍ دفاع ضد إلغاء ترخيص الاستثمار في سوريا — الطعن في إلغاء موافقات الاستثمار أمام السلطات السورية. كاونسلو للاستشارات القانونية.",
+    descAr: "محامٍ دفاع ضد إلغاء ترخيص الاستثمار في سوريا — الطعن في إلغاء موافقات الاستثمار أمام السلطات السورية. كاونسلو.",
     kw: "investment licence revocation Syria, licence cancellation Syria, investment permit cancelled Syria, challenge revocation Syria",
     kwAr: "إلغاء ترخيص استثماري سوريا, الطعن في سحب موافقة استثمار سوريا, سحب تصريح استثماري سوريا",
   },
@@ -576,19 +576,19 @@ export const SYR_SEO_DATA: Record<string, {
   },
   "foreign-investment-dispute": {
     desc: "Foreign investor dispute lawyer in Syria — protecting investor rights and pursuing claims under Syrian investment legislation. From online advice to representation—one CounselO team.",
-    descAr: "محامٍ نزاعات مستثمرين أجانب في سوريا — حماية حقوق المستثمرين والسعي في المطالبات وفق تشريعات الاستثمار السورية. كاونسلو للاستشارات القانونية.",
+    descAr: "محامٍ نزاعات مستثمرين أجانب في سوريا — حماية حقوق المستثمرين والسعي في المطالبات وفق تشريعات الاستثمار السورية. كاونسلو.",
     kw: "foreign investor dispute Syria, investor protection Syria, foreign investment claim Syria, Syrian investment legislation",
     kwAr: "نزاع مستثمر أجنبي سوريا, حماية مستثمر سوريا, مطالبة استثمار أجنبي سوريا, تشريع استثماري سوريا",
   },
   "investor-compensation": {
     desc: "Investor compensation claim lawyer in Syria — compensation for losses, expropriation & regulatory taking under Syrian investment law. From online advice to representation—one CounselO team.",
-    descAr: "محامٍ مطالبات تعويض المستثمرين في سوريا — التعويض عن الخسائر ونزع الملكية والحرمان التنظيمي وفق قانون الاستثمار السوري. كاونسلو للاستشارات القانونية.",
+    descAr: "محامٍ مطالبات تعويض المستثمرين في سوريا — التعويض عن الخسائر ونزع الملكية والحرمان التنظيمي وفق قانون الاستثمار السوري. كاونسلو.",
     kw: "investor compensation Syria, expropriation claim Syria, investment loss Syria, regulatory taking Syria, investor damages Syria",
     kwAr: "تعويض مستثمر سوريا, مطالبة نزع ملكية استثمار سوريا, خسارة استثمارية سوريا",
   },
   "share-transfer": {
     desc: "Share transfer & foreign ownership legal advice in Syria — foreign investor share transfers and ownership approvals under Syrian law. From online advice to representation—one CounselO team.",
-    descAr: "استشارة قانونية في نقل الأسهم والملكية الأجنبية في سوريا — نقل أسهم المستثمر الأجنبي وموافقات الملكية وفق القانون السوري. كاونسلو للاستشارات القانونية.",
+    descAr: "استشارة قانونية في نقل الأسهم والملكية الأجنبية في سوريا — نقل أسهم المستثمر الأجنبي وموافقات الملكية وفق القانون السوري. كاونسلو.",
     kw: "share transfer Syria, foreign ownership Syria, investor share transfer Syria, Syrian investment approval, ownership transfer Damascus",
     kwAr: "نقل أسهم سوريا, ملكية أجنبية سوريا, نقل أسهم مستثمر أجنبي سوريا, موافقة ملكية سوريا",
   },
@@ -602,7 +602,7 @@ export const SYR_SEO_DATA: Record<string, {
   },
   "work-visas": {
     desc: "Work visa & work permit legal advice in Syria — obtaining and renewing work authorisations under Syrian labour and immigration law. From online advice to representation—one CounselO team.",
-    descAr: "استشارة قانونية في تأشيرات العمل وتصاريح العمل في سوريا — الحصول على تصاريح العمل وتجديدها وفق كاونسلو للاستشارات القانونية العمل والهجرة السوريين. من الاستشارة أونلاين إلى التمثيل، فريق كاونسلو معك.",
+    descAr: "استشارة قانونية في تأشيرات العمل وتصاريح العمل في سوريا — الحصول على تصاريح العمل وتجديدها وفق كاونسلو العمل والهجرة السوريين. من الاستشارة أونلاين إلى التمثيل، فريق كاونسلو معك.",
     kw: "work permit Syria, work visa Syria, work authorisation Syria, Syrian labour immigration, employment permit Syria",
     kwAr: "تصريح عمل سوريا, تأشيرة عمل سوريا, ترخيص عمل سوريا, قانون هجرة عمالية سوريا",
   },
@@ -688,7 +688,7 @@ export const SYR_SEO_DATA: Record<string, {
   },
   "insurance-regulatory": {
     desc: "Insurance regulatory legal advice in Syria — Syrian Insurance Supervisory Commission (SISC) compliance, licensing & regulatory disputes. From online advice to representation—one CounselO team.",
-    descAr: "استشارة قانونية في تنظيم التأمين في سوريا — الامتثال لهيئة الإشراف على التأمين السورية والترخيص والنزاعات التنظيمية. كاونسلو للاستشارات القانونية.",
+    descAr: "استشارة قانونية في تنظيم التأمين في سوريا — الامتثال لهيئة الإشراف على التأمين السورية والترخيص والنزاعات التنظيمية. كاونسلو.",
     kw: "insurance regulatory Syria, SISC Syria, Syrian Insurance Supervisory Commission, insurance licence Syria, insurance compliance Syria",
     kwAr: "تنظيم تأمين سوريا, هيئة الإشراف على التأمين السورية, ترخيص تأمين سوريا, امتثال تأميني سوريا",
   },
@@ -738,7 +738,7 @@ export const SYR_SEO_DATA: Record<string, {
   },
   "ip-due-diligence": {
     desc: "IP due diligence legal advice for Syria — reviewing IP portfolios, freedom to operate & IP risk for Syrian and cross-border deals. From online advice to representation—one CounselO team.",
-    descAr: "استشارة قانونية في العناية الواجبة للملكية الفكرية في سوريا — مراجعة محافظ الملكية الفكرية وحرية العمل ومخاطر الملكية الفكرية. كاونسلو للاستشارات القانونية.",
+    descAr: "استشارة قانونية في العناية الواجبة للملكية الفكرية في سوريا — مراجعة محافظ الملكية الفكرية وحرية العمل ومخاطر الملكية الفكرية. كاونسلو.",
     kw: "IP due diligence Syria, IP portfolio review Syria, freedom to operate Syria, IP risk Syria, M&A IP Syria",
     kwAr: "عناية واجبة ملكية فكرية سوريا, مراجعة محفظة IP سوريا, حرية العمل ملكية فكرية سوريا",
   },
@@ -776,13 +776,13 @@ export const SYR_SEO_DATA: Record<string, {
   },
   "healthcare-regulatory": {
     desc: "Healthcare regulatory legal advice in Syria — Syrian Ministry of Health licensing, facility registration & regulatory compliance. From online advice to representation—one CounselO team.",
-    descAr: "استشارة قانونية في التنظيم الصحي في سوريا — ترخيص وزارة الصحة السورية وتسجيل المنشآت والامتثال التنظيمي. كاونسلو للاستشارات القانونية.",
+    descAr: "استشارة قانونية في التنظيم الصحي في سوريا — ترخيص وزارة الصحة السورية وتسجيل المنشآت والامتثال التنظيمي. كاونسلو.",
     kw: "healthcare regulatory Syria, Ministry of Health Syria, health facility licence Syria, medical regulatory compliance Syria, hospital licence Syria",
     kwAr: "تنظيم صحي سوريا, وزارة الصحة السورية, ترخيص منشأة صحية سوريا, امتثال صحي تنظيمي سوريا",
   },
   "patient-rights": {
     desc: "Patient rights legal advice in Syria — enforcing patient rights, informed consent & healthcare standards under Syrian medical law. From online advice to representation—one CounselO team.",
-    descAr: "استشارة قانونية في حقوق المريض في سوريا — تطبيق حقوق المريض والموافقة المستنيرة ومعايير الرعاية الصحية وفق القانون الطبي السوري. كاونسلو للاستشارات القانونية.",
+    descAr: "استشارة قانونية في حقوق المريض في سوريا — تطبيق حقوق المريض والموافقة المستنيرة ومعايير الرعاية الصحية وفق القانون الطبي السوري. كاونسلو.",
     kw: "patient rights Syria, informed consent Syria, healthcare standards Syria, patient rights lawyer Syria, Syrian medical law",
     kwAr: "حقوق المريض سوريا, الموافقة المستنيرة سوريا, معايير الرعاية الصحية سوريا, قانون طبي سوريا",
   },
@@ -984,7 +984,7 @@ export const SYR_SEO_DATA: Record<string, {
   },
   "civil-in-criminal": {
     desc: "Civil rights claim within criminal proceedings in Syria — pursuing compensation as a civil party (mudda'i madani) in Syrian criminal courts. From online advice to representation—one CounselO team.",
-    descAr: "مطالبة الحقوق المدنية في الدعوى الجزائية في سوريا — المطالبة بالتعويض كمدعٍ مدني في المحاكم الجزائية السورية. أونلاني — كاونسلو للاستشارات القانونية.",
+    descAr: "مطالبة الحقوق المدنية في الدعوى الجزائية في سوريا — المطالبة بالتعويض كمدعٍ مدني في المحاكم الجزائية السورية. أونلاني — كاونسلو.",
     kw: "civil party criminal Syria, mudda'i madani Syria, civil in criminal Syria, compensation criminal court Syria, civil rights criminal Syria",
     kwAr: "مدعي مدني في دعوى جزائية سوريا, حقوق مدنية في المحكمة الجزائية سوريا, تعويض في قضية جنائية سوريا",
   },
@@ -1070,7 +1070,7 @@ export const SYR_SEO_DATA: Record<string, {
   },
   "tax-zakat": {
     desc: "Syrian tax and customs consultation: review assessments, business records, penalties and cross-border tax questions. Arabic and English legal advice from CounselO Legal.",
-    descAr: "استشارة ضرائب وجمارك سورية: مراجعة التكاليف وسجلات الأعمال والغرامات والمسائل الضريبية العابرة للحدود. مشورة قانونية بالعربية والإنجليزية من كاونسلو للاستشارات القانونية.",
+    descAr: "استشارة ضرائب وجمارك سورية: مراجعة التكاليف وسجلات الأعمال والغرامات والمسائل الضريبية العابرة للحدود. مشورة قانونية بالعربية والإنجليزية من كاونسلو.",
     kw: "tax consultation Syria, Syrian tax assessment review, customs valuation Syria, cross-border tax advice Syria",
     kwAr: "استشارة ضرائب سوريا, مراجعة التكليف الضريبي السوري, التقييم الجمركي سوريا, ضرائب المعاملات العابرة للحدود",
   },

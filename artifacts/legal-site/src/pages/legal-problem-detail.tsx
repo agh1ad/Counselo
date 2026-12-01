@@ -79,7 +79,7 @@ export default function LegalProblemDetail() {
   const sources: LegalSource[] = [...new Map([...(directAnswer?.sources ?? []), ...getRegionalLegalSources(region, id), ...sourceGuidance.flatMap(item => item.sources)].map(source => [source.href, source])).values()];
   const whatsappMessage = consultationPrice
     ? (isRTL ? `مرحباً كاونسلو، أود طلب استشارة قانونية مكتوبة أونلاين بشأن ${topicTitle} بسعر ${consultationPriceLabel(consultationPrice, true)}، مع المناقشة والأسئلة ضمن موضوع الاستشارة.` : `Hello CounselO, I would like a written online legal consultation about ${topicTitle} at ${consultationPriceLabel(consultationPrice, false)}, including discussion and questions on the consultation topic.`)
-    : (isRTL ? `مرحباً كاونسلو للاستشارات القانونية، أحتاج إلى مراجعة بخصوص: ${topicTitle}.` : `Hello CounselO Legal, I need a review regarding: ${topicTitle}.`);
+    : (isRTL ? `مرحباً كاونسلو، أحتاج إلى مراجعة بخصوص: ${topicTitle}.` : `Hello CounselO Legal, I need a review regarding: ${topicTitle}.`);
   const whatsappUrl = `https://wa.me/966594850247?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (

@@ -73,8 +73,8 @@ export default function ServiceDetail() {
       : `${data.title} | UAE`)
     : isRTL
     ? (syrSeo
-        ? `${data.title} في سوريا | استشارة قانونية أونلاين | كاونسلو للاستشارات القانونية`
-        : `${data.title} في ${isUae ? "الإمارات" : "السعودية"} | استشارة قانونية أونلاين | كاونسلو للاستشارات القانونية`)
+        ? `${data.title} في سوريا | استشارة قانونية أونلاين | كاونسلو`
+        : `${data.title} في ${isUae ? "الإمارات" : "السعودية"} | استشارة قانونية أونلاين | كاونسلو`)
     : (isSyr
         ? (dataSeoTitle ?? `${data.title} Lawyer in Syria | Online Legal Consultation | CounselO Legal`)
         : `${data.title} Lawyer in ${isUae ? "the UAE" : "Saudi Arabia"} | Online Legal Consultation | CounselO Legal`);
@@ -110,7 +110,7 @@ export default function ServiceDetail() {
   const consultationPrice = getConsultationPrice(region, id);
   const whatsappMessage = consultationPrice
     ? (isRTL ? `مرحباً كاونسلو، أود طلب استشارة قانونية مكتوبة أونلاين بشأن ${consultationPrice.titleAr} في ${countryName} بسعر ${consultationPriceLabel(consultationPrice, true)}، مع المناقشة والأسئلة ضمن موضوع الاستشارة.` : `Hello CounselO, I would like a written online legal consultation about ${consultationPrice.titleEn} in ${countryName} at ${consultationPriceLabel(consultationPrice, false)}, including discussion and questions on the consultation topic.`)
-    : (isRTL ? `مرحباً كاونسلو للاستشارات القانونية، أحتاج إلى مراجعة بخصوص خدمة ${data.title} في ${countryName}.` : `Hello CounselO Legal, I need a review concerning ${data.title} in ${countryName}.`);
+    : (isRTL ? `مرحباً كاونسلو، أحتاج إلى مراجعة بخصوص خدمة ${data.title} في ${countryName}.` : `Hello CounselO Legal, I need a review concerning ${data.title} in ${countryName}.`);
   const whatsappUrl = `https://wa.me/966594850247?text=${encodeURIComponent(whatsappMessage)}`;
   const serviceContactHref = `${regionPrefix}/contact?service=${id}${consultationPrice ? `&consultation=${consultationPrice.id}` : ""}#consultation-request`;
   const legalSupportHref = `${regionPrefix}/contact?service=${id}#consultation-request`;
@@ -123,7 +123,7 @@ export default function ServiceDetail() {
       "@context": "https://schema.org",
       "@type": "Service",
       "@id": `https://counselo-legal.com/#${region}-service-${id}`,
-      "name": isRTL ? `${data.title} — كاونسلو للاستشارات القانونية` : `${data.title} — CounselO Legal`,
+      "name": isRTL ? `${data.title} — كاونسلو` : `${data.title} — CounselO Legal`,
       "description": seoDesc,
       "url": canonicalUrlFull,
       "areaServed": { "@type": "Country", "name": isSyr ? "Syria" : isUae ? "United Arab Emirates" : "Saudi Arabia" },

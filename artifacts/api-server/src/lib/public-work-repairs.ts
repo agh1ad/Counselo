@@ -76,5 +76,5 @@ function cleanWorkText<T extends PublicWorkRecord>(sample: T): T {
 }
 
 export function repairPublicWorkSample<T extends PublicWorkRecord>(sample: T): T {
-  return currentWorkTeamRecord(currentBrandRecord(correctWorkIntentFields(cleanWorkText(applyWorkRepairs(sample)))));
+  return currentBrandRecord(currentWorkTeamRecord(correctWorkIntentFields(cleanWorkText(applyWorkRepairs(sample)))));
 }

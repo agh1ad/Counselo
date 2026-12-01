@@ -16,7 +16,7 @@ import {
   getAnalytics, clearAnalytics, getGTMContainerId, type AnalyticsStore,
 } from "@/lib/analytics";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
-import { ARTICLE_AUTHOR_PROFILES, ARTICLE_CONTEXT, blogPath, confirmedArticleReviewDate, hasOriginalFirmCredit, storedArticleAuthor, type ArticleAuthorId } from "@workspace/api-zod/browser";
+import { ARTICLE_AUTHOR_PROFILES, ARTICLE_CONTEXT, blogPath, currentBrandText, confirmedArticleReviewDate, hasOriginalFirmCredit, storedArticleAuthor, type ArticleAuthorId } from "@workspace/api-zod/browser";
 
 const API = "/api";
 type Tab = "updates" | "blog" | "work" | "analytics" | "seo" | "tools" | "enquiries" | "translations";
@@ -110,10 +110,11 @@ function truncateAtWord(text: string, limit: number): string {
 }
 
 function seoTitle(title: string, Arabic: boolean): string {
-  const suffix = Arabic ? " | كاونسلو للاستشارات القانونية" : " | CounselO Legal";
-  if (!title.trim()) return "";
-  if (title.endsWith("CounselO Legal") || title.endsWith("كاونسلو للاستشارات القانونية")) return truncateAtWord(title, 70);
-  return `${truncateAtWord(title, 70 - suffix.length)}${suffix}`;
+  const suffix = Arabic ? " | كاونسلو" : " | CounselO Legal";
+  const currentTitle = currentBrandText(title, Arabic ? "ar" : "en").trim();
+  if (!currentTitle) return "";
+  if (currentTitle.endsWith("CounselO Legal") || currentTitle.endsWith("كاونسلو")) return truncateAtWord(currentTitle, 70);
+  return `${truncateAtWord(currentTitle, 70 - suffix.length)}${suffix}`;
 }
 
 function inferCategory(text: string, Arabic: boolean): string {
@@ -217,7 +218,7 @@ function SettingsPanel({ form, set, slugManual, setSlugManual, open, manualField
           <label className={labelCls} htmlFor="blog-article-author">{lang === "ar" ? "مؤلف المقال" : "Article author"}</label>
           {hasOriginalFirmCredit(form) ? <output id="blog-article-author" className="text-xs text-gray-700">{lang === "ar" ? "البغدادي للمحاماة (المؤلف الأصلي)" : "Al-Baghdadi Law Firm (original author)"}</output>
             : <select id="blog-article-author" className={inputCls} value={form.authorProfileId ?? ""} onChange={event => set("authorProfileId", event.target.value)}>
-              <option value="">{lang === "ar" ? "فريق كاونسلو للاستشارات القانونية" : "CounselO Legal Team"}</option>
+              <option value="">{lang === "ar" ? "فريق كاونسلو" : "CounselO Legal Team"}</option>
               <optgroup label={lang === "ar" ? "مكاتب المحاماة" : "Law firms"}>
                 {ARTICLE_AUTHOR_PROFILES.filter(author => author.type === "LegalService").map(author => <option key={author.id} value={author.id}>{author[lang]}</option>)}
               </optgroup>
@@ -469,7 +470,7 @@ function PostEditor({ initial, token, onSave, onBack }: {
               </div>
               <div className="px-10 py-5 border-t border-gray-50 bg-gray-50/50 text-xs text-gray-300 flex items-center gap-4">
                 <FileText size={12} />
-                {lang === "en" ? "CounselO Legal Blog — English version" : "مدونة كاونسلو للاستشارات القانونية — النسخة العربية"}
+                {lang === "en" ? "CounselO Legal Blog — English version" : "مدونة كاونسلو — النسخة العربية"}
               </div>
             </div>
           </div>

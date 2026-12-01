@@ -49,7 +49,7 @@ const globalFooterContent = {
   map: "/images/optimized/counselo-platform-line-art-v1.webp",
   label: { en: "GLOBAL INSIGHTS", ar: "رؤى عالمية" },
   heading: { en: "One publication. Jurisdiction-specific legal analysis.", ar: "منصة واحدة. تحليل قانوني محدد الاختصاص." },
-  description: { en: "CounselO Legal's shared legal publication covers Saudi, Syrian and UAE law. Every country-specific article identifies the legal system it addresses.", ar: "تغطي منصة كاونسلو للاستشارات القانونية المشتركة قوانين السعودية وسوريا والإمارات، ويحدد كل مقال خاص بدولة النظام القانوني الذي يتناوله." },
+  description: { en: "CounselO Legal's shared legal publication covers Saudi, Syrian and UAE law. Every country-specific article identifies the legal system it addresses.", ar: "تغطي منصة كاونسلو المشتركة قوانين السعودية وسوريا والإمارات، ويحدد كل مقال خاص بدولة النظام القانوني الذي يتناوله." },
   jurisdictions: {
     en: [[BookOpen, "Shared legal publication"], [Building2, "Saudi Arabia"], [Mountain, "Syria"], [Landmark, "United Arab Emirates"], [Globe2, "Arabic & English"]] as const,
     ar: [[BookOpen, "منصة قانونية مشتركة"], [Building2, "المملكة العربية السعودية"], [Mountain, "سوريا"], [Landmark, "الإمارات العربية المتحدة"], [Globe2, "العربية والإنجليزية"]] as const,
@@ -102,7 +102,7 @@ export function Footer() {
             <Link href={p("/contact")}>{isArabic ? "تواصل معنا" : "Contact Us"}<ArrowRight /></Link>
             <Link href={p("/about")}>{isArabic ? "من نحن" : "About Us"}<ArrowRight /></Link>
           </>}
-          {isSharedPath && <Link href={COUNSELO_ABOUT_PATHS[lang]}>{isArabic ? "عن كاونسلو للاستشارات القانونية" : "About CounselO Legal"}<ArrowRight /></Link>}
+          {isSharedPath && <Link href={COUNSELO_ABOUT_PATHS[lang]}>{isArabic ? "عن كاونسلو" : "About CounselO Legal"}<ArrowRight /></Link>}
           <Link href={isArabic ? "/ar/our-work" : "/our-work"}>{isArabic ? "أعمالنا" : "Our Work"}<ArrowRight /></Link>
           <Link href={libraryPath}>{isArabic ? "المكتبة القانونية" : "Legal Library"}<ArrowRight /></Link>
           <Link href={blogIndexPath}>{f.links.blog}<ArrowRight /></Link>
@@ -111,7 +111,7 @@ export function Footer() {
           <Link href={regionPickerPath}>{isArabic ? "اختيار الدولة" : "Choose Region"}<Globe2 /></Link>
         </nav>
         <div className="uae-reference-footer__contact">
-          <h3>{isSharedPath ? (isArabic ? "كاونسلو للاستشارات القانونية العالمية" : "CounselO Legal Global") : f.contactHeading}</h3>
+          <h3>{isSharedPath ? (isArabic ? "كاونسلو العالمية" : "CounselO Legal Global") : f.contactHeading}</h3>
           <span><Landmark aria-hidden="true" /><span className="whitespace-pre-line">{isSharedPath ? (isArabic ? "اختر الدولة للوصول إلى الخدمات ومعلومات التواصل الخاصة بالاختصاص." : "Choose a country for jurisdiction-specific services and contact details.") : f.address}</span></span>
           {!isSharedPath && <a href={`tel:${f.phone.replace(/[^+\d]/g, "")}`}><MessageCircle aria-hidden="true" /><span>{region === "uae" ? (isArabic ? "استقبال إقليمي · " : "Regional intake · ") : ""}<span dir="ltr">{f.phone}</span></span></a>}
           <a href={`mailto:${f.email}`}><Mail aria-hidden="true" />{f.email}</a>
@@ -138,7 +138,7 @@ export function Footer() {
         </nav>
       </section>
       <div className="uae-reference-footer__bottom">
-        <span>&copy; {new Date().getFullYear()} {isArabic ? "كاونسلو للاستشارات القانونية" : "CounselO Legal"}. {f.copyright}</span>
+        <span>&copy; {new Date().getFullYear()} {isArabic ? "كاونسلو" : "CounselO Legal"}. {f.copyright}</span>
         <div><Link href={regionPickerPath}>{isArabic ? "اختيار الدولة" : "Region Picker"}</Link>{!isSharedPath && <><i /> <Link href={p("/privacy-policy")}>{f.privacy}</Link><i /> <Link href={p("/terms-of-service")}>{f.terms}</Link></>}</div>
       </div>
     </footer>

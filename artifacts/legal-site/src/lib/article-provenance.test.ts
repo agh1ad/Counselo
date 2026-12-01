@@ -25,7 +25,7 @@ test("articles default to safe professional commentary", () => {
   assert.equal(provenance.contentType, "professional-commentary");
   assert.equal(provenance.jurisdiction, undefined);
   assert.equal(provenance.primaryAuthorName, "CounselO Legal Team");
-  assert.equal(provenance.primaryAuthorNameAr, "فريق كاونسلو للاستشارات القانونية");
+  assert.equal(provenance.primaryAuthorNameAr, "فريق كاونسلو");
   const { author, publisher } = articleProvenanceSchema(provenance, "https://counselo-legal.com/blog/ar/example", "ar");
   assert.equal(author["@id"], publisher["@id"]);
   assert.equal(author.name, publisher.name);

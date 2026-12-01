@@ -24,7 +24,7 @@ export default function GlobalHomepage({ isArabic = false }: { isArabic?: boolea
   const suffix = isArabic ? "/ar" : "";
   const url = `https://counselo-legal.com${isArabic ? "/ar" : "/"}`;
   const aboutPath = COUNSELO_ABOUT_PATHS[lang];
-  const aboutLabel = isArabic ? "عن كاونسلو للاستشارات القانونية" : "About CounselO Legal";
+  const aboutLabel = isArabic ? "عن كاونسلو" : "About CounselO Legal";
   const countryLabels = isArabic ? ["السعودية", "سوريا", "الإمارات"] : ["Saudi Arabia", "Syria", "UAE"];
   const resources = [
     [isArabic ? "/ar" : "/", isArabic ? "الرئيسية" : "Home"],
@@ -93,7 +93,7 @@ export default function GlobalHomepage({ isArabic = false }: { isArabic?: boolea
           property="og:image"
           content="https://counselo-legal.com/og-image.png"
         />
-        <meta property="og:image:alt" content="CounselO Legal كاونسلو للاستشارات القانونية" />
+        <meta property="og:image:alt" content="CounselO Legal كاونسلو" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={c.title} />
         <meta name="twitter:description" content={c.description} />
@@ -107,7 +107,7 @@ export default function GlobalHomepage({ isArabic = false }: { isArabic?: boolea
       </Helmet>
       <a href="#main-content" className="home-skip">{c.skip}</a>
       <header className="home-header home-container">
-        <Link href={isArabic ? "/ar" : "/"} className="home-brand-lockup" aria-label={isArabic ? "كاونسلو للاستشارات القانونية الرئيسية" : "CounselO Legal home"}>
+        <Link href={isArabic ? "/ar" : "/"} className="home-brand-lockup" aria-label={isArabic ? "كاونسلو الرئيسية" : "CounselO Legal home"}>
           <img src="/images/optimized/counselo-footer-logo.png" alt="" width="48" height="48" />
           <span><strong>{isArabic ? "كاونسلو" : "CounselO Legal"}</strong><small>{c.heroLabel}</small></span>
         </Link>

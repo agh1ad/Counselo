@@ -1,3 +1,5 @@
+import { currentBrandText } from "./brand";
+
 type WorkNarrativeField = `${"title" | "seoTitle" | "summary" | "challenge" | "approach" | "outcome" | "seoDescription"}${"En" | "Ar"}`;
 type ReviewedField = readonly [revision: string, replacements: readonly (readonly [string, string])[]];
 
@@ -160,6 +162,17 @@ const REVIEWED_WORK_COPY: Readonly<Record<string, Partial<Record<WorkNarrativeFi
   },
 };
 
+/** Earlier public snapshots used a different brand spelling. The entire field must
+ * still match its recorded revision before any reviewed edit may run. */
+function reviewedWorkText(original: string, field: string, revision: string): string | undefined {
+  if (textRevision(original) === revision) return original;
+  const display = currentBrandText(original, field.endsWith("Ar") ? "ar" : "en");
+  if (display !== original && textRevision(display) === revision) return display;
+  if (!display.includes("كاونسلو")) return undefined;
+  const earlierDisplay = display.replace(/كاونسلو/g, "كاونسلو للاستشارات القانونية");
+  return textRevision(earlierDisplay) === revision ? earlierDisplay : undefined;
+}
+
 /** Apply only the reviewed field revision, preserving later edits and unknown records. */
 export function currentWorkTeamRecord<T extends { slug?: string | null }>(record: T): T {
   const rules = record.slug ? REVIEWED_WORK_COPY[record.slug] : undefined;
@@ -168,8 +181,10 @@ export function currentWorkTeamRecord<T extends { slug?: string | null }>(record
   let result: Record<string, unknown> | undefined;
   for (const [field, [revision, replacements]] of Object.entries(rules)) {
     const original = source[field];
-    if (typeof original !== "string" || textRevision(original) !== revision) continue;
-    let revised = original;
+    if (typeof original !== "string") continue;
+    const reviewed = reviewedWorkText(original, field, revision);
+    if (reviewed === undefined) continue;
+    let revised = reviewed;
     for (const [before, after] of replacements) revised = revised.split(before).join(after);
     revised = revised.trim();
     if (revised !== original) {

@@ -284,7 +284,7 @@ function validatePage(filepath: string): PageResult {
       rule: "title-route-like",
       detail: "Title contains a URL or route instead of a descriptive page name",
     });
-  if (/\b(?:a|an|and|at|by|for|from|in|of|on|or|the|to|under|with)$/i.test(t.replace(/\s*\|\s*(?:CounselO Legal|كاونسلو للاستشارات القانونية)\s*$/i, "")))
+  if (/\b(?:a|an|and|at|by|for|from|in|of|on|or|the|to|under|with)$/i.test(t.replace(/\s*\|\s*(?:CounselO Legal|كاونسلو)\s*$/i, "")))
     issues.push({
       severity: "error",
       rule: "title-dangling-word",
@@ -490,7 +490,7 @@ function validatePage(filepath: string): PageResult {
 
   const bodyLinks = internalLinksFromBody(html);
   const isProblemPage = /^\/(?:sa|syr|uae)(?:\/ar)?\/services\/[^/]+\/[^/]+$/.test(route);
-  if (isProblemPage && !/(CounselO Legal|كاونسلو للاستشارات القانونية)/.test(t))
+  if (isProblemPage && !/(CounselO Legal|كاونسلو)/.test(t))
     issues.push({
       severity: "error",
       rule: "problem-title-brand-missing",

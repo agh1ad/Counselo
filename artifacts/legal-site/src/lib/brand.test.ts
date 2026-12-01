@@ -8,16 +8,17 @@ test("branding is idempotent and preserves stable contact and URL identifiers", 
   assert.equal(result, "CounselO Legal and كاونسلو: https://counselo-legal.com/CounselO mailto:CounselO@example.com @CounselOLegal");
   assert.equal(currentBrandText(result), result);
   assert.equal(currentBrandText("CounselO legal article. CounselO."), "CounselO Legal article. CounselO Legal.");
-  assert.equal(currentBrandText("CounselO Legal. كاونسلو للاستشارات القانونية"), "CounselO Legal. كاونسلو للاستشارات القانونية");
+  assert.equal(currentBrandText("CounselO Legal. كاونسلو للاستشارات القانونية"), "CounselO Legal. كاونسلو");
 });
 
-test("the public Arabic brand stays distinct from the preserved business designation", () => {
+test("the public Arabic name also replaces the older consultation-only designation", () => {
   assert.equal(COUNSELO_BRAND.ar, "كاونسلو");
-  assert.equal(COUNSELO_BRAND.designationAr, "كاونسلو للاستشارات القانونية");
+  assert.equal(COUNSELO_BRAND.designationAr, COUNSELO_BRAND.ar);
   const mixed = "CounselO Legal — كاونسلو — كاونسلو للاستشارات القانونية";
   const normalized = currentBrandText(mixed, "ar");
-  assert.equal(normalized, "كاونسلو — كاونسلو — كاونسلو للاستشارات القانونية");
+  assert.equal(normalized, "كاونسلو — كاونسلو — كاونسلو");
   assert.equal(currentBrandText(normalized, "ar"), normalized);
+  assert.equal(currentBrandText("أتعاب الاستشارة القانونية المكتوبة من كاونسلو", "ar"), "أتعاب الاستشارة القانونية المكتوبة من كاونسلو");
 });
 
 test("published HTML retains attributes, quotations and code", () => {

@@ -63,7 +63,7 @@ export default function WorkSample() {
   const modifiedAt = workModifiedAt(sample.slug, sample.updatedAt, sample.date);
   const creator = context?.creator === "baghdadi-law"
     ? { "@type": "LegalService", "@id": COUNSELO_ENTITY_IDS.alBaghdadiOffice, name: "Baghdadi Law", alternateName: "البغدادي للمحاماة" }
-    : { "@type": "Organization", "@id": COUNSELO_ENTITY_IDS.organization, name: "CounselO Legal", alternateName: "كاونسلو للاستشارات القانونية" };
+    : { "@type": "Organization", "@id": COUNSELO_ENTITY_IDS.organization, name: "CounselO Legal", alternateName: "كاونسلو" };
   const regionPrefix = `${region ? `/${region}` : ""}${ar ? "/ar" : ""}`;
   const contactPath = region ? `${regionPrefix}/contact` : (ar ? "/ar#contact" : "/#contact");
   const clientType = localized(sample.clientTypeEn, sample.clientTypeAr, lang);

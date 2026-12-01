@@ -37,8 +37,8 @@ const copy = {
   ar: {
     home: "الرئيسية",
     title: "استشارة قانونية بين الإمارات وسوريا",
-    description: "استعد لاستشارة قانونية بشأن مسألة تربط بين الإمارات وسوريا. حدّد المستندات والمواعيد والأسئلة في كل بلد وتواصل مع فريق كاونسلو للاستشارات القانونية.",
-    intro: "قد تقيم في الإمارات وتحتاج إلى من ينوب عنك في سوريا، أو يكون لديك عقد أُبرم في سوريا وخلاف على دفعة مستحقة في الإمارات. اذكر لفريق كاونسلو للاستشارات القانونية ما تريد إنجازه في كل بلد لنتفق معك على نقطة البداية.",
+    description: "استعد لاستشارة قانونية بشأن مسألة تربط بين الإمارات وسوريا. حدّد المستندات والمواعيد والأسئلة في كل بلد وتواصل مع فريق كاونسلو.",
+    intro: "قد تقيم في الإمارات وتحتاج إلى من ينوب عنك في سوريا، أو يكون لديك عقد أُبرم في سوريا وخلاف على دفعة مستحقة في الإمارات. اذكر لفريق كاونسلو ما تريد إنجازه في كل بلد لنتفق معك على نقطة البداية.",
     prepare: "ماذا تذكر في رسالتك الأولى؟",
     checklist: [
       "وضّح صفتك ومكان الأطراف الأخرى والقرار أو المستند الذي تحتاج إليه.",
@@ -78,7 +78,7 @@ export default function UaeSyriaConsultation() {
     <div className="counselo-editorial-page">
       <SEOHead title={c.title} description={c.description} canonical={path} noRegionPrefix
         contentLanguage={lang} sharedLanguageAlternates={UAE_SYRIA_CONSULTATION_PATHS}
-        keywords={c.title} ogImageAlt={isRTL ? "كاونسلو للاستشارات القانونية" : "CounselO Legal"}
+        keywords={c.title} ogImageAlt={isRTL ? "كاونسلو" : "CounselO Legal"}
         schema={[{
           "@context": "https://schema.org", "@type": "Service", name: c.title, url,
           description: c.description, provider: { "@id": COUNSELO_ENTITY_IDS.organization },

@@ -44,7 +44,7 @@ export const WORK_PUBLICATION_COPY = {
     privacyText: "نحمي هويات العملاء والمعلومات السرية في أعمالنا المنشورة.",
     resultContext: "تفاصيل النتيجة",
     publishedBy: "النشر",
-    publisherName: "كاونسلو للاستشارات القانونية",
+    publisherName: "كاونسلو",
     preparedBy: "إعداد",
     teamName: "فريق كاونسلو القانوني",
     memberOffice: "ضمن فريق كاونسلو",

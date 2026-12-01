@@ -231,7 +231,7 @@ export function LatestContentCarousels({
       >
         <div className="latest-content__inner">
           <p className="latest-content__eyebrow">
-            {isArabic ? "محتوى كاونسلو للاستشارات القانونية" : "CounselO Legal content"}
+            {isArabic ? "محتوى كاونسلو" : "CounselO Legal content"}
           </p>
           <h2
             id={isArabic ? "latest-content-empty-heading-ar" : "latest-content-empty-heading"}
@@ -241,7 +241,7 @@ export function LatestContentCarousels({
           </h2>
           <p className="mb-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">
             {isArabic
-              ? "استكشف المقالات القانونية ونماذج الأعمال المنشورة حديثاً من كاونسلو للاستشارات القانونية."
+              ? "استكشف المقالات القانونية ونماذج الأعمال المنشورة حديثاً من كاونسلو."
               : "Explore CounselO Legal's latest legal articles and published work samples."}
           </p>
           <div className="flex flex-wrap gap-4">

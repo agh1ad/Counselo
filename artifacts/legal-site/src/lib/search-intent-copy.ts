@@ -199,7 +199,7 @@ export function serviceSearchCopy(id: string, region: Region, lang: Locale) {
   const heading = `${label} ${lang === "ar" ? "في" : "in"} ${country}`;
   const summary = SERVICE_INTAKE_CONTENT[id]?.summary[lang];
   return { label, heading, summary,
-    title: `${heading} | ${lang === "ar" ? "كاونسلو للاستشارات القانونية" : "CounselO Legal"}`,
+    title: `${heading} | ${lang === "ar" ? "كاونسلو" : "CounselO Legal"}`,
     description: id === "urgent-legal-assistance" && summary ? summary : lang === "ar"
       ? `استشارة قانونية مكتوبة بشأن ${label} في ${country} بالرسوم المنشورة لمجالها. تعرّف على المسائل والمستندات التي نراجعها، مع المناقشة والأسئلة ضمن موضوع الاستشارة.`
       : `Written legal advice on ${label.toLowerCase()} in ${country} at the published category fee. See the issues and documents we review, with discussion and questions on the same topic included.`,

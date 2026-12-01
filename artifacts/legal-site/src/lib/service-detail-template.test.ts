@@ -189,6 +189,7 @@ test("Saudi service and matter pages explain free intake inside the fee card and
       assert.ok(overview, path);
       assert.match(overview[1], /id="service-overview"/);
       assert.ok(!overview[2].includes(expectedNote), path);
+      assert.doesNotMatch(overview[2], /abdullah-al-anzi|Abdullah Al-Anzi|عبدالله العنزي/i, path);
       const contact = html.match(/<section\b[^>]*id="service-contact"[^>]*>([\s\S]*?)<\/section>/);
       assert.ok(contact, path);
       assert.ok(contact[1].replaceAll("&amp;", "&").includes(`href="${selected}#consultation-request"`), path);

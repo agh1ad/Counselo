@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { ArrowRight, MapPin, Clock3, MonitorSmartphone, MessagesSquare } from "lucide-react";
-import { ABDULLAH_PROFILE_PATHS, type Region } from "@workspace/api-zod/browser";
+import type { Region } from "@workspace/api-zod/browser";
 import "./saudi-home-introduction.css";
 
 export const saudiHomeCopy = {
@@ -73,7 +73,7 @@ export function SaudiHomeIntroduction({ isArabic, region = "sa" }: { isArabic: b
         <h2 id="sa-home-introduction-title">{c.heading}</h2>
         <p className="sa-home-introduction__lead">{c.introduction}</p>
         <p>{c.experience}</p>
-        <p>{c.localWork}{region === "sa" && <> {isArabic ? "ومن مكاتب الفريق " : "Our Saudi team includes "}<Link className="underline" href={ABDULLAH_PROFILE_PATHS[isArabic ? "ar" : "en"]}>{isArabic ? "مكتب المحامي عبدالله العنزي" : "Abdullah Al-Anzi Law Office"}</Link>.</>}</p>
+        <p>{c.localWork}</p>
         <Link className="sa-home-introduction__link" href={`/${region}${isArabic ? "/ar" : ""}/about`}>{c.profile}<ArrowRight size={18} aria-hidden="true" /></Link>
         <p><Link className="sa-home-introduction__link" href={isArabic ? "/ar/our-work" : "/our-work"}>{isArabic ? "اطّلع على دراسات القضايا والمستندات في أعمالنا" : "Explore case studies and documents in Our Work"}<ArrowRight size={18} aria-hidden="true" /></Link></p>
       </div>

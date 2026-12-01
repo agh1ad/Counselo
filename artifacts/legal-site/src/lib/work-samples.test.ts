@@ -7,12 +7,12 @@ test("work links use an available language and SEO title normalization preserves
   const sample = { slug: "case", titleEn: "", titleAr: "دراسة حالة" };
   assert.equal(workSamplePath(sample, false), "/ar/our-work/case");
   assert.equal(workSamplePath(sample, true), "/ar/our-work/case");
-  for (const title of ["كاونسلو للاستشارات القانونية و تخفيض مطالبة عمولة تجارية من 3.48 مليون ريال | أعمال كاونسلو للاستشارات القانونية", "كيف ساهمت كاونسلو للاستشارات القانونية في تخفيض مطالبة من 500 ألف ريال إلى | أعمال كاونسلو للاستشارات القانونية", "A detailed professional review of a complex commercial agreement and its clauses | CounselO Legal"]) {
+  for (const title of ["كيف ساعدت كاونسلو في تخفيض مطالبة عمولة تجارية من 3.48 مليون ريال إلى 584 ألف ريال | أعمال كاونسلو", "كيف ساهمت كاونسلو في تخفيض مطالبة مالية تجارية من 500 ألف ريال سعودي إلى | أعمال كاونسلو", "A detailed professional review of a complex commercial agreement and its clauses | CounselO Legal"]) {
     const result = limitSeoTitle(title);
     assert.ok(result.startsWith(title.split(" ").slice(0, 5).join(" ")));
     assert.ok([...result].length > 68);
     assert.doesNotMatch(result, /…/);
-    assert.match(result, /(?:كاونسلو للاستشارات القانونية|CounselO Legal)$/);
+    assert.match(result, /(?:كاونسلو|CounselO Legal)$/);
     assert.doesNotMatch(result, /(?:إلى|من|and|of|to)\s*\|/);
   }
 });
