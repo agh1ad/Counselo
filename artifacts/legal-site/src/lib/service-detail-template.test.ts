@@ -154,14 +154,20 @@ test("Saudi service and matter pages explain free intake inside the fee card and
       assert.ok(heroStart >= 0, path);
       const fee = html.slice(heroStart).match(/<section\b[^>]*data-consultation-price="\d+"[^>]*>([\s\S]*?)<\/section>/);
       assert.ok(fee && fee.index !== undefined, path);
+      const freeHeading = isArabic ? "المناقشة الأولى مجانية" : "The initial discussion is free";
       const expectedNote = isArabic
-        ? "المناقشة الأولى مجانية لتشرح مسألتك ونحدّد معك الأسئلة القانونية. نمثّلك من خلال محامينا المرخّصين في السعودية، ونتفق معك على نطاق العمل وأتعابه قبل البدء."
-        : "The initial discussion is free. Tell us what happened so we can identify your legal questions. We represent you through our Saudi-licensed lawyers and agree the scope and fees with you before we start.";
-      const cardParagraphs = [...fee[1].matchAll(/<p\b[^>]*>([^<]*)<\/p>/g)].map(match => match[1]);
-      assert.ok(cardParagraphs.includes(expectedNote), path);
+        ? "اشرح لنا مسألتك لنحدّد معك الأسئلة القانونية. نمثّلك من خلال محامينا المرخّصين في السعودية، ونتفق معك على نطاق العمل وأتعابه قبل البدء."
+        : "Tell us what happened so we can identify your legal questions. We represent you through our Saudi-licensed lawyers and agree the scope and fees with you before we start.";
+      const headings = [...fee[1].matchAll(/<h([2-6])\b[^>]*>([\s\S]*?)<\/h\1>/g)];
+      assert.equal(headings.length, 2, path);
+      assert.equal(headings[0][2].replace(/<[^>]+>/g, "").trim(), freeHeading, path);
+      assert.match(headings[1][2], isArabic ? /مكتوب/ : /written/i);
+      const freeGroup = fee[1].slice(headings[0].index, headings[1].index);
+      assert.ok(freeGroup.includes(expectedNote), path);
       assert.equal(html.split(expectedNote).length - 1, 1, path);
-      const adviceScope = isArabic ? /رأي قانوني مكتوب بهذا السعر/ : /written legal advice at this fee/;
-      assert.ok(cardParagraphs.some(paragraph => paragraph !== expectedNote && adviceScope.test(paragraph)), path);
+      const paidGroup = fee[1].slice(headings[1].index);
+      assert.match(paidGroup, isArabic ? /رأي قانوني مكتوب بهذا السعر/ : /written legal advice at this fee/);
+      assert.match(paidGroup, isArabic ? /\d+ ريال سعودي/ : /SAR \d+/);
       assert.doesNotMatch(fee[1], /<a\b/);
 
       const afterFee = html.slice(heroStart + fee.index + fee[0].length);

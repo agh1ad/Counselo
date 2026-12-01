@@ -19,33 +19,63 @@
 }
 
 .saudi-consultation-price[data-region="sa"] {
-  background: #f7f7ef;
-  color: #143f30;
-  border-color: #d5cbb3;
-  border-inline-start-color: #d5ae5d;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(1.25rem, 2.7vw, 2rem);
+  max-width: 56rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: start;
 }
-.saudi-consultation-price[data-region="sa"] .saudi-consultation-price-label {
-  font-size: clamp(1.125rem, 1.6vw, 1.25rem);
-  color: #143f30;
+.saudi-consultation-intake h2 {
+  margin: 0;
+  font: 700 clamp(1.35rem, 2vw, 1.65rem)/1.4 var(--app-font-sans);
+  color: white;
 }
-.saudi-consultation-price[data-region="sa"] .saudi-consultation-price-category {
+.saudi-consultation-intake .saudi-discussion-note,
+.saudi-consultation-offer .saudi-consultation-price-scope {
+  margin: .6rem 0 0;
   font-size: 1.125rem;
-  font-weight: 500;
-  color: #385448;
+  line-height: 1.65;
+  color: #eaf2ed;
 }
-.saudi-consultation-price[data-region="sa"] .saudi-consultation-price-amount {
-  font-size: clamp(1.55rem, 2.3vw, 1.875rem);
-  color: #143f30;
+.saudi-consultation-offer {
+  padding-inline-start: clamp(1.25rem, 2.4vw, 2rem);
+  border-inline-start: 1px solid #698575;
 }
-.saudi-consultation-price[data-region="sa"] .saudi-consultation-price-scope,
-.saudi-consultation-price[data-region="sa"] .saudi-discussion-note {
-  font-size: 1.125rem;
-  line-height: 1.75;
-  font-weight: 500;
-  color: #243f33;
+.saudi-consultation-offer .saudi-consultation-price-label {
+  color: #fff;
+  font: 700 clamp(1.125rem, 1.6vw, 1.25rem)/1.5 var(--app-font-sans);
 }
-.saudi-consultation-price .saudi-discussion-note {
-  margin-block: 1rem 0;
-  padding-block-start: .85rem;
-  border-block-start: 1px solid #d5cbb3;
+.saudi-consultation-fee-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  margin-block: .4rem .75rem;
+}
+.saudi-consultation-fee-line .saudi-consultation-price-amount {
+  font-size: clamp(1.55rem, 2.4vw, 1.95rem);
+  line-height: 1.35;
+  color: #efcc84;
+}
+.saudi-consultation-fee-line .saudi-consultation-price-category {
+  margin: 0;
+  font-size: 1rem;
+  color: #d5e2d9;
+}
+@media (max-width: 47.99rem) {
+  .saudi-consultation-price[data-region="sa"] {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-block-end: 1.25rem;
+  }
+  .saudi-consultation-offer {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid #698575;
+  }
 }
