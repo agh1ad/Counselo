@@ -22,6 +22,9 @@ export function ConsultationPriceCard({ price, isArabic }: { price: Consultation
       <p className="saudi-consultation-price-scope">{price.region === "sa"
         ? (isArabic ? "بعد تحديد أسئلتك القانونية، يمكنك طلب رأي قانوني مكتوب بهذا السعر. يشمل مناقشة الرأي والإجابة عن أسئلتك ضمن موضوع الاستشارة." : "Once we identify your legal questions, you can request written legal advice at this fee. It includes discussion of the advice and follow-up questions on the same topic.")
         : CONSULTATION_SCOPE[isArabic ? "ar" : "en"]}</p>
+      {price.region === "sa" && <p className="saudi-discussion-note">{isArabic
+        ? "المناقشة الأولى مجانية لتشرح مسألتك ونحدّد معك الأسئلة القانونية. نمثّلك من خلال محامينا المرخّصين في السعودية، ونتفق معك على نطاق العمل وأتعابه قبل البدء."
+        : "The initial discussion is free. Tell us what happened so we can identify your legal questions. We represent you through our Saudi-licensed lawyers and agree the scope and fees with you before we start."}</p>}
     </section>
   );
 }

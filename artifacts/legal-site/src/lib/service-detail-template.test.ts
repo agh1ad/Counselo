@@ -129,7 +129,7 @@ test("service and issue journeys offer general support alongside the priced cons
   }
 });
 
-test("Saudi service and matter pages place one free-discussion action directly after the fee and explain intake in the overview", async () => {
+test("Saudi service and matter pages explain free intake inside the fee card and place one discussion action directly after it", async () => {
   // The production bundler handles carousel stylesheets when loading these routes.
   const styles = registerHooks({
     load(url, context, next) {
@@ -154,7 +154,14 @@ test("Saudi service and matter pages place one free-discussion action directly a
       assert.ok(heroStart >= 0, path);
       const fee = html.slice(heroStart).match(/<section\b[^>]*data-consultation-price="\d+"[^>]*>([\s\S]*?)<\/section>/);
       assert.ok(fee && fee.index !== undefined, path);
-      assert.match(fee[1], isArabic ? /رأي قانوني مكتوب بهذا السعر/ : /written legal advice at this fee/);
+      const expectedNote = isArabic
+        ? "المناقشة الأولى مجانية لتشرح مسألتك ونحدّد معك الأسئلة القانونية. نمثّلك من خلال محامينا المرخّصين في السعودية، ونتفق معك على نطاق العمل وأتعابه قبل البدء."
+        : "The initial discussion is free. Tell us what happened so we can identify your legal questions. We represent you through our Saudi-licensed lawyers and agree the scope and fees with you before we start.";
+      const cardParagraphs = [...fee[1].matchAll(/<p\b[^>]*>([^<]*)<\/p>/g)].map(match => match[1]);
+      assert.ok(cardParagraphs.includes(expectedNote), path);
+      assert.equal(html.split(expectedNote).length - 1, 1, path);
+      const adviceScope = isArabic ? /رأي قانوني مكتوب بهذا السعر/ : /written legal advice at this fee/;
+      assert.ok(cardParagraphs.some(paragraph => paragraph !== expectedNote && adviceScope.test(paragraph)), path);
       assert.doesNotMatch(fee[1], /<a\b/);
 
       const afterFee = html.slice(heroStart + fee.index + fee[0].length);
@@ -175,11 +182,7 @@ test("Saudi service and matter pages place one free-discussion action directly a
       const overview = afterFee.slice(heroEnd + "</section>".length).match(/<section\b([^>]*)>([\s\S]*?)<\/section>/);
       assert.ok(overview, path);
       assert.match(overview[1], /id="service-overview"/);
-      const note = overview[2].match(/<p class="saudi-discussion-note">([^<]+)<\/p>/);
-      assert.ok(note, path);
-      assert.match(note[1], isArabic ? /المناقشة الأولى مجانية/ : /initial discussion is free/);
-      assert.match(note[1], isArabic ? /نمثّلك من خلال محامينا المرخّصين في السعودية/ : /represent you through our Saudi-licensed lawyers/);
-      assert.ok(!html.slice(heroStart, html.indexOf(overview[0])).includes(note[1]), path);
+      assert.ok(!overview[2].includes(expectedNote), path);
       const contact = html.match(/<section\b[^>]*id="service-contact"[^>]*>([\s\S]*?)<\/section>/);
       assert.ok(contact, path);
       assert.ok(contact[1].replaceAll("&amp;", "&").includes(`href="${selected}#consultation-request"`), path);

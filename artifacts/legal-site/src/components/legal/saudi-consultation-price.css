@@ -37,9 +37,15 @@
   font-size: clamp(1.55rem, 2.3vw, 1.875rem);
   color: #143f30;
 }
-.saudi-consultation-price[data-region="sa"] .saudi-consultation-price-scope {
+.saudi-consultation-price[data-region="sa"] .saudi-consultation-price-scope,
+.saudi-consultation-price[data-region="sa"] .saudi-discussion-note {
   font-size: 1.125rem;
   line-height: 1.75;
   font-weight: 500;
   color: #243f33;
+}
+.saudi-consultation-price .saudi-discussion-note {
+  margin-block: 1rem 0;
+  padding-block-start: .85rem;
+  border-block-start: 1px solid #d5cbb3;
 }
