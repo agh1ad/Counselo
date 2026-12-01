@@ -16,7 +16,7 @@ type SaudiServiceActionsProps = {
 export function SaudiServiceActions({ isArabic, position, generalHref, representationHref, whatsappHref, consultationHref, price }: SaudiServiceActionsProps) {
   const language = isArabic ? "ar" : "en";
   return <>
-    <p className="mb-5 max-w-3xl text-sm leading-6 text-white/80">{isArabic
+    <p className="mb-5 max-w-3xl border-s-[3px] border-[#d5ae5d] ps-4 text-lg leading-[1.75] font-medium text-white lg:text-xl lg:leading-[1.75]">{isArabic
       ? "المناقشة الأولى مجانية لتشرح مسألتك ونحدّد معك الأسئلة القانونية. نمثّلك من خلال محامينا المرخّصين في السعودية، ونتفق معك على نطاق العمل وأتعابه قبل البدء."
       : "The initial discussion is free. Tell us what happened so we can identify your legal questions. We represent you through our Saudi-licensed lawyers and agree the scope and fees with you before we start."}</p>
     <div className="mb-6 flex flex-wrap items-center gap-4">
