@@ -3,24 +3,26 @@ import { getLegalProblemPage } from "./legal-problem-pages";
 import { getContactConsultationPrice, getContactServiceOptions, getContactServicePrefill } from "./contact-service-selection";
 
 /** Only registered regional fields and topics may enter a prepared contact draft. */
-export function getDirectContactDetails(region: Region, search: string, isArabic: boolean) {
-  const selectedService = getContactServicePrefill(region, search);
-  const selectedField = getContactServiceOptions(region, isArabic).find(option => option.value === selectedService)?.label;
+export function getDirectContactDetails(region: Region | undefined, search: string, isArabic: boolean) {
+  const selectedService = region ? getContactServicePrefill(region, search) : "";
+  const selectedField = region ? getContactServiceOptions(region, isArabic).find(option => option.value === selectedService)?.label : undefined;
   const params = new URLSearchParams(search);
   const problemSlug = params.get("problem") ?? "";
-  const problem = getLegalProblemPage(region, selectedService, problemSlug);
+  const problem = region ? getLegalProblemPage(region, selectedService, problemSlug) : undefined;
   const topicTitle = problem ? (isArabic ? problem.titleAr : problem.titleEn) : undefined;
-  const consultationPrice = getContactConsultationPrice(region, search, selectedService);
+  const consultationPrice = region ? getContactConsultationPrice(region, search, selectedService) : undefined;
   const urgentSelected = selectedService === "urgent-legal-assistance";
   const representationRequested = region === "sa" && params.get("work") === "representation" && !consultationPrice && !urgentSelected;
-  const country = isArabic ? { sa: "السعودية", syr: "سوريا", uae: "الإمارات" }[region] : { sa: "Saudi Arabia", syr: "Syria", uae: "the UAE" }[region];
+  const country = !region ? "" : isArabic ? { sa: "السعودية", syr: "سوريا", uae: "الإمارات" }[region] : { sa: "Saudi Arabia", syr: "Syria", uae: "the UAE" }[region];
   const matter = topicTitle ?? selectedField;
   const matterWithCountry = matter ? `${matter}${matter.endsWith(country) ? "" : ` ${isArabic ? "في" : "in"} ${country}`}` : country;
   const currencyAr = { SAR: "ريال سعودي", AED: "درهم إماراتي", USD: "دولار أمريكي" };
   const priceLabel = consultationPrice
     ? (isArabic ? `${consultationPrice.amount} ${currencyAr[consultationPrice.currency]}` : `${consultationPrice.currency} ${consultationPrice.amount}`)
     : undefined;
-  const opening = consultationPrice
+  const opening = !region
+    ? (isArabic ? "مرحباً كاونسلو، أود مناقشة مسألة قانونية مع فريقكم." : "Hello CounselO, I would like to discuss a legal matter with your team.")
+    : consultationPrice
     ? (isArabic
       ? `مرحباً كاونسلو، أود طلب استشارة قانونية مكتوبة أونلاين بشأن ${matterWithCountry} بسعر ${priceLabel}، مع المناقشة والأسئلة ضمن موضوع الاستشارة.`
       : `Hello CounselO, I would like a written online legal consultation about ${matterWithCountry} at ${priceLabel}, including discussion and questions on the consultation topic.`)
@@ -33,7 +35,7 @@ export function getDirectContactDetails(region: Region, search: string, isArabic
       : `Hello CounselO, I need legal support ${matter ? `with ${matterWithCountry}` : `in ${country}`}.`);
   const lines = [opening];
   if (topicTitle && selectedField) lines.push(isArabic ? `المجال القانوني: ${selectedField}.` : `Legal field: ${selectedField}.`);
-  if (!consultationPrice && !representationRequested) lines.push(urgentSelected
+  if (region && !consultationPrice && !representationRequested) lines.push(urgentSelected
     ? (isArabic ? "أود تأكيد التوافر والأتعاب بحسب المستندات والموعد المطلوب." : "I would like to confirm availability and fees for my documents and deadline.")
     : region === "sa"
       ? (isArabic ? "أود شرح حالتي وتحديد أسئلتي القانونية معكم في التواصل الأولي المجاني." : "I would like to explain my situation and identify my legal questions with you in a free initial discussion.")
@@ -42,7 +44,7 @@ export function getDirectContactDetails(region: Region, search: string, isArabic
   const requestType = consultationPrice ? (isArabic ? "استشارة قانونية أونلاين" : "Online legal consultation")
     : representationRequested ? (isArabic ? "طلب تمثيل قانوني" : "Legal representation request")
     : (isArabic ? "طلب دعم قانوني" : "Legal support request");
-  const subject = `${requestType} — ${matterWithCountry}`;
+  const subject = matterWithCountry ? `${requestType} — ${matterWithCountry}` : requestType;
   return {
     selectedService, selectedField, topicTitle, topicSlug: problem?.slug, consultationPrice, priceLabel, urgentSelected, representationRequested, message,
     whatsappUrl: `https://wa.me/966594850247?text=${encodeURIComponent(message)}`,

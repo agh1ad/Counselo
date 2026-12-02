@@ -7,7 +7,7 @@ import {
   ENTITY_BASE_URL,
   OMAR_OFFICIAL_PROFILE_URL,
 } from "./entity-architecture";
-import { COUNSELO_ABOUT_PATHS, COUNSELO_BRAND } from "./brand";
+import { COUNSELO_CONTACT_PATHS, COUNSELO_ABOUT_PATHS, COUNSELO_BRAND } from "./brand";
 import { ABDULLAH_PROFILE_PATHS, OMAR_ABDULLAH_PROFILE_PATHS } from "./public-site-policy";
 import { getRegionLabel, type Region } from "./region-services";
 
@@ -213,21 +213,28 @@ function inferRegion(text: string): Region {
 
 export function localizeArticleProvenanceUrl(
   url: string | null | undefined,
-  region: Region | undefined,
+  _region: Region | undefined,
   language: "en" | "ar",
   kind: "profile" | "correction",
 ): string {
-  const prefix = `${region ? `/${region}` : ""}${language === "ar" ? "/ar" : ""}`;
   const fallback = kind === "profile"
-    ? region ? `${prefix}/about` : `${prefix || "/"}#about`
-    : region ? `${prefix}/contact?subject=article-correction` : `${prefix || "/"}#contact`;
+    ? COUNSELO_ABOUT_PATHS[language]
+    : `${COUNSELO_CONTACT_PATHS[language]}?subject=article-correction`;
   const value = url?.trim();
   if (!value) return fallback;
-  const isLegacyProfile = /^\/(?:sa|syr|uae)(?:\/ar)?\/about\/?$/.test(value) || value === "/about";
-  const isLegacyCorrection = /^\/(?:sa|syr|uae)(?:\/ar)?\/contact\?subject=article-correction$/.test(value)
-    || value === "/contact?subject=article-correction";
-  if ((kind === "profile" && isLegacyProfile) || (kind === "correction" && isLegacyCorrection)) {
-    return fallback;
+  let target: URL;
+  try {
+    target = new URL(value, ENTITY_BASE_URL);
+  } catch {
+    return value;
+  }
+  if (target.origin !== ENTITY_BASE_URL) return value;
+  const legacyPath = target.pathname.replace(/^\/(?:sa|syr|uae)(?=\/)/, "").replace(/^\/ar(?=\/)/, "").replace(/\/$/, "");
+  if (kind === "profile" && legacyPath === "/about") {
+    return COUNSELO_ABOUT_PATHS[language] + target.search + target.hash;
+  }
+  if (kind === "correction" && legacyPath === "/contact") {
+    return COUNSELO_CONTACT_PATHS[language] + (target.search || "?subject=article-correction") + target.hash;
   }
   return value;
 }
@@ -306,7 +313,7 @@ export function assignArticleProvenance(input: StoredByline & {
     keyLegalUpdateNoteAr: contentType === "legal-guidance" ? "تحقق من المصادر الأولية المذكورة بشأن أي تعديلات أو قرارات تنفيذية أو إرشادات رسمية لاحقة قبل اتخاذ أي إجراء." : "هذا تعليق تحريري من كاونسلو. يُقرأ أي تحليل خاص باختصاص قضائي ضمن النطاق المبين في المقال.",
     contentMethodology: attributedLatentDefectArticle ? "The supplied article credits Al-Baghdadi Law Firm as original author and attributes its earlier publication to baghdadilaw.co. CounselO Legal publishes an editorially adapted version; this does not replace the original credit or independently verify the earlier publication." : attributedBlankSignatureCommentary ? "The supplied historical commentary retains its Al-Sanhuri quotation and bibliographic attribution, together with a supervision credit to Baghdadi lawyers and the reference baghdadilaw.co. CounselO Legal provides the present editorial adaptation. That supplied credit does not establish authorship of the quotation or a current legal review." : contentType === "legal-guidance" ? "Primary-law review plus CounselO Legal practice commentary." : "Editorial explanation and professional commentary. Check the stated jurisdiction and any cited authority before applying an observation to a case.",
     contentMethodologyAr: attributedLatentDefectArticle ? "ينسب المقال المقدم التأليف الأصلي إلى البغدادي للمحاماة والنشر السابق إلى baghdadilaw.co. تنشر كاونسلو نسخة محررة؛ ولا يستبدل ذلك نسبة التأليف الأصلية أو يثبت النشر السابق بصورة مستقلة." : attributedBlankSignatureCommentary ? "يحتفظ التعليق التاريخي المقدم باقتباس السنهوري ونسبته الببليوغرافية، وبنسبة الإشراف إلى «المحامون بغدادي» والإشارة إلى baghdadilaw.co. تقدم كاونسلو الصياغة التحريرية الحالية. لا تثبت نسبة الإشراف الواردة تأليف الاقتباس أو إجراء مراجعة قانونية راهنة." : contentType === "legal-guidance" ? "مراجعة المصادر القانونية الأولية مع تعليق عملي من كاونسلو." : "شرح تحريري وتعليق مهني. تحقّق من الاختصاص المذكور وأي مرجع مستشهد به قبل تطبيق ملاحظة على قضية محددة.",
-    correctionUrl: `/${jurisdiction}/contact?subject=article-correction`,
+    correctionUrl: "/contact?subject=article-correction",
   };
 }
 

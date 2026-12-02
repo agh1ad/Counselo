@@ -1,3 +1,4 @@
+import { COUNSELO_ABOUT_PATHS, COUNSELO_CONTACT_PATHS } from "@workspace/api-zod/browser";
 import { Award, BriefcaseBusiness, Languages, LockKeyhole, Scale, ShieldCheck } from "lucide-react";
 import { Link } from "wouter";
 
@@ -9,7 +10,7 @@ type TrustSignalsProps = {
 
 export function TrustSignals({ isArabic, regionPrefix, compact = false }: TrustSignalsProps) {
   const regional = /^\/(?:sa|syr|uae)(?:\/|$)/.test(regionPrefix);
-  const sharedHome = isArabic ? "/ar" : "/";
+  const language = isArabic ? "ar" : "en";
   const country = regionPrefix.startsWith("/uae")
     ? isArabic ? "الإمارات" : "the UAE"
     : regionPrefix.startsWith("/syr")
@@ -60,7 +61,7 @@ export function TrustSignals({ isArabic, regionPrefix, compact = false }: TrustS
           ))}
         </div>
         <nav aria-label={isArabic ? "روابط الثقة والسياسات" : "Trust and policy links"} className="flex flex-wrap gap-x-6 gap-y-3 mt-8 text-sm font-semibold">
-          <Link href={regional ? `${regionPrefix}/about` : `${sharedHome}#about`} className="text-primary hover:underline">
+          <Link href={COUNSELO_ABOUT_PATHS[language]} className="text-primary hover:underline">
             {isArabic ? "عن المؤسس والفريق" : "Founder and team"}
           </Link>
           {regional && <><Link href={`${regionPrefix}/privacy-policy`} className="text-primary hover:underline">
@@ -69,8 +70,8 @@ export function TrustSignals({ isArabic, regionPrefix, compact = false }: TrustS
           <Link href={`${regionPrefix}/terms-of-service`} className="text-primary hover:underline">
             {isArabic ? "شروط ونطاق الخدمة" : "Terms and service scope"}
           </Link></>}
-          <Link href={regional ? `${regionPrefix}/contact` : `${sharedHome}#contact`} className="text-primary hover:underline">
-            {regional ? isArabic ? "تواصل مع كاونسلو" : "Contact CounselO Legal" : isArabic ? "اختر الاختصاص ونطاق الخدمة" : "Choose your jurisdiction and service scope"}
+          <Link href={COUNSELO_CONTACT_PATHS[language]} className="text-primary hover:underline">
+            {isArabic ? "تواصل مع كاونسلو" : "Contact CounselO Legal"}
           </Link>
         </nav>
       </div>

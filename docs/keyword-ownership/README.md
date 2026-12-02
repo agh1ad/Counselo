@@ -16,7 +16,7 @@ Open [the searchable matrix](matrix.html). The editable source is [matrix.json](
 | Saudi/Syrian unpaid salary | `employment-law/delayed-or-unpaid-salary` | Overlapping `unpaid-wages-and-benefits` route is restricted to a supporting/differentiated role. |
 | Syrian tax assessment | `tax-zakat/syrian-tax-assessment-and-objection` | Both country-specific and generic tax URLs appeared in the same query's returned results. The country-specific owner is selected. |
 | Syrian initial company formation | `business-law/company-formation-and-registration` | Formation/restructuring page must emphasize its separate restructuring task. |
-| Damascus lawyer selection | Syrian Arabic homepage, conditional | A country consultation page is not proof of a Damascus office or local practitioner offering. Verify the named practitioner, permitted scope and location before promoting this query. |
+| Damascus lawyer selection | Syrian Arabic service directory, conditional | The service directory does not establish proof of a Damascus office or local practitioner offering. Verify the named practitioner, permitted scope and location before promoting this query. |
 
 `{ar/}` means the Arabic segment is present only in the Arabic version. Exact URLs are in the matrix. The five reserved tasks represent ten Arabic/English pages; this work does not publish those pages.
 

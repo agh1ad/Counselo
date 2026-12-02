@@ -6,7 +6,7 @@ import { buildUaeServicePageContent } from "../data/uae-service-page-content";
 import { LEGAL_PROBLEM_PAGES, LEGAL_PROBLEM_REDIRECTS, legalProblemPath } from "../lib/legal-problem-pages";
 import { getMatterEditorial } from "../lib/matter-editorial";
 import { getMatterIntentBrief } from "../lib/matter-intent-briefs/index";
-import { getServicesForRegion } from "@workspace/api-zod/browser";
+import { countryPageRedirect, getServicesForRegion, regionalContactPath } from "@workspace/api-zod/browser";
 import { serviceTopicFaq } from "../lib/service-topic-faqs";
 import { reconcileSeoLedgerInventory } from "../lib/seo-ledger-inventory";
 import { problemPageCopy } from "../lib/experience-page-copy";
@@ -56,6 +56,7 @@ const entries = pages.map((p: any) => {
   const html = readFileSync(resolve(site, "dist/public", p.file), "utf8");
   const body = html.match(/<body\b[^>]*>([\s\S]*)<\/body>/i)?.[1] ?? "";
   const text = plain(body);
+  const links = [...body.matchAll(/<a\b[^>]*href="([^"]+)"/gi)].map(m => decode(m[1]));
   const experienceLayout = /class="[^"]*\blegal-experience-page\b/.test(body);
   const canonical = decode(html.match(/<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"/i)?.[1] ?? "");
   const h1 = plain(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? "");
@@ -86,7 +87,9 @@ const entries = pages.map((p: any) => {
     for (const statement of expected) if (!text.includes(plain(statement))) issues.push({ route: p.route, issue: `Current service/matter paragraph missing from initial HTML: ${statement.slice(0, 100)}` });
     if (region && (matter || service)) {
       const slug = matter?.parentServiceSlug ?? service!.slug;
-      if (!body.includes(`href="/${region}${ar ? "/ar" : ""}/contact?service=${slug}#consultation-request"`)) issues.push({ route: p.route, issue: "Contextual service consultation destination missing" });
+      const topic = matter ? `&problem=${encodeURIComponent(matter.slug)}` : "";
+      const destination = `${regionalContactPath(region, ar ? "ar" : "en")}&service=${slug}${topic}#consultation-request`;
+      if (!links.includes(destination)) issues.push({ route: p.route, issue: "Contextual contact destination missing: " + destination });
     }
   }
   if (p.route === "/legal-library" || p.route === "/ar/legal-library") {
@@ -122,7 +125,6 @@ const entries = pages.map((p: any) => {
     if (new Set(questions.map((q: any) => q.name)).size !== questions.length) issues.push({ route: p.route, issue: "Duplicate FAQ questions" });
     for (const q of questions) if (!text.includes(plain(q.name)) || !text.includes(plain(q.acceptedAnswer?.text ?? ""))) issues.push({ route: p.route, issue: `FAQ schema is not in initial body: ${q.name}` });
   }
-  const links = [...body.matchAll(/<a\b[^>]*href="([^"]+)"/gi)].map(m => decode(m[1]));
   // Existing citation metadata is retained. The owner has explicitly chosen
   // not to show legal-source panels, so visible citation anchors are not a UI contract.
   const missingLinks = new Set<string>();
@@ -131,11 +133,22 @@ const entries = pages.map((p: any) => {
     const url = new URL(href, base);
     if (url.origin !== base) continue;
     const target = url.pathname.replace(/\/$/, "") || "/";
+    if (countryPageRedirect(target)) issues.push({ route: p.route, issue: "Internal link still points to a retired country page: " + target });
     if (routes.has(target) || redirects.has(target) || /^\/(?:api|admin|auth|assets|attached_assets)(?:\/|$)/.test(target) || /\.[a-z0-9]{2,5}$/i.test(target)) continue;
     missingLinks.add(target);
   }
   for (const target of missingLinks) issues.push({ route: p.route, issue: `Internal destination not in rendered inventory: ${target}` });
-  const family = /\/services\/[^/]+\/[^/]+$/.test(p.route) ? "legal matter" : /\/services\/[^/]+$/.test(p.route) ? "service" : /\/blog\/(?:ar|en)\//.test(p.route) ? "article" : /\/our-work\/[^/]+$/.test(p.route) ? "work example" : "shared or regional page";
+  const localizedPath = ar ? p.route.replace(/(?:^|\/)ar(?=\/|$)/, "") || "/" : p.route;
+  const family = matter ? "legal matter"
+    : service ? "service"
+    : /^\/(sa|syr|uae)\/services$/.test(localizedPath) ? "country service directory"
+    : localizedPath === "/" ? "homepage"
+    : localizedPath === "/about" ? "about"
+    : localizedPath === "/contact" ? "contact"
+    : /^\/(sa|syr)\/about\/[^/]+$/.test(localizedPath) ? "firm profile"
+    : /^\/blog\/(?:en\/)?[^/]+$/.test(localizedPath) ? "article"
+    : /^\/our-work\/[^/]+$/.test(localizedPath) ? "work example"
+    : "shared or regional page";
   if (family === "legal matter") {
     if (!experienceLayout && !text.includes(ar ? "ترتبط هذه المسألة بخدمة" : "This matter falls within")) issues.push({ route: p.route, issue: "Safe service-scope explanation missing" });
     if (nodes.some(node => node["@type"] === "WebPage" && node.reviewedBy)) issues.push({ route: p.route, issue: "Professional review asserted without a recorded approval for this revision" });
@@ -144,6 +157,8 @@ const entries = pages.map((p: any) => {
   const primaryIntent = matter ? getMatterIntentBrief(matter.titleEn)?.question[ar ? "ar" : "en"] ?? h1 : h1;
   const supportingIntents = family === "legal matter" ? ["Issue-specific first steps", "Relevant evidence", "Jurisdiction and source limits", "Consultation process and contact"]
     : family === "service" ? ["Service scope", "Documents for assessment", "Common questions", "Relevant matters and articles", "Start a consultation"]
+    : family === "country service directory" ? ["Legal advice and representation in this jurisdiction", "Choose a practice", "Consultation fees", "Local legal team"]
+    : family === "contact" ? ["Direct bilingual contact", "Regional matters and consultation fees"]
     : family === "article" ? ["Understand the legal topic", "Supporting analysis and sources", "Related reading and relevant services"]
     : family === "work example" ? ["Understand the recorded challenge", "Approach taken", "Reported outcome and its limits", "Related services and reading"]
     : utility ? ["Understand the applicable website policy", "Find the appropriate contact or correction route"]

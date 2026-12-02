@@ -1,3 +1,4 @@
+import { regionalContactPath } from "@workspace/api-zod/browser";
 import * as m from "framer-motion/m";
 import { Link } from "wouter";
 import { Shield, Eye, Lock, Database, Globe, UserCheck, Bell, Trash2, MessageCircle, Mail, ArrowRight } from "lucide-react";
@@ -14,8 +15,8 @@ export default function PrivacyPolicy() {
   const countryAr = isUae ? "الإمارات العربية المتحدة" : isSyr ? "سوريا" : "المملكة العربية السعودية";
   const adjectiveEn = isUae ? "UAE" : isSyr ? "Syrian" : "Saudi";
   const adjectiveAr = isUae ? "الإماراتية" : isSyr ? "السورية" : "السعودية";
-  const homeUrl = `https://counselo-legal.com${regionPrefix}`;
-  const pageUrl = `${homeUrl}/privacy-policy`;
+  const homeUrl = `https://counselo-legal.com${isRTL ? "/ar" : "/"}`;
+  const pageUrl = `https://counselo-legal.com${regionPrefix}/privacy-policy`;
   const languageCode = isRTL ? (isUae ? "ar-AE" : isSyr ? "ar-SY" : "ar-SA") : (isUae ? "en-AE" : isSyr ? "en-SY" : "en-SA");
   const privacyFrameworkEn = isUae
     ? "UAE Federal Decree-Law No. 45 of 2021 on the Protection of Personal Data, where applicable; DIFC, ADGM or sector-specific rules may apply instead in some cases"
@@ -472,7 +473,7 @@ export default function PrivacyPolicy() {
         >
           <h2 className="text-2xl font-serif font-bold text-white mb-3">{content.contactHeading}</h2>
           <p className="text-white/90 mb-8 leading-relaxed max-w-lg mx-auto">{content.contactDesc}</p>
-          <Link href={`${regionPrefix}/contact`}>
+          <Link href={`${regionalContactPath(region, isRTL ? "ar" : "en")}`}>
             <span className="inline-flex items-center gap-2 bg-white text-primary font-semibold px-8 py-4 hover:bg-white/90 transition-colors cursor-pointer">
               {content.contactBtn}
               <ArrowRight className={`h-4 w-4 ${isRTL ? "rotate-180" : ""}`} />
@@ -497,7 +498,7 @@ export default function PrivacyPolicy() {
 
         {/* Back link */}
         <div className="mt-10 text-center lg:col-start-2">
-          <Link href={regionPrefix} className="text-sm text-muted-foreground hover:text-primary transition-colors">
+          <Link href={isRTL ? "/ar" : "/"} className="text-sm text-muted-foreground hover:text-primary transition-colors">
             ← {isRTL ? "العودة إلى الرئيسية" : "Back to Homepage"}
           </Link>
         </div>

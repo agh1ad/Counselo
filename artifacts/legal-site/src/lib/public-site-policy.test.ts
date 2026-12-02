@@ -9,6 +9,8 @@ import {
   buildDynamicSitemap,
   buildWorkDocumentSitemapEntries,
   buildHreflangLinks,
+  COUNTRY_PAGE_REDIRECTS,
+  getAlternateLanguagePath,
   getPublicRouteInventory,
   hasQualityBilingualBlogContent,
   containsPublishingPlaceholder,
@@ -19,17 +21,17 @@ import {
 
 const matrix = JSON.parse(
   readFileSync(resolve(import.meta.dirname, "../../../../docs/canonical-url-matrix.json"), "utf8"),
-) as { pageTypes: Array<{ id: string; paths: string[] }> };
+) as { pageTypes: Array<{ id: string; paths: string[]; indexable: boolean; pages?: string[] }> };
 
-function matchesTemplate(route: string, template: string): boolean {
-  if (template === "/*") return true;
-  const pattern = template
-    .replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
-    .replace("\\/{region}", "\\/(?:sa|syr|uae)")
-    .replace("\\/{page}", "\\/[^/]+")
-    .replace("\\/{serviceSlug}", "\\/[^/]+")
-    .replace("\\/{slug}", "\\/[^/]+");
-  return new RegExp(`^${pattern}$`).test(route);
+function matchesTemplate(route: string, template: string, pages: string[] = []): boolean {
+  const expected = template.split("/");
+  const actual = route.split("/");
+  return expected.length === actual.length && expected.every((segment, index) => {
+    if (segment === "{region}") return ["sa", "syr", "uae"].includes(actual[index]);
+    if (segment === "{page}") return pages.includes(actual[index]);
+    if (segment === "{serviceSlug}" || segment === "{slug}") return Boolean(actual[index]);
+    return segment === actual[index];
+  });
 }
 
 test("the shared route inventory contains every region and language", () => {
@@ -43,6 +45,8 @@ test("the shared route inventory contains every region and language", () => {
     "/uae/ar/services/corporate-commercial",
     "/blog",
     "/blog/ar",
+    "/contact",
+    "/ar/contact",
     "/about",
     "/ar/about",
     "/legal-library",
@@ -53,6 +57,28 @@ test("the shared route inventory contains every region and language", () => {
     assert.ok(routes.includes(route), `missing route ${route}`);
   }
   assert.equal(new Set(routes).size, routes.length, "route inventory contains duplicates");
+});
+
+test("consolidated pages have one canonical owner and a reversible language switch", () => {
+  const paths = new Set(getPublicRouteInventory());
+  assert.equal(Object.keys(COUNTRY_PAGE_REDIRECTS).length, 18);
+  for (const [source, target] of Object.entries(COUNTRY_PAGE_REDIRECTS)) {
+    assert.equal(paths.has(source), false, source);
+    assert.ok(paths.has(target), target);
+  }
+  for (const path of paths) {
+    const alternate = getAlternateLanguagePath(path);
+    assert.ok(paths.has(alternate), `${path} switched to missing route ${alternate}`);
+    assert.equal(getAlternateLanguagePath(alternate), path);
+  }
+  assert.equal(getAlternateLanguagePath("/contact?service=contracts&region=syr#details"), "/ar/contact?service=contracts&region=syr#details");
+  assert.equal(getAlternateLanguagePath("/blog/ar/article?utm_source=mail"), "/blog/en/article?utm_source=mail");
+  for (const region of ["sa", "syr", "uae"]) {
+    const pair = [`/${region}/services`, `/${region}/ar/services`];
+    const alternates = buildHreflangLinks(pair[0]);
+    assert.deepEqual(alternates, buildHreflangLinks(pair[1]));
+    assert.deepEqual(alternates.map(link => new URL(link.split("|")[1]).pathname), [...pair, pair[0]]);
+  }
 });
 
 test("shared canonical, hreflang, cache, and prerender policies are deterministic", () => {
@@ -115,13 +141,14 @@ test("regional service alternatives are reciprocal when UAE shares a route slug"
 
 test("the checked-in canonical URL matrix covers the generated public inventory", () => {
   const requiredPageTypes = [
-    "region-picker",
+    "global-home",
     "brand-about",
     "saudi-law-firm-profile",
     "syrian-law-firm-profile",
-    "regional-home",
+    "global-contact",
     "regional-static",
     "services-index",
+    "urgent-assistance",
     "service-detail",
     "blog-index",
     "blog-detail-bilingual",
@@ -140,7 +167,7 @@ test("the checked-in canonical URL matrix covers the generated public inventory"
   for (const route of getPublicRouteInventory()) {
     assert.ok(
       matrix.pageTypes.some((pageType) =>
-        pageType.paths.some((template) => matchesTemplate(route, template)),
+        pageType.indexable && pageType.paths.some((template) => matchesTemplate(route, template, pageType.pages)),
       ),
       `No canonical URL matrix entry covers ${route}`,
     );

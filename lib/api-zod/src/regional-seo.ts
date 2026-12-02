@@ -119,7 +119,7 @@ export const REGIONAL_SEO_INTENTS: readonly RegionalSeoIntentDefinition[] = [
     pageType: "funnel",
     indexable: false,
     contentRequirement: "Prefilled consultation journey with region, service, source page, WhatsApp, phone, and form event attribution.",
-    routePattern: "/{region}/contact?service={serviceSlug}",
+    routePattern: "/contact?region={region}&service={serviceSlug}",
   },
 ] as const;
 

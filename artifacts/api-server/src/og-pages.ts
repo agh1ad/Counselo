@@ -1,3 +1,4 @@
+import { CMS_LAYOUT_BODY, CMS_LAYOUT_SLUG, COUNSELO_CONTACT_PATHS, regionalContactPath } from "@workspace/api-zod";
 import { workAttachmentPath, publicWorkDocumentTextPath, selectPublicTestimonials } from "@workspace/api-zod";
 import express, { type Express, type Request, type Response } from "express";
 import { blogPostsTable, workSamplesTable } from "@workspace/db";
@@ -101,6 +102,24 @@ function getShellHtml(): string | null {
   } catch {
     return null;
   }
+}
+
+let cmsLayouts: Record<string, string> | undefined;
+
+function liveCmsPage(shell: string | null, language: "en" | "ar", head: string, body: string, collection: string, slug?: string): string {
+  // These are rendered from the same React shell as the prerendered pages.
+  // Keep CMS reads fresh without loading a second frontend renderer per process.
+  const layoutsFile = path.resolve(LEGAL_DIST, "../server/cms-layouts.json");
+  if (!cmsLayouts && fs.existsSync(layoutsFile)) cmsLayouts = JSON.parse(fs.readFileSync(layoutsFile, "utf8"));
+  const layout = cmsLayouts?.[slug ? `${collection}/${CMS_LAYOUT_SLUG}` : collection];
+  const content = layout
+    ? layout.replaceAll(CMS_LAYOUT_SLUG, () => esc(encodeURIComponent(slug ?? "")))
+        .replace(CMS_LAYOUT_BODY, () => body.replace(/^<main>|<\/main>$/g, ""))
+    : body;
+  const template = shell ?? '<!doctype html><html><head><!--app-head--></head><body><div id="root"></div></body></html>';
+  return template.replace(/<html\b[^>]*>/i, `<html lang="${language}" dir="${language === "ar" ? "rtl" : "ltr"}">`)
+    .replace("<!--app-head-->", () => head)
+    .replace(/<div id="root"><\/div>/, () => `<div id="root">${content}</div>`);
 }
 
 function esc(str: string): string {
@@ -291,13 +310,7 @@ export function buildDynamicBlogHtml(
   relatedArticles.push(...relatedCases, ...(serviceLink ? [serviceLink] : []));
   const relatedSection = relatedArticles.length ? `<nav aria-label="${isArabicPost ? "قراءات مرتبطة" : "Related reading"}"><h2>${isArabicPost ? "قراءات مرتبطة" : "Related reading"}</h2><ul>${relatedArticles.join("")}</ul></nav>` : "";
   const bodyWithArticle = body.replace("</article>", `<div id="article-content">${renderPublicBlogBody(post, requestedLanguage)}</div>${relatedSection}</article>`);
-  if (!shell) {
-    return `<!doctype html><html lang="${isArabicPost ? "ar" : "en"}" dir="${isArabicPost ? "rtl" : "ltr"}"><head>${head}</head><body><div id="root">${bodyWithArticle}</div></body></html>`;
-  }
-  return shell
-    .replace(/<html\b[^>]*>/i, `<html lang="${isArabicPost ? "ar" : "en"}" dir="${isArabicPost ? "rtl" : "ltr"}">`)
-    .replace("<!--app-head-->", head)
-    .replace(/<div id="root"><\/div>/, `<div id="root">${bodyWithArticle}</div>`);
+  return liveCmsPage(shell, requestedLanguage, head, bodyWithArticle, `/blog/${requestedLanguage}`, post.slug);
 }
 
 export function buildDynamicBlogIndex(
@@ -378,13 +391,7 @@ export function buildDynamicBlogIndex(
     )
     .join("");
   const body = `<main><h1>${isArabic ? "مقالات قانونية وأدلة عملية" : "Legal articles and practical guides"}</h1>${links}</main>`;
-  if (!shell) {
-    return `<!doctype html><html lang="${language}"${isArabic ? ' dir="rtl"' : ""}><head>${head}</head><body><div id="root">${body}</div></body></html>`;
-  }
-  return shell
-    .replace(/<html\b[^>]*>/i, `<html lang="${language}" dir="${isArabic ? "rtl" : "ltr"}">`)
-    .replace("<!--app-head-->", head)
-    .replace(/<div id="root"><\/div>/, `<div id="root">${body}</div>`);
+  return liveCmsPage(shell, language, head, body, isArabic ? "/blog/ar" : "/blog");
 }
 
 type PublicWorkSample = Omit<typeof workSamplesTable.$inferSelect, "fileData" | "confidentialityConfirmed"> & {
@@ -519,7 +526,7 @@ export function buildDynamicWorkHtml(sample: PublicWorkSample, language: "en" | 
   });
   const links = [...serviceLinks, ...articleLinks, ...workLinks];
   const related = links.length ? `<nav aria-label="${isArabic ? "محتوى ذو صلة" : "Related content"}"><h2>${isArabic ? "خدمات ومحتوى ذو صلة" : "Related services and content"}</h2><ul>${links.join("")}</ul></nav>` : "";
-  const contactPath = region ? `/${region}${isArabic ? "/ar" : ""}/contact` : `${isArabic ? "/ar" : "/"}#contact`;
+  const contactPath = region ? regionalContactPath(region, isArabic ? "ar" : "en") : COUNSELO_CONTACT_PATHS[isArabic ? "ar" : "en"];
   const preparedBy = context?.creator === "baghdadi-law"
     ? `<a href="https://www.baghdadilaw.co">${isArabic ? "البغدادي للمحاماة" : "Baghdadi Law"}</a> · ${esc(copy.memberOffice)}`
     : esc(copy.teamName);
@@ -527,8 +534,7 @@ export function buildDynamicWorkHtml(sample: PublicWorkSample, language: "en" | 
   const updated = context ? `<p>${isArabic ? "تحديث المحتوى" : "Content updated"}: ${esc(workModifiedAt(sample.slug, sample.updatedAt, sample.date)?.slice(0, 10) ?? sample.date)}</p>` : "";
   const textLink = textPath ? `<p><a href="${BASE_URL}${esc(textPath)}">${isArabic ? "قراءة المستند كنص" : "Read document as text"}</a></p>` : "";
   const body = `<main><article><h1>${esc(localized(sample.titleEn, sample.titleAr))}</h1>${attribution}${updated}<p>${esc(localized(sample.summaryEn, sample.summaryAr))}</p><p>${esc(localized(sample.workTypeEn, sample.workTypeAr))} · ${esc(localized(sample.jurisdictionEn, sample.jurisdictionAr))}</p>${resultSection}${evidenceNote}${sections}${readerGuidance}<section><h2>${esc(copy.privacy)}</h2><p>${esc(copy.privacyText)}</p></section>${related}<section><h2>${esc(enquiry.ctaTitle)}</h2><p>${esc(enquiry.ctaText)}</p><a href="${contactPath}">${esc(enquiry.cta)}</a></section>${sample.fileSize > 0 ? `<section><h2>${esc(copy.document)}</h2><a href="${fileUrl}">${esc(copy.open)}</a>${textLink}</section>` : ""}</article></main>`;
-  if (!shell) return `<!doctype html><html lang="${isArabic ? "ar" : "en"}" dir="${isArabic ? "rtl" : "ltr"}"><head>${head}</head><body><div id="root">${body}</div></body></html>`;
-  return shell.replace(/<html\b[^>]*>/i, `<html lang="${isArabic ? "ar" : "en"}" dir="${isArabic ? "rtl" : "ltr"}">`).replace("<!--app-head-->", head).replace(/<div id="root"><\/div>/, `<div id="root">${body}</div>`);
+  return liveCmsPage(shell, language, head, body, basePath, sample.slug);
 }
 
 export function buildDynamicWorkIndex(samples: PublicWorkSample[], language: "en" | "ar", template?: string): string {
@@ -589,10 +595,9 @@ export function buildDynamicWorkIndex(samples: PublicWorkSample[], language: "en
     const attribution = WORK_CONTEXT[sample.slug]?.creator === "baghdadi-law" ? copy.memberOfficeAttribution : copy.teamAttribution;
     return `<article><h2><a href="${isArabic ? "/ar" : ""}/our-work/${encodeURIComponent(sample.slug)}">${esc(isArabic ? sample.titleAr : sample.titleEn)}</a></h2><p>${esc(copy.preparedBy)}${esc(attribution)}</p><p>${esc(isArabic ? sample.summaryAr : sample.summaryEn)}</p></article>`;
   }).join("");
-  const contactPath = isArabic ? "/ar#contact" : "/#contact";
+  const contactPath = COUNSELO_CONTACT_PATHS[isArabic ? "ar" : "en"];
   const body = `<main><p>${esc(copy.eyebrow)}</p><h1>${esc(copy.title)}</h1><p>${esc(introduction)}</p>${facts}${capabilities}${workCards || `<p>${esc(copy.empty)}</p>`}<section><h2>${esc(copy.ctaTitle)}</h2><p>${esc(copy.ctaText)}</p><a href="${contactPath}">${esc(copy.cta)}</a></section></main>`;
-  if (!shell) return `<!doctype html><html lang="${language}" dir="${isArabic ? "rtl" : "ltr"}"><head>${head}</head><body><div id="root">${body}</div></body></html>`;
-  return shell.replace(/<html\b[^>]*>/i, `<html lang="${language}" dir="${isArabic ? "rtl" : "ltr"}">`).replace("<!--app-head-->", head).replace(/<div id="root"><\/div>/, `<div id="root">${body}</div>`);
+  return liveCmsPage(shell, language, head, body, isArabic ? "/ar/our-work" : "/our-work");
 }
 
 /**

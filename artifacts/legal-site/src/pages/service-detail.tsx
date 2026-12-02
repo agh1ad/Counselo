@@ -1,3 +1,4 @@
+import { regionalContactPath } from "@workspace/api-zod/browser";
 import { ServiceExperience, ServiceContact } from "@/components/legal/service-experience";
 import { servicePageCopy } from "@/lib/experience-page-copy";
 import { SERVICE_EXPERIENCE_UPDATED_AT } from "@/lib/service-experience-content";
@@ -94,6 +95,7 @@ export default function ServiceDetail() {
   const pageCopy = servicePageCopy(region, id, lang, displayCovers, serviceLegalOverview(region, id, lang));
   const seoDesc = saudiSearch?.description ?? truncateMeta(pageCopy.hero);
   const countryName = isRTL ? (isSyr ? "سوريا" : isUae ? "الإمارات" : "السعودية") : (isSyr ? "Syria" : isUae ? "the UAE" : "Saudi Arabia");
+  const directoryLabel = isRTL ? `الخدمات القانونية في ${countryName}` : `Legal services in ${countryName}`;
   const problemPages = getLegalProblemPages(region, id);
   const frameworkSources = serviceFrameworkSources(region, id);
   const canonicalPath = `/services/${id}`;
@@ -112,8 +114,8 @@ export default function ServiceDetail() {
     ? (isRTL ? `مرحباً كاونسلو، أود طلب استشارة قانونية مكتوبة أونلاين بشأن ${consultationPrice.titleAr} في ${countryName} بسعر ${consultationPriceLabel(consultationPrice, true)}، مع المناقشة والأسئلة ضمن موضوع الاستشارة.` : `Hello CounselO, I would like a written online legal consultation about ${consultationPrice.titleEn} in ${countryName} at ${consultationPriceLabel(consultationPrice, false)}, including discussion and questions on the consultation topic.`)
     : (isRTL ? `مرحباً كاونسلو، أحتاج إلى مراجعة بخصوص خدمة ${data.title} في ${countryName}.` : `Hello CounselO Legal, I need a review concerning ${data.title} in ${countryName}.`);
   const whatsappUrl = `https://wa.me/966594850247?text=${encodeURIComponent(whatsappMessage)}`;
-  const serviceContactHref = `${regionPrefix}/contact?service=${id}${consultationPrice ? `&consultation=${consultationPrice.id}` : ""}#consultation-request`;
-  const legalSupportHref = `${regionPrefix}/contact?service=${id}#consultation-request`;
+  const serviceContactHref = `${regionalContactPath(region, isRTL ? "ar" : "en")}&service=${id}${consultationPrice ? `&consultation=${consultationPrice.id}` : ""}#consultation-request`;
+  const legalSupportHref = `${regionalContactPath(region, isRTL ? "ar" : "en")}&service=${id}#consultation-request`;
   const legalSupportWhatsappUrl = `https://wa.me/966594850247?text=${encodeURIComponent(isRTL
     ? `مرحباً كاونسلو، أحتاج إلى دعم قانوني بشأن ${consultationPrice?.titleAr ?? data.title} في ${countryName}. أود مناقشة مسألتي وما أحتاج إليه من مشورة أو صياغة أو تمثيل مع فريقكم.`
     : `Hello CounselO, I need legal support with ${consultationPrice?.titleEn ?? data.title} in ${countryName}. I would like to discuss my matter and the advice, drafting or representation I need with your team.`)}`;
@@ -139,8 +141,8 @@ export default function ServiceDetail() {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": isRTL ? "الرئيسية" : "Home", "item": regionBase },
-        { "@type": "ListItem", "position": 2, "name": isRTL ? "الخدمات" : "Services", "item": `${regionBase}/services` },
+        { "@type": "ListItem", "position": 1, "name": isRTL ? "الرئيسية" : "Home", "item": `https://counselo-legal.com${isRTL ? "/ar" : "/"}` },
+        { "@type": "ListItem", "position": 2, "name": directoryLabel, "item": `${regionBase}/services` },
         { "@type": "ListItem", "position": 3, "name": data.title, "item": canonicalUrlFull },
       ],
     },
@@ -177,9 +179,9 @@ export default function ServiceDetail() {
       <section className="service-detail-hero">
         <div className="premium-content-shell relative z-10 py-14 lg:py-20">
           <nav aria-label={isRTL ? "مسار التنقل" : "Breadcrumb"} className="mb-9 flex flex-wrap items-center text-sm text-white/62">
-            <Link href={regionPrefix} className="inline-flex min-h-8 items-center transition-colors hover:text-[#d5ae5d]">{sd.breadcrumb.home}</Link>
+            <Link href={isRTL ? "/ar" : "/"} className="inline-flex min-h-8 items-center transition-colors hover:text-[#d5ae5d]">{sd.breadcrumb.home}</Link>
             <ChevronRight className={`mx-2 h-4 w-4 ${isRTL ? "rotate-180" : ""}`} />
-            <Link href={`${regionPrefix}/services`} className="inline-flex min-h-8 items-center transition-colors hover:text-[#d5ae5d]">{sd.breadcrumb.services}</Link>
+            <Link href={`${regionPrefix}/services`} className="inline-flex min-h-8 items-center transition-colors hover:text-[#d5ae5d]">{directoryLabel}</Link>
             <ChevronRight className={`mx-2 h-4 w-4 ${isRTL ? "rotate-180" : ""}`} />
             <span className="font-medium text-white">{data.title}</span>
           </nav>

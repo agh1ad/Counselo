@@ -26,7 +26,7 @@ test("the release GTM container maps every application event and has one pagevie
 test("public event transport forwards confirmed leads and CTA dimensions while excluding client input", () => {
   const originalWindow = globalThis.window;
   const originalDocument = globalThis.document;
-  const win = { location: { pathname: "/sa/ar/contact", search: "?email=client@example.com" }, dataLayer: [] as unknown[] };
+  const win = { location: { pathname: "/ar/contact", search: "?email=client@example.com" }, dataLayer: [] as unknown[] };
   Object.defineProperty(globalThis, "window", { configurable: true, value: win });
   Object.defineProperty(globalThis, "document", { configurable: true, value: { referrer: "https://www.google.com/search?q=private+matter" } });
   try {
@@ -95,7 +95,7 @@ test("damaged browser-only counters cannot prevent CTA transport", () => {
 
 test("a delayed SPA page view waits for destination metadata, is cancelled on abandonment and emits once", async () => {
   const previous = { window: globalThis.window, document: globalThis.document, observer: globalThis.MutationObserver };
-  const win = { location: { pathname: "/sa/ar/contact", search: "" }, dataLayer: [] as unknown[] };
+  const win = { location: { pathname: "/ar/contact", search: "" }, dataLayer: [] as unknown[] };
   let canonical = "https://counselo-legal.com/sa/ar/services/family-law";
   const doc = { title: "Old service title", referrer: "", head: {}, querySelector: () => ({ href: canonical }) };
   let notify = () => {};
@@ -104,21 +104,21 @@ test("a delayed SPA page view waits for destination metadata, is cancelled on ab
   Object.defineProperty(globalThis, "document", { configurable: true, value: doc });
   Object.defineProperty(globalThis, "MutationObserver", { configurable: true, value: Observer });
   const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-  const cleanup = trackPageview("/sa/ar/contact");
+  const cleanup = trackPageview("/ar/contact");
   try {
     await wait(120);
     assert.equal(win.dataLayer.length, 0, "old route metadata must not be transmitted");
-    canonical = "https://counselo-legal.com/sa/ar/contact"; doc.title = "اطلب استشارة قانونية في السعودية"; notify();
+    canonical = "https://counselo-legal.com/ar/contact"; doc.title = "اطلب استشارة قانونية في السعودية"; notify();
     await wait(120);
     const events = win.dataLayer.filter((entry) => (entry as { event?: string }).event === "counselo_event") as { counselo: Record<string, unknown> }[];
     assert.equal(events.length, 1);
     assert.equal(events[0].counselo.page_title, doc.title);
-    assert.equal(events[0].counselo.page_path, "/sa/ar/contact");
-    const repeated = trackPageview("/sa/ar/contact"); await wait(120); repeated();
+    assert.equal(events[0].counselo.page_path, "/ar/contact");
+    const repeated = trackPageview("/ar/contact"); await wait(120); repeated();
     assert.equal(win.dataLayer.length, 2, "effect replay must not duplicate pageviews");
-    win.location.pathname = "/sa/ar/about";
-    const abandoned = trackPageview("/sa/ar/about"); abandoned();
-    canonical = "https://counselo-legal.com/sa/ar/about"; doc.title = "About"; notify(); await wait(120);
+    win.location.pathname = "/ar/about";
+    const abandoned = trackPageview("/ar/about"); abandoned();
+    canonical = "https://counselo-legal.com/ar/about"; doc.title = "About"; notify(); await wait(120);
     assert.equal(win.dataLayer.length, 2, "abandoned navigation must not emit a later pageview");
     assert.equal(pageMetadataMatches("/sa", "/syr", "https://counselo-legal.com/sa", "Title"), false);
   } finally {
@@ -135,5 +135,16 @@ test("document clicks preserve the event but exclude filenames and download para
     assert.equal(parameters?.page_path, "/ar/our-work/case");
     assert.equal(parameters?.element_tag, "a");
     assert.equal(parameters?.link_url, undefined);
+  }
+});
+
+test("global contact attribution only records a recognized jurisdiction selected on the URL", () => {
+  assert.equal(measurementParameters("/contact")?.region, undefined);
+  assert.equal(measurementParameters("/ar/contact?region=private")?.region, undefined);
+  for (const region of ["sa", "syr", "uae"]) {
+    const params = measurementParameters(`/ar/contact?region=${region}&subject=confidential`);
+    assert.equal(params?.region, region);
+    assert.equal(params?.page_path, "/ar/contact");
+    assert.doesNotMatch(JSON.stringify(params), /confidential|subject|region=/);
   }
 });

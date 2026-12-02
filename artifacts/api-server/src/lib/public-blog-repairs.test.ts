@@ -42,8 +42,8 @@ test("gives the duplicate liability article its own bilingual evidence intent wi
   assert.match(fixed.titleAr, /إثبات الإخلال/);
   assert.match(fixed.bodyEn, /not automatically net lost profit/);
   assert.match(fixed.bodyAr, /ليس تلقائياً صافي الربح الفائت/);
-  assert.match(fixed.bodyEn, /href="\/sa\/contact"/);
-  assert.match(fixed.bodyAr, /href="\/sa\/ar\/contact"/);
+  assert.match(fixed.bodyEn, /href="\/contact\?region=sa"/);
+  assert.match(fixed.bodyAr, /href="\/ar\/contact\?region=sa"/);
   assert.deepEqual(repairPublicBlogPost(fixed), fixed);
 });
 
@@ -100,4 +100,14 @@ test("legacy CMS brands normalize in published copy while names, evidence and co
   assert.equal(result.slug, stored.slug);
   assert.deepEqual(repairPublicBlogPost(result), result);
   assert.equal(stored.titleAr, "مقال من كاونسلو للاستشارات القانونية");
+});
+
+test("stored editorial links resolve directly without changing office profiles or external links", () => {
+  const article = repairPublicBlogPost({
+    slug: "existing-article",
+    bodyEn: '<a href="https://counselo-legal.com/syr/">Services</a> <a href="/sa/about/abdullah-al-anzi">Profile</a>',
+    bodyAr: '<a href="/syr/ar/contact?service=contracts&amp;utm_source=blog">تواصل</a> <a href="https://example.com/syr/ar/about">مصدر</a>',
+  });
+  assert.equal(article.bodyEn, '<a href="/syr/services">Services</a> <a href="/sa/about/abdullah-al-anzi">Profile</a>');
+  assert.equal(article.bodyAr, '<a href="/ar/contact?service=contracts&amp;utm_source=blog&amp;region=syr">تواصل</a> <a href="https://example.com/syr/ar/about">مصدر</a>');
 });

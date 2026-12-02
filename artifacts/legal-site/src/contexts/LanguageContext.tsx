@@ -1,6 +1,7 @@
 // @refresh reset
 import { use, useEffect, useMemo } from "react";
 import type { ReactNode } from "react";
+import { getAlternateLanguagePath } from "@workspace/api-zod/browser";
 import { useLocation } from "wouter";
 import { useRegion } from "@/contexts/RegionContext";
 import { LanguageContext } from "@/contexts/LanguageContextCore";
@@ -48,53 +49,13 @@ function loadTranslation(region: keyof typeof translationLoaders, lang: "en" | "
  * The shared Legal Library and Our Work sections have distinct crawlable language URLs.
  */
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const { region, lang, regionPrefix, setBlogLang } = useRegion();
-  const [location, navigatePath] = useLocation();
+  const { region, lang } = useRegion();
+  const [location, navigate] = useLocation();
 
   const toggleLang = () => {
-    // Keep the chosen service, library filters and section when changing language.
-    const suffix = typeof window === "undefined" ? "" : `${window.location.search}${window.location.hash}`;
-    const navigate = (path: string) => navigatePath(`${path}${suffix}`);
-    const next = lang === "en" ? "ar" : "en";
-    const isBlogPath = location === "/blog" || location.startsWith("/blog/");
-    const isWorkPath =
-      location === "/our-work" ||
-      location.startsWith("/our-work/") ||
-      location === "/ar/our-work" ||
-      location.startsWith("/ar/our-work/");
-    const isLibraryPath = location === "/legal-library" || location === "/ar/legal-library";
-    if (/^\/(?:ar\/)?legal-updates(?:\/|$)/.test(location)) {
-      const neutral = location.replace(/^\/ar(?=\/)/, "");
-      navigate(next === "ar" ? `/ar${neutral}` : neutral);
-    } else if (location === "/urgent-legal-assistance" || location === "/ar/urgent-legal-assistance") {
-      navigate(next === "ar" ? "/ar/urgent-legal-assistance" : "/urgent-legal-assistance");
-    } else if (isBlogPath) {
-      if (location === "/blog") {
-        navigate("/blog/ar");
-      } else if (location === "/blog/ar") {
-        navigate("/blog");
-      } else if (location.startsWith("/blog/en/") || location.startsWith("/blog/ar/")) {
-        navigate(next === "ar"
-          ? location.replace(/^\/blog\/en\//, "/blog/ar/")
-          : location.replace(/^\/blog\/ar\//, "/blog/en/"));
-      } else {
-        setBlogLang(next);
-      }
-    } else if (isLibraryPath) {
-      navigate(next === "ar" ? "/ar/legal-library" : "/legal-library");
-    } else if (isWorkPath) {
-      navigate(
-        next === "ar"
-          ? location.replace(/^\/our-work/, "/ar/our-work")
-          : location.replace(/^\/ar\/our-work/, "/our-work"),
-      );
-    } else {
-      const rest = location.slice(regionPrefix.length);
-      const nextPrefix = `/${region}${next === "ar" ? "/ar" : ""}`;
-      navigate(`${nextPrefix}${rest}`);
-    }
+    const suffix = typeof window === "undefined" ? "" : window.location.search + window.location.hash;
+    navigate(getAlternateLanguagePath(location + suffix));
   };
-
   const isRTL = lang === "ar";
 
   const source = use(loadTranslation(region, lang));

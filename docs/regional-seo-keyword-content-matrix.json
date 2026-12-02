@@ -69,8 +69,8 @@
       "intent": "conversion",
       "pageType": "conversion",
       "publishStatus": "funnel",
-      "pathEn": "/sa/contact?service=urgent-legal-assistance",
-      "pathAr": "/sa/ar/contact?service=urgent-legal-assistance",
+      "pathEn": "/contact?region=sa&service=urgent-legal-assistance",
+      "pathAr": "/ar/contact?region=sa&service=urgent-legal-assistance",
       "contentBrief": "Attribute contact, WhatsApp and email enquiries to the originating Saudi practice or matter. The canonical service owns the search intent."
     },
     {
@@ -115,8 +115,8 @@
       "intent": "conversion",
       "pageType": "conversion",
       "publishStatus": "funnel",
-      "pathEn": "/sa/contact?service=family-law",
-      "pathAr": "/sa/ar/contact?service=family-law",
+      "pathEn": "/contact?region=sa&service=family-law",
+      "pathAr": "/ar/contact?region=sa&service=family-law",
       "contentBrief": "Attribute contact, WhatsApp and email enquiries to the originating Saudi practice or matter. The canonical service owns the search intent."
     },
     {
@@ -161,8 +161,8 @@
       "intent": "conversion",
       "pageType": "conversion",
       "publishStatus": "funnel",
-      "pathEn": "/sa/contact?service=business-law",
-      "pathAr": "/sa/ar/contact?service=business-law",
+      "pathEn": "/contact?region=sa&service=business-law",
+      "pathAr": "/ar/contact?region=sa&service=business-law",
       "contentBrief": "Attribute contact, WhatsApp and email enquiries to the originating Saudi practice or matter. The canonical service owns the search intent."
     },
     {
@@ -207,8 +207,8 @@
       "intent": "conversion",
       "pageType": "conversion",
       "publishStatus": "funnel",
-      "pathEn": "/sa/contact?service=real-estate",
-      "pathAr": "/sa/ar/contact?service=real-estate",
+      "pathEn": "/contact?region=sa&service=real-estate",
+      "pathAr": "/ar/contact?region=sa&service=real-estate",
       "contentBrief": "Attribute contact, WhatsApp and email enquiries to the originating Saudi practice or matter. The canonical service owns the search intent."
     },
     {
@@ -253,8 +253,8 @@
       "intent": "conversion",
       "pageType": "conversion",
       "publishStatus": "funnel",
-      "pathEn": "/sa/contact?service=employment-law",
-      "pathAr": "/sa/ar/contact?service=employment-law",
+      "pathEn": "/contact?region=sa&service=employment-law",
+      "pathAr": "/ar/contact?region=sa&service=employment-law",
       "contentBrief": "Attribute contact, WhatsApp and email enquiries to the originating Saudi practice or matter. The canonical service owns the search intent."
     },
     {
@@ -299,8 +299,8 @@
       "intent": "conversion",
       "pageType": "conversion",
       "publishStatus": "funnel",
-      "pathEn": "/sa/contact?service=foreign-investment",
-      "pathAr": "/sa/ar/contact?service=foreign-investment",
+      "pathEn": "/contact?region=sa&service=foreign-investment",
+      "pathAr": "/ar/contact?region=sa&service=foreign-investment",
       "contentBrief": "Attribute contact, WhatsApp and email enquiries to the originating Saudi practice or matter. The canonical service owns the search intent."
     },
     {
@@ -345,8 +345,8 @@
       "intent": "conversion",
       "pageType": "conversion",
       "publishStatus": "funnel",
-      "pathEn": "/sa/contact?service=administrative-law",
-      "pathAr": "/sa/ar/contact?service=administrative-law",
+      "pathEn": "/contact?region=sa&service=administrative-law",
+      "pathAr": "/ar/contact?region=sa&service=administrative-law",
       "contentBrief": "Attribute contact, WhatsApp and email enquiries to the originating Saudi practice or matter. The canonical service owns the search intent."
     },
     {
@@ -391,8 +391,8 @@
       "intent": "conversion",
       "pageType": "conversion",
       "publishStatus": "funnel",
-      "pathEn": "/sa/contact?service=arbitration",
-      "pathAr": "/sa/ar/contact?service=arbitration",
+      "pathEn": "/contact?region=sa&service=arbitration",
+      "pathAr": "/ar/contact?region=sa&service=arbitration",
       "contentBrief": "Attribute contact, WhatsApp and email enquiries to the originating Saudi practice or matter. The canonical service owns the search intent."
     },
     {
@@ -437,8 +437,8 @@
       "intent": "conversion",
       "pageType": "conversion",
       "publishStatus": "funnel",
-      "pathEn": "/sa/contact?service=enforcement",
-      "pathAr": "/sa/ar/contact?service=enforcement",
+      "pathEn": "/contact?region=sa&service=enforcement",
+      "pathAr": "/ar/contact?region=sa&service=enforcement",
       "contentBrief": "Attribute contact, WhatsApp and email enquiries to the originating Saudi practice or matter. The canonical service owns the search intent."
     },
     {
@@ -483,8 +483,8 @@
       "intent": "conversion",
       "pageType": "conversion",
       "publishStatus": "funnel",
-      "pathEn": "/sa/contact?service=companies-law",
-      "pathAr": "/sa/ar/contact?service=companies-law",
+      "pathEn": "/contact?region=sa&service=companies-law",
+      "pathAr": "/ar/contact?region=sa&service=companies-law",
       "contentBrief": "Attribute contact, WhatsApp and email enquiries to the originating Saudi practice or matter. The canonical service owns the search intent."
     },
     {
@@ -529,8 +529,8 @@
       "intent": "conversion",
       "pageType": "conversion",
       "publishStatus": "funnel",
-      "pathEn": "/sa/contact?service=contracts",
-      "pathAr": "/sa/ar/contact?service=contracts",
+      "pathEn": "/contact?region=sa&service=contracts",
+      "pathAr": "/ar/contact?region=sa&service=contracts",
       "contentBrief": "Attribute contact, WhatsApp and email enquiries to the originating Saudi practice or matter. The canonical service owns the search intent."
     },
     {
@@ -575,8 +575,8 @@
       "intent": "conversion",
       "pageType": "conversion",
       "publishStatus": "funnel",
-      "pathEn": "/sa/contact?service=criminal-law",
-      "pathAr": "/sa/ar/contact?service=criminal-law",
+      "pathEn": "/contact?region=sa&service=criminal-law",
+      "pathAr": "/ar/contact?region=sa&service=criminal-law",
       "contentBrief": "Attribute contact, WhatsApp and email enquiries to the originating Saudi practice or matter. The canonical service owns the search intent."
     },
     {
@@ -621,8 +621,8 @@
       "intent": "conversion",
       "pageType": "conversion",
       "publishStatus": "funnel",
-      "pathEn": "/sa/contact?service=banking-finance",
-      "pathAr": "/sa/ar/contact?service=banking-finance",
+      "pathEn": "/contact?region=sa&service=banking-finance",
+      "pathAr": "/ar/contact?region=sa&service=banking-finance",
       "contentBrief": "Attribute contact, WhatsApp and email enquiries to the originating Saudi practice or matter. The canonical service owns the search intent."
     },
     {
@@ -667,8 +667,8 @@
       "intent": "conversion",
       "pageType": "conversion",
       "publishStatus": "funnel",
-      "pathEn": "/sa/contact?service=intellectual-property",
-      "pathAr": "/sa/ar/contact?service=intellectual-property",
+      "pathEn": "/contact?region=sa&service=intellectual-property",
+      "pathAr": "/ar/contact?region=sa&service=intellectual-property",
       "contentBrief": "Attribute contact, WhatsApp and email enquiries to the originating Saudi practice or matter. The canonical service owns the search intent."
     },
     {
@@ -713,8 +713,8 @@
       "intent": "conversion",
       "pageType": "conversion",
       "publishStatus": "funnel",
-      "pathEn": "/sa/contact?service=tax-zakat",
-      "pathAr": "/sa/ar/contact?service=tax-zakat",
+      "pathEn": "/contact?region=sa&service=tax-zakat",
+      "pathAr": "/ar/contact?region=sa&service=tax-zakat",
       "contentBrief": "Attribute contact, WhatsApp and email enquiries to the originating Saudi practice or matter. The canonical service owns the search intent."
     },
     {
@@ -759,8 +759,8 @@
       "intent": "conversion",
       "pageType": "conversion",
       "publishStatus": "funnel",
-      "pathEn": "/sa/contact?service=cyber-law",
-      "pathAr": "/sa/ar/contact?service=cyber-law",
+      "pathEn": "/contact?region=sa&service=cyber-law",
+      "pathAr": "/ar/contact?region=sa&service=cyber-law",
       "contentBrief": "Attribute contact, WhatsApp and email enquiries to the originating Saudi practice or matter. The canonical service owns the search intent."
     },
     {
@@ -805,8 +805,8 @@
       "intent": "conversion",
       "pageType": "conversion",
       "publishStatus": "funnel",
-      "pathEn": "/sa/contact?service=medical-malpractice",
-      "pathAr": "/sa/ar/contact?service=medical-malpractice",
+      "pathEn": "/contact?region=sa&service=medical-malpractice",
+      "pathAr": "/ar/contact?region=sa&service=medical-malpractice",
       "contentBrief": "Attribute contact, WhatsApp and email enquiries to the originating Saudi practice or matter. The canonical service owns the search intent."
     },
     {
@@ -851,8 +851,8 @@
       "intent": "conversion",
       "pageType": "conversion",
       "publishStatus": "funnel",
-      "pathEn": "/sa/contact?service=insurance-law",
-      "pathAr": "/sa/ar/contact?service=insurance-law",
+      "pathEn": "/contact?region=sa&service=insurance-law",
+      "pathAr": "/ar/contact?region=sa&service=insurance-law",
       "contentBrief": "Attribute contact, WhatsApp and email enquiries to the originating Saudi practice or matter. The canonical service owns the search intent."
     },
     {
@@ -5572,7 +5572,7 @@
         "تدقيق عقد عاجل سوريا",
         "كتابة مذكرة عاجلة سوريا"
       ],
-      "contentBrief": "Explain only legal memoranda, statements of claim and existing contract or agreement review based on client documents; exclude new contracts and court representation; explain urgent fees differ from standard fees, the 3-hour delivery target after complete documents and payment, and Saturday through Thursday intake with no Friday cases.",
+      "contentBrief": "Explain legal memoranda, statements of claim and existing contract or agreement review based on client documents; new contracts and court representation require separately agreed work with the same team. Urgent document fees reflect the scope and deadline; standard online consultations use the published subject fee. Preserve the 3-hour document delivery target after acceptance, complete documents and payment, and Saturday through Thursday intake with no Friday cases.",
       "publishStatus": "planned"
     },
     {
@@ -5581,8 +5581,8 @@
       "pageType": "conversion",
       "serviceSlug": "urgent-legal-assistance",
       "slug": "urgent-legal-assistance",
-      "pathEn": "/syr/contact?service=urgent-legal-assistance",
-      "pathAr": "/syr/ar/contact?service=urgent-legal-assistance",
+      "pathEn": "/contact?region=syr&service=urgent-legal-assistance",
+      "pathAr": "/ar/contact?region=syr&service=urgent-legal-assistance",
       "keywordEn": "Urgent Legal Assistance legal consultation Syria",
       "keywordAr": "استشارة المساعدة القانونية العاجلة سوريا",
       "keywordVariantsEn": [
@@ -5593,7 +5593,7 @@
         "تكلفة استشارة المساعدة القانونية العاجلة سوريا",
         "محامي المساعدة القانونية العاجلة عاجل سوريا"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -5625,8 +5625,8 @@
       "pageType": "conversion",
       "serviceSlug": "family-law",
       "slug": "family-law",
-      "pathEn": "/syr/contact?service=family-law",
-      "pathAr": "/syr/ar/contact?service=family-law",
+      "pathEn": "/contact?region=syr&service=family-law",
+      "pathAr": "/ar/contact?region=syr&service=family-law",
       "keywordEn": "Family Law legal consultation Syria",
       "keywordAr": "استشارة قانون الأسرة سوريا",
       "keywordVariantsEn": [
@@ -5637,7 +5637,7 @@
         "تكلفة استشارة قانون الأسرة سوريا",
         "محامي قانون الأسرة عاجل سوريا"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -5669,8 +5669,8 @@
       "pageType": "conversion",
       "serviceSlug": "business-law",
       "slug": "business-law",
-      "pathEn": "/syr/contact?service=business-law",
-      "pathAr": "/syr/ar/contact?service=business-law",
+      "pathEn": "/contact?region=syr&service=business-law",
+      "pathAr": "/ar/contact?region=syr&service=business-law",
       "keywordEn": "Commercial Law legal consultation Syria",
       "keywordAr": "استشارة القانون التجاري سوريا",
       "keywordVariantsEn": [
@@ -5681,7 +5681,7 @@
         "تكلفة استشارة القانون التجاري سوريا",
         "محامي القانون التجاري عاجل سوريا"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -5713,8 +5713,8 @@
       "pageType": "conversion",
       "serviceSlug": "real-estate",
       "slug": "real-estate",
-      "pathEn": "/syr/contact?service=real-estate",
-      "pathAr": "/syr/ar/contact?service=real-estate",
+      "pathEn": "/contact?region=syr&service=real-estate",
+      "pathAr": "/ar/contact?region=syr&service=real-estate",
       "keywordEn": "Property Law legal consultation Syria",
       "keywordAr": "استشارة قانون العقارات سوريا",
       "keywordVariantsEn": [
@@ -5725,7 +5725,7 @@
         "تكلفة استشارة قانون العقارات سوريا",
         "محامي قانون العقارات عاجل سوريا"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -5757,8 +5757,8 @@
       "pageType": "conversion",
       "serviceSlug": "employment-law",
       "slug": "employment-law",
-      "pathEn": "/syr/contact?service=employment-law",
-      "pathAr": "/syr/ar/contact?service=employment-law",
+      "pathEn": "/contact?region=syr&service=employment-law",
+      "pathAr": "/ar/contact?region=syr&service=employment-law",
       "keywordEn": "Employment Law legal consultation Syria",
       "keywordAr": "استشارة قانون العمل سوريا",
       "keywordVariantsEn": [
@@ -5769,7 +5769,7 @@
         "تكلفة استشارة قانون العمل سوريا",
         "محامي قانون العمل عاجل سوريا"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -5801,8 +5801,8 @@
       "pageType": "conversion",
       "serviceSlug": "foreign-investment",
       "slug": "foreign-investment",
-      "pathEn": "/syr/contact?service=foreign-investment",
-      "pathAr": "/syr/ar/contact?service=foreign-investment",
+      "pathEn": "/contact?region=syr&service=foreign-investment",
+      "pathAr": "/ar/contact?region=syr&service=foreign-investment",
       "keywordEn": "Foreign Investment legal consultation Syria",
       "keywordAr": "استشارة الاستثمار الأجنبي سوريا",
       "keywordVariantsEn": [
@@ -5813,7 +5813,7 @@
         "تكلفة استشارة الاستثمار الأجنبي سوريا",
         "محامي الاستثمار الأجنبي عاجل سوريا"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -5845,8 +5845,8 @@
       "pageType": "conversion",
       "serviceSlug": "administrative-law",
       "slug": "administrative-law",
-      "pathEn": "/syr/contact?service=administrative-law",
-      "pathAr": "/syr/ar/contact?service=administrative-law",
+      "pathEn": "/contact?region=syr&service=administrative-law",
+      "pathAr": "/ar/contact?region=syr&service=administrative-law",
       "keywordEn": "Administrative Law legal consultation Syria",
       "keywordAr": "استشارة القانون الإداري سوريا",
       "keywordVariantsEn": [
@@ -5857,7 +5857,7 @@
         "تكلفة استشارة القانون الإداري سوريا",
         "محامي القانون الإداري عاجل سوريا"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -5889,8 +5889,8 @@
       "pageType": "conversion",
       "serviceSlug": "arbitration",
       "slug": "arbitration",
-      "pathEn": "/syr/contact?service=arbitration",
-      "pathAr": "/syr/ar/contact?service=arbitration",
+      "pathEn": "/contact?region=syr&service=arbitration",
+      "pathAr": "/ar/contact?region=syr&service=arbitration",
       "keywordEn": "Arbitration & Mediation legal consultation Syria",
       "keywordAr": "استشارة التحكيم والوساطة سوريا",
       "keywordVariantsEn": [
@@ -5901,7 +5901,7 @@
         "تكلفة استشارة التحكيم والوساطة سوريا",
         "محامي التحكيم والوساطة عاجل سوريا"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -5933,8 +5933,8 @@
       "pageType": "conversion",
       "serviceSlug": "enforcement",
       "slug": "enforcement",
-      "pathEn": "/syr/contact?service=enforcement",
-      "pathAr": "/syr/ar/contact?service=enforcement",
+      "pathEn": "/contact?region=syr&service=enforcement",
+      "pathAr": "/ar/contact?region=syr&service=enforcement",
       "keywordEn": "Enforcement & Debt Collection legal consultation Syria",
       "keywordAr": "استشارة التنفيذ وتحصيل الديون سوريا",
       "keywordVariantsEn": [
@@ -5945,7 +5945,7 @@
         "تكلفة استشارة التنفيذ وتحصيل الديون سوريا",
         "محامي التنفيذ وتحصيل الديون عاجل سوريا"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -5977,8 +5977,8 @@
       "pageType": "conversion",
       "serviceSlug": "companies-law",
       "slug": "companies-law",
-      "pathEn": "/syr/contact?service=companies-law",
-      "pathAr": "/syr/ar/contact?service=companies-law",
+      "pathEn": "/contact?region=syr&service=companies-law",
+      "pathAr": "/ar/contact?region=syr&service=companies-law",
       "keywordEn": "Companies Law legal consultation Syria",
       "keywordAr": "استشارة قانون الشركات سوريا",
       "keywordVariantsEn": [
@@ -5989,7 +5989,7 @@
         "تكلفة استشارة قانون الشركات سوريا",
         "محامي قانون الشركات عاجل سوريا"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -6021,8 +6021,8 @@
       "pageType": "conversion",
       "serviceSlug": "contracts",
       "slug": "contracts",
-      "pathEn": "/syr/contact?service=contracts",
-      "pathAr": "/syr/ar/contact?service=contracts",
+      "pathEn": "/contact?region=syr&service=contracts",
+      "pathAr": "/ar/contact?region=syr&service=contracts",
       "keywordEn": "Contracts legal consultation Syria",
       "keywordAr": "استشارة العقود سوريا",
       "keywordVariantsEn": [
@@ -6033,7 +6033,7 @@
         "تكلفة استشارة العقود سوريا",
         "محامي العقود عاجل سوريا"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -6065,8 +6065,8 @@
       "pageType": "conversion",
       "serviceSlug": "criminal-law",
       "slug": "criminal-law",
-      "pathEn": "/syr/contact?service=criminal-law",
-      "pathAr": "/syr/ar/contact?service=criminal-law",
+      "pathEn": "/contact?region=syr&service=criminal-law",
+      "pathAr": "/ar/contact?region=syr&service=criminal-law",
       "keywordEn": "Criminal Law legal consultation Syria",
       "keywordAr": "استشارة القانون الجنائي سوريا",
       "keywordVariantsEn": [
@@ -6077,7 +6077,7 @@
         "تكلفة استشارة القانون الجنائي سوريا",
         "محامي القانون الجنائي عاجل سوريا"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -6109,8 +6109,8 @@
       "pageType": "conversion",
       "serviceSlug": "banking-finance",
       "slug": "banking-finance",
-      "pathEn": "/syr/contact?service=banking-finance",
-      "pathAr": "/syr/ar/contact?service=banking-finance",
+      "pathEn": "/contact?region=syr&service=banking-finance",
+      "pathAr": "/ar/contact?region=syr&service=banking-finance",
       "keywordEn": "Banking & Finance legal consultation Syria",
       "keywordAr": "استشارة القانون المصرفي والتمويل سوريا",
       "keywordVariantsEn": [
@@ -6121,7 +6121,7 @@
         "تكلفة استشارة القانون المصرفي والتمويل سوريا",
         "محامي القانون المصرفي والتمويل عاجل سوريا"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -6153,8 +6153,8 @@
       "pageType": "conversion",
       "serviceSlug": "intellectual-property",
       "slug": "intellectual-property",
-      "pathEn": "/syr/contact?service=intellectual-property",
-      "pathAr": "/syr/ar/contact?service=intellectual-property",
+      "pathEn": "/contact?region=syr&service=intellectual-property",
+      "pathAr": "/ar/contact?region=syr&service=intellectual-property",
       "keywordEn": "Intellectual Property legal consultation Syria",
       "keywordAr": "استشارة الملكية الفكرية سوريا",
       "keywordVariantsEn": [
@@ -6165,7 +6165,7 @@
         "تكلفة استشارة الملكية الفكرية سوريا",
         "محامي الملكية الفكرية عاجل سوريا"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -6197,8 +6197,8 @@
       "pageType": "conversion",
       "serviceSlug": "tax-zakat",
       "slug": "tax-zakat",
-      "pathEn": "/syr/contact?service=tax-zakat",
-      "pathAr": "/syr/ar/contact?service=tax-zakat",
+      "pathEn": "/contact?region=syr&service=tax-zakat",
+      "pathAr": "/ar/contact?region=syr&service=tax-zakat",
       "keywordEn": "Tax & Customs legal consultation Syria",
       "keywordAr": "استشارة الضرائب والجمارك سوريا",
       "keywordVariantsEn": [
@@ -6209,7 +6209,7 @@
         "تكلفة استشارة الضرائب والجمارك سوريا",
         "محامي الضرائب والجمارك عاجل سوريا"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -6241,8 +6241,8 @@
       "pageType": "conversion",
       "serviceSlug": "cyber-law",
       "slug": "cyber-law",
-      "pathEn": "/syr/contact?service=cyber-law",
-      "pathAr": "/syr/ar/contact?service=cyber-law",
+      "pathEn": "/contact?region=syr&service=cyber-law",
+      "pathAr": "/ar/contact?region=syr&service=cyber-law",
       "keywordEn": "Cyber & IT Law legal consultation Syria",
       "keywordAr": "استشارة القانون الإلكتروني سوريا",
       "keywordVariantsEn": [
@@ -6253,7 +6253,7 @@
         "تكلفة استشارة القانون الإلكتروني سوريا",
         "محامي القانون الإلكتروني عاجل سوريا"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -6285,8 +6285,8 @@
       "pageType": "conversion",
       "serviceSlug": "medical-malpractice",
       "slug": "medical-malpractice",
-      "pathEn": "/syr/contact?service=medical-malpractice",
-      "pathAr": "/syr/ar/contact?service=medical-malpractice",
+      "pathEn": "/contact?region=syr&service=medical-malpractice",
+      "pathAr": "/ar/contact?region=syr&service=medical-malpractice",
       "keywordEn": "Medical Malpractice legal consultation Syria",
       "keywordAr": "استشارة المسؤولية الطبية سوريا",
       "keywordVariantsEn": [
@@ -6297,7 +6297,7 @@
         "تكلفة استشارة المسؤولية الطبية سوريا",
         "محامي المسؤولية الطبية عاجل سوريا"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -6329,8 +6329,8 @@
       "pageType": "conversion",
       "serviceSlug": "insurance-law",
       "slug": "insurance-law",
-      "pathEn": "/syr/contact?service=insurance-law",
-      "pathAr": "/syr/ar/contact?service=insurance-law",
+      "pathEn": "/contact?region=syr&service=insurance-law",
+      "pathAr": "/ar/contact?region=syr&service=insurance-law",
       "keywordEn": "Insurance Law legal consultation Syria",
       "keywordAr": "استشارة قانون التأمين سوريا",
       "keywordVariantsEn": [
@@ -6341,7 +6341,7 @@
         "تكلفة استشارة قانون التأمين سوريا",
         "محامي قانون التأمين عاجل سوريا"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -6373,8 +6373,8 @@
       "pageType": "conversion",
       "serviceSlug": "civil-law",
       "slug": "civil-law",
-      "pathEn": "/syr/contact?service=civil-law",
-      "pathAr": "/syr/ar/contact?service=civil-law",
+      "pathEn": "/contact?region=syr&service=civil-law",
+      "pathAr": "/ar/contact?region=syr&service=civil-law",
       "keywordEn": "Civil Law legal consultation Syria",
       "keywordAr": "استشارة القانون المدني سوريا",
       "keywordVariantsEn": [
@@ -6385,7 +6385,7 @@
         "تكلفة استشارة القانون المدني سوريا",
         "محامي القانون المدني عاجل سوريا"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -6417,8 +6417,8 @@
       "pageType": "conversion",
       "serviceSlug": "civil-procedure",
       "slug": "civil-procedure",
-      "pathEn": "/syr/contact?service=civil-procedure",
-      "pathAr": "/syr/ar/contact?service=civil-procedure",
+      "pathEn": "/contact?region=syr&service=civil-procedure",
+      "pathAr": "/ar/contact?region=syr&service=civil-procedure",
       "keywordEn": "Civil Procedure legal consultation Syria",
       "keywordAr": "استشارة أصول المحاكمات المدنية سوريا",
       "keywordVariantsEn": [
@@ -6429,7 +6429,7 @@
         "تكلفة استشارة أصول المحاكمات المدنية سوريا",
         "محامي أصول المحاكمات المدنية عاجل سوريا"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -6461,8 +6461,8 @@
       "pageType": "conversion",
       "serviceSlug": "criminal-procedure",
       "slug": "criminal-procedure",
-      "pathEn": "/syr/contact?service=criminal-procedure",
-      "pathAr": "/syr/ar/contact?service=criminal-procedure",
+      "pathEn": "/contact?region=syr&service=criminal-procedure",
+      "pathAr": "/ar/contact?region=syr&service=criminal-procedure",
       "keywordEn": "Criminal Procedure legal consultation Syria",
       "keywordAr": "استشارة أصول المحاكمات الجزائية سوريا",
       "keywordVariantsEn": [
@@ -6473,7 +6473,7 @@
         "تكلفة استشارة أصول المحاكمات الجزائية سوريا",
         "محامي أصول المحاكمات الجزائية عاجل سوريا"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -26665,7 +26665,7 @@
         "تدقيق عقد عاجل الإمارات",
         "كتابة مذكرة عاجلة الإمارات"
       ],
-      "contentBrief": "Explain only legal memoranda, statements of claim and existing contract or agreement review based on client documents; exclude new contracts and court representation; explain urgent fees differ from standard fees, the 3-hour delivery target after complete documents and payment, and Saturday through Thursday intake with no Friday cases.",
+      "contentBrief": "Explain legal memoranda, statements of claim and existing contract or agreement review based on client documents; new contracts and court representation require separately agreed work with the same team. Urgent document fees reflect the scope and deadline; standard online consultations use the published subject fee. Preserve the 3-hour document delivery target after acceptance, complete documents and payment, and Saturday through Thursday intake with no Friday cases.",
       "publishStatus": "planned"
     },
     {
@@ -26674,8 +26674,8 @@
       "pageType": "conversion",
       "serviceSlug": "urgent-legal-assistance",
       "slug": "urgent-legal-assistance",
-      "pathEn": "/uae/contact?service=urgent-legal-assistance",
-      "pathAr": "/uae/ar/contact?service=urgent-legal-assistance",
+      "pathEn": "/contact?region=uae&service=urgent-legal-assistance",
+      "pathAr": "/ar/contact?region=uae&service=urgent-legal-assistance",
       "keywordEn": "Urgent Legal Assistance legal consultation UAE",
       "keywordAr": "استشارة المساعدة القانونية العاجلة الإمارات",
       "keywordVariantsEn": [
@@ -26686,7 +26686,7 @@
         "تكلفة استشارة المساعدة القانونية العاجلة الإمارات",
         "محامي المساعدة القانونية العاجلة عاجل الإمارات"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -26718,8 +26718,8 @@
       "pageType": "conversion",
       "serviceSlug": "corporate-commercial",
       "slug": "corporate-commercial",
-      "pathEn": "/uae/contact?service=corporate-commercial",
-      "pathAr": "/uae/ar/contact?service=corporate-commercial",
+      "pathEn": "/contact?region=uae&service=corporate-commercial",
+      "pathAr": "/ar/contact?region=uae&service=corporate-commercial",
       "keywordEn": "Company Formation & Commercial Companies Law legal consultation UAE",
       "keywordAr": "استشارة تأسيس الشركات وقانون الشركات التجارية الإمارات",
       "keywordVariantsEn": [
@@ -26730,7 +26730,7 @@
         "تكلفة استشارة تأسيس الشركات وقانون الشركات التجارية الإمارات",
         "محامي تأسيس الشركات وقانون الشركات التجارية عاجل الإمارات"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -26762,8 +26762,8 @@
       "pageType": "conversion",
       "serviceSlug": "foreign-investment-market-entry",
       "slug": "foreign-investment-market-entry",
-      "pathEn": "/uae/contact?service=foreign-investment-market-entry",
-      "pathAr": "/uae/ar/contact?service=foreign-investment-market-entry",
+      "pathEn": "/contact?region=uae&service=foreign-investment-market-entry",
+      "pathAr": "/ar/contact?region=uae&service=foreign-investment-market-entry",
       "keywordEn": "Foreign Investment & Market Entry legal consultation UAE",
       "keywordAr": "استشارة الاستثمار الأجنبي ودخول السوق الإمارات",
       "keywordVariantsEn": [
@@ -26774,7 +26774,7 @@
         "تكلفة استشارة الاستثمار الأجنبي ودخول السوق الإمارات",
         "محامي الاستثمار الأجنبي ودخول السوق عاجل الإمارات"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -26806,8 +26806,8 @@
       "pageType": "conversion",
       "serviceSlug": "commercial-contracts",
       "slug": "commercial-contracts",
-      "pathEn": "/uae/contact?service=commercial-contracts",
-      "pathAr": "/uae/ar/contact?service=commercial-contracts",
+      "pathEn": "/contact?region=uae&service=commercial-contracts",
+      "pathAr": "/ar/contact?region=uae&service=commercial-contracts",
       "keywordEn": "Commercial Contracts legal consultation UAE",
       "keywordAr": "استشارة العقود التجارية الإمارات",
       "keywordVariantsEn": [
@@ -26818,7 +26818,7 @@
         "تكلفة استشارة العقود التجارية الإمارات",
         "محامي العقود التجارية عاجل الإمارات"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -26850,8 +26850,8 @@
       "pageType": "conversion",
       "serviceSlug": "employment-labour",
       "slug": "employment-labour",
-      "pathEn": "/uae/contact?service=employment-labour",
-      "pathAr": "/uae/ar/contact?service=employment-labour",
+      "pathEn": "/contact?region=uae&service=employment-labour",
+      "pathAr": "/ar/contact?region=uae&service=employment-labour",
       "keywordEn": "Employment & Labour Relations legal consultation UAE",
       "keywordAr": "استشارة علاقات العمل والتوظيف الإمارات",
       "keywordVariantsEn": [
@@ -26862,7 +26862,7 @@
         "تكلفة استشارة علاقات العمل والتوظيف الإمارات",
         "محامي علاقات العمل والتوظيف عاجل الإمارات"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -26894,8 +26894,8 @@
       "pageType": "conversion",
       "serviceSlug": "real-estate-construction",
       "slug": "real-estate-construction",
-      "pathEn": "/uae/contact?service=real-estate-construction",
-      "pathAr": "/uae/ar/contact?service=real-estate-construction",
+      "pathEn": "/contact?region=uae&service=real-estate-construction",
+      "pathAr": "/ar/contact?region=uae&service=real-estate-construction",
       "keywordEn": "Real Estate & Construction legal consultation UAE",
       "keywordAr": "استشارة العقارات والإنشاءات الإمارات",
       "keywordVariantsEn": [
@@ -26906,7 +26906,7 @@
         "تكلفة استشارة العقارات والإنشاءات الإمارات",
         "محامي العقارات والإنشاءات عاجل الإمارات"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -26938,8 +26938,8 @@
       "pageType": "conversion",
       "serviceSlug": "family-personal-status",
       "slug": "family-personal-status",
-      "pathEn": "/uae/contact?service=family-personal-status",
-      "pathAr": "/uae/ar/contact?service=family-personal-status",
+      "pathEn": "/contact?region=uae&service=family-personal-status",
+      "pathAr": "/ar/contact?region=uae&service=family-personal-status",
       "keywordEn": "Family & Personal Status legal consultation UAE",
       "keywordAr": "استشارة الأسرة والأحوال الشخصية الإمارات",
       "keywordVariantsEn": [
@@ -26950,7 +26950,7 @@
         "تكلفة استشارة الأسرة والأحوال الشخصية الإمارات",
         "محامي الأسرة والأحوال الشخصية عاجل الإمارات"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -26982,8 +26982,8 @@
       "pageType": "conversion",
       "serviceSlug": "wills-estates",
       "slug": "wills-estates",
-      "pathEn": "/uae/contact?service=wills-estates",
-      "pathAr": "/uae/ar/contact?service=wills-estates",
+      "pathEn": "/contact?region=uae&service=wills-estates",
+      "pathAr": "/ar/contact?region=uae&service=wills-estates",
       "keywordEn": "Wills, Estates & Succession legal consultation UAE",
       "keywordAr": "استشارة الوصايا والتركات والميراث الإمارات",
       "keywordVariantsEn": [
@@ -26994,7 +26994,7 @@
         "تكلفة استشارة الوصايا والتركات والميراث الإمارات",
         "محامي الوصايا والتركات والميراث عاجل الإمارات"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -27026,8 +27026,8 @@
       "pageType": "conversion",
       "serviceSlug": "criminal-investigations",
       "slug": "criminal-investigations",
-      "pathEn": "/uae/contact?service=criminal-investigations",
-      "pathAr": "/uae/ar/contact?service=criminal-investigations",
+      "pathEn": "/contact?region=uae&service=criminal-investigations",
+      "pathAr": "/ar/contact?region=uae&service=criminal-investigations",
       "keywordEn": "Criminal Law, Investigations & Procedure legal consultation UAE",
       "keywordAr": "استشارة القانون الجزائي والتحقيقات والإجراءات الإمارات",
       "keywordVariantsEn": [
@@ -27038,7 +27038,7 @@
         "تكلفة استشارة القانون الجزائي والتحقيقات والإجراءات الإمارات",
         "محامي القانون الجزائي والتحقيقات والإجراءات عاجل الإمارات"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -27070,8 +27070,8 @@
       "pageType": "conversion",
       "serviceSlug": "arbitration-mediation",
       "slug": "arbitration-mediation",
-      "pathEn": "/uae/contact?service=arbitration-mediation",
-      "pathAr": "/uae/ar/contact?service=arbitration-mediation",
+      "pathEn": "/contact?region=uae&service=arbitration-mediation",
+      "pathAr": "/ar/contact?region=uae&service=arbitration-mediation",
       "keywordEn": "Arbitration & Mediation legal consultation UAE",
       "keywordAr": "استشارة التحكيم والوساطة الإمارات",
       "keywordVariantsEn": [
@@ -27082,7 +27082,7 @@
         "تكلفة استشارة التحكيم والوساطة الإمارات",
         "محامي التحكيم والوساطة عاجل الإمارات"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -27114,8 +27114,8 @@
       "pageType": "conversion",
       "serviceSlug": "litigation-court-disputes",
       "slug": "litigation-court-disputes",
-      "pathEn": "/uae/contact?service=litigation-court-disputes",
-      "pathAr": "/uae/ar/contact?service=litigation-court-disputes",
+      "pathEn": "/contact?region=uae&service=litigation-court-disputes",
+      "pathAr": "/ar/contact?region=uae&service=litigation-court-disputes",
       "keywordEn": "Civil & Commercial Litigation legal consultation UAE",
       "keywordAr": "استشارة التقاضي المدني والتجاري الإمارات",
       "keywordVariantsEn": [
@@ -27126,7 +27126,7 @@
         "تكلفة استشارة التقاضي المدني والتجاري الإمارات",
         "محامي التقاضي المدني والتجاري عاجل الإمارات"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -27158,8 +27158,8 @@
       "pageType": "conversion",
       "serviceSlug": "enforcement-debt-recovery",
       "slug": "enforcement-debt-recovery",
-      "pathEn": "/uae/contact?service=enforcement-debt-recovery",
-      "pathAr": "/uae/ar/contact?service=enforcement-debt-recovery",
+      "pathEn": "/contact?region=uae&service=enforcement-debt-recovery",
+      "pathAr": "/ar/contact?region=uae&service=enforcement-debt-recovery",
       "keywordEn": "Enforcement & Debt Recovery legal consultation UAE",
       "keywordAr": "استشارة التنفيذ وتحصيل الديون الإمارات",
       "keywordVariantsEn": [
@@ -27170,7 +27170,7 @@
         "تكلفة استشارة التنفيذ وتحصيل الديون الإمارات",
         "محامي التنفيذ وتحصيل الديون عاجل الإمارات"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -27202,8 +27202,8 @@
       "pageType": "conversion",
       "serviceSlug": "banking-finance",
       "slug": "banking-finance",
-      "pathEn": "/uae/contact?service=banking-finance",
-      "pathAr": "/uae/ar/contact?service=banking-finance",
+      "pathEn": "/contact?region=uae&service=banking-finance",
+      "pathAr": "/ar/contact?region=uae&service=banking-finance",
       "keywordEn": "Banking, Finance & Financial Regulation legal consultation UAE",
       "keywordAr": "استشارة البنوك والتمويل والتنظيم المالي الإمارات",
       "keywordVariantsEn": [
@@ -27214,7 +27214,7 @@
         "تكلفة استشارة البنوك والتمويل والتنظيم المالي الإمارات",
         "محامي البنوك والتمويل والتنظيم المالي عاجل الإمارات"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -27246,8 +27246,8 @@
       "pageType": "conversion",
       "serviceSlug": "insolvency-restructuring",
       "slug": "insolvency-restructuring",
-      "pathEn": "/uae/contact?service=insolvency-restructuring",
-      "pathAr": "/uae/ar/contact?service=insolvency-restructuring",
+      "pathEn": "/contact?region=uae&service=insolvency-restructuring",
+      "pathAr": "/ar/contact?region=uae&service=insolvency-restructuring",
       "keywordEn": "Financial Restructuring & Bankruptcy legal consultation UAE",
       "keywordAr": "استشارة إعادة التنظيم المالي والإفلاس الإمارات",
       "keywordVariantsEn": [
@@ -27258,7 +27258,7 @@
         "تكلفة استشارة إعادة التنظيم المالي والإفلاس الإمارات",
         "محامي إعادة التنظيم المالي والإفلاس عاجل الإمارات"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -27290,8 +27290,8 @@
       "pageType": "conversion",
       "serviceSlug": "tax-vat",
       "slug": "tax-vat",
-      "pathEn": "/uae/contact?service=tax-vat",
-      "pathAr": "/uae/ar/contact?service=tax-vat",
+      "pathEn": "/contact?region=uae&service=tax-vat",
+      "pathAr": "/ar/contact?region=uae&service=tax-vat",
       "keywordEn": "Corporate Tax, VAT & Tax Disputes legal consultation UAE",
       "keywordAr": "استشارة ضريبة الشركات وضريبة القيمة المضافة والمنازعات الضريبية الإمارات",
       "keywordVariantsEn": [
@@ -27302,7 +27302,7 @@
         "تكلفة استشارة ضريبة الشركات وضريبة القيمة المضافة والمنازعات الضريبية الإمارات",
         "محامي ضريبة الشركات وضريبة القيمة المضافة والمنازعات الضريبية عاجل الإمارات"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -27334,8 +27334,8 @@
       "pageType": "conversion",
       "serviceSlug": "intellectual-property",
       "slug": "intellectual-property",
-      "pathEn": "/uae/contact?service=intellectual-property",
-      "pathAr": "/uae/ar/contact?service=intellectual-property",
+      "pathEn": "/contact?region=uae&service=intellectual-property",
+      "pathAr": "/ar/contact?region=uae&service=intellectual-property",
       "keywordEn": "Intellectual Property & Brand Protection legal consultation UAE",
       "keywordAr": "استشارة الملكية الفكرية وحماية العلامات الإمارات",
       "keywordVariantsEn": [
@@ -27346,7 +27346,7 @@
         "تكلفة استشارة الملكية الفكرية وحماية العلامات الإمارات",
         "محامي الملكية الفكرية وحماية العلامات عاجل الإمارات"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -27378,8 +27378,8 @@
       "pageType": "conversion",
       "serviceSlug": "technology-data-protection",
       "slug": "technology-data-protection",
-      "pathEn": "/uae/contact?service=technology-data-protection",
-      "pathAr": "/uae/ar/contact?service=technology-data-protection",
+      "pathEn": "/contact?region=uae&service=technology-data-protection",
+      "pathAr": "/ar/contact?region=uae&service=technology-data-protection",
       "keywordEn": "Technology, Data Protection & Cybercrime legal consultation UAE",
       "keywordAr": "استشارة التقنية وحماية البيانات والجرائم الإلكترونية الإمارات",
       "keywordVariantsEn": [
@@ -27390,7 +27390,7 @@
         "تكلفة استشارة التقنية وحماية البيانات والجرائم الإلكترونية الإمارات",
         "محامي التقنية وحماية البيانات والجرائم الإلكترونية عاجل الإمارات"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -27422,8 +27422,8 @@
       "pageType": "conversion",
       "serviceSlug": "insurance",
       "slug": "insurance",
-      "pathEn": "/uae/contact?service=insurance",
-      "pathAr": "/uae/ar/contact?service=insurance",
+      "pathEn": "/contact?region=uae&service=insurance",
+      "pathAr": "/ar/contact?region=uae&service=insurance",
       "keywordEn": "Insurance & Coverage Disputes legal consultation UAE",
       "keywordAr": "استشارة التأمين ومنازعات التغطية الإمارات",
       "keywordVariantsEn": [
@@ -27434,7 +27434,7 @@
         "تكلفة استشارة التأمين ومنازعات التغطية الإمارات",
         "محامي التأمين ومنازعات التغطية عاجل الإمارات"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -27466,8 +27466,8 @@
       "pageType": "conversion",
       "serviceSlug": "healthcare-medical-liability",
       "slug": "healthcare-medical-liability",
-      "pathEn": "/uae/contact?service=healthcare-medical-liability",
-      "pathAr": "/uae/ar/contact?service=healthcare-medical-liability",
+      "pathEn": "/contact?region=uae&service=healthcare-medical-liability",
+      "pathAr": "/ar/contact?region=uae&service=healthcare-medical-liability",
       "keywordEn": "Healthcare & Medical Liability legal consultation UAE",
       "keywordAr": "استشارة الرعاية الصحية والمسؤولية الطبية الإمارات",
       "keywordVariantsEn": [
@@ -27478,7 +27478,7 @@
         "تكلفة استشارة الرعاية الصحية والمسؤولية الطبية الإمارات",
         "محامي الرعاية الصحية والمسؤولية الطبية عاجل الإمارات"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -27510,8 +27510,8 @@
       "pageType": "conversion",
       "serviceSlug": "immigration-residency",
       "slug": "immigration-residency",
-      "pathEn": "/uae/contact?service=immigration-residency",
-      "pathAr": "/uae/ar/contact?service=immigration-residency",
+      "pathEn": "/contact?region=uae&service=immigration-residency",
+      "pathAr": "/ar/contact?region=uae&service=immigration-residency",
       "keywordEn": "Entry, Residency & Immigration legal consultation UAE",
       "keywordAr": "استشارة الدخول والإقامة والهجرة الإمارات",
       "keywordVariantsEn": [
@@ -27522,7 +27522,7 @@
         "تكلفة استشارة الدخول والإقامة والهجرة الإمارات",
         "محامي الدخول والإقامة والهجرة عاجل الإمارات"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -27554,8 +27554,8 @@
       "pageType": "conversion",
       "serviceSlug": "maritime-aviation-transport",
       "slug": "maritime-aviation-transport",
-      "pathEn": "/uae/contact?service=maritime-aviation-transport",
-      "pathAr": "/uae/ar/contact?service=maritime-aviation-transport",
+      "pathEn": "/contact?region=uae&service=maritime-aviation-transport",
+      "pathAr": "/ar/contact?region=uae&service=maritime-aviation-transport",
       "keywordEn": "Maritime, Aviation & Transport legal consultation UAE",
       "keywordAr": "استشارة القانون البحري والجوي والنقل الإمارات",
       "keywordVariantsEn": [
@@ -27566,7 +27566,7 @@
         "تكلفة استشارة القانون البحري والجوي والنقل الإمارات",
         "محامي القانون البحري والجوي والنقل عاجل الإمارات"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -27598,8 +27598,8 @@
       "pageType": "conversion",
       "serviceSlug": "administrative-regulatory",
       "slug": "administrative-regulatory",
-      "pathEn": "/uae/contact?service=administrative-regulatory",
-      "pathAr": "/uae/ar/contact?service=administrative-regulatory",
+      "pathEn": "/contact?region=uae&service=administrative-regulatory",
+      "pathAr": "/ar/contact?region=uae&service=administrative-regulatory",
       "keywordEn": "Administrative & Regulatory Law legal consultation UAE",
       "keywordAr": "استشارة القانون الإداري والتنظيمي الإمارات",
       "keywordVariantsEn": [
@@ -27610,7 +27610,7 @@
         "تكلفة استشارة القانون الإداري والتنظيمي الإمارات",
         "محامي القانون الإداري والتنظيمي عاجل الإمارات"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -27642,8 +27642,8 @@
       "pageType": "conversion",
       "serviceSlug": "consumer-ecommerce",
       "slug": "consumer-ecommerce",
-      "pathEn": "/uae/contact?service=consumer-ecommerce",
-      "pathAr": "/uae/ar/contact?service=consumer-ecommerce",
+      "pathEn": "/contact?region=uae&service=consumer-ecommerce",
+      "pathAr": "/ar/contact?region=uae&service=consumer-ecommerce",
       "keywordEn": "Consumer, E-commerce & Digital Business legal consultation UAE",
       "keywordAr": "استشارة حماية المستهلك والتجارة الإلكترونية والأعمال الرقمية الإمارات",
       "keywordVariantsEn": [
@@ -27654,7 +27654,7 @@
         "تكلفة استشارة حماية المستهلك والتجارة الإلكترونية والأعمال الرقمية الإمارات",
         "محامي حماية المستهلك والتجارة الإلكترونية والأعمال الرقمية عاجل الإمارات"
       ],
-      "contentBrief": "Track consultation CTA, contact form submission, WhatsApp click, phone click, service prefill, and source route.",
+      "contentBrief": "Track consultation CTA, WhatsApp click, email click, phone click, selected service context, and source route.",
       "publishStatus": "funnel"
     },
     {
@@ -33205,77 +33205,85 @@
       "slug": "service-suspension-and-asset-freezing-request",
       "pathEn": "/uae/services/enforcement-debt-recovery/service-suspension-and-asset-freezing-request",
       "pathAr": "/uae/ar/services/enforcement-debt-recovery/service-suspension-and-asset-freezing-request",
-      "keywordEn": "Service suspension and asset-freezing request lawyer UAE",
-      "keywordAr": "طلب إيقاف الخدمات وتجميد الأصول محامي الإمارات",
+      "keywordEn": "Asset-freezing and precautionary-attachment request lawyer UAE",
+      "keywordAr": "طلب تجميد الأصول والحجز التحفظي محامي الإمارات",
       "keywordVariantsEn": [
-        "Service suspension and asset-freezing request lawyer in the UAE",
-        "Service suspension and asset-freezing request attorney in the UAE",
-        "law firm for service suspension and asset-freezing request in the UAE",
-        "legal consultant for service suspension and asset-freezing request in the UAE",
-        "Service suspension and asset-freezing request legal advice in the UAE",
-        "Service suspension and asset-freezing request legal consultation in the UAE",
-        "how to address service suspension and asset-freezing request in the UAE",
-        "what to do about service suspension and asset-freezing request",
-        "urgent legal review for service suspension and asset-freezing request",
-        "documents and evidence for service suspension and asset-freezing request",
-        "what documents are needed for service suspension and asset-freezing request",
-        "how to prove service suspension and asset-freezing request",
-        "legal process for service suspension and asset-freezing request",
-        "steps to handle service suspension and asset-freezing request",
-        "consultation about service suspension and asset-freezing request",
-        "online legal review for service suspension and asset-freezing request",
-        "online lawyer for service suspension and asset-freezing request",
-        "service suspension and asset-freezing request dispute advice",
-        "service suspension and asset-freezing request claim or defence",
-        "service suspension and asset-freezing request court case",
-        "service suspension and asset-freezing request settlement options",
-        "legal options for service suspension and asset-freezing request",
-        "Enforcement & Debt Recovery review for service suspension and asset-freezing request",
-        "Enforcement & Debt Recovery lawyer for service suspension and asset-freezing request",
-        "service suspension and asset-freezing request rights and next steps",
-        "service suspension and asset-freezing request consultation cost",
-        "service suspension and asset-freezing request lawyer fees",
-        "service suspension and asset-freezing request lawyer near me",
-        "service suspension and asset-freezing request help in the UAE",
-        "legal help for service suspension and asset-freezing request",
-        "initial case assessment for service suspension and asset-freezing request",
-        "legal consequences of service suspension and asset-freezing request",
-        "law and requirements for service suspension and asset-freezing request in the UAE"
+        "Asset-freezing and precautionary-attachment request lawyer in the UAE",
+        "Asset-freezing and precautionary-attachment request attorney in the UAE",
+        "law firm for asset-freezing and precautionary-attachment request in the UAE",
+        "legal consultant for asset-freezing and precautionary-attachment request in the UAE",
+        "Asset-freezing and precautionary-attachment request legal advice in the UAE",
+        "Asset-freezing and precautionary-attachment request legal consultation in the UAE",
+        "how to address asset-freezing and precautionary-attachment request in the UAE",
+        "what to do about asset-freezing and precautionary-attachment request",
+        "urgent legal review for asset-freezing and precautionary-attachment request",
+        "documents and evidence for asset-freezing and precautionary-attachment request",
+        "what documents are needed for asset-freezing and precautionary-attachment request",
+        "how to prove asset-freezing and precautionary-attachment request",
+        "legal process for asset-freezing and precautionary-attachment request",
+        "steps to handle asset-freezing and precautionary-attachment request",
+        "consultation about asset-freezing and precautionary-attachment request",
+        "online legal review for asset-freezing and precautionary-attachment request",
+        "online lawyer for asset-freezing and precautionary-attachment request",
+        "asset-freezing and precautionary-attachment request dispute advice",
+        "asset-freezing and precautionary-attachment request claim or defence",
+        "asset-freezing and precautionary-attachment request court case",
+        "asset-freezing and precautionary-attachment request settlement options",
+        "legal options for asset-freezing and precautionary-attachment request",
+        "Enforcement & Debt Recovery review for asset-freezing and precautionary-attachment request",
+        "Enforcement & Debt Recovery lawyer for asset-freezing and precautionary-attachment request",
+        "asset-freezing and precautionary-attachment request rights and next steps",
+        "asset-freezing and precautionary-attachment request consultation cost",
+        "asset-freezing and precautionary-attachment request lawyer fees",
+        "asset-freezing and precautionary-attachment request lawyer near me",
+        "asset-freezing and precautionary-attachment request help in the UAE",
+        "legal help for asset-freezing and precautionary-attachment request",
+        "initial case assessment for asset-freezing and precautionary-attachment request",
+        "legal consequences of asset-freezing and precautionary-attachment request",
+        "law and requirements for asset-freezing and precautionary-attachment request in the UAE",
+        "how to enforce asset-freezing and precautionary-attachment request in the UAE",
+        "execution procedure for asset-freezing and precautionary-attachment request",
+        "asset seizure for asset-freezing and precautionary-attachment request",
+        "objection to enforcement of asset-freezing and precautionary-attachment request"
       ],
       "keywordVariantsAr": [
-        "طلب إيقاف الخدمات وتجميد الأصول محامي في الإمارات",
-        "محامي طلب إيقاف الخدمات وتجميد الأصول في الإمارات",
-        "مستشار قانوني في طلب إيقاف الخدمات وتجميد الأصول",
-        "مكتب محاماة لقضية طلب إيقاف الخدمات وتجميد الأصول",
-        "استشارة قانونية بشأن طلب إيقاف الخدمات وتجميد الأصول الإمارات",
-        "استشارة محامي في طلب إيقاف الخدمات وتجميد الأصول",
-        "كيفية حل طلب إيقاف الخدمات وتجميد الأصول",
-        "ماذا أفعل في طلب إيقاف الخدمات وتجميد الأصول",
-        "مساعدة عاجلة في طلب إيقاف الخدمات وتجميد الأصول",
-        "مستندات وأدلة طلب إيقاف الخدمات وتجميد الأصول",
-        "ما المستندات المطلوبة في طلب إيقاف الخدمات وتجميد الأصول",
-        "كيفية إثبات طلب إيقاف الخدمات وتجميد الأصول",
-        "إجراءات طلب إيقاف الخدمات وتجميد الأصول",
-        "خطوات التعامل مع طلب إيقاف الخدمات وتجميد الأصول",
-        "تكلفة الاستشارة في طلب إيقاف الخدمات وتجميد الأصول",
-        "أتعاب محامي طلب إيقاف الخدمات وتجميد الأصول",
-        "استشارة أونلاين بشأن طلب إيقاف الخدمات وتجميد الأصول",
-        "محامي أونلاين في طلب إيقاف الخدمات وتجميد الأصول",
-        "محامي نزاع طلب إيقاف الخدمات وتجميد الأصول",
-        "رفع دعوى طلب إيقاف الخدمات وتجميد الأصول",
-        "الدفاع في قضية طلب إيقاف الخدمات وتجميد الأصول",
-        "تسوية طلب إيقاف الخدمات وتجميد الأصول",
-        "تجنب مشكلة طلب إيقاف الخدمات وتجميد الأصول",
-        "محامي التنفيذ وتحصيل الديون في مسألة طلب إيقاف الخدمات وتجميد الأصول",
-        "حقوق وخيارات طلب إيقاف الخدمات وتجميد الأصول",
-        "محامي طلب إيقاف الخدمات وتجميد الأصول قريب مني",
-        "مساعدة قانونية في طلب إيقاف الخدمات وتجميد الأصول الإمارات",
-        "مساعدة قانونية بشأن طلب إيقاف الخدمات وتجميد الأصول",
-        "تقييم قانوني أولي لمسألة طلب إيقاف الخدمات وتجميد الأصول",
-        "الآثار القانونية لـ طلب إيقاف الخدمات وتجميد الأصول",
-        "النظام والإجراءات في طلب إيقاف الخدمات وتجميد الأصول في الإمارات"
+        "طلب تجميد الأصول والحجز التحفظي محامي في الإمارات",
+        "محامي طلب تجميد الأصول والحجز التحفظي في الإمارات",
+        "مستشار قانوني في طلب تجميد الأصول والحجز التحفظي",
+        "مكتب محاماة لقضية طلب تجميد الأصول والحجز التحفظي",
+        "استشارة قانونية بشأن طلب تجميد الأصول والحجز التحفظي الإمارات",
+        "استشارة محامي في طلب تجميد الأصول والحجز التحفظي",
+        "كيفية حل طلب تجميد الأصول والحجز التحفظي",
+        "ماذا أفعل في طلب تجميد الأصول والحجز التحفظي",
+        "مساعدة عاجلة في طلب تجميد الأصول والحجز التحفظي",
+        "مستندات وأدلة طلب تجميد الأصول والحجز التحفظي",
+        "ما المستندات المطلوبة في طلب تجميد الأصول والحجز التحفظي",
+        "كيفية إثبات طلب تجميد الأصول والحجز التحفظي",
+        "إجراءات طلب تجميد الأصول والحجز التحفظي",
+        "خطوات التعامل مع طلب تجميد الأصول والحجز التحفظي",
+        "تكلفة الاستشارة في طلب تجميد الأصول والحجز التحفظي",
+        "أتعاب محامي طلب تجميد الأصول والحجز التحفظي",
+        "استشارة أونلاين بشأن طلب تجميد الأصول والحجز التحفظي",
+        "محامي أونلاين في طلب تجميد الأصول والحجز التحفظي",
+        "محامي نزاع طلب تجميد الأصول والحجز التحفظي",
+        "رفع دعوى طلب تجميد الأصول والحجز التحفظي",
+        "الدفاع في قضية طلب تجميد الأصول والحجز التحفظي",
+        "تسوية طلب تجميد الأصول والحجز التحفظي",
+        "تجنب مشكلة طلب تجميد الأصول والحجز التحفظي",
+        "محامي التنفيذ وتحصيل الديون في مسألة طلب تجميد الأصول والحجز التحفظي",
+        "حقوق وخيارات طلب تجميد الأصول والحجز التحفظي",
+        "محامي طلب تجميد الأصول والحجز التحفظي قريب مني",
+        "مساعدة قانونية في طلب تجميد الأصول والحجز التحفظي الإمارات",
+        "مساعدة قانونية بشأن طلب تجميد الأصول والحجز التحفظي",
+        "تقييم قانوني أولي لمسألة طلب تجميد الأصول والحجز التحفظي",
+        "الآثار القانونية لـ طلب تجميد الأصول والحجز التحفظي",
+        "النظام والإجراءات في طلب تجميد الأصول والحجز التحفظي في الإمارات",
+        "كيفية تنفيذ طلب تجميد الأصول والحجز التحفظي في الإمارات",
+        "إجراءات التنفيذ في طلب تجميد الأصول والحجز التحفظي",
+        "الحجز على الأموال في طلب تجميد الأصول والحجز التحفظي",
+        "الاعتراض على تنفيذ طلب تجميد الأصول والحجز التحفظي"
       ],
-      "contentBrief": "Answer the specific Service suspension and asset-freezing request problem in UAE: facts, documents, process, jurisdiction limits, expected deliverables, FAQs, related service, and consultation CTA.",
+      "contentBrief": "Answer the specific Asset-freezing and precautionary-attachment request problem in UAE: facts, documents, process, jurisdiction limits, expected deliverables, FAQs, related service, and consultation CTA.",
       "publishStatus": "live"
     },
     {

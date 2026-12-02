@@ -1,3 +1,4 @@
+import { regionalContactPath } from "@workspace/api-zod/browser";
 import { ServiceExperience, ServiceContact } from "@/components/legal/service-experience";
 import { problemPageCopy } from "@/lib/experience-page-copy";
 import { SERVICE_EXPERIENCE_UPDATED_AT } from "@/lib/service-experience-content";
@@ -45,6 +46,7 @@ export default function LegalProblemDetail() {
   const relatedMatters = region === "sa" ? getTopicalLegalProblemPages(page) : [];
   const parentTitle = serviceSearchCopy(id, region, isRTL ? "ar" : "en")?.label ?? (isRTL ? page.serviceTitleAr : page.serviceTitleEn);
   const countryName = region === "uae" ? (isRTL ? "الإمارات" : "the UAE") : region === "syr" ? (isRTL ? "سوريا" : "Syria") : (isRTL ? "السعودية" : "Saudi Arabia");
+  const directoryLabel = isRTL ? `الخدمات القانونية في ${countryName}` : `Legal services in ${countryName}`;
   const matterSearch = saudiMatterSearch(region, id, problem, isRTL ? "ar" : "en");
   const topicTitle = matterSearch?.label ?? (isRTL ? page.titleAr : page.titleEn);
   const topicWithCountry = `${topicTitle}${topicTitle.endsWith(countryName) ? "" : ` ${isRTL ? "في" : "in"} ${countryName}`}`;
@@ -52,8 +54,8 @@ export default function LegalProblemDetail() {
   const sourceGuidance = matterSourceGuidance(region, id, problem);
   const pageCopy = problemPageCopy(page, isRTL ? "ar" : "en");
   const consultationPrice = getConsultationPrice(region, id, problem);
-  const serviceContactHref = `${regionPrefix}/contact?service=${id}${consultationPrice ? `&consultation=${consultationPrice.id}&problem=${encodeURIComponent(problem)}` : ""}#consultation-request`;
-  const legalSupportHref = `${regionPrefix}/contact?service=${id}&problem=${encodeURIComponent(problem)}#consultation-request`;
+  const serviceContactHref = `${regionalContactPath(region, isRTL ? "ar" : "en")}&service=${id}${consultationPrice ? `&consultation=${consultationPrice.id}&problem=${encodeURIComponent(problem)}` : ""}#consultation-request`;
+  const legalSupportHref = `${regionalContactPath(region, isRTL ? "ar" : "en")}&service=${id}&problem=${encodeURIComponent(problem)}#consultation-request`;
   const legalSupportWhatsappUrl = `https://wa.me/966594850247?text=${encodeURIComponent(isRTL
     ? `مرحباً كاونسلو، أحتاج إلى دعم قانوني بشأن ${topicWithCountry}. أود مناقشة مسألتي وما أحتاج إليه من مشورة أو صياغة أو تمثيل مع فريقكم.`
     : `Hello CounselO, I need legal support with ${topicWithCountry}. I would like to discuss my matter and the advice, drafting or representation I need with your team.`)}`;
@@ -123,8 +125,8 @@ export default function LegalProblemDetail() {
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": isRTL ? "الرئيسية" : "Home", "item": `https://counselo-legal.com${regionPrefix}` },
-            { "@type": "ListItem", "position": 2, "name": isRTL ? "الخدمات" : "Services", "item": `https://counselo-legal.com${regionPrefix}/services` },
+            { "@type": "ListItem", "position": 1, "name": isRTL ? "الرئيسية" : "Home", "item": `https://counselo-legal.com${isRTL ? "/ar" : "/"}` },
+            { "@type": "ListItem", "position": 2, "name": directoryLabel, "item": `https://counselo-legal.com${regionPrefix}/services` },
             { "@type": "ListItem", "position": 3, "name": parentTitle, "item": `https://counselo-legal.com${regionPrefix}/services/${id}` },
             { "@type": "ListItem", "position": 4, "name": topicTitle, "item": `https://counselo-legal.com${regionPrefix}/services/${id}/${problem}` },
           ],
@@ -134,9 +136,9 @@ export default function LegalProblemDetail() {
       <section className="service-detail-hero">
         <div className="premium-content-shell relative z-10 py-14 lg:py-20">
           <nav aria-label={isRTL ? "مسار التنقل" : "Breadcrumb"} className="mb-9 flex flex-wrap items-center text-sm text-white/62">
-            <Link href={regionPrefix} className="inline-flex min-h-8 items-center transition-colors hover:text-[#d5ae5d]">{isRTL ? "الرئيسية" : "Home"}</Link>
+            <Link href={isRTL ? "/ar" : "/"} className="inline-flex min-h-8 items-center transition-colors hover:text-[#d5ae5d]">{isRTL ? "الرئيسية" : "Home"}</Link>
             <ChevronRight className={`mx-2 h-4 w-4 ${isRTL ? "rotate-180" : ""}`} />
-            <Link href={`${regionPrefix}/services`} className="inline-flex min-h-8 items-center transition-colors hover:text-[#d5ae5d]">{isRTL ? "الخدمات" : "Services"}</Link>
+            <Link href={`${regionPrefix}/services`} className="inline-flex min-h-8 items-center transition-colors hover:text-[#d5ae5d]">{directoryLabel}</Link>
             <ChevronRight className={`mx-2 h-4 w-4 ${isRTL ? "rotate-180" : ""}`} />
             <Link href={`${regionPrefix}/services/${id}`} className="inline-flex min-h-8 items-center transition-colors hover:text-[#d5ae5d]">{parentTitle}</Link>
             <ChevronRight className={`mx-2 h-4 w-4 ${isRTL ? "rotate-180" : ""}`} />

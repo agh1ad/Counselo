@@ -11,7 +11,7 @@ test("editorial intent targets exist in every jurisdiction and language", () => 
     const services = getRegionalSeoServices(region);
     for (const ar of [false, true]) {
       const prefix = `/${region}${ar ? "/ar" : ""}`;
-      const routes = new Set([prefix, `${prefix}/contact`, ar ? "/ar/legal-library" : "/legal-library"]);
+      const routes = new Set([`${prefix}/services`, ar ? "/ar/contact" : "/contact", ar ? "/ar/legal-library" : "/legal-library"]);
       for (const service of services) {
         routes.add(`${prefix}/services/${service.slug}`);
         for (const problem of getLegalProblemPages(region, service.slug)) routes.add(`${prefix}/services/${service.slug}/${problem.slug}`);

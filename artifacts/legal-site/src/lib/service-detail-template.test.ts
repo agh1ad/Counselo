@@ -115,12 +115,12 @@ test("contact and issue links retain jurisdiction, language and service context"
   assert.match(component, /legalProblemPath\(region, isArabic \? "ar" : "en", service, problem.slug\)/);
   assert.match(component, /data-conversion-position="service-contact"/);
   assert.match(component, /data-region=\{region\}/);
-  for (const template of templates) assert.match(template, /contact\?service=/);
+  for (const template of templates) assert.match(template, /regionalContactPath\(region, isRTL \? "ar" : "en"\)\}&service=/);
 });
 
 test("service and issue journeys offer general support alongside the priced consultation", () => {
   for (const template of templates.slice(0, 2)) {
-    assert.match(template, /const legalSupportHref = `\$\{regionPrefix\}\/contact\?service=\$\{id\}(?:&problem=\$\{encodeURIComponent\(problem\)\})?#consultation-request`/);
+    assert.match(template, /const legalSupportHref = `\$\{regionalContactPath\(region, isRTL \? "ar" : "en"\)\}&service=\$\{id\}(?:&problem=\$\{encodeURIComponent\(problem\)\})?#consultation-request`/);
     assert.match(template, /<ServiceExperience[^>]+contactHref=\{legalSupportHref\}/);
     assert.match(template, /<ServiceContact[^>]+contactHref=\{legalSupportHref\} whatsappHref=\{legalSupportWhatsappUrl\}/);
     assert.match(template, /consultationSchema\(consultationPrice[^\n]+serviceContactHref/);
@@ -144,7 +144,7 @@ test("Saudi service and matter pages explain free intake inside the fee card and
     for (const problem of ["", "unpaid-business-invoices"]) {
       const path = `${prefix}/services/business-law${problem ? "/" + problem : ""}`;
       const match = `${prefix}/services/:id${problem ? "/:problem" : ""}`;
-      const selected = `${prefix}/contact?service=business-law${problem ? "&problem=" + problem : ""}`;
+      const selected = `${isArabic ? "/ar" : ""}/contact?region=sa&service=business-law${problem ? "&problem=" + problem : ""}`;
       const page = createElement(Route, { path: match, component: problem ? matter.default : service.default });
       const language = { lang, isRTL: isArabic, t: isArabic ? ar : en, toggleLang() {} };
       const html = renderToStaticMarkup(createElement(QueryClientProvider, { client: new QueryClient() },

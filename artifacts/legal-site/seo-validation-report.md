@@ -1,14 +1,14 @@
 # CounselO Legal SEO Validation Report
 
-_Generated: 2026-12-01 22:03:12 UTC_
+_Generated: 2026-12-02 23:20:37 UTC_
 
 ## Summary
 
 | Metric | Value |
 |--------|-------|
-| Pages validated | 1538 |
+| Pages validated | 1522 |
 | Redirect pages  | 327 |
-| ✅ Clean pages  | 1538 |
+| ✅ Clean pages  | 1522 |
 | ⚠️  Warn-only pages | 0 |
 | ❌ Error pages  | 0 |
 | Total errors    | 0 |
@@ -17,12 +17,13 @@ _Generated: 2026-12-01 22:03:12 UTC_
 
 > ✅ **No errors found.** All pages pass critical SEO checks.
 
-## ✅ Clean Pages (1538)
+## ✅ Clean Pages (1522)
 
 - `/` — schemas: WebSite, ImageObject, Organization, Country, ContactPoint, OfferCatalog, Offer, Service, LegalService, Person, EducationalOrganization, AboutPage, WebPage
 - `/about` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, WebSite, Person, EducationalOrganization, AboutPage, LegalService, BreadcrumbList, ListItem, FAQPage, Question, Answer
 - `/ar` — schemas: WebSite, ImageObject, Organization, Country, ContactPoint, OfferCatalog, Offer, Service, LegalService, Person, EducationalOrganization, AboutPage, WebPage
 - `/ar/about` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, WebSite, Person, EducationalOrganization, AboutPage, LegalService, BreadcrumbList, ListItem, FAQPage, Question, Answer
+- `/ar/contact` — schemas: ContactPage, Country, Organization, ImageObject, ContactPoint, OfferCatalog, Offer, Service, BreadcrumbList, ListItem
 - `/ar/legal-library` — schemas: CollectionPage, BreadcrumbList, ListItem
 - `/ar/our-work` — schemas: CollectionPage, ItemList, ListItem, BreadcrumbList
 - `/ar/our-work/adrah-almkhatr-fy-aqd-tamyny` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
@@ -206,6 +207,7 @@ _Generated: 2026-12-01 22:03:12 UTC_
 - `/blog/en/saudi-securities-class-action-investor-compensation` — schemas: Article, WebPage, Organization, ImageObject, Thing, BreadcrumbList, ListItem
 - `/blog/en/snd-alamanh-byn-alns-walajthad-fy-alqanwn-alswry` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
 - `/blog/en/syghh-mdhkrh-tfahm-qablh-lltadyl` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/contact` — schemas: ContactPage, Country, Organization, ImageObject, ContactPoint, OfferCatalog, Offer, Service, BreadcrumbList, ListItem
 - `/legal-library` — schemas: CollectionPage, BreadcrumbList, ListItem
 - `/our-work` — schemas: CollectionPage, ItemList, ListItem, BreadcrumbList
 - `/our-work/adrah-almkhatr-fy-aqd-tamyny` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
@@ -269,13 +271,8 @@ _Generated: 2026-12-01 22:03:12 UTC_
 - `/our-work/thlyl-mkhatr-nql-alaswl-walmsthqat-byn-alshrkat-almrtbth-athna-altsfyh` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/our-work/thwyl-qdyh-mn-rfd-ala-qbwl-wtayyd` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/our-work/tshyh-altkyyf-alqanwny-lanha-aqd-alaml` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
-- `/sa` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, Person, EducationalOrganization, AboutPage, WebSite, ServiceChannel, BreadcrumbList, ListItem
-- `/sa/about` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, Person, EducationalOrganization, AboutPage, ProfilePage, WebPage, BreadcrumbList, ListItem, LegalService, FAQPage, Question, Answer
 - `/sa/about/abdullah-al-anzi` — schemas: ProfilePage, BreadcrumbList, ListItem, LegalService, Country, Person, EducationalOccupationalCredential
-- `/sa/ar` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, Person, EducationalOrganization, AboutPage, WebSite, ServiceChannel, BreadcrumbList, ListItem
-- `/sa/ar/about` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, Person, EducationalOrganization, AboutPage, ProfilePage, WebPage, BreadcrumbList, ListItem, LegalService, FAQPage, Question, Answer
 - `/sa/ar/about/abdullah-al-anzi` — schemas: ProfilePage, BreadcrumbList, ListItem, LegalService, Country, Person, EducationalOccupationalCredential
-- `/sa/ar/contact` — schemas: ContactPage, Country, Organization, ImageObject, ContactPoint, OfferCatalog, Offer, Service, BreadcrumbList, ListItem
 - `/sa/ar/privacy-policy` — schemas: WebPage, WebSite, BreadcrumbList, ListItem
 - `/sa/ar/services` — schemas: CollectionPage, ItemList, ListItem, Service, Country, ServiceChannel, OfferCatalog, Offer, Organization, ImageObject, ContactPoint, Person, EducationalOrganization, AboutPage, BreadcrumbList
 - `/sa/ar/services/administrative-law` — schemas: Service, Country, ServiceChannel, BreadcrumbList, ListItem, WebPage, Offer
@@ -515,7 +512,6 @@ _Generated: 2026-12-01 22:03:12 UTC_
 - `/sa/ar/services/tax-zakat/zatca-e-invoicing-compliance-problem` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
 - `/sa/ar/services/urgent-legal-assistance` — schemas: Service, ServiceChannel, BreadcrumbList, ListItem
 - `/sa/ar/terms-of-service` — schemas: WebPage, BreadcrumbList, ListItem
-- `/sa/contact` — schemas: ContactPage, Country, Organization, ImageObject, ContactPoint, OfferCatalog, Offer, Service, BreadcrumbList, ListItem
 - `/sa/privacy-policy` — schemas: WebPage, WebSite, BreadcrumbList, ListItem
 - `/sa/services` — schemas: CollectionPage, ItemList, ListItem, Service, Country, ServiceChannel, OfferCatalog, Offer, Organization, ImageObject, ContactPoint, Person, EducationalOrganization, AboutPage, BreadcrumbList
 - `/sa/services/administrative-law` — schemas: Service, Country, ServiceChannel, BreadcrumbList, ListItem, WebPage, Offer
@@ -755,15 +751,10 @@ _Generated: 2026-12-01 22:03:12 UTC_
 - `/sa/services/tax-zakat/zatca-e-invoicing-compliance-problem` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
 - `/sa/services/urgent-legal-assistance` — schemas: Service, ServiceChannel, BreadcrumbList, ListItem
 - `/sa/terms-of-service` — schemas: WebPage, BreadcrumbList, ListItem
-- `/syr` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, Person, EducationalOrganization, AboutPage, WebSite, ServiceChannel, BreadcrumbList, ListItem
-- `/syr/about` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, Person, EducationalOrganization, AboutPage, ProfilePage, WebPage, BreadcrumbList, ListItem, LegalService, FAQPage, Question, Answer
 - `/syr/about/baghdadi-law` — schemas: ProfilePage, BreadcrumbList, ListItem, LegalService
 - `/syr/about/omar-al-abdullah` — schemas: ProfilePage, BreadcrumbList, ListItem, LegalService, Country, Person
-- `/syr/ar` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, Person, EducationalOrganization, AboutPage, WebSite, ServiceChannel, BreadcrumbList, ListItem
-- `/syr/ar/about` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, Person, EducationalOrganization, AboutPage, ProfilePage, WebPage, BreadcrumbList, ListItem, LegalService, FAQPage, Question, Answer
 - `/syr/ar/about/baghdadi-law` — schemas: ProfilePage, BreadcrumbList, ListItem, LegalService
 - `/syr/ar/about/omar-al-abdullah` — schemas: ProfilePage, BreadcrumbList, ListItem, LegalService, Country, Person
-- `/syr/ar/contact` — schemas: ContactPage, Country, Organization, ImageObject, ContactPoint, OfferCatalog, Offer, Service, BreadcrumbList, ListItem
 - `/syr/ar/privacy-policy` — schemas: WebPage, WebSite, BreadcrumbList, ListItem
 - `/syr/ar/services` — schemas: CollectionPage, ItemList, ListItem, Service, Country, ServiceChannel, OfferCatalog, Offer, Organization, ImageObject, ContactPoint, Person, EducationalOrganization, AboutPage, BreadcrumbList
 - `/syr/ar/services/administrative-law` — schemas: Service, Country, ServiceChannel, BreadcrumbList, ListItem, WebPage, Offer
@@ -1022,7 +1013,6 @@ _Generated: 2026-12-01 22:03:12 UTC_
 - `/syr/ar/services/tax-zakat/vat-refund-and-registration-dispute` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
 - `/syr/ar/services/urgent-legal-assistance` — schemas: Service, ServiceChannel, BreadcrumbList, ListItem
 - `/syr/ar/terms-of-service` — schemas: WebPage, BreadcrumbList, ListItem
-- `/syr/contact` — schemas: ContactPage, Country, Organization, ImageObject, ContactPoint, OfferCatalog, Offer, Service, BreadcrumbList, ListItem
 - `/syr/privacy-policy` — schemas: WebPage, WebSite, BreadcrumbList, ListItem
 - `/syr/services` — schemas: CollectionPage, ItemList, ListItem, Service, Country, ServiceChannel, OfferCatalog, Offer, Organization, ImageObject, ContactPoint, Person, EducationalOrganization, AboutPage, BreadcrumbList
 - `/syr/services/administrative-law` — schemas: Service, Country, ServiceChannel, BreadcrumbList, ListItem, WebPage, Offer
@@ -1281,12 +1271,7 @@ _Generated: 2026-12-01 22:03:12 UTC_
 - `/syr/services/tax-zakat/vat-refund-and-registration-dispute` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
 - `/syr/services/urgent-legal-assistance` — schemas: Service, ServiceChannel, BreadcrumbList, ListItem
 - `/syr/terms-of-service` — schemas: WebPage, BreadcrumbList, ListItem
-- `/uae` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, Person, EducationalOrganization, AboutPage, WebSite, ServiceChannel, BreadcrumbList, ListItem
 - `/uae-syria-legal-consultation` — schemas: Service, Country, BreadcrumbList, ListItem
-- `/uae/about` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, Person, EducationalOrganization, AboutPage, ProfilePage, WebPage, BreadcrumbList, ListItem, FAQPage, Question, Answer
-- `/uae/ar` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, Person, EducationalOrganization, AboutPage, WebSite, ServiceChannel, BreadcrumbList, ListItem
-- `/uae/ar/about` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, Person, EducationalOrganization, AboutPage, ProfilePage, WebPage, BreadcrumbList, ListItem, FAQPage, Question, Answer
-- `/uae/ar/contact` — schemas: ContactPage, Country, Organization, ImageObject, ContactPoint, OfferCatalog, Offer, Service, BreadcrumbList, ListItem
 - `/uae/ar/privacy-policy` — schemas: WebPage, WebSite, BreadcrumbList, ListItem
 - `/uae/ar/services` — schemas: CollectionPage, ItemList, ListItem, Service, Country, ServiceChannel, OfferCatalog, Offer, Organization, ImageObject, ContactPoint, Person, EducationalOrganization, AboutPage, BreadcrumbList
 - `/uae/ar/services/administrative-regulatory` — schemas: Service, Country, ServiceChannel, BreadcrumbList, ListItem, WebPage, Offer
@@ -1421,7 +1406,6 @@ _Generated: 2026-12-01 22:03:12 UTC_
 - `/uae/ar/services/wills-estates/foreign-will-recognition-and-probate` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
 - `/uae/ar/services/wills-estates/inheritance-distribution-dispute` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
 - `/uae/ar/terms-of-service` — schemas: WebPage, BreadcrumbList, ListItem
-- `/uae/contact` — schemas: ContactPage, Country, Organization, ImageObject, ContactPoint, OfferCatalog, Offer, Service, BreadcrumbList, ListItem
 - `/uae/privacy-policy` — schemas: WebPage, WebSite, BreadcrumbList, ListItem
 - `/uae/services` — schemas: CollectionPage, ItemList, ListItem, Service, Country, ServiceChannel, OfferCatalog, Offer, Organization, ImageObject, ContactPoint, Person, EducationalOrganization, AboutPage, BreadcrumbList
 - `/uae/services/administrative-regulatory` — schemas: Service, Country, ServiceChannel, BreadcrumbList, ListItem, WebPage, Offer

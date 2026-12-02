@@ -56,3 +56,11 @@ test("platform country coverage is distinct from neighboring jurisdiction-specif
   assert.match(content, /Apply Saudi employment rules/);
   assert.match(content, /القواعد السعودية/);
 });
+
+test("shared site navigation stays separate from an article's own header and footer", () => {
+  const html = '<header class="counselo-header">Saudi Arabia</header><article><header>Saudi tax advice</header><footer>Saudi appeal deadline</footer></article><footer class="uae-reference-footer regional-reference-footer">السعودية</footer>';
+  const checked = jurisdictionEditorialContent(html);
+  assert.doesNotMatch(checked, /Saudi Arabia|السعودية/);
+  assert.match(checked, /Saudi tax advice/);
+  assert.match(checked, /Saudi appeal deadline/);
+});

@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link } from "wouter";
 import { Helmet } from "react-helmet-async";
 import { ArrowRight, Mail, MessageCircle, Phone, Globe2, MonitorSmartphone, Clock3, MessagesSquare } from "lucide-react";
-import { COOPERATING_OFFICES, COUNSELO_ABOUT_PATHS, COUNSELO_BRAND, COUNSELO_ENTITY_IDS, COUNSELO_ORGANIZATION, COUNSELO_WEBSITE, OMAR_AL_BAGHDADI } from "@workspace/api-zod/browser";
+import { COOPERATING_OFFICES, COUNSELO_ABOUT_PATHS, COUNSELO_CONTACT_PATHS, COUNSELO_BRAND, COUNSELO_ENTITY_IDS, COUNSELO_ORGANIZATION, COUNSELO_WEBSITE, OMAR_AL_BAGHDADI } from "@workspace/api-zod/browser";
 import { PracticeDirectory } from "./practice-directory";
 import { LatestContentCarousels } from "@/components/content/latest-content-carousels";
 import { homepageContent } from "./homepage-content";
@@ -26,13 +26,6 @@ export default function GlobalHomepage({ isArabic = false }: { isArabic?: boolea
   const aboutPath = COUNSELO_ABOUT_PATHS[lang];
   const aboutLabel = isArabic ? "عن كاونسلو" : "About CounselO Legal";
   const countryLabels = isArabic ? ["السعودية", "سوريا", "الإمارات"] : ["Saudi Arabia", "Syria", "UAE"];
-  const resources = [
-    [isArabic ? "/ar" : "/", isArabic ? "الرئيسية" : "Home"],
-    [aboutPath, aboutLabel],
-    [isArabic ? "/ar/our-work" : "/our-work", isArabic ? "أعمالنا" : "Our Work"],
-    [isArabic ? "/ar/legal-library" : "/legal-library", isArabic ? "المكتبة القانونية" : "Legal Library"],
-    [isArabic ? "/blog/ar" : "/blog", isArabic ? "المقالات القانونية" : "Legal Articles"],
-  ];
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = isArabic ? "rtl" : "ltr";
@@ -105,37 +98,19 @@ export default function GlobalHomepage({ isArabic = false }: { isArabic?: boolea
           {JSON.stringify(graph).replace(/</g, "\\u003c")}
         </script>
       </Helmet>
-      <a href="#main-content" className="home-skip">{c.skip}</a>
-      <header className="home-header home-container">
-        <Link href={isArabic ? "/ar" : "/"} className="home-brand-lockup" aria-label={isArabic ? "كاونسلو الرئيسية" : "CounselO Legal home"}>
-          <img src="/images/optimized/counselo-footer-logo.png" alt="" width="48" height="48" />
-          <span><strong>{isArabic ? "كاونسلو" : "CounselO Legal"}</strong><small>{c.heroLabel}</small></span>
-        </Link>
-        <nav aria-label={isArabic ? "التنقل الرئيسي" : "Main navigation"}>
-          <Link href={isArabic ? "/ar" : "/"}>{isArabic ? "الرئيسية" : "Home"}</Link>
-          <Link href={aboutPath}>{isArabic ? "من نحن" : "About Us"}</Link>
-          <Link href={`${suffix}/our-work`}>{isArabic ? "أعمالنا" : "Our Work"}</Link>
-          <Link href={`${suffix}/legal-library`}>{isArabic ? "المكتبة القانونية" : "Legal Library"}</Link>
-        </nav>
-        <div className="home-header-actions">
-          <Link className="home-language" href={isArabic ? "/" : "/ar"} lang={isArabic ? "en" : "ar"} hrefLang={isArabic ? "en" : "ar"}><Globe2 size={17} aria-hidden="true" />{isArabic ? "English" : "العربية"}</Link>
-          <a className="home-header-contact" href="#contact">{isArabic ? "تواصل معنا" : "Let’s talk"}</a>
-        </div>
-      </header>
-      <main id="main-content">
         <section className="home-hero" aria-labelledby="home-title">
           <div className="home-container home-hero-main">
             <div className="home-hero-copy">
               <h1 id="home-title">{c.h1}</h1>
               <p className="home-lede"><strong>{c.heroSummaryLead}</strong>{" "}{c.heroSummary}</p>
               <div className="home-actions">
-                <a className="home-button" href="#contact">{c.primary}{arrow}</a>
+                <Link className="home-button" href={COUNSELO_CONTACT_PATHS[lang]}>{c.primary}{arrow}</Link>
                 <a className="home-text-link" href="#services">{c.secondary}</a>
               </div>
             </div>
             <nav className="home-country-nav" aria-label={c.picker}>
               <p>{c.picker}</p>
-              <div>{regions.map((r, i) => <Link key={r.id} href={`/${r.id}${suffix}`}>
+              <div>{regions.map((r, i) => <Link key={r.id} href={`/${r.id}${suffix}/services`}>
                 <img src={r.flag} width="36" height="24" alt="" />
                 <span>{countryLabels[i]}</span>{arrow}
               </Link>)}</div>
@@ -155,7 +130,7 @@ export default function GlobalHomepage({ isArabic = false }: { isArabic?: boolea
             <p><strong className="home-professional-standard">{c.aboutTextLead}</strong>{" "}{c.aboutText}</p>
             <p className="home-intro-note">{c.aboutNote}</p>
             <div className="home-actions">
-              <a className="home-button" href="#contact">{c.aboutPrimary}{arrow}</a>
+              <Link className="home-button" href={COUNSELO_CONTACT_PATHS[lang]}>{c.aboutPrimary}{arrow}</Link>
               <Link className="home-text-link" href={aboutPath}>{aboutLabel}{arrow}</Link>
             </div>
           </div>
@@ -177,21 +152,10 @@ export default function GlobalHomepage({ isArabic = false }: { isArabic?: boolea
                 <a href="mailto:info@counselo-legal.com"><Mail size={20} aria-hidden="true" /><span>{c.email}<strong><bdi>info@counselo-legal.com</bdi></strong></span></a>
                 <a href="tel:+966594850247"><Phone size={20} aria-hidden="true" /><span>{c.phone}<strong><bdi>+966 59 485 0247</bdi></strong></span></a>
               </div>
-              <p>{c.form}</p><div className="home-contact-countries">{regions.map((r,i) => <Link key={r.id} href={`/${r.id}${suffix}/contact`}>{countryLabels[i]}{arrow}</Link>)}</div>
+              <div className="home-contact-countries"><Link href={COUNSELO_CONTACT_PATHS[lang]}>{isArabic ? "بيانات التواصل مع كاونسلو" : "CounselO contact details"}{arrow}</Link></div>
             </div>
           </div>
         </section>
-      </main>
-      <footer className="home-footer">
-        <div className="home-container">
-          <div className="home-footer-main">
-            <div className="home-footer-brand"><Link href={isArabic ? "/ar" : "/"} className="home-brand-lockup"><img src="/images/optimized/counselo-footer-logo.png" alt="" width="48" height="48" /><strong>{isArabic ? "كاونسلو" : "CounselO Legal"}</strong></Link><p>{c.footerSummary}</p><a href="mailto:info@counselo-legal.com"><bdi>info@counselo-legal.com</bdi></a></div>
-            <nav aria-label={c.footerExplore}><h2>{c.footerExplore}</h2>{resources.map(([href,label]) => <Link key={href} href={href}>{label}</Link>)}</nav>
-            <nav aria-label={c.footerCountries}><h2>{c.footerCountries}</h2>{regions.map((r,i) => <Link key={r.id} href={`/${r.id}${suffix}/services`}>{c.countryNames[i]}</Link>)}<a href="#contact">{c.footerContact}</a></nav>
-          </div>
-          <div className="home-footer-bottom"><span>© {new Date().getFullYear()} {c.rights}</span><div><Link href={`/sa${suffix}/privacy-policy`}>{c.privacy}</Link><Link href={`/sa${suffix}/terms-of-service`}>{c.terms}</Link></div></div>
-        </div>
-      </footer>
     </div>
   );
 }

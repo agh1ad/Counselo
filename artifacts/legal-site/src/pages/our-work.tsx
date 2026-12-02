@@ -1,3 +1,4 @@
+import { COUNSELO_CONTACT_PATHS } from "@workspace/api-zod/browser";
 import { useState } from "react";
 import { readingSearchKey } from "@/lib/article-reading";
 import { Link } from "wouter";
@@ -5,7 +6,6 @@ import { useQuery } from "@tanstack/react-query";
 import * as m from "framer-motion/m";
 import { ArrowRight, BriefcaseBusiness, FileText, Languages, Scale } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { useRegion } from "@/contexts/RegionContext";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { type WorkSamplePublic, documentLanguageLabel, formatWorkDate, localized, workSamplePath } from "@/lib/work-samples";
 import { fetchPublicJson } from "@/lib/public-api";
@@ -23,7 +23,6 @@ declare global {
 export default function OurWork() {
   const [search, setSearch] = useState("");
   const { lang, isRTL } = useLanguage();
-  const { regionPrefix } = useRegion();
   const { data: samples = [], isLoading, isError, isFetching, refetch } = useQuery<WorkSamplePublic[]>({
     queryKey: ["work-samples"],
     queryFn: () => fetchPublicJson<WorkSamplePublic[]>("/api/work"),
@@ -154,7 +153,7 @@ export default function OurWork() {
       </section>
 
       <section className="bg-muted border-y border-border px-4 py-16">
-        <div className="max-w-4xl mx-auto text-center"><h2 className="text-3xl md:text-4xl font-serif font-bold mb-4">{ui.ctaTitle}</h2><p className="text-muted-foreground text-lg mb-7">{ui.ctaText}</p><Link href={`${regionPrefix}/contact`} className="inline-flex items-center gap-2 bg-primary text-white px-7 py-3 font-semibold hover:bg-primary/90">{ui.cta}<ArrowRight className={`h-4 w-4 ${ar ? "rotate-180" : ""}`} /></Link></div>
+        <div className="max-w-4xl mx-auto text-center"><h2 className="text-3xl md:text-4xl font-serif font-bold mb-4">{ui.ctaTitle}</h2><p className="text-muted-foreground text-lg mb-7">{ui.ctaText}</p><Link href={COUNSELO_CONTACT_PATHS[lang]} className="inline-flex items-center gap-2 bg-primary text-white px-7 py-3 font-semibold hover:bg-primary/90">{ui.cta}<ArrowRight className={`h-4 w-4 ${ar ? "rotate-180" : ""}`} /></Link></div>
       </section>
     </div>
   );

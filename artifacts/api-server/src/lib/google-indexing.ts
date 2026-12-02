@@ -18,13 +18,13 @@ const SITEMAP_PATHS = [
   "/sitemap-work.xml",
 ] as const;
 const LEGAL_LIBRARY_URLS = [`${BASE}/legal-library`, `${BASE}/ar/legal-library`];
-const DISCOVERY_HOMES = [
-  `${BASE}/sa`,
-  `${BASE}/sa/ar`,
-  `${BASE}/syr`,
-  `${BASE}/syr/ar`,
-  `${BASE}/uae`,
-  `${BASE}/uae/ar`,
+const DISCOVERY_DIRECTORIES = [
+  `${BASE}/sa/services`,
+  `${BASE}/sa/ar/services`,
+  `${BASE}/syr/services`,
+  `${BASE}/syr/ar/services`,
+  `${BASE}/uae/services`,
+  `${BASE}/uae/ar/services`,
 ];
 
 /**
@@ -196,7 +196,7 @@ export function blogPostUrls(slug: string): string[] {
     `${BASE}/blog`,
     `${BASE}/blog/ar`,
     ...LEGAL_LIBRARY_URLS,
-    ...DISCOVERY_HOMES,
+    ...DISCOVERY_DIRECTORIES,
   ];
 }
 
@@ -224,7 +224,7 @@ export function workSampleUrls(slug: string): string[] {
     `${BASE}/our-work`,
     `${BASE}/ar/our-work`,
     ...LEGAL_LIBRARY_URLS,
-    ...DISCOVERY_HOMES,
+    ...DISCOVERY_DIRECTORIES,
   ];
 }
 

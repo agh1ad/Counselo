@@ -1,5 +1,5 @@
 import { COUNSELO_FIRM_TEAM } from "@workspace/api-zod/browser";
-import { aboutContent } from "./about-content";
+import { aboutContent, saudiFirstDiscussion } from "./about-content";
 export { BRAND_PROFILE_UPDATED as ABOUT_UPDATED } from "@/lib/site-content-dates";
 
 export {
@@ -12,11 +12,10 @@ export {
 
 export const GLOBAL_ABOUT_JURISDICTIONS = ["sa", "syr", "uae"] as const;
 
-// Keep the original About copy and structure shared with the regional pages.
-// These additions adapt only the global scope and all-country team presentation.
 export const globalAboutContent = {
   en: {
     ...aboutContent.en,
+    faqs: [...aboutContent.en.faqs, saudiFirstDiscussion.en],
     platformTitle: "How CounselO Legal works",
     introduction: "CounselO Legal (كاونسلو) is the online legal platform founded by lawyer and legal counsel Omar Al-Baghdadi. Its lawyers and law offices in Saudi Arabia, Syria and the UAE work as one team. You can consult in Arabic or English and follow your matter online. When your matter requires court representation, we identify the locally licensed lawyer responsible for that work.",
     description: "Meet CounselO Legal: an experienced team in Saudi Arabia, Syria and the UAE, providing online consultation, contracts, negotiation and representation across 25 fields of law.",
@@ -29,6 +28,7 @@ export const globalAboutContent = {
   },
   ar: {
     ...aboutContent.ar,
+    faqs: [...aboutContent.ar.faqs, saudiFirstDiscussion.ar],
     platformTitle: "كيف تعمل كاونسلو؟",
     introduction: "كاونسلو (CounselO Legal) منصة قانونية أسّسها المحامي والمستشار القانوني عمر البغدادي. يعمل محاموها ومكاتب المحاماة المنضوية فيها في السعودية وسوريا والإمارات ضمن فريق واحد. يمكنك طلب الاستشارة بالعربية أو الإنجليزية ومتابعة مسألتك عن بُعد. وإذا احتجت إلى تمثيل أمام القضاء، نبيّن لك من هو المحامي المرخّص في الدولة المعنية الذي سيتولى تمثيلك.",
     description: "تعرّف على كاونسلو: فريق متمرس في السعودية وسوريا والإمارات يقدم الاستشارة أونلاين والعقود والتفاوض والتمثيل في 25 مجالاً قانونياً.",

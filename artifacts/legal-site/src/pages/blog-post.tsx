@@ -1,3 +1,4 @@
+import { regionalContactPath, COUNSELO_CONTACT_PATHS } from "@workspace/api-zod/browser";
 import { prepareArticleHtml } from "@/lib/article-reading";
 import { PageContents } from "@/components/legal/page-contents";
 import { useParams, Link, Redirect, useLocation } from "wouter";
@@ -250,7 +251,7 @@ export default function BlogPost() {
   const articleRegion = articleContextRegion(post);
   const saudiEnquiry = articleRegion === "sa" ? SAUDI_PUBLICATION_CONTACT[effectiveLanguage] : undefined;
   const articleRegionPrefix = `${articleRegion ? `/${articleRegion}` : ""}${useAr ? "/ar" : ""}`;
-  const articleContactPath = articleRegion ? `${articleRegionPrefix}/contact` : `${useAr ? "/ar" : "/"}#contact`;
+  const articleContactPath = articleRegion ? regionalContactPath(articleRegion, useAr ? "ar" : "en") : COUNSELO_CONTACT_PATHS[useAr ? "ar" : "en"];
   const contentType = post.contentType ?? "professional-commentary";
   const fallbackProvenance = assignArticleProvenance({ ...post, contentType }, effectiveLanguage);
   const provenance = {

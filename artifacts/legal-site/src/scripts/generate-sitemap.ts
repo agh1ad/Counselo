@@ -119,10 +119,10 @@ ${lastmod ? `    <lastmod>${lastmod}</lastmod>` : ""}
 // their own imagery; a founder portrait must not become every page's image.
 function corePageImages(path: string): string {
   const images: string[] = [];
-  if (/^(?:\/?|\/ar|\/(?:sa|syr|uae)(?:\/ar)?(?:\/about)?)$/.test(path)) {
+  if (/^(?:\/?|\/ar|(?:\/ar)?\/about)$/.test(path)) {
     images.push(`${BASE_URL}/logo.png`);
   }
-  if (/^\/(?:sa|syr|uae)(?:\/ar)?\/about$/.test(path)) {
+  if (/^(?:\/ar)?\/about$/.test(path)) {
     images.push(`${BASE_URL}/omar-baghdadi.jpg`);
   }
   return images.map(url => `\n    <image:image><image:loc>${url}</image:loc></image:image>`).join("");
@@ -224,11 +224,12 @@ const feedPosts: Array<{
 
 entries.push("  <!-- ===== ROOT & CORE PAGES ===== -->");
 for (const page of CORE_PAGES) {
-  if (page.path === "/syr") {
-    entries.push("\n  <!-- ===== SYR CORE PAGES ===== -->");
-  }
-  const saudiAcquisitionUpdated = /^\/sa(?:\/ar)?(?:\/contact)?$/.test(page.path);
-  entries.push(urlEntry(page.path, page.changefreq, page.priority, saudiAcquisitionUpdated ? (/^\/sa(?:\/ar)?$/.test(page.path) ? "2026-10-20" : "2026-10-19") : /(?:urgent-legal-assistance|about|contact)$/.test(page.path) ? "2026-09-11" : /(?:privacy-policy|terms-of-service)$/.test(page.path) ? "2026-09-07" : /(?:vision|services)$/.test(page.path) || /^(?:\/|\/ar|\/(?:sa|syr|uae)(?:\/ar)?)$/.test(page.path) ? SEARCH_COPY_UPDATED_AT : STATIC_CONTENT_LASTMOD));
+  const consolidated = /^(?:|\/ar|(?:\/ar)?\/(?:about|contact)|\/(?:sa|syr|uae)(?:\/ar)?\/services)$/.test(page.path);
+  const updated = consolidated ? "2026-12-03"
+    : /urgent-legal-assistance$/.test(page.path) ? "2026-09-11"
+    : /(?:privacy-policy|terms-of-service)$/.test(page.path) ? "2026-09-07"
+    : STATIC_CONTENT_LASTMOD;
+  entries.push(urlEntry(page.path, page.changefreq, page.priority, updated));
 }
 
 entries.push("\n  <!-- ===== SA SERVICE PAGES ===== -->");

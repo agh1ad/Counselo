@@ -15,7 +15,7 @@ import { Helmet } from "react-helmet-async";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useRegion } from "@/contexts/RegionContext";
 import { COUNSELO_OPTIMIZED_META } from "@/lib/optimized-meta";
-import { BLOG_SOCIAL_IMAGE, COUNSELO_BRAND, currentBrandText } from "@workspace/api-zod/browser";
+import { buildHreflangLinks, BLOG_SOCIAL_IMAGE, COUNSELO_BRAND, currentBrandText } from "@workspace/api-zod/browser";
 import { searchIntentMeta } from "@/lib/search-intent-copy";
 import { limitSeoTitle } from "@/lib/seo-title";
 import { latestPageUpdate } from "@/lib/site-content-dates";
@@ -287,8 +287,15 @@ export function SEOHead({
   ];
   const absoluteUrl = (path: string) =>
     path.startsWith("http") ? path : `https://counselo-legal.com${path}`;
-  const hreflangAlternates = regionalLanguageAlternates
-    ? regionalLanguageAlternates.map((alternate) => ({
+  const directoryAlternates = !noRegionPrefix && basePath === "/services"
+    ? buildHreflangLinks(prefixedPath).map(entry => {
+        const [hrefLang, href] = entry.split("|");
+        return { hrefLang, href };
+      })
+    : undefined;
+  const routeAlternates = regionalLanguageAlternates ?? directoryAlternates;
+  const hreflangAlternates = routeAlternates
+    ? routeAlternates.map((alternate) => ({
         hrefLang: alternate.hrefLang,
         href: absoluteUrl(alternate.href),
       }))
@@ -352,13 +359,13 @@ export function SEOHead({
       ? "استشارة قانونية أونلاين السعودية, تمثيل قانوني السعودية, فريق محامي كاونسلو في السعودية, مشورة قانونية إلكترونية, قانون الأسرة السعودي, القانون التجاري السعودي, قانون العمل السعودي, القانون العقاري السعودي, استثمار أجنبي محامي, القانون الإداري السعودي, كاونسلو"
       : "استشارة قانونية أونلاين سوريا, تمثيل قانوني سوريا, فريق محامي كاونسلو في سوريا, مشورة قانونية إلكترونية سوريا, قانون الأسرة السوري, القانون التجاري السوري, قانون العمل السوري, القانون العقاري السوري, كاونسلو";
 
-  const rawKeywords = keywords ?? (isArabic ? defaultKeywordsAr : defaultKeywordsEn);
+  const rawKeywords = keywords ?? (noRegionPrefix ? undefined : isArabic ? defaultKeywordsAr : defaultKeywordsEn);
 
   const untrimmedDescription = preferPageMetadata ? description : metaOverride
     ? metaOverride.description
     : (isSyr ? syriafyText(description) : description);
   const finalDescription = untrimmedDescription.replace(/\s+/g, " ").trim();
-  const finalKeywords = isSyr ? syriafyText(rawKeywords) : rawKeywords;
+  const finalKeywords = rawKeywords && isSyr ? syriafyText(rawKeywords) : rawKeywords;
 
   // Localize legacy page fields while preserving entity facts and FAQ text; patch name +
   // description with the overridden values so structured data stays in sync.
@@ -398,7 +405,7 @@ export function SEOHead({
       <html lang={effectiveLanguage} dir={isArabic ? "rtl" : "ltr"} />
       <title>{fullTitle}</title>
       <meta name="description" content={finalDescription} />
-      <meta name="keywords" content={finalKeywords} />
+      {finalKeywords && <meta name="keywords" content={finalKeywords} />}
       <meta
         name="robots"
         content={noIndex ? "noindex, follow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"}

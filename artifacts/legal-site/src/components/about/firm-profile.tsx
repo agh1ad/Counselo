@@ -1,3 +1,4 @@
+import { COUNSELO_ABOUT_PATHS } from "@workspace/api-zod/browser";
 import {
   ABDULLAH_PROFILE_ALTERNATES, ABDULLAH_PROFILE_PATHS, BAGHDADI_LAW_PROFILE_ALTERNATES, BAGHDADI_LAW_PROFILE_PATHS,
   COOPERATING_OFFICES, COUNSELO_ENTITY_IDS,
@@ -67,7 +68,7 @@ export function FirmProfile({ practice }: { practice: keyof typeof practices }) 
   const name = isRTL ? office.alternateName : office.name;
   const pageUrl = ENTITY_BASE_URL + firm.paths[lang];
   const logoPath = "logo" in office ? new URL(office.logo).pathname : `/images/baghdadi-law-logo-${lang}.webp`;
-  const teamUrl = ENTITY_BASE_URL + "/" + firm.region + (isRTL ? "/ar" : "") + "/about";
+  const teamUrl = ENTITY_BASE_URL + COUNSELO_ABOUT_PATHS[isRTL ? "ar" : "en"];
   const schema = {
     "@context": "https://schema.org", "@type": "ProfilePage", "@id": pageUrl + "#webpage",
     url: pageUrl, name, inLanguage: lang, isPartOf: { "@id": COUNSELO_ENTITY_IDS.website },

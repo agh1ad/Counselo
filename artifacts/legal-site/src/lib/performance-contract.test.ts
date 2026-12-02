@@ -14,8 +14,8 @@ test("the public shell keeps fonts and analytics off render-blocking duplicate p
   assert.doesNotMatch(html, /id="ga-script"|id="ga-inline"/);
 
   const app = readSite("src/App.tsx");
-  assert.match(app, /function RoutedLanguageBoundary/);
-  assert.match(app, /location === "\/" \|\| location === "\/ar"/);
+  assert.equal((app.match(/<GAInit \/>/g) ?? []).length, 1, "all public pages share one analytics initializer");
+  assert.equal((app.match(/<InteractionTracking \/>/g) ?? []).length, 1, "register the interaction listener once");
 });
 
 test("browser imports exclude server schemas and public images stay compact", () => {

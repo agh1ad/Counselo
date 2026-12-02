@@ -106,10 +106,14 @@ test("Syria topic sources are selected by exact related service slug", () => {
 });
 
 test("legacy provenance links follow the article jurisdiction and language", () => {
-  assert.equal(localizeArticleProvenanceUrl("/about", "uae", "ar", "profile"), "/uae/ar/about");
+  assert.equal(localizeArticleProvenanceUrl("/about", "uae", "ar", "profile"), "/ar/about");
   assert.equal(
     localizeArticleProvenanceUrl("/contact?subject=article-correction", "syr", "en", "correction"),
-    "/syr/contact?subject=article-correction",
+    "/contact?subject=article-correction",
+  );
+  assert.equal(
+    localizeArticleProvenanceUrl("https://counselo-legal.com/syr/ar/about#team-office", "syr", "en", "profile"),
+    "/about#team-office",
   );
   assert.equal(
     localizeArticleProvenanceUrl("https://example.com/independent-author", "sa", "ar", "profile"),

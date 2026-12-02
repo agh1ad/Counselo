@@ -29,11 +29,11 @@ test("llms.txt documents all jurisdictions, scope, editorial links, and contact 
     "https://counselo-legal.com/legal-library",
     "https://counselo-legal.com/ar/legal-library",
     "https://counselo-legal.com/our-work",
-    "/sa/about",
+    "/about)",
+    "/ar/about)",
     "article-correction",
-    "/uae/contact",
-    "/sa/contact",
-    "/syr/contact",
+    "/contact)",
+    "/ar/contact)",
   ]) {
     assert.ok(content.includes(required), `llms.txt is missing ${required}`);
   }

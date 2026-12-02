@@ -1,6 +1,6 @@
 /**
  * Optimized meta titles and descriptions for all CounselO Legal pages.
- * Keys are the prefixed canonical paths (e.g. "/sa/about", "/syr/ar/services/criminal-law").
+ * Keys are the prefixed canonical paths (e.g. "/sa/services", "/syr/ar/services/criminal-law").
  * Used by SEOHead to override per-page title + description with search-optimized copy.
  * Syria-specific entries already contain the correct localized text — SEOHead skips
  * syriafyText() transformation when a map entry is found.
@@ -25,78 +25,6 @@ export const COUNSELO_OPTIMIZED_META: Record<string, OptimizedMeta> = {
     title: "استشارات أونلاين وتمثيل قانوني | كاونسلو",
     description:
       "خبرة قانونية بين يديك أونلاين في السعودية وسوريا والإمارات. فريق كاونسلو يتولى الاستشارة والعقود والتمثيل، مع متابعة عن بُعد بالعربية والإنجليزية.",
-  },
-
-  // ─── SAUDI ARABIA — COUNTRY PAGES ────────────────────────────────────────
-
-  "/sa": {
-    title: "Online Legal Advice & Representation in Saudi Arabia | CounselO",
-    description:
-      "CounselO’s legal team in Saudi Arabia handles online consultation, contracts, disputes and representation. One team and remote follow-up, in Arabic and English.",
-  },
-  "/sa/ar": {
-    title: "استشارات أونلاين وتمثيل قانوني في السعودية | كاونسلو",
-    description:
-      "فريق كاونسلو في السعودية يتولى الاستشارة أونلاين والعقود والمنازعات والتمثيل القانوني. تابع ملفك عن بُعد مع فريق واحد، بالعربية والإنجليزية.",
-  },
-
-  // ─── SYRIA — COUNTRY PAGES ───────────────────────────────────────────────
-
-  "/syr": {
-    title: "Online Legal Advice & Representation in Syria | CounselO",
-    description:
-      "CounselO’s legal team in Syria handles online consultation, contracts, disputes and representation. One team and remote follow-up, in Arabic and English.",
-  },
-  "/syr/ar": {
-    title: "استشارات أونلاين وتمثيل قانوني في سوريا | كاونسلو",
-    description:
-      "فريق كاونسلو في سوريا يتولى الاستشارة أونلاين والعقود والمنازعات والتمثيل القانوني. تابع ملفك عن بُعد مع فريق واحد، بالعربية والإنجليزية.",
-  },
-
-  // ─── ABOUT PAGES ─────────────────────────────────────────────────────────
-
-  "/sa/about": {
-    title: "Our Legal Team in Saudi Arabia | CounselO",
-    description:
-      "Meet the CounselO team in Saudi Arabia: experienced lawyers providing online advice, preparation and legal representation. Stay connected remotely with one team throughout your matter.",
-  },
-  "/sa/ar/about": {
-    title: "فريقنا القانوني في السعودية | كاونسلو",
-    description:
-      "تعرّف على فريق كاونسلو في السعودية: محامون متمرسون يتولون الاستشارة أونلاين والإعداد والتمثيل القانوني. تابع ملفك عن بُعد مع فريق واحد.",
-  },
-  "/syr/about": {
-    title: "Our Legal Team in Syria | CounselO",
-    description:
-      "Meet the CounselO team in Syria: experienced lawyers providing online advice, preparation and legal representation. Stay connected remotely with one team throughout your matter.",
-  },
-  "/syr/ar/about": {
-    title: "فريقنا القانوني في سوريا | كاونسلو",
-    description:
-      "تعرّف على فريق كاونسلو في سوريا: محامون متمرسون يتولون الاستشارة أونلاين والإعداد والتمثيل القانوني. تابع ملفك عن بُعد مع فريق واحد.",
-  },
-
-  // ─── CONTACT PAGES ───────────────────────────────────────────────────────
-
-  "/sa/contact": {
-    title: "Contact Our Legal Team in Saudi Arabia | CounselO",
-    description:
-      "Contact CounselO’s legal team in Saudi Arabia online for advice, contracts, disputes and representation. Discuss your matter remotely in Arabic or English with the team that handles your case.",
-  },
-  "/sa/ar/contact": {
-    title: "تواصل مع فريقنا القانوني في السعودية | كاونسلو",
-    description:
-      "تواصل مع فريق كاونسلو في السعودية أونلاين للاستشارة والعقود والمنازعات والتمثيل القانوني. ناقش مسألتك عن بُعد بالعربية أو الإنجليزية مع الفريق الذي يتولى ملفك.",
-  },
-  "/syr/contact": {
-    title: "Contact Our Legal Team in Syria | CounselO",
-    description:
-      "Contact CounselO’s legal team in Syria online for advice, contracts, disputes and representation. Discuss your matter remotely in Arabic or English with the team that handles your case.",
-  },
-  "/syr/ar/contact": {
-    title: "تواصل مع فريقنا القانوني في سوريا | كاونسلو",
-    description:
-      "تواصل مع فريق كاونسلو في سوريا أونلاين للاستشارة والعقود والمنازعات والتمثيل القانوني. ناقش مسألتك عن بُعد بالعربية أو الإنجليزية مع الفريق الذي يتولى ملفك.",
   },
 
   // ─── SERVICES INDEX ───────────────────────────────────────────────────────

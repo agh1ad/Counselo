@@ -217,15 +217,6 @@
   box-shadow: 4px 4px 0 rgb(180 146 74 / 0.4);
 }
 
-.region-identity-bar { border-bottom: 1px solid rgb(180 146 74 / .25); background: #f7f9f6; color: #315044; }
-.region-identity-bar--uae { background: #f4f8f5; }
-.region-identity-bar--syr { background: #f6f8f6; }
-.region-identity-bar__inner { min-height: 42px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.region-identity-bar__inner > span { display: flex; align-items: center; gap: .7rem; min-width: 0; }
-.region-identity-bar__inner img { width: 24px; height: 16px; object-fit: cover; border: 1px solid rgb(0 0 0 / .08); }
-.region-identity-bar__inner strong { font-size: .78rem; color: #073d2b; }
-.region-identity-bar__inner small { padding-inline-start: .7rem; border-inline-start: 1px solid rgb(180 146 74 / .35); color: #68736d; font-size: .7rem; }
-.region-identity-bar__inner a { color: #866a32; font-size: .72rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
 .uae-navbar-title {
   margin-inline-start: -.15rem;
@@ -483,11 +474,6 @@
   .legal-network-footer { width: min(100% - 2.25rem, 40rem); grid-template-columns: 1fr; gap: 1.25rem; }
   .uae-reference-footer .legal-network-footer__list { grid-template-columns: 1fr; }
   .uae-reference-footer__bottom { width: min(100% - 2.25rem, 40rem); flex-direction: column; }
-}
-
-@media (max-width: 640px) {
-  .region-identity-bar__inner small { display: none; }
-  .region-identity-bar__inner strong { max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 
 /* Shared editorial region system: UAE, Saudi Arabia and Syria. */

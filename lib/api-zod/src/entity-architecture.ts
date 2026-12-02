@@ -80,7 +80,7 @@ export const COUNSELO_ORGANIZATION = {
   ...consultationContact,
   contactPoint: {
     "@type": "ContactPoint",
-    url: `${ENTITY_BASE_URL}/#contact`,
+    url: `${ENTITY_BASE_URL}/contact`,
     ...consultationContact,
     contactType: "legal consultation and representation enquiries",
     areaServed: ["SA", "SY", "AE"],
@@ -124,7 +124,7 @@ export const COUNSELO_ORGANIZATION = {
           description: `CounselO provides court and authority representation in ${country} through its locally licensed team members, as part of the same service from consultation and preparation to representation and follow-up. The agreed engagement identifies the responsible lawyers, scope and fees.`,
           provider: { "@id": COUNSELO_ENTITY_IDS.organization },
           areaServed: { "@type": "Country", name: country },
-          url: `${ENTITY_BASE_URL}/${region}/about`,
+          url: `${ENTITY_BASE_URL}/${region}/services`,
           termsOfService: `${ENTITY_BASE_URL}/${region}/terms-of-service`,
         },
       })),

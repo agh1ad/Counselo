@@ -21,7 +21,7 @@ test("core CounselO Legal entities have stable IDs and canonical names", () => {
   assert.equal(COUNSELO_ORGANIZATION.contactPoint.email, "info@counselo-legal.com");
   assert.equal(COUNSELO_ORGANIZATION.telephone, COUNSELO_ORGANIZATION.contactPoint.telephone);
   assert.equal(COUNSELO_ORGANIZATION.email, COUNSELO_ORGANIZATION.contactPoint.email);
-  assert.equal(COUNSELO_ORGANIZATION.contactPoint.url, "https://counselo-legal.com/#contact");
+  assert.equal(COUNSELO_ORGANIZATION.contactPoint.url, "https://counselo-legal.com/contact");
   assert.deepEqual(COUNSELO_ORGANIZATION.mainEntityOfPage.map(page => page["@id"]), [
     "https://counselo-legal.com/about#webpage", "https://counselo-legal.com/ar/about#webpage",
   ]);
@@ -63,7 +63,7 @@ test("one CounselO provider covers consultation through representation in each j
   for (const service of representation) {
     assert.ok(!Array.isArray(service.areaServed), "A representation service must identify its own jurisdiction");
     assert.match(service.description, /locally licensed team members/);
-    assert.ok(service.url.endsWith("/about"));
+    assert.ok(service.url.endsWith("/services"));
   }
   const memberIds = COUNSELO_ORGANIZATION.member.map(member => member["@id"]);
   assert.deepEqual(new Set(memberIds), new Set(Object.values(COOPERATING_OFFICES).map(office => office["@id"])));

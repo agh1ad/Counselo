@@ -18,6 +18,7 @@
  * those hoisted tags so the prerender script can place them in <head>.
  */
 
+import { CMS_LAYOUT_BODY, CMS_LAYOUT_SLUG } from "@workspace/api-zod/browser";
 import type { LegalUpdate, LegalUpdatesData } from "@workspace/api-zod/browser";
 import React from "react";
 import { renderToString } from "react-dom/server";
@@ -87,4 +88,18 @@ export function render(
   );
 
   return splitHeadAndBody(rendered);
+}
+
+/** Render the actual shared navigation once per CMS template at build time. */
+export function renderCmsLayouts(): Record<string, string> {
+  const paths = ["/blog", "/blog/ar", "/our-work", "/ar/our-work",
+    ...["/blog/en", "/blog/ar", "/our-work", "/ar/our-work"].map(prefix => `${prefix}/${CMS_LAYOUT_SLUG}`)];
+  return Object.fromEntries(paths.map(url => {
+    const html = renderToString(<HelmetProvider><App ssrUrl={url}>{CMS_LAYOUT_BODY}</App></HelmetProvider>);
+    const { body } = splitHeadAndBody(html);
+    if (!body.includes(CMS_LAYOUT_BODY) || !body.includes("<header") || !body.includes("<footer")) {
+      throw new Error(`Incomplete public layout for ${url}`);
+    }
+    return [url, body];
+  }));
 }

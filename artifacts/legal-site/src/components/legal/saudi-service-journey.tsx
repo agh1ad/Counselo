@@ -1,3 +1,4 @@
+import { COUNSELO_ABOUT_PATHS } from "@workspace/api-zod/browser";
 import { Link } from "wouter";
 import "./saudi-service-journey.css";
 import type { Region } from "@workspace/api-zod/browser";
@@ -38,7 +39,7 @@ export function ServiceReasons({ isArabic: ar, regionPrefix, aboutHref }: Props 
   return <section id="service-legal-checks" className="sa-service-reasons mb-12" aria-labelledby="service-legal-checks-heading">
     <h2 id="service-legal-checks-heading" className="font-serif text-3xl">{ar ? "لماذا تختار كاونسلو؟" : "Why choose CounselO?"}</h2>
     <div className="sa-reasons-grid">{reasons.map(([title, description]) => <article key={title}><h3>{title}</h3><p>{description}</p></article>)}</div>
-    <ProfileLink className="sa-text-link" href={aboutHref ?? `${regionPrefix}/about`}>{ar ? "تعرّف على الفريق وخلفيته المهنية" : "Meet the team and read its professional background"}</ProfileLink>
+    <ProfileLink className="sa-text-link" href={aboutHref ?? COUNSELO_ABOUT_PATHS[ar ? "ar" : "en"]}>{ar ? "تعرّف على الفريق وخلفيته المهنية" : "Meet the team and read its professional background"}</ProfileLink>
   </section>;
 }
 

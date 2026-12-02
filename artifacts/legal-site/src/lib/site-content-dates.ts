@@ -18,6 +18,9 @@ const revisedSaudiPages = new Set(["", "/services", "/contact", "/about", "/abou
 
 export function latestPageUpdate(path: string, previous?: string): string | undefined {
   const pathname = path.startsWith("http") ? new URL(path).pathname : path || "/";
+  if (/^\/(?:(?:ar\/)?(?:about|contact)|ar|(?:sa|syr|uae)(?:\/ar)?\/services)?$/.test(pathname)) {
+    return [previous ?? "", "2026-12-03"].sort().at(-1);
+  }
   const saudiPath = pathname.match(/^\/sa(?:\/ar)?(?=\/|$)(.*)$/)?.[1];
   if (saudiPath !== undefined) {
     // Every existing Saudi matter gained a cited official source in the body.

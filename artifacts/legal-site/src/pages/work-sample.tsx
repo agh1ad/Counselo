@@ -1,3 +1,4 @@
+import { regionalContactPath, COUNSELO_CONTACT_PATHS } from "@workspace/api-zod/browser";
 import { Link, Redirect, useParams } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight, Calendar, Download, ExternalLink, FileCheck2, Languages, LockKeyhole, Scale } from "lucide-react";
@@ -65,7 +66,7 @@ export default function WorkSample() {
     ? { "@type": "LegalService", "@id": COUNSELO_ENTITY_IDS.alBaghdadiOffice, name: "Baghdadi Law", alternateName: "البغدادي للمحاماة" }
     : { "@type": "Organization", "@id": COUNSELO_ENTITY_IDS.organization, name: "CounselO Legal", alternateName: "كاونسلو" };
   const regionPrefix = `${region ? `/${region}` : ""}${ar ? "/ar" : ""}`;
-  const contactPath = region ? `${regionPrefix}/contact` : (ar ? "/ar#contact" : "/#contact");
+  const contactPath = region ? regionalContactPath(region, lang) : COUNSELO_CONTACT_PATHS[lang];
   const clientType = localized(sample.clientTypeEn, sample.clientTypeAr, lang);
   const challenge = localized(sample.challengeEn, sample.challengeAr, lang);
   const approach = localized(sample.approachEn, sample.approachAr, lang);

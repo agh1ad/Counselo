@@ -1,3 +1,4 @@
+import { regionalContactPath } from "@workspace/api-zod/browser";
 import { Link } from "wouter";
 import {
   canonicalPublicUrl,
@@ -20,7 +21,7 @@ const copy = {
       "For a contract or dispute, include the relevant clause, where performance or payment was due, and any notice or hearing date. State which deadline comes first.",
     ],
     start: "Where to start",
-    choice: "Choose the country where the next step needs to happen. If that is unclear, use either contact page and mention both countries in the same message.",
+    choice: "Choose the country where the next step needs to happen. If that is unclear, contact our team and mention both countries in the same message.",
     uae: "United Arab Emirates",
     uaeText: "Start here if a UAE authority or counterparty has asked you for a Syrian document, or if your next contractual or procedural step is in the Emirates. Name the emirate and any authority or free zone involved.",
     uaeGuide: "Documents for use in the UAE",
@@ -46,7 +47,7 @@ const copy = {
       "إذا تعلّقت المسألة بعقد أو نزاع، فأرفق البند المعني وحدّد مكان التنفيذ أو السداد وتاريخ أي تبليغ أو جلسة. اذكر أقرب مهلة لديك.",
     ],
     start: "بأيّ البلدين تبدأ؟",
-    choice: "ابدأ بالبلد الذي تحتاج إلى إجراء الخطوة التالية فيه. وإذا لم يتّضح لك ذلك، فاختر إحدى صفحتي التواصل واشرح صلة المسألة بالبلدين في رسالة واحدة.",
+    choice: "ابدأ بالبلد الذي تحتاج إلى إجراء الخطوة التالية فيه. وإذا لم يتّضح لك ذلك، فتواصل مع فريقنا واشرح صلة المسألة بالبلدين في رسالة واحدة.",
     uae: "الإمارات العربية المتحدة",
     uaeText: "ابدأ من الإمارات إذا طلبت منك جهة إماراتية أو الطرف الآخر في العقد مستنداً سورياً، أو كانت الخطوة التعاقدية أو الإجرائية المقبلة في الإمارات. اذكر الإمارة واسم الجهة أو المنطقة الحرة المعنية إن وُجدت.",
     uaeGuide: "مراجعة مستند لاستخدامه في الإمارات",
@@ -72,7 +73,7 @@ export default function UaeSyriaConsultation() {
   const countries = [
     { region: "uae", name: c.uae, text: c.uaeText, guide: c.uaeGuide, link: "commercial-contracts/document-attestation-and-legalisation-problem", contact: c.uaeContact, fees: c.uaeFees },
     { region: "syr", name: c.syr, text: c.syrText, guide: c.syrGuide, link: "contracts/power-of-attorney-drafting-and-authority-problem", contact: c.syrContact, fees: c.syrFees },
-  ];
+  ] as const;
   const linkClass = "font-semibold text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary";
   return (
     <div className="counselo-editorial-page">
@@ -111,7 +112,7 @@ export default function UaeSyriaConsultation() {
                 <h3 className="font-serif text-2xl font-bold">{country.name}</h3>
                 <p className="mt-3 leading-8">{country.text}</p>
                 <ul className="mt-4 space-y-3">
-                  <li><Link href={`${prefix}/contact#consultation-request`} className={linkClass}>{country.contact}</Link></li>
+                  <li><Link href={`${regionalContactPath(country.region, lang)}#consultation-request`} className={linkClass}>{country.contact}</Link></li>
                   <li><Link href={`${prefix}/services/${country.link}`} className={linkClass}>{country.guide}</Link></li>
                   <li><Link href={`${prefix}/services#complete-service-directory`} className={linkClass}>{country.fees}</Link></li>
                 </ul>

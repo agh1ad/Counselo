@@ -1,3 +1,4 @@
+import { COUNSELO_CONTACT_PATHS } from "@workspace/api-zod/browser";
 import { useState } from "react";
 import { readingSearchKey } from "@/lib/article-reading";
 import { Link } from "wouter";
@@ -5,7 +6,6 @@ import * as m from "framer-motion/m";
 import { Clock, ArrowRight, BookOpen } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { useRegion } from "@/contexts/RegionContext";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { COUNSELO_ENTITY_IDS } from "@workspace/api-zod/browser";
 import { fetchPublicJson } from "@/lib/public-api";
@@ -56,7 +56,6 @@ function formatDate(dateStr: string, lang: string) {
 export default function Blog() {
   const [search, setSearch] = useState("");
   const { lang, isRTL } = useLanguage();
-  const { region, regionPrefix } = useRegion();
   const articlePath = (post: ApiPost) =>
     blogPath(post.slug, lang === "ar" ? "ar" : "en");
 
@@ -281,7 +280,7 @@ export default function Blog() {
             {ui.ctaHeading}
           </h2>
           <p className="text-muted-foreground mb-6">{ui.ctaDesc}</p>
-          <Link href={`${regionPrefix}/contact`} className="inline-flex items-center justify-center bg-primary text-white font-semibold px-8 py-3 hover:bg-primary/90 transition-colors">
+          <Link href={COUNSELO_CONTACT_PATHS[lang]} className="inline-flex items-center justify-center bg-primary text-white font-semibold px-8 py-3 hover:bg-primary/90 transition-colors">
             {ui.ctaBtn}
           </Link>
         </div>

@@ -26,7 +26,7 @@ export const CLAIM_EVIDENCE_ARTICLE = {
 <h2>How does the same file help a defendant?</h2>
 <p>Respond to each component: whether the obligation existed, whether it was due, whether performance occurred, who caused any interruption and whether the claimed amount is supported. Preserve favourable and unfavourable documents. A focused response can admit an undisputed payment while contesting an unsupported loss calculation.</p>
 <h2>Before taking the next step</h2>
-<p>Prepare the contract bundle, chronology, notices, payment ledger and itemised calculation. Check the dispute clause, competent forum and applicable filing requirements promptly. For the legal overview, read <a href="/blog/en/contractual-liability-in-commercial-transactions">contractual liability in commercial transactions</a>. For review of a Saudi matter, use the <a href="/sa/contact">Saudi contact route</a> and describe the dispute without posting confidential documents publicly.</p>
+<p>Prepare the contract bundle, chronology, notices, payment ledger and itemised calculation. Check the dispute clause, competent forum and applicable filing requirements promptly. For the legal overview, read <a href="/blog/en/contractual-liability-in-commercial-transactions">contractual liability in commercial transactions</a>. For review of a Saudi matter, use the <a href="/contact?region=sa">Saudi contact route</a> and describe the dispute without posting confidential documents publicly.</p>
 <p>This article is general professional commentary. The outcome depends on the governing rules, evidence and facts of the particular matter.</p>`,
   bodyAr: `<p>لا يفسّر العقد والفاتورة غير المسددة وحدهما كل مبلغ في المطالبة التجارية. ابدأ بملف أدلة مستقل لكل التزام وإخلال مدعى به وضرر. يتناول هذا الدليل إعداد الملف في نزاع سعودي، مع بقاء ضرورة فحص العقد والقواعد الإجرائية وأي أحكام خاصة بالمعاملة.</p>
 <h2>ما الذي يجب أن يوضحه الملف؟</h2>
@@ -50,6 +50,6 @@ export const CLAIM_EVIDENCE_ARTICLE = {
 <h2>كيف يفيد الملف نفسه المدعى عليه؟</h2>
 <p>أجب عن كل عنصر: وجود الالتزام واستحقاقه وحصول التنفيذ وسبب التعطل وسند المبلغ. احفظ المستندات المؤيدة لموقفك وغير المؤيدة له. وقد يقر الرد المحدد بدفعة غير متنازع عليها مع الاعتراض على حساب ضرر غير مثبت.</p>
 <h2>قبل الخطوة التالية</h2>
-<p>جهز حزمة العقد والتسلسل الزمني والإعذارات وكشف الدفعات والحساب المفصل. افحص شرط النزاع والجهة المختصة ومتطلبات رفع الدعوى في الوقت المناسب. وللإطار القانوني العام، اقرأ <a href="/blog/ar/contractual-liability-in-commercial-transactions">المسؤولية العقدية في المعاملات التجارية</a>. ولمراجعة نزاع سعودي، استخدم <a href="/sa/ar/contact">مسار التواصل للسعودية</a> واشرح المسألة دون نشر مستندات سرية علناً.</p>
+<p>جهز حزمة العقد والتسلسل الزمني والإعذارات وكشف الدفعات والحساب المفصل. افحص شرط النزاع والجهة المختصة ومتطلبات رفع الدعوى في الوقت المناسب. وللإطار القانوني العام، اقرأ <a href="/blog/ar/contractual-liability-in-commercial-transactions">المسؤولية العقدية في المعاملات التجارية</a>. ولمراجعة نزاع سعودي، استخدم <a href="/ar/contact?region=sa">مسار التواصل للسعودية</a> واشرح المسألة دون نشر مستندات سرية علناً.</p>
 <p>هذا المقال تعليق مهني عام؛ وتختلف النتيجة بحسب الأحكام والأدلة ووقائع المسألة المحددة.</p>`,
 };

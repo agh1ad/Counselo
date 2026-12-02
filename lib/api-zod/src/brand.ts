@@ -8,6 +8,12 @@ export const COUNSELO_BRAND = {
   taglineAr: "خدمات قانونية. تواصل أونلاين. فريق واحد.",
 } as const;
 
+export const COUNSELO_CONTACT_PATHS = { en: "/contact", ar: "/ar/contact" } as const;
+
+export function regionalContactPath(region: "sa" | "syr" | "uae", language: "en" | "ar"): string {
+  return `${COUNSELO_CONTACT_PATHS[language]}?region=${region}`;
+}
+
 export const COUNSELO_ABOUT_PATHS = { en: "/about", ar: "/ar/about" } as const;
 
 /** Refresh editorial prose without rewriting links, email addresses or handles. */

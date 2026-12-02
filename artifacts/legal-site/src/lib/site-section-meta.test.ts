@@ -10,10 +10,11 @@ import { SEOHead } from "../components/seo/SEOHead";
 import { siteSectionMeta } from "./site-section-meta";
 import { searchIntentMeta } from "./search-intent-copy";
 
-test("all 24 regional section heads use distinct, locale-correct section identities", () => {
+test("all six country directories use distinct, locale-correct metadata", () => {
   const titles = new Set<string>();
   const descriptions = new Set<string>();
-  for (const region of ["sa", "syr", "uae"] as const) for (const lang of ["en", "ar"] as const) for (const section of ["", "/services", "/contact", "/about"]) {
+  for (const region of ["sa", "syr", "uae"] as const) for (const lang of ["en", "ar"] as const) {
+    const section = "/services";
     const route = `/${region}${lang === "ar" ? "/ar" : ""}${section}`;
     const expected = siteSectionMeta(route)!;
     assert.ok(expected);
@@ -22,7 +23,7 @@ test("all 24 regional section heads use distinct, locale-correct section identit
     descriptions.add(expected.description);
     const html = renderToString(createElement(HelmetProvider, {}, createElement(Router, { ssrPath: route }, createElement(RegionProvider, {},
       createElement(LanguageContext.Provider, { value: { lang, isRTL: lang === "ar", t: {} as Translations, toggleLang() {} } },
-        createElement(SEOHead, { title: "Unused fallback", description: "Unused fallback description", canonical: section || "/" }))))));
+        createElement(SEOHead, { title: expected.title, description: expected.description, preferPageMetadata: true, canonical: section }))))));
     const title = html.match(/<title[^>]*>(.*?)<\/title>/)?.[1]?.replace(/&amp;/g, "&");
     assert.equal(title, expected.title, route);
     assert.ok(html.includes(`rel="canonical" href="https://counselo-legal.com${route}"`), route);
@@ -31,10 +32,10 @@ test("all 24 regional section heads use distinct, locale-correct section identit
     assert.equal(alternates.get(`ar-${countryCode}`), `https://counselo-legal.com/${region}/ar${section}`, route);
     assert.equal(alternates.get(`en-${countryCode}`), `https://counselo-legal.com/${region}${section}`, route);
   }
-  assert.equal(titles.size, 24);
-  assert.equal(descriptions.size, 24);
+  assert.equal(titles.size, 6);
+  assert.equal(descriptions.size, 6);
 });
 
 test("core metadata leaves service, shared and unknown routes to their own sources", () => {
-  for (const path of ["/", "/ar", "/our-work", "/sa/services/contracts", "/syr/ar/services/contracts/contract-review", "/uae/unknown"]) assert.equal(siteSectionMeta(path), undefined);
+  for (const path of ["/", "/ar", "/our-work", "/sa/services/contracts", "/syr/ar/services/contracts/contract-review", "/uae/unknown", "/sa", "/syr/ar", "/sa/contact", "/uae/ar/about"]) assert.equal(siteSectionMeta(path), undefined);
 });

@@ -3,6 +3,8 @@ export function jurisdictionEditorialContent(html: string): string {
   return html
     .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
     .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
+    .replace(/<header\b[^>]*class="[^"]*\bcounselo-header\b[^"]*"[^>]*>[\s\S]*?<\/header>/gi, " ")
+    .replace(/<footer\b[^>]*class="[^"]*\bregional-reference-footer\b[^"]*"[^>]*>[\s\S]*?<\/footer>/gi, " ")
     .replace(/<nav\b[\s\S]*?<\/nav>/gi, " ")
     .replace(/<section\b(?=[^>]*\bclass=["'][^"']*\bplatform-facts(?:\s|["']))[^>]*>[\s\S]*?<\/section>/gi, " ")
     .replace(/<[^>]+>/g, " ")

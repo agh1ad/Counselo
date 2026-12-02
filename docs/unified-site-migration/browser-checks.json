@@ -1,0 +1,197 @@
+{
+  "checks": 33,
+  "runtimeErrors": [],
+  "results": [
+    {
+      "width": 390,
+      "route": "/",
+      "lang": "en",
+      "overflow": -15
+    },
+    {
+      "width": 390,
+      "route": "/ar",
+      "lang": "ar",
+      "overflow": -15
+    },
+    {
+      "width": 390,
+      "route": "/about",
+      "lang": "en",
+      "overflow": -15
+    },
+    {
+      "width": 390,
+      "route": "/ar/about",
+      "lang": "ar",
+      "overflow": -15
+    },
+    {
+      "width": 390,
+      "route": "/contact",
+      "lang": "en",
+      "overflow": -15
+    },
+    {
+      "width": 390,
+      "route": "/ar/contact",
+      "lang": "ar",
+      "overflow": -15
+    },
+    {
+      "width": 390,
+      "route": "/sa/services",
+      "lang": "en",
+      "overflow": -15
+    },
+    {
+      "width": 390,
+      "route": "/sa/ar/services",
+      "lang": "ar",
+      "overflow": -15
+    },
+    {
+      "width": 390,
+      "route": "/syr/services",
+      "lang": "en",
+      "overflow": -15
+    },
+    {
+      "width": 390,
+      "route": "/syr/ar/services",
+      "lang": "ar",
+      "overflow": -15
+    },
+    {
+      "width": 390,
+      "route": "/uae/services",
+      "lang": "en",
+      "overflow": -15
+    },
+    {
+      "width": 390,
+      "route": "/uae/ar/services",
+      "lang": "ar",
+      "overflow": -15
+    },
+    {
+      "width": 1440,
+      "route": "/",
+      "lang": "en",
+      "overflow": -15
+    },
+    {
+      "width": 1440,
+      "route": "/ar",
+      "lang": "ar",
+      "overflow": -15
+    },
+    {
+      "width": 1440,
+      "route": "/about",
+      "lang": "en",
+      "overflow": -15
+    },
+    {
+      "width": 1440,
+      "route": "/ar/about",
+      "lang": "ar",
+      "overflow": -15
+    },
+    {
+      "width": 1440,
+      "route": "/contact",
+      "lang": "en",
+      "overflow": -15
+    },
+    {
+      "width": 1440,
+      "route": "/ar/contact",
+      "lang": "ar",
+      "overflow": -15
+    },
+    {
+      "width": 1440,
+      "route": "/sa/services",
+      "lang": "en",
+      "overflow": -15
+    },
+    {
+      "width": 1440,
+      "route": "/sa/ar/services",
+      "lang": "ar",
+      "overflow": -15
+    },
+    {
+      "width": 1440,
+      "route": "/syr/services",
+      "lang": "en",
+      "overflow": -15
+    },
+    {
+      "width": 1440,
+      "route": "/syr/ar/services",
+      "lang": "ar",
+      "overflow": -15
+    },
+    {
+      "width": 1440,
+      "route": "/uae/services",
+      "lang": "en",
+      "overflow": -15
+    },
+    {
+      "width": 1440,
+      "route": "/uae/ar/services",
+      "lang": "ar",
+      "overflow": -15
+    },
+    {
+      "region": "sa",
+      "edition": "en",
+      "field": "contracts"
+    },
+    {
+      "region": "sa",
+      "edition": "ar",
+      "field": "contracts"
+    },
+    {
+      "region": "sa",
+      "edition": "en",
+      "field": "contracts"
+    },
+    {
+      "region": "syr",
+      "edition": "en",
+      "field": "family-law"
+    },
+    {
+      "region": "syr",
+      "edition": "ar",
+      "field": "family-law"
+    },
+    {
+      "region": "syr",
+      "edition": "en",
+      "field": "family-law"
+    },
+    {
+      "region": "uae",
+      "edition": "en",
+      "field": "family-personal-status"
+    },
+    {
+      "region": "uae",
+      "edition": "ar",
+      "field": "family-personal-status"
+    },
+    {
+      "region": "uae",
+      "edition": "en",
+      "field": "family-personal-status"
+    }
+  ],
+  "target": "http://127.0.0.1:24563",
+  "readOnlyCms": "http://127.0.0.1:24562"
+}

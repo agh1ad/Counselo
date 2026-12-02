@@ -210,11 +210,11 @@ export const aboutContent = {
 
 export const saudiFirstDiscussion = {
   en: {
-    question: "Is there a charge for the first discussion?",
+    question: "Is there a charge for the first discussion about a Saudi matter?",
     answer: "The initial discussion is free. You can describe your situation and we will identify the legal questions with you. Before our lawyers advise you on those questions, we confirm the relevant consultation fee and ask for your agreement.",
   },
   ar: {
-    question: "هل أدفع عند التواصل الأول مع الفريق؟",
+    question: "هل أدفع عند التواصل الأول بشأن مسألة في السعودية؟",
     answer: "الحديث الأولي معنا مجاني. تشرح لنا وضعك ونحدّد معك الأسئلة القانونية التي تريد الإجابة عنها. وقبل أن يقدّم محامونا الرأي القانوني في هذه الأسئلة، نوضّح لك أتعاب الاستشارة المناسبة ونطلب موافقتك عليها.",
   },
 } as const;

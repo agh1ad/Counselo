@@ -1,4 +1,4 @@
-import { articleContextRegion, currentBrandRecord } from "@workspace/api-zod";
+import { countryPageRedirect, articleContextRegion, currentBrandRecord } from "@workspace/api-zod";
 import { repairSaudiServiceAssignment } from "./saudi-service-assignment.js";
 import { createHash } from "node:crypto";
 import { ARTICLE_CONTEXT, containsPublishingPlaceholder } from "@workspace/api-zod";
@@ -181,6 +181,17 @@ function repairBlogEditorialContent<T extends PublicBlogRecord>(post: T): T {
 
 export { CONTRACT_INTERPRETATION_ENGLISH_BODY };
 
+// Keep links in existing CMS articles current without editing the author's stored HTML.
+function updatedArticleLinks(html: string | null | undefined) {
+  return html?.replace(/(<a\b[^<>]*?\shref\s*=\s*)(["'])(?:https?:\/\/(?:www\.)?counselo-legal\.com)?(\/[^"']*)\2/gi,
+    (anchor, attribute, quote, path: string) => {
+      const destination = countryPageRedirect(path.replace(/&amp;/g, "&"));
+      return destination ? attribute + quote + destination.replace(/&/g, "&amp;") + quote : anchor;
+    }) ?? html;
+}
+
 export function repairPublicBlogPost<T extends PublicBlogRecord>(post: T): T {
-  return currentBrandRecord(repairBlogEditorialContent(post));
+  const article = currentBrandRecord(repairBlogEditorialContent(post));
+  if (!article.bodyEn && !article.bodyAr) return article;
+  return { ...article, bodyEn: updatedArticleLinks(article.bodyEn), bodyAr: updatedArticleLinks(article.bodyAr) };
 }

@@ -10,8 +10,11 @@ test("submits both blog language canonicals and both collection pages", () => {
   assert.ok(urls.includes("https://counselo-legal.com/blog/ar"));
   assert.ok(urls.includes("https://counselo-legal.com/legal-library"));
   assert.ok(urls.includes("https://counselo-legal.com/ar/legal-library"));
-  assert.ok(urls.includes("https://counselo-legal.com/uae"));
-  assert.ok(urls.includes("https://counselo-legal.com/uae/ar"));
+  for (const country of ["sa", "syr", "uae"]) for (const lang of ["", "/ar"]) {
+    const retired = `https://counselo-legal.com/${country}${lang}`;
+    assert.ok(urls.includes(retired + "/services"));
+    assert.ok(!urls.includes(retired));
+  }
   assert.ok(!urls.includes("https://counselo-legal.com/blog/contract-guide"));
 });
 

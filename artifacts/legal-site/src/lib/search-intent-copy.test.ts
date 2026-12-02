@@ -42,14 +42,14 @@ test("complete long legal subjects survive final title rendering", () => {
   assert.equal(limitSeoTitle(title), title);
 });
 
-test("regional core pages have distinct titles and descriptions", () => {
-  const entries = ["sa", "syr", "uae"].flatMap(region => ["", "/ar"].flatMap(locale =>
-    ["", "/about", "/services", "/contact"].map(page => {
-      const meta = searchIntentMeta(`/${region}${locale}${page}`);
-      assert.ok(meta);
-      return meta;
-    })
-  ));
+test("each country directory owns its jurisdictional search metadata", () => {
+  const entries = ["sa", "syr", "uae"].flatMap(region => ["", "/ar"].map(locale => {
+    const prefix = `/${region}${locale}`;
+    for (const suffix of ["", "/about", "/contact"]) assert.equal(searchIntentMeta(prefix + suffix), undefined);
+    const meta = searchIntentMeta(prefix + "/services");
+    assert.ok(meta);
+    return meta;
+  }));
   assert.equal(new Set(entries.map(entry => entry.title)).size, entries.length);
   assert.equal(new Set(entries.map(entry => entry.description)).size, entries.length);
 });

@@ -46,7 +46,7 @@ test("lightweight shared FAQ selection preserves every previous regional answer"
   for (const region of ["sa", "syr", "uae"] as const) for (const ar of [false, true]) {
     for (const page of ["home", "contact", "library"] as const) {
       const prefix = `/${region}${ar ? "/ar" : ""}`;
-      const route = page === "library" ? (ar ? "/ar/legal-library" : "/legal-library") : page === "home" ? prefix : `${prefix}/contact`;
+      const route = page === "library" ? (ar ? "/ar/legal-library" : "/legal-library") : page === "home" ? `${prefix}/services` : ar ? "/ar/contact" : "/contact";
       assert.deepEqual(SEARCH_INTENT_EDITORIAL.filter(entry => entry.shared === page).map(entry => entry[ar ? "ar" : "en"]), editorialFaqs(route, region, ar));
     }
   }

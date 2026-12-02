@@ -1,5 +1,5 @@
 import RemovedPage from "@/pages/removed";
-import { ABDULLAH_PROFILE_PATHS, BAGHDADI_LAW_PROFILE_PATHS, COUNSELO_ABOUT_PATHS, COUNSELO_BRAND, OMAR_ABDULLAH_PROFILE_PATHS, UAE_SYRIA_CONSULTATION_PATHS, isRetiredPublicPath } from "@workspace/api-zod/browser";
+import { ABDULLAH_PROFILE_PATHS, BAGHDADI_LAW_PROFILE_PATHS, COUNSELO_ABOUT_PATHS, COUNSELO_CONTACT_PATHS, countryPageRedirect, OMAR_ABDULLAH_PROFILE_PATHS, UAE_SYRIA_CONSULTATION_PATHS, isRetiredPublicPath } from "@workspace/api-zod/browser";
 import "@/components/legal/public-readability.css";
 import { legalUpdatesData, type LegalUpdatesData } from "@workspace/api-zod/browser";
 import {
@@ -8,7 +8,6 @@ import {
   Router as WouterRouter,
   useLocation,
   Redirect,
-  Link,
 } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Navbar } from "@/components/layout/navbar";
@@ -27,7 +26,6 @@ import { blogPath } from "@workspace/api-zod/browser";
 import { resolveUnqualifiedBlogPath } from "@/lib/blog-route-policy";
 
 import {
-  About,
   AbdullahProfile,
   BaghdadiLawProfile,
   OmarAbdullahProfile,
@@ -36,7 +34,6 @@ import {
   BlogPost,
   Contact,
   GlobalAbout,
-  Home,
   LegalLibrary,
   LegalProblemDetail,
   NotFound,
@@ -168,49 +165,6 @@ function InteractionTracking() {
   return null;
 }
 
-function RegionIdentityBar() {
-  const [location] = useLocation();
-  const { region, lang } = useRegion();
-  if (!/^\/(sa|syr|uae)(?:\/|$)/.test(location)) return null;
-
-  const details = {
-    sa: {
-      en: "Saudi Arabia",
-      ar: "السعودية",
-      flag: "/images/optimized/saudi-arabia-flag.webp",
-    },
-    syr: {
-      en: "Syria",
-      ar: "سوريا",
-      flag: "/images/optimized/syria-flag.webp",
-    },
-    uae: {
-      en: "United Arab Emirates",
-      ar: "الإمارات",
-      flag: "/images/optimized/uae-flag.svg",
-    },
-  } as const;
-  const current = details[region];
-
-  return (
-    <div className={`region-identity-bar region-identity-bar--${region}`} aria-label={lang === "ar" ? "الاختصاص الحالي" : "Current jurisdiction"}>
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="region-identity-bar__inner">
-          <span>
-            <img src={current.flag} alt="" width="24" height="16" />
-            <strong>{lang === "ar" ? `${COUNSELO_BRAND.ar} في ${current.ar}` : `${COUNSELO_BRAND.en} ${current.en}`}</strong>
-            <small>{lang === "ar" ? "محتوى وخدمات وفق قانون هذه الدولة" : "Country-specific legal content and services"}</small>
-          </span>
-          <Link href={lang === "ar" ? "/ar" : "/"}>{lang === "ar" ? "تغيير الاختصاص" : "Change jurisdiction"}</Link>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// Every region + language combination gets its own real URL prefix, e.g.
-// "/sa/ar/about", so Arabic is a genuinely distinct, crawlable page rather
-// than a client-only toggle sharing the English URL.
 const REGION_LANG_PREFIXES = ["/sa", "/sa/ar", "/syr", "/syr/ar", "/uae", "/uae/ar"];
 
 function buildRegionRoutes() {
@@ -232,16 +186,6 @@ function buildRegionRoutes() {
       component={Services}
     />,
     <Route
-      key={`${prefix}-about`}
-      path={`${prefix}/about`}
-      component={About}
-    />,
-    <Route
-      key={`${prefix}-contact`}
-      path={`${prefix}/contact`}
-      component={Contact}
-    />,
-    <Route
       key={`${prefix}-tos`}
       path={`${prefix}/terms-of-service`}
       component={TermsOfService}
@@ -251,7 +195,6 @@ function buildRegionRoutes() {
       path={`${prefix}/privacy-policy`}
       component={PrivacyPolicy}
     />,
-    <Route key={`${prefix}-home`} path={prefix} component={Home} />,
   ]);
 }
 
@@ -291,6 +234,8 @@ function Router() {
   const [location] = useLocation();
   const isAdmin = location.startsWith("/counselo-admin");
 
+  const destination = countryPageRedirect(location + (typeof window === "undefined" ? "" : window.location.search + window.location.hash));
+  if (destination) return <Redirect to={destination} replace />;
   if (isRetiredPublicPath(location)) return <RemovedPage />;
 
   if (isAdmin) {
@@ -315,7 +260,7 @@ function Router() {
       <Suspense fallback={<div className="min-h-[60vh]" aria-live="polite" />}>
       <ScrollToTop />
       <Switch>
-        {/* Region picker — English (x-default) and Arabic */}
+        {/* Global organization pages */}
         <Route path="/" component={RegionPicker} />
         <Route path="/ar" component={ArRegionPicker} />
         <Route path={COUNSELO_ABOUT_PATHS.en} component={GlobalAbout} />
@@ -325,7 +270,7 @@ function Router() {
         <Route path="/urgent-legal-assistance" component={UrgentLegalAssistance} />
         <Route path="/ar/urgent-legal-assistance" component={UrgentLegalAssistance} />
 
-        {/* SA + Syria routes, English and Arabic */}
+        {/* Jurisdiction-specific professional profiles and services */}
         {Object.values(ABDULLAH_PROFILE_PATHS).map(path => <Route key={path} path={path} component={AbdullahProfile} />)}
         {Object.values(BAGHDADI_LAW_PROFILE_PATHS).map(path => <Route key={path} path={path} component={BaghdadiLawProfile} />)}
         {Object.values(OMAR_ABDULLAH_PROFILE_PATHS).map(path => <Route key={path} path={path} component={OmarAbdullahProfile} />)}
@@ -351,7 +296,8 @@ function Router() {
         <Route path="/ar/legal-library" component={LegalLibrary} />
         <Route path="/legal-library" component={LegalLibrary} />
         <Route path="/blog" component={Blog} />
-        <Route path="/contact" component={Contact} />
+        <Route path={COUNSELO_CONTACT_PATHS.en} component={Contact} />
+        <Route path={COUNSELO_CONTACT_PATHS.ar} component={Contact} />
         <Route path="/terms-of-service" component={TermsOfService} />
         <Route path="/privacy-policy" component={PrivacyPolicy} />
 
@@ -378,12 +324,11 @@ function Router() {
   );
 }
 
-function AppShell() {
+function AppShell({ children }: { children?: React.ReactNode }) {
   const { lang } = useRegion();
   const isRTL = lang === "ar";
   const [location] = useLocation();
   const isAdmin = location.startsWith("/counselo-admin");
-  const isRegionPicker = location === "/" || location === "/ar";
 
   if (isAdmin) {
     return (
@@ -393,15 +338,6 @@ function AppShell() {
           <meta name="robots" content="noindex, nofollow, noarchive" />
         </Helmet>
         <Router />
-      </div>
-    );
-  }
-
-  if (isRegionPicker) {
-    return (
-      <div className="public-readable-site">
-        <Router />
-        <WhatsAppFloat />
       </div>
     );
   }
@@ -416,8 +352,7 @@ function AppShell() {
       </a>
       <Navbar />
       <main className="flex-grow pt-21" id="main-content">
-        <RegionIdentityBar />
-        <Router />
+        {children ?? <Router />}
       </main>
       <Footer />
       {!/^\/(?:sa\/|syr\/|uae\/)?(?:ar\/)?about(?:\/|$)/.test(location) && <WhatsAppFloat />}
@@ -426,25 +361,20 @@ function AppShell() {
 }
 
 
-function RoutedLanguageBoundary() {
-  const [location] = useLocation();
+function RoutedLanguageBoundary({ children }: { children?: React.ReactNode }) {
   const app = (
     <>
       <GAInit />
       <InteractionTracking />
-      <AppShell />
+      <AppShell>{children}</AppShell>
     </>
   );
 
-  // The bilingual jurisdiction pickers contain their own localized copy and
-  // do not consume the large regional translation dictionaries. Keeping them
-  // outside LanguageProvider avoids downloading a 200+ KiB compressed locale
-  // bundle before visitors can choose a jurisdiction.
-  if (location === "/" || location === "/ar") return app;
   return <LanguageProvider>{app}</LanguageProvider>;
 }
 
 interface AppProps {
+  children?: React.ReactNode;
   /**
    * SSR-only: the URL being rendered server-side. When provided, wouter uses a
    * static location hook instead of the browser's window.location, so the
@@ -459,7 +389,7 @@ interface AppProps {
   initialWorkSamples?: WorkSamplePublic[];
 }
 
-function App({ ssrUrl, initialBlogPosts = [], initialWorkSamples = [], initialLegalUpdates = [] }: AppProps = {}) {
+function App({ children, ssrUrl, initialBlogPosts = [], initialWorkSamples = [], initialLegalUpdates = [] }: AppProps = {}) {
   const activeQueryClient = ssrUrl
     ? createSsrQueryClient(initialBlogPosts, initialWorkSamples, initialLegalUpdates, ssrUrl || "/")
     : queryClient;
@@ -477,7 +407,7 @@ function App({ ssrUrl, initialBlogPosts = [], initialWorkSamples = [], initialLe
         >
           <RegionProvider>
             <Suspense fallback={<div className="min-h-screen bg-background" aria-live="polite" />}>
-              <RoutedLanguageBoundary />
+              <RoutedLanguageBoundary>{children}</RoutedLanguageBoundary>
             </Suspense>
           </RegionProvider>
         </WouterRouter>

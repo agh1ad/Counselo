@@ -102,7 +102,7 @@ const publicDir = resolve(distDir, "public");
 const serverEntryPath = resolve(distDir, "server/entry-server.js");
 
 // Arabic is a real URL segment, not a client-side-only toggle: every English
-// route above has a matching "/ar" variant (e.g. "/sa/about" -> "/sa/ar/about")
+// route above has a matching "/ar" variant (e.g. "/sa/services" -> "/sa/ar/services")
 // so Arabic content is a genuinely distinct, crawlable page. This is required
 // for hreflang annotations to point to real content in that language.
 // ROUTES is extended at runtime with DB blog/work slugs (see prerender()).
@@ -323,9 +323,12 @@ function writeRedirectRoute(fromRoute: string, toRoute: string): void {
 
 async function prerender(): Promise<void> {
   console.log("🔄 Loading SSR bundle…");
-  const { render } = (await import(serverEntryPath)) as {
+  const { render, renderCmsLayouts } = (await import(serverEntryPath)) as {
+    renderCmsLayouts: () => Record<string, string>;
     render: (url: string, posts?: InitialBlogPost[], samples?: WorkSamplePublic[]) => RenderResult;
   };
+
+  writeFileSync(resolve(distDir, "server/cms-layouts.json"), JSON.stringify(renderCmsLayouts()));
 
   console.log("📄 Reading HTML template…");
   const template = readFileSync(resolve(publicDir, "index.html"), "utf-8");

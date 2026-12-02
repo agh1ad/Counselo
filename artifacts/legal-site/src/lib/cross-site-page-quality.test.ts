@@ -20,7 +20,7 @@ test("global entry pages keep qualified positioning and accessible heading spaci
   const copy = readComponent("home/homepage-content.ts");
   const presentation = readComponent("home/homepage-presentation.ts");
   const template = readComponent("home/global-homepage.tsx");
-  const home = readPage("home.tsx");
+  const directory = readPage("services.tsx");
   assert.doesNotMatch(copy, /fast, professional and trusted|مستشار قانوني معتمد/i);
   assert.match(presentation, /fixed consultation fees by country and practice area/);
   assert.match(presentation, /رسوم الاستشارات الثابتة حسب الدولة والمجال القانوني/);
@@ -28,7 +28,8 @@ test("global entry pages keep qualified positioning and accessible heading spaci
   assert.match(copy, /aim to respond professionally within 24 hours after receiving the information needed/);
   assert.match(copy, /نسعى للرد المهني خلال 24 ساعة من استلام المعلومات اللازمة/);
   assert.match(template, /<h1 id="home-title">\s*\{c\.h1\}\s*<\/h1>/);
-  assert.match(home, /\{saudiCopy\.title\}/);
+  assert.match(directory, /Legal services in \$\{country\}/);
+  assert.match(directory, /الخدمات القانونية في \$\{country\}/);
 });
 
 test("evidence and publishing surfaces retain their trust boundaries", () => {

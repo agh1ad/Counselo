@@ -73,6 +73,8 @@
   line-height: 1.25;
 }
 .team-directory__entries { min-width: 0; }
+.team-directory__entries > p:first-child { margin-block: 0 1.25rem; }
+.team-directory__entries > .team-directory__description { margin-block-start: 1.1rem; }
 .team-directory__office {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(6rem, 9.5vw, 8rem);

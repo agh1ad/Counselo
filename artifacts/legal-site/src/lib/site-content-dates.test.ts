@@ -7,14 +7,15 @@ test("revised bilingual page families share a stable sitemap revision date", () 
     for (const page of ["", "/about", "/contact", "/services", "/services/employment-law", "/services/employment-law/unpaid-wages"]) {
       const revised = page === "/about" || (region !== "sa" && page === "/contact");
       const saudiRevision = region === "sa";
-      const expected = saudiRevision ? "2026-12-02" : revised ? "2026-11-26" : page === "" || page === "/about" ? "2026-11-24" : "2026-11-18";
+      const expected = page === "/services" ? "2026-12-03" : saudiRevision ? "2026-12-02" : revised ? "2026-11-26" : page === "" || page === "/about" ? "2026-11-24" : "2026-11-18";
       assert.equal(latestPageUpdate(`/${region}${lang}${page}`, "2026-09-07"), expected);
     }
   }
   for (const route of ["/sa/services/contracts/contract-drafting-and-review", "/sa/ar/services/contracts/contract-drafting-and-review"]) {
     assert.equal(latestPageUpdate(route), "2026-12-02");
   }
-  for (const route of ["", "/", "/ar", "/about", "/ar/about", "/syr/about/baghdadi-law", "/syr/ar/about/baghdadi-law", "/syr/about/omar-al-abdullah", "/syr/ar/about/omar-al-abdullah", "/uae-syria-legal-consultation", "/ar/uae-syria-legal-consultation"]) assert.equal(latestPageUpdate(route), "2026-11-26");
+  for (const route of ["", "/", "/ar", "/about", "/ar/about", "/contact", "/ar/contact"]) assert.equal(latestPageUpdate(route), "2026-12-03");
+  for (const route of ["/syr/about/baghdadi-law", "/syr/ar/about/baghdadi-law", "/syr/about/omar-al-abdullah", "/syr/ar/about/omar-al-abdullah", "/uae-syria-legal-consultation", "/ar/uae-syria-legal-consultation"]) assert.equal(latestPageUpdate(route), "2026-11-26");
   for (const route of ["/our-work", "/ar/our-work"]) assert.equal(latestPageUpdate(route), "2026-11-18");
   for (const route of ["/blog", "/blog/ar"]) assert.equal(latestPageUpdate(route), "2026-11-13");
   for (const prefix of ["", "/ar", "/sa/services", "/sa/ar/services", "/syr/services", "/syr/ar/services", "/uae/services", "/uae/ar/services"]) {

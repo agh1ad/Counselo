@@ -1,7 +1,7 @@
 // Playwright CLI run-code callback. Open the production preview before running.
 async (page) => {
   const origin = new URL(page.url()).origin;
-  const suffix = "?service=enforcement#consultation-request";
+  const suffix = "?region=sa&service=enforcement#consultation-request";
   const checked = [];
   const errors = [];
   const captureError = error => errors.push(error.message);
@@ -9,8 +9,8 @@ async (page) => {
   try {
     for (const width of [390, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto(origin + "/sa/contact" + suffix);
-      for (const path of ["/sa/ar/contact", "/sa/contact"]) {
+      await page.goto(origin + "/contact" + suffix);
+      for (const path of ["/ar/contact", "/contact"]) {
         await page.locator("header .counselo-language").click();
         await page.waitForURL(origin + path + suffix);
         const expected = "https://counselo-legal.com" + path;
@@ -29,8 +29,8 @@ async (page) => {
         if (fields.canonicals.length !== 1 || fields.canonicals[0] !== expected ||
             fields.counts.some(count => count !== 1) ||
             uniqueAlternates.size !== fields.alternates.length ||
-            !uniqueAlternates.has("ar-SA") || !uniqueAlternates.has("en-SA") ||
-            fields.direction !== (path.startsWith("/sa/ar/") ? "rtl" : "ltr")) {
+            !uniqueAlternates.has("ar") || !uniqueAlternates.has("en") ||
+            fields.direction !== (path.startsWith("/ar/") ? "rtl" : "ltr")) {
           throw new Error(`Unexpected search metadata at ${path}, ${width}px: ${JSON.stringify(fields)}`);
         }
         checked.push({ width, path });

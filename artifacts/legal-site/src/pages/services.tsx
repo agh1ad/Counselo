@@ -1,7 +1,8 @@
-import { regionalServiceDirectoryEntity, COUNSELO_ORGANIZATION, OMAR_AL_BAGHDADI } from "@workspace/api-zod/browser";
+import { regionalServiceDirectoryEntity, regionalContactPath, COUNSELO_ABOUT_PATHS, ENTITY_BASE_URL, COUNSELO_ORGANIZATION, OMAR_AL_BAGHDADI } from "@workspace/api-zod/browser";
 import { serviceExperience } from "@/lib/service-experience-content";
 import { searchIntentMeta } from "@/lib/search-intent-copy";
 import { serviceDirectoryContent } from "@/components/home/service-directory-content";
+import { LatestContentCarousels } from "@/components/content/latest-content-carousels";
 import { homepageContent } from "@/components/home/homepage-content";
 import * as m from "framer-motion/m";
 import { Link } from "wouter";
@@ -76,6 +77,8 @@ export default function Services() {
     s.items.slice(column * itemsPerColumn, (column + 1) * itemsPerColumn),
   ).filter((column) => column.length > 0);
 
+  const language = isRTL ? "ar" : "en";
+  const contact = regionalContactPath(region, language);
   const directoryMeta = searchIntentMeta(`${regionPrefix}/services`)!;
   const seoTitle = directoryMeta.title;
   const seoDesc = directoryMeta.description;
@@ -119,7 +122,7 @@ export default function Services() {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": isRTL ? "الرئيسية" : "Home", "item": baseUrl },
+        { "@type": "ListItem", "position": 1, "name": isRTL ? "الرئيسية" : "Home", "item": ENTITY_BASE_URL + (isRTL ? "/ar" : "/") },
         { "@type": "ListItem", "position": 2, "name": isRTL ? "الخدمات" : "Services", "item": `${baseUrl}/services` },
       ],
     },
@@ -133,7 +136,7 @@ export default function Services() {
         "@type": "Offer",
         "price": price.amount,
         "priceCurrency": price.currency,
-        "url": `${baseUrl}/contact?consultation=${price.id}#consultation-request`,
+        "url": `${ENTITY_BASE_URL}${contact}&consultation=${price.id}#consultation-request`,
         "description": CONSULTATION_SCOPE[isRTL ? "ar" : "en"],
         "itemOffered": {
           "@type": "Service",
@@ -151,22 +154,24 @@ export default function Services() {
         title={seoTitle}
         description={seoDesc}
         canonical="/services"
+        preferPageMetadata
         schema={servicesSchema}
       />
       <section id="services-introduction" className={`services-directory-hero premium-page-hero py-20 lg:py-28 services-directory-hero--strong`}>
         <div className="premium-content-shell relative z-10">
           <m.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="max-w-3xl">
-            <h1 className="mb-7 font-serif text-5xl font-medium leading-[0.98] tracking-[-0.035em] text-white md:text-7xl">
+            <h1 id={`${region}-reference-title`} className="mb-7 font-serif text-5xl font-medium leading-[0.98] tracking-[-0.035em] text-white md:text-7xl">
               {isRTL ? `الخدمات القانونية في ${country}` : `Legal services in ${country}`}
             </h1>
-            {copy.introLead && <p className="services-directory-lead">{copy.introLead}</p>}
+            {copy.introLead && <p id="sa-home-introduction-title" className="services-directory-lead">{copy.introLead}</p>}
             <p className="max-w-2xl text-lg leading-relaxed text-white/75 md:text-xl">{copy.intro}</p>
           </m.div>
         </div>
       </section>
 
-      <section id="complete-service-directory" aria-label={isRTL ? "دليل الخدمات الكامل" : "Complete service directory"} className="scroll-mt-28 bg-white py-14 lg:py-20">
+      <section id="complete-service-directory" aria-labelledby="all-practices-title" className="scroll-mt-28 bg-white py-14 lg:py-20">
         <div className="premium-content-shell">
+          <h2 id="all-practices-title" className="font-serif text-3xl mb-6">{isRTL ? "الخدمات وأسعار الاستشارات" : "Practice areas and consultation fees"}</h2>
           <div className="services-editorial-directory grid lg:grid-cols-3">
             {serviceColumns.map((column, columnIndex) => (
               <div key={columnIndex} className="services-directory-column">
@@ -212,11 +217,30 @@ export default function Services() {
           </div>
         </div>
       </section>
+      <section id="service-legal-checks" aria-labelledby="service-legal-checks-heading" className="border-y border-border bg-background py-12">
+        <div className="premium-content-shell">
+          <h2 id="service-legal-checks-heading" className="font-serif text-3xl mb-7">{copy.framework}</h2>
+          <dl className="grid gap-7 lg:grid-cols-3">
+            {copy.points.map(([title, body]) => <div key={title}>
+              <dt className="mb-2 font-semibold">{title}</dt>
+              <dd className="leading-7 text-muted-foreground">{body}</dd>
+            </div>)}
+          </dl>
+          <p className="mt-7 max-w-3xl leading-7">{copy.preparation}</p>
+          {region === "syr" && <p className="mt-4 max-w-3xl leading-7">{isRTL
+            ? "إذا كنت تراجع صفقة تجارية، ندرس شروط الدفع والتسليم والضمانات وآلية حل النزاع قبل التوقيع. "
+            : "Before you sign a commercial agreement, our team can review payment terms, delivery obligations, guarantees and dispute resolution. "}
+            <Link className="font-semibold text-primary underline underline-offset-4" href={`${regionPrefix}/services/contracts/contract-drafting-and-review`}>{isRTL ? "مراجعة وصياغة العقود التجارية في سوريا" : "Commercial contract drafting and review in Syria"}</Link>
+          </p>}
+          <Link className="mt-4 inline-flex min-h-11 items-center text-primary underline underline-offset-4" href={`${COUNSELO_ABOUT_PATHS[language]}#about-country-${region}`}>{isRTL ? `تعرّف على فريقنا القانوني في ${country}` : `Meet our legal team in ${country}`}</Link>
+        </div>
+      </section>
+      <LatestContentCarousels isArabic={isRTL} region={region} />
       <section id="services-final-cta" className="bg-[#073d2b] py-14 lg:py-20 text-white" aria-labelledby="services-final-title">
         <div className="premium-content-shell">
-          <h2 id="services-final-title" className="font-serif text-3xl md:text-4xl mb-5">{isRTL ? `تحدث مع فريقنا بشأن مسألتك في ${country}` : `Speak to our team about your matter in ${country}`}</h2>
+          <h2 id="services-final-title" className="font-serif text-3xl md:text-4xl mb-5"><span id="regional-cta-heading">{isRTL ? `تحدث مع فريقنا بشأن مسألتك في ${country}` : `Speak to our team about your matter in ${country}`}</span></h2>
           <p className="max-w-3xl text-white/80 leading-8 mb-6">{region === "sa" ? (isRTL ? "هل ترغب في توكيل كاونسلو في دعوى أو مفاوضات؟ أخبرنا بالنتيجة التي تريدها وأي موعد قريب لنحدّد معك العمل المطلوب وأتعابه." : "Would you like CounselO to act for you in a claim or negotiation? Tell us what you want to achieve and any deadline so we can agree the work and fees.") : common.contactText}</p>
-          <Link href={region === "sa" ? `${regionPrefix}/contact?work=representation#consultation-request` : `${regionPrefix}/contact`} data-cta="contact" data-conversion-position="services-final" data-region={region} data-lang={isRTL ? "ar" : "en"} className="inline-flex min-h-12 items-center justify-center gap-3 bg-[#d4ae5f] px-6 py-3 font-semibold text-[#073d2b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{region === "sa" ? (isRTL ? "اطلب تمثيلاً قانونياً" : "Request legal representation") : common.primary}<ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" /></Link>
+          <Link href={region === "sa" ? `${contact}&work=representation#consultation-request` : contact} data-cta="contact" data-conversion-position="services-final" data-region={region} data-lang={isRTL ? "ar" : "en"} className="inline-flex min-h-12 items-center justify-center gap-3 bg-[#d4ae5f] px-6 py-3 font-semibold text-[#073d2b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{region === "sa" ? (isRTL ? "اطلب تمثيلاً قانونياً" : "Request legal representation") : common.primary}<ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" /></Link>
           {region !== "sa" && <p className="mt-5 max-w-3xl text-sm leading-7 text-white/75">{CONSULTATION_SCOPE[isRTL ? "ar" : "en"]}</p>}
         </div>
       </section>

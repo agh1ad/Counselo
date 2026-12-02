@@ -59,7 +59,7 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://counselo-legal.com/ar"/>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
 <url>
     <loc>https://counselo-legal.com/ar</loc>
@@ -69,25 +69,47 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://counselo-legal.com/ar"/>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+<url>
+    <loc>https://counselo-legal.com/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://counselo-legal.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://counselo-legal.com/ar/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/contact"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+<url>
+    <loc>https://counselo-legal.com/ar/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://counselo-legal.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://counselo-legal.com/ar/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/contact"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-03</lastmod>
   </url>
 <url>
     <loc>https://counselo-legal.com/about</loc>
+    <image:image><image:loc>https://counselo-legal.com/logo.png</image:loc></image:image>
+    <image:image><image:loc>https://counselo-legal.com/omar-baghdadi.jpg</image:loc></image:image>
     <xhtml:link rel="alternate" hreflang="en" href="https://counselo-legal.com/about"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://counselo-legal.com/ar/about"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/about"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
 <url>
     <loc>https://counselo-legal.com/ar/about</loc>
+    <image:image><image:loc>https://counselo-legal.com/logo.png</image:loc></image:image>
+    <image:image><image:loc>https://counselo-legal.com/omar-baghdadi.jpg</image:loc></image:image>
     <xhtml:link rel="alternate" hreflang="en" href="https://counselo-legal.com/about"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://counselo-legal.com/ar/about"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/about"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
 <url>
     <loc>https://counselo-legal.com/sa/about/abdullah-al-anzi</loc>
@@ -144,51 +166,13 @@
     <lastmod>2026-11-26</lastmod>
   </url>
 <url>
-    <loc>https://counselo-legal.com/sa</loc>
-    <image:image><image:loc>https://counselo-legal.com/logo.png</image:loc></image:image>
-    <xhtml:link rel="alternate" hreflang="en-SA" href="https://counselo-legal.com/sa"/>
-    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://counselo-legal.com/sa/ar"/>
-    <xhtml:link rel="alternate" hreflang="en-SY" href="https://counselo-legal.com/syr"/>
-    <xhtml:link rel="alternate" hreflang="ar-SY" href="https://counselo-legal.com/syr/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/"/>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <lastmod>2026-12-02</lastmod>
-  </url>
-<url>
     <loc>https://counselo-legal.com/sa/services</loc>
     <xhtml:link rel="alternate" hreflang="en-SA" href="https://counselo-legal.com/sa/services"/>
     <xhtml:link rel="alternate" hreflang="ar-SA" href="https://counselo-legal.com/sa/ar/services"/>
-    <xhtml:link rel="alternate" hreflang="en-SY" href="https://counselo-legal.com/syr/services"/>
-    <xhtml:link rel="alternate" hreflang="ar-SY" href="https://counselo-legal.com/syr/ar/services"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/sa/services"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-02</lastmod>
-  </url>
-<url>
-    <loc>https://counselo-legal.com/sa/contact</loc>
-    <xhtml:link rel="alternate" hreflang="en-SA" href="https://counselo-legal.com/sa/contact"/>
-    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://counselo-legal.com/sa/ar/contact"/>
-    <xhtml:link rel="alternate" hreflang="en-SY" href="https://counselo-legal.com/syr/contact"/>
-    <xhtml:link rel="alternate" hreflang="ar-SY" href="https://counselo-legal.com/syr/ar/contact"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <lastmod>2026-12-02</lastmod>
-  </url>
-<url>
-    <loc>https://counselo-legal.com/sa/about</loc>
-    <image:image><image:loc>https://counselo-legal.com/logo.png</image:loc></image:image>
-    <image:image><image:loc>https://counselo-legal.com/omar-baghdadi.jpg</image:loc></image:image>
-    <xhtml:link rel="alternate" hreflang="en-SA" href="https://counselo-legal.com/sa/about"/>
-    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://counselo-legal.com/sa/ar/about"/>
-    <xhtml:link rel="alternate" hreflang="en-SY" href="https://counselo-legal.com/syr/about"/>
-    <xhtml:link rel="alternate" hreflang="ar-SY" href="https://counselo-legal.com/syr/ar/about"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
 <url>
     <loc>https://counselo-legal.com/sa/terms-of-service</loc>
@@ -213,51 +197,13 @@
     <lastmod>2026-11-18</lastmod>
   </url>
 <url>
-    <loc>https://counselo-legal.com/syr</loc>
-    <image:image><image:loc>https://counselo-legal.com/logo.png</image:loc></image:image>
-    <xhtml:link rel="alternate" hreflang="en-SA" href="https://counselo-legal.com/sa"/>
-    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://counselo-legal.com/sa/ar"/>
-    <xhtml:link rel="alternate" hreflang="en-SY" href="https://counselo-legal.com/syr"/>
-    <xhtml:link rel="alternate" hreflang="ar-SY" href="https://counselo-legal.com/syr/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/"/>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <lastmod>2026-11-24</lastmod>
-  </url>
-<url>
     <loc>https://counselo-legal.com/syr/services</loc>
-    <xhtml:link rel="alternate" hreflang="en-SA" href="https://counselo-legal.com/sa/services"/>
-    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://counselo-legal.com/sa/ar/services"/>
     <xhtml:link rel="alternate" hreflang="en-SY" href="https://counselo-legal.com/syr/services"/>
     <xhtml:link rel="alternate" hreflang="ar-SY" href="https://counselo-legal.com/syr/ar/services"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/syr/services"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-11-18</lastmod>
-  </url>
-<url>
-    <loc>https://counselo-legal.com/syr/contact</loc>
-    <xhtml:link rel="alternate" hreflang="en-SA" href="https://counselo-legal.com/sa/contact"/>
-    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://counselo-legal.com/sa/ar/contact"/>
-    <xhtml:link rel="alternate" hreflang="en-SY" href="https://counselo-legal.com/syr/contact"/>
-    <xhtml:link rel="alternate" hreflang="ar-SY" href="https://counselo-legal.com/syr/ar/contact"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <lastmod>2026-11-26</lastmod>
-  </url>
-<url>
-    <loc>https://counselo-legal.com/syr/about</loc>
-    <image:image><image:loc>https://counselo-legal.com/logo.png</image:loc></image:image>
-    <image:image><image:loc>https://counselo-legal.com/omar-baghdadi.jpg</image:loc></image:image>
-    <xhtml:link rel="alternate" hreflang="en-SA" href="https://counselo-legal.com/sa/about"/>
-    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://counselo-legal.com/sa/ar/about"/>
-    <xhtml:link rel="alternate" hreflang="en-SY" href="https://counselo-legal.com/syr/about"/>
-    <xhtml:link rel="alternate" hreflang="ar-SY" href="https://counselo-legal.com/syr/ar/about"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
 <url>
     <loc>https://counselo-legal.com/syr/terms-of-service</loc>
@@ -282,43 +228,13 @@
     <lastmod>2026-11-18</lastmod>
   </url>
 <url>
-    <loc>https://counselo-legal.com/uae</loc>
-    <image:image><image:loc>https://counselo-legal.com/logo.png</image:loc></image:image>
-    <xhtml:link rel="alternate" hreflang="en-AE" href="https://counselo-legal.com/uae"/>
-    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://counselo-legal.com/uae/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/"/>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <lastmod>2026-11-24</lastmod>
-  </url>
-<url>
     <loc>https://counselo-legal.com/uae/services</loc>
     <xhtml:link rel="alternate" hreflang="en-AE" href="https://counselo-legal.com/uae/services"/>
     <xhtml:link rel="alternate" hreflang="ar-AE" href="https://counselo-legal.com/uae/ar/services"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/uae/services"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-11-18</lastmod>
-  </url>
-<url>
-    <loc>https://counselo-legal.com/uae/contact</loc>
-    <xhtml:link rel="alternate" hreflang="en-AE" href="https://counselo-legal.com/uae/contact"/>
-    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://counselo-legal.com/uae/ar/contact"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <lastmod>2026-11-26</lastmod>
-  </url>
-<url>
-    <loc>https://counselo-legal.com/uae/about</loc>
-    <image:image><image:loc>https://counselo-legal.com/logo.png</image:loc></image:image>
-    <image:image><image:loc>https://counselo-legal.com/omar-baghdadi.jpg</image:loc></image:image>
-    <xhtml:link rel="alternate" hreflang="en-AE" href="https://counselo-legal.com/uae/about"/>
-    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://counselo-legal.com/uae/ar/about"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
 <url>
     <loc>https://counselo-legal.com/uae/terms-of-service</loc>
@@ -339,51 +255,13 @@
     <lastmod>2026-11-18</lastmod>
   </url>
 <url>
-    <loc>https://counselo-legal.com/sa/ar</loc>
-    <image:image><image:loc>https://counselo-legal.com/logo.png</image:loc></image:image>
-    <xhtml:link rel="alternate" hreflang="en-SA" href="https://counselo-legal.com/sa"/>
-    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://counselo-legal.com/sa/ar"/>
-    <xhtml:link rel="alternate" hreflang="en-SY" href="https://counselo-legal.com/syr"/>
-    <xhtml:link rel="alternate" hreflang="ar-SY" href="https://counselo-legal.com/syr/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/"/>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <lastmod>2026-12-02</lastmod>
-  </url>
-<url>
     <loc>https://counselo-legal.com/sa/ar/services</loc>
     <xhtml:link rel="alternate" hreflang="en-SA" href="https://counselo-legal.com/sa/services"/>
     <xhtml:link rel="alternate" hreflang="ar-SA" href="https://counselo-legal.com/sa/ar/services"/>
-    <xhtml:link rel="alternate" hreflang="en-SY" href="https://counselo-legal.com/syr/services"/>
-    <xhtml:link rel="alternate" hreflang="ar-SY" href="https://counselo-legal.com/syr/ar/services"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/sa/services"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-02</lastmod>
-  </url>
-<url>
-    <loc>https://counselo-legal.com/sa/ar/contact</loc>
-    <xhtml:link rel="alternate" hreflang="en-SA" href="https://counselo-legal.com/sa/contact"/>
-    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://counselo-legal.com/sa/ar/contact"/>
-    <xhtml:link rel="alternate" hreflang="en-SY" href="https://counselo-legal.com/syr/contact"/>
-    <xhtml:link rel="alternate" hreflang="ar-SY" href="https://counselo-legal.com/syr/ar/contact"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <lastmod>2026-12-02</lastmod>
-  </url>
-<url>
-    <loc>https://counselo-legal.com/sa/ar/about</loc>
-    <image:image><image:loc>https://counselo-legal.com/logo.png</image:loc></image:image>
-    <image:image><image:loc>https://counselo-legal.com/omar-baghdadi.jpg</image:loc></image:image>
-    <xhtml:link rel="alternate" hreflang="en-SA" href="https://counselo-legal.com/sa/about"/>
-    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://counselo-legal.com/sa/ar/about"/>
-    <xhtml:link rel="alternate" hreflang="en-SY" href="https://counselo-legal.com/syr/about"/>
-    <xhtml:link rel="alternate" hreflang="ar-SY" href="https://counselo-legal.com/syr/ar/about"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
 <url>
     <loc>https://counselo-legal.com/sa/ar/terms-of-service</loc>
@@ -408,51 +286,13 @@
     <lastmod>2026-11-18</lastmod>
   </url>
 <url>
-    <loc>https://counselo-legal.com/syr/ar</loc>
-    <image:image><image:loc>https://counselo-legal.com/logo.png</image:loc></image:image>
-    <xhtml:link rel="alternate" hreflang="en-SA" href="https://counselo-legal.com/sa"/>
-    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://counselo-legal.com/sa/ar"/>
-    <xhtml:link rel="alternate" hreflang="en-SY" href="https://counselo-legal.com/syr"/>
-    <xhtml:link rel="alternate" hreflang="ar-SY" href="https://counselo-legal.com/syr/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/"/>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <lastmod>2026-11-24</lastmod>
-  </url>
-<url>
     <loc>https://counselo-legal.com/syr/ar/services</loc>
-    <xhtml:link rel="alternate" hreflang="en-SA" href="https://counselo-legal.com/sa/services"/>
-    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://counselo-legal.com/sa/ar/services"/>
     <xhtml:link rel="alternate" hreflang="en-SY" href="https://counselo-legal.com/syr/services"/>
     <xhtml:link rel="alternate" hreflang="ar-SY" href="https://counselo-legal.com/syr/ar/services"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/syr/services"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-11-18</lastmod>
-  </url>
-<url>
-    <loc>https://counselo-legal.com/syr/ar/contact</loc>
-    <xhtml:link rel="alternate" hreflang="en-SA" href="https://counselo-legal.com/sa/contact"/>
-    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://counselo-legal.com/sa/ar/contact"/>
-    <xhtml:link rel="alternate" hreflang="en-SY" href="https://counselo-legal.com/syr/contact"/>
-    <xhtml:link rel="alternate" hreflang="ar-SY" href="https://counselo-legal.com/syr/ar/contact"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <lastmod>2026-11-26</lastmod>
-  </url>
-<url>
-    <loc>https://counselo-legal.com/syr/ar/about</loc>
-    <image:image><image:loc>https://counselo-legal.com/logo.png</image:loc></image:image>
-    <image:image><image:loc>https://counselo-legal.com/omar-baghdadi.jpg</image:loc></image:image>
-    <xhtml:link rel="alternate" hreflang="en-SA" href="https://counselo-legal.com/sa/about"/>
-    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://counselo-legal.com/sa/ar/about"/>
-    <xhtml:link rel="alternate" hreflang="en-SY" href="https://counselo-legal.com/syr/about"/>
-    <xhtml:link rel="alternate" hreflang="ar-SY" href="https://counselo-legal.com/syr/ar/about"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
 <url>
     <loc>https://counselo-legal.com/syr/ar/terms-of-service</loc>
@@ -477,43 +317,13 @@
     <lastmod>2026-11-18</lastmod>
   </url>
 <url>
-    <loc>https://counselo-legal.com/uae/ar</loc>
-    <image:image><image:loc>https://counselo-legal.com/logo.png</image:loc></image:image>
-    <xhtml:link rel="alternate" hreflang="en-AE" href="https://counselo-legal.com/uae"/>
-    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://counselo-legal.com/uae/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/"/>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <lastmod>2026-11-24</lastmod>
-  </url>
-<url>
     <loc>https://counselo-legal.com/uae/ar/services</loc>
     <xhtml:link rel="alternate" hreflang="en-AE" href="https://counselo-legal.com/uae/services"/>
     <xhtml:link rel="alternate" hreflang="ar-AE" href="https://counselo-legal.com/uae/ar/services"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/uae/services"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-11-18</lastmod>
-  </url>
-<url>
-    <loc>https://counselo-legal.com/uae/ar/contact</loc>
-    <xhtml:link rel="alternate" hreflang="en-AE" href="https://counselo-legal.com/uae/contact"/>
-    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://counselo-legal.com/uae/ar/contact"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <lastmod>2026-11-26</lastmod>
-  </url>
-<url>
-    <loc>https://counselo-legal.com/uae/ar/about</loc>
-    <image:image><image:loc>https://counselo-legal.com/logo.png</image:loc></image:image>
-    <image:image><image:loc>https://counselo-legal.com/omar-baghdadi.jpg</image:loc></image:image>
-    <xhtml:link rel="alternate" hreflang="en-AE" href="https://counselo-legal.com/uae/about"/>
-    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://counselo-legal.com/uae/ar/about"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://counselo-legal.com/"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
 <url>
     <loc>https://counselo-legal.com/uae/ar/terms-of-service</loc>

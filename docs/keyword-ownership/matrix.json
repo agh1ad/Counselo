@@ -8,7 +8,7 @@
       "language": "ar",
       "intent_id": "online-consultation",
       "intent": "online consultation",
-      "target_url": "https://counselo-legal.com/sa/ar",
+      "target_url": "https://counselo-legal.com/sa/ar/services",
       "target_status": "existing",
       "content_gap": "Confirm paid consultation scope, deliverable, response target and fee-setting before booking. ",
       "external_authority_gap": "Not independently verified in the audit: Independently corroborated platform-to-practitioner relationship and professional-directory profile.",
@@ -30,7 +30,8 @@
         "h2": "منصة قانونية إلكترونية لمسائل السعودية | الاستشارة القانونية الإلكترونية المتكاملة | كيف تحصل على استشارتك القانونية | تأسست على يد المحامي والمستشار القانوني عمر البغدادي | عندما تستلزم القضية حضوراً شخصياً | خبرة قانونية لكل عميل | مجالات الممارسة الرئيسية — المملكة العربية السعودية | أحدث مقالاتنا وأعمالنا القانونية | من يقدم العمل وما الذي يحدد بتكليف مستقل | اعرف أساس الخدمة قبل البدء | استجابة قانونية احترافية ضمن وقت استجابة مستهدف خلال 24 ساعة، بحسب النطاق والاستعجال واكتمال المعلومات وتوفر الخدمة. | أسئلة تساعدك على تحديد الخطوة التالية | منظور يشمل المملكة. تفكير قانوني سعودي دقيق. | شبكة عمر البغدادي القانونية"
       },
       "local_page_evidence_basis": "Local rendered copy snapshot 2026-09-07, commit 0b90299; not live deployment or indexing evidence",
-      "intent_stage": "Hire or evaluate legal help; some results also satisfy self-service information needs"
+      "intent_stage": "Hire or evaluate legal help; some results also satisfy self-service information needs",
+      "previous_target_url": "https://counselo-legal.com/sa/ar"
     },
     {
       "query": "online legal consultation Saudi Arabia",
@@ -38,7 +39,7 @@
       "language": "en",
       "intent_id": "online-consultation",
       "intent": "online consultation",
-      "target_url": "https://counselo-legal.com/sa",
+      "target_url": "https://counselo-legal.com/sa/services",
       "target_status": "existing",
       "content_gap": "Confirm paid consultation scope, deliverable, response target and fee-setting before booking. ",
       "external_authority_gap": "Not independently verified in the audit: Independently corroborated platform-to-practitioner relationship and professional-directory profile.",
@@ -60,7 +61,8 @@
         "h2": "Online legal platform for Saudi Arabia matters | Comprehensive Online Legal Consultation | How to Get Your Legal Consultation | Founded by Lawyer and Legal Counsel Omar Al-Baghdadi | When a Matter Requires In-Person Presence | Legal Expertise for Every Client | Core Practice Areas — Saudi Arabia | Latest legal articles and work | Who provides the work, and what is separately scoped | Know the basis of the service before you begin | Discuss Your Matter with CounselO. | Questions to clarify your next step | Kingdom-wide perspective. Precise Saudi legal thinking. | Omar Al-Baghdadi Legal Network"
       },
       "local_page_evidence_basis": "Local rendered copy snapshot 2026-09-07, commit 0b90299; not live deployment or indexing evidence",
-      "intent_stage": "Hire or evaluate legal help; some results also satisfy self-service information needs"
+      "intent_stage": "Hire or evaluate legal help; some results also satisfy self-service information needs",
+      "previous_target_url": "https://counselo-legal.com/sa"
     },
     {
       "query": "محامي شركات السعودية",
@@ -1212,7 +1214,7 @@
       "language": "ar",
       "intent_id": "online-consultation",
       "intent": "online consultation",
-      "target_url": "https://counselo-legal.com/uae/ar",
+      "target_url": "https://counselo-legal.com/uae/ar/services",
       "target_status": "existing",
       "content_gap": "Confirm paid consultation scope, deliverable, response target and fee-setting before booking. ",
       "external_authority_gap": "Not independently verified in the audit: Independently corroborated platform-to-practitioner relationship and professional-directory profile.",
@@ -1234,7 +1236,8 @@
         "h2": "منصة قانونية إلكترونية لمسائل الإمارات | الاستشارة القانونية الإلكترونية المتكاملة | كيف تحصل على استشارتك القانونية | تأسست على يد المحامي والمستشار القانوني عمر البغدادي | عندما تستلزم القضية حضوراً شخصياً | خبرة قانونية لكل عميل | مجالات الممارسة الأساسية — الإمارات العربية المتحدة | أحدث المقالات والأعمال القانونية | من يقدم العمل وما الذي يحدد بتكليف مستقل | اعرف أساس الخدمة قبل البدء | ابدأ بالاختصاص الإماراتي الصحيح. | أسئلة تساعدك على تحديد الخطوة التالية | منظور يشمل دولة الإمارات. تفكير دقيق في الاختصاص. | شبكة عمر البغدادي القانونية"
       },
       "local_page_evidence_basis": "Local rendered copy snapshot 2026-09-07, commit 0b90299; not live deployment or indexing evidence",
-      "intent_stage": "Hire or evaluate legal help; some results also satisfy self-service information needs"
+      "intent_stage": "Hire or evaluate legal help; some results also satisfy self-service information needs",
+      "previous_target_url": "https://counselo-legal.com/uae/ar"
     },
     {
       "query": "online legal consultation UAE",
@@ -1242,7 +1245,7 @@
       "language": "en",
       "intent_id": "online-consultation",
       "intent": "online consultation",
-      "target_url": "https://counselo-legal.com/uae",
+      "target_url": "https://counselo-legal.com/uae/services",
       "target_status": "existing",
       "content_gap": "Confirm paid consultation scope, deliverable, response target and fee-setting before booking. ",
       "external_authority_gap": "Not independently verified in the audit: Independently corroborated platform-to-practitioner relationship and professional-directory profile.",
@@ -1264,7 +1267,8 @@
         "h2": "Online legal platform for UAE matters | Comprehensive Online Legal Consultation | How to Get Your Legal Consultation | Founded by Lawyer and Legal Counsel Omar Al-Baghdadi | When a Matter Requires In-Person Presence | Legal Expertise for Every Client | Core Practice Areas — United Arab Emirates | Latest legal articles and work | Who provides the work, and what is separately scoped | Know the basis of the service before you begin | Start with the Right UAE Jurisdiction. | Questions to clarify your next step | UAE-wide perspective. Precise jurisdictional thinking. | Omar Al-Baghdadi Legal Network"
       },
       "local_page_evidence_basis": "Local rendered copy snapshot 2026-09-07, commit 0b90299; not live deployment or indexing evidence",
-      "intent_stage": "Hire or evaluate legal help; some results also satisfy self-service information needs"
+      "intent_stage": "Hire or evaluate legal help; some results also satisfy self-service information needs",
+      "previous_target_url": "https://counselo-legal.com/uae"
     },
     {
       "query": "محامي شركات الإمارات",
@@ -2412,7 +2416,7 @@
       "language": "ar",
       "intent_id": "online-consultation",
       "intent": "online consultation",
-      "target_url": "https://counselo-legal.com/syr/ar",
+      "target_url": "https://counselo-legal.com/syr/ar/services",
       "target_status": "existing",
       "content_gap": "Confirm paid consultation scope, deliverable, response target and fee-setting before booking. ",
       "external_authority_gap": "Not independently verified in the audit: Independently corroborated platform-to-practitioner relationship and professional-directory profile.",
@@ -2434,7 +2438,8 @@
         "h2": "منصة قانونية إلكترونية لمسائل سوريا | الاستشارة القانونية الإلكترونية المتكاملة | كيف تحصل على استشارتك القانونية | تأسست على يد المحامي والمستشار القانوني عمر البغدادي | عندما تستلزم القضية حضوراً شخصياً | خبرة قانونية لكل عميل | مجالات الممارسة الرئيسية في سوريا | أحدث مقالاتنا وأعمالنا القانونية | من يقدم العمل وما الذي يحدد بتكليف مستقل | اعرف أساس الخدمة قبل البدء | استجابة قانونية احترافية ضمن وقت استجابة مستهدف خلال 24 ساعة، بحسب النطاق والاستعجال واكتمال المعلومات وتوفر الخدمة. | أسئلة تساعدك على تحديد الخطوة التالية | منظور يشمل سوريا. تحليل دقيق للقانون المدني. | شبكة عمر البغدادي القانونية"
       },
       "local_page_evidence_basis": "Local rendered copy snapshot 2026-09-07, commit 0b90299; not live deployment or indexing evidence",
-      "intent_stage": "Hire or evaluate legal help; some results also satisfy self-service information needs"
+      "intent_stage": "Hire or evaluate legal help; some results also satisfy self-service information needs",
+      "previous_target_url": "https://counselo-legal.com/syr/ar"
     },
     {
       "query": "online legal consultation Syria",
@@ -2442,7 +2447,7 @@
       "language": "en",
       "intent_id": "online-consultation",
       "intent": "online consultation",
-      "target_url": "https://counselo-legal.com/syr",
+      "target_url": "https://counselo-legal.com/syr/services",
       "target_status": "existing",
       "content_gap": "Confirm paid consultation scope, deliverable, response target and fee-setting before booking. ",
       "external_authority_gap": "Not independently verified in the audit: Independently corroborated platform-to-practitioner relationship and professional-directory profile.",
@@ -2464,7 +2469,8 @@
         "h2": "Online legal platform for Syria matters | Comprehensive Online Legal Consultation | How to Get Your Legal Consultation | Founded by Lawyer and Legal Counsel Omar Al-Baghdadi | When a Matter Requires In-Person Presence | Legal Expertise for Every Client | Core Practice Areas in Syria | Latest legal articles and work | Who provides the work, and what is separately scoped | Know the basis of the service before you begin | Discuss Your Matter with CounselO. | Questions to clarify your next step | Syria-wide perspective. Precise civil-law analysis. | Omar Al-Baghdadi Legal Network"
       },
       "local_page_evidence_basis": "Local rendered copy snapshot 2026-09-07, commit 0b90299; not live deployment or indexing evidence",
-      "intent_stage": "Hire or evaluate legal help; some results also satisfy self-service information needs"
+      "intent_stage": "Hire or evaluate legal help; some results also satisfy self-service information needs",
+      "previous_target_url": "https://counselo-legal.com/syr"
     },
     {
       "query": "محامي شركات سوريا",
@@ -3807,7 +3813,7 @@
       "language": "ar",
       "intent_id": "local-practitioner-selection",
       "intent": "Find a Damascus practitioner",
-      "target_url": "https://counselo-legal.com/syr/ar",
+      "target_url": "https://counselo-legal.com/syr/ar/services",
       "target_status": "conditional",
       "content_gap": "Country homepage is a provisional contact destination, not a verified Damascus practitioner page. Establish a named practitioner, location and permitted scope before targeting this local-provider query.",
       "external_authority_gap": "Not independently verified: named authorised practitioner, corroborated professional listing and actual city service/location evidence.",
@@ -3829,7 +3835,8 @@
         "h2": "منصة قانونية إلكترونية لمسائل سوريا | الاستشارة القانونية الإلكترونية المتكاملة | كيف تحصل على استشارتك القانونية | تأسست على يد المحامي والمستشار القانوني عمر البغدادي | عندما تستلزم القضية حضوراً شخصياً | خبرة قانونية لكل عميل | مجالات الممارسة الرئيسية في سوريا | أحدث مقالاتنا وأعمالنا القانونية | من يقدم العمل وما الذي يحدد بتكليف مستقل | اعرف أساس الخدمة قبل البدء | استجابة قانونية احترافية ضمن وقت استجابة مستهدف خلال 24 ساعة، بحسب النطاق والاستعجال واكتمال المعلومات وتوفر الخدمة. | أسئلة تساعدك على تحديد الخطوة التالية | منظور يشمل سوريا. تحليل دقيق للقانون المدني. | شبكة عمر البغدادي القانونية"
       },
       "local_page_evidence_basis": "Local rendered copy snapshot 2026-09-07, commit 0b90299; not live deployment or indexing evidence",
-      "intent_stage": "Hire or evaluate legal help; some results also satisfy self-service information needs"
+      "intent_stage": "Hire or evaluate legal help; some results also satisfy self-service information needs",
+      "previous_target_url": "https://counselo-legal.com/syr/ar"
     },
     {
       "query": "تثبيت زواج في سوريا",

@@ -14,7 +14,7 @@
 .home-refined :is(h1,h2,h3) { font-family: var(--app-font-sans); font-weight: 700; }
 .home-refined h2 { max-width: none; font-size: clamp(1.8rem,3vw,2.65rem); line-height: 1.22; letter-spacing: -.035em; margin-bottom: 1.25rem; }
 .home-refined p { line-height: 1.7; }
-.home-refined [id] { scroll-margin-top: 1.5rem; }
+.home-refined [id] { scroll-margin-top: 6rem; }
 .home-refined .home-button { min-height: 50px; padding: .85rem 1.3rem; border-radius: 8px; font-weight: 700; color: #113e30; background: var(--home-gold); border: 1px solid var(--home-gold); gap: 1rem; }
 .home-refined .home-button:hover { background: #f0d191; text-decoration: none; }
 .home-refined .home-text-link { font-size: .95rem; font-weight: 650; text-underline-offset: 5px; min-height: 44px; display: inline-flex; align-items: center; gap: .6rem; }

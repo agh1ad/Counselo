@@ -23,6 +23,18 @@ test("the contact page offers direct channels at the existing anchor without a f
   assert.equal(new URL(direct.whatsappUrl).pathname, `/${contactPoint.telephone.slice(1)}`);
 });
 
+test("a global enquiry carries no implied jurisdiction, topic or fee", () => {
+  for (const isArabic of [false, true]) {
+    const details = getDirectContactDetails(undefined, "?service=family-law&consultation=family-law", isArabic);
+    assert.equal(details.selectedService, "");
+    assert.equal(details.consultationPrice, undefined);
+    assert.equal(details.representationRequested, false);
+    assert.doesNotMatch(details.message, /Saudi|Syria|UAE|السعودية|سوريا|الإمارات/);
+    assert.equal(new URL(details.emailUrl).searchParams.get("body"), details.message);
+    assert.equal(new URL(details.whatsappUrl).searchParams.get("text"), details.message);
+  }
+});
+
 test("every published consultation category retains its amount in direct WhatsApp and email drafts", () => {
   for (const region of ["sa", "syr", "uae"] as const) for (const isArabic of [false, true]) {
     for (const price of getConsultationPrices(region)) {

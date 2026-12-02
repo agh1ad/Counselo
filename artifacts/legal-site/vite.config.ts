@@ -1,5 +1,6 @@
 import { defineConfig, type Plugin } from "vite";
 import { isRetiredPublicPath, retiredPageHtml, RETIRED_RESPONSE_HEADERS } from "../../lib/api-zod/src/retired-public-routes";
+import { countryPageRedirect } from "../../lib/api-zod/src/public-site-policy";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
@@ -40,8 +41,14 @@ const basePath = process.env.BASE_PATH ?? "/";
 // Whether this is the SSR bundle build (VITE_SSR=true vite build)
 const isSSR = process.env.VITE_SSR === "true";
 
-function retiredPagesPlugin(): Plugin {
-  const middleware = (req: { url?: string }, res: import("node:http").ServerResponse, next: () => void) => {
+function migratedAndRetiredPagesPlugin(): Plugin {
+  const middleware = (req: { url?: string; method?: string }, res: import("node:http").ServerResponse, next: () => void) => {
+    const migrated = req.method === "GET" || req.method === "HEAD" ? countryPageRedirect(req.url ?? "/") : undefined;
+    if (migrated) {
+      res.writeHead(301, { Location: migrated, "Cache-Control": "public, max-age=86400" });
+      res.end();
+      return;
+    }
     if (!isRetiredPublicPath(req.url ?? "/")) return next();
     res.writeHead(410, RETIRED_RESPONSE_HEADERS);
     res.end(retiredPageHtml(req.url ?? "/"));
@@ -74,7 +81,7 @@ function sitemapPlugin() {
 export default defineConfig({
   base: basePath,
   plugins: [
-    retiredPagesPlugin(),
+    migratedAndRetiredPagesPlugin(),
     publicDocumentsPreviewPlugin(),
     sitemapPlugin(),
     react(),

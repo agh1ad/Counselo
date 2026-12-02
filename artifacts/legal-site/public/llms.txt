@@ -1,6 +1,6 @@
 # CounselO Legal — optional machine-readable documentation
 
-Last updated: 2026-11-26
+Last updated: 2026-12-03
 
 CounselO Legal provides comprehensive legal support for individuals, families, businesses and investors across Saudi Arabia, Syria and the UAE, in Arabic and English. Consult online, review documents and follow your matter remotely from home or work. One CounselO team handles the full legal journey: online consultation, contracts, dispute strategy, litigation, arbitration, representation and continuing support. The CounselO team comprises locally licensed lawyers and law offices that handle representation in the relevant jurisdiction. Matters range from straightforward legal questions to complex multi-party and cross-border disputes.
 
@@ -16,8 +16,8 @@ Omar Al-Baghdadi (عمر البغدادي; also published as Omar Riyad Al-Baghd
 - [Official professional profile — Arabic](https://omarbaghdadi.com/ar)
 - [Current published portrait of Omar Al-Baghdadi](https://omarbaghdadi.com/images/omar-al-baghdadi.jpg)
 - [The same portrait published on CounselO](https://counselo-legal.com/omar-baghdadi.jpg)
-- [Founder biography and portrait on CounselO](https://counselo-legal.com/sa/about#about-founder-heading)
-- [Founder biography and portrait — Arabic](https://counselo-legal.com/sa/ar/about#about-founder-heading)
+- [Founder biography and portrait on CounselO](https://counselo-legal.com/about#about-founder-heading)
+- [Founder biography and portrait — Arabic](https://counselo-legal.com/ar/about#about-founder-heading)
 
 The official profile, CounselO and BaghdadiLaw identify the same person with the structured-data identifier `https://omarbaghdadi.com/#omar-al-baghdadi`. The portrait is identified by `https://omarbaghdadi.com/#omar-primary-image`.
 
@@ -89,13 +89,8 @@ CounselO’s team includes Abdullah Al-Anzi Law Office in Dammam and Jubail, Sau
 
 ## Main pages
 
-- [UAE — English](https://counselo-legal.com/uae)
-- [UAE — Arabic](https://counselo-legal.com/uae/ar)
-- [Saudi Arabia — English](https://counselo-legal.com/sa)
-- [Saudi Arabia — Arabic](https://counselo-legal.com/sa/ar)
-- [Syria — English](https://counselo-legal.com/syr)
-- [Syria — Arabic](https://counselo-legal.com/syr/ar)
-- [Contact our legal team](https://counselo-legal.com/sa/contact)
+- [CounselO Legal](https://counselo-legal.com/) · [كاونسلو](https://counselo-legal.com/ar)
+- [Contact our legal team](https://counselo-legal.com/contact) · [تواصل معنا](https://counselo-legal.com/ar/contact)
 - [Terms of service and engagement boundaries](https://counselo-legal.com/sa/terms-of-service)
 - [Privacy policy](https://counselo-legal.com/sa/privacy-policy)
 
@@ -106,26 +101,18 @@ CounselO’s team includes Abdullah Al-Anzi Law Office in Dammam and Jubail, Sau
 - [CounselO Legal Library — Arabic](https://counselo-legal.com/ar/legal-library)
 - [CounselO’s professional portfolio and case studies](https://counselo-legal.com/our-work)
 - [CounselO’s professional portfolio and case studies — Arabic](https://counselo-legal.com/ar/our-work)
-- [CounselO and its legal team — Saudi Arabia](https://counselo-legal.com/sa/about)
-- [CounselO and its legal team — Saudi Arabia, Arabic](https://counselo-legal.com/sa/ar/about)
-- [CounselO and its legal team — Syria](https://counselo-legal.com/syr/about)
-- [CounselO and its legal team — Syria, Arabic](https://counselo-legal.com/syr/ar/about)
-- [CounselO and its legal team — UAE](https://counselo-legal.com/uae/about)
-- [CounselO and its legal team — UAE, Arabic](https://counselo-legal.com/uae/ar/about)
+- [CounselO and its legal team](https://counselo-legal.com/about) · [من نحن](https://counselo-legal.com/ar/about)
 - [Editorial standards, methodology, sources, reviewer and correction information](https://counselo-legal.com/blog)
-- [Report a correction or factual error](https://counselo-legal.com/sa/contact?subject=article-correction)
+- [Report a correction or factual error](https://counselo-legal.com/contact?subject=article-correction)
 
 Articles identify their author, reviewer, jurisdiction, legal sources, review date and correction route. Our Work presents CounselO’s professional work and results through published case studies and legal work files authored by our team. Each publication retains its author credit and any attribution to an original source. Refer to each publication page and its PDF together for the matter, strategy, legal work and outcome.
 
 ## Working with our team
 
-The contact pages explain four steps: contact our team through WhatsApp or email, review the requirements with our team, agree the scope and fees, then receive the legal work and follow progress remotely. Our team advises, drafts, negotiates and represents you through the agreed stages. The legal library brings together legal articles, analysis and our team’s published case studies.
+The contact page explains four steps: contact our team through WhatsApp or email, review the requirements with our team, agree the scope and fees, then receive the legal work and follow progress remotely. Our team advises, drafts, negotiates and represents you through the agreed stages. The legal library brings together legal articles, analysis and our team’s published case studies.
 
 An engagement may cover a focused consultation, comprehensive document review, contract or memorandum drafting, dispute preparation, continuing support or representation by the CounselO team. CounselO confirms the scope, deliverables, timing, fee, payment method and included follow-up before paid work begins.
 
-- [Discuss your legal matter — UAE](https://counselo-legal.com/uae/contact)
-- [Discuss your legal matter — Saudi Arabia](https://counselo-legal.com/sa/contact)
-- [Discuss your legal matter — Syria](https://counselo-legal.com/syr/contact)
 - WhatsApp / phone: +966 59 485 0247
 - Email: info@counselo-legal.com
 

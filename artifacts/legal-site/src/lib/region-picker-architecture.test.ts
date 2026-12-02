@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 import { homepageContent } from "../components/home/homepage-content";
 
 const source = readFileSync(resolve(process.cwd(), "src/components/home/global-homepage.tsx"), "utf8");
-const regional = readFileSync(resolve(process.cwd(), "src/pages/home.tsx"), "utf8");
+const directory = readFileSync(resolve(process.cwd(), "src/pages/services.tsx"), "utf8");
 
 test("global homepage retains the entity hub and both locale entry points", () => {
   for (const name of ["region-picker", "ar-region-picker"]) {
@@ -13,7 +13,7 @@ test("global homepage retains the entity hub and both locale entry points", () =
     assert.match(wrapper, /GlobalHomepage/);
     if (name.startsWith("ar-")) assert.match(wrapper, /isArabic/);
   }
-  for (const required of ["COUNSELO_ORGANIZATION", "COUNSELO_WEBSITE", "LatestContentCarousels", "our-work"]) assert.ok(source.includes(required), required);
+  for (const required of ["COUNSELO_ORGANIZATION", "COUNSELO_WEBSITE", "LatestContentCarousels", "PublishedWorkEvidence"]) assert.ok(source.includes(required), required);
   assert.match(source, /PracticeDirectory/);
 });
 
@@ -53,10 +53,7 @@ test("homepage narrative follows DOM order without CSS section reordering", () =
   assert.match(source, /c\.strengths\.map/, "service benefits are consolidated in the hero strengths bar");
   assert.match(source, /LatestContentCarousels isArabic=\{isArabic\} variant="home"/, "global homepage uses the editorial content layout");
   assert.doesNotMatch(source, /<ServiceReasons|id="jurisdictions"|id="faq"|id="process"|id="founder"|href="#founder"|resources-title|home-benefits|home-experience|baghdadilaw\.co/, "do not restore removed homepage sections or founder links");
-  assert.doesNotMatch(regional, /\border-(?:\d|\[)/);
-  assert.equal((regional.match(/<PracticeDirectory/g) ?? []).length, 1, "one comprehensive service directory avoids duplicate browsing sections");
-  assert.ok(regional.indexOf('<SaudiHomeIntroduction') < regional.indexOf('<PracticeDirectory'));
-  assert.ok(regional.indexOf('<PracticeDirectory') < regional.indexOf('<LatestContentCarousels'));
-  assert.doesNotMatch(regional, /<ServiceProcess|<RegionalHomeFaq|how-it-works-heading/);
-  assert.doesNotMatch(regional, /SaudiHomepage|about-founder-heading|concise-founder/);
+  assert.doesNotMatch(source, /<(?:header|footer|main)\b/, "the homepage uses the shared site shell");
+  assert.match(directory, /copy\.points\.map/);
+  assert.match(directory, /LatestContentCarousels isArabic=\{isRTL\} region=\{region\}/);
 });

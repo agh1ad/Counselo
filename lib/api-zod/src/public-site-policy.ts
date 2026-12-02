@@ -2,8 +2,12 @@ import { getServicesForRegion, type Region } from "./region-services";
 import { ARTICLE_CONTEXT, articleModifiedAt } from "./article-context";
 import { workModifiedAt } from "./work-context";
 import { REGIONAL_SEO_REGISTRY } from "./regional-seo";
-import { COUNSELO_ABOUT_PATHS } from "./brand";
+import { COUNSELO_ABOUT_PATHS, COUNSELO_CONTACT_PATHS } from "./brand";
 import { publicWorkDocumentPath, type WorkDocumentMetadata } from "./public-work-documents";
+
+// Used only in server-generated layouts for live CMS publications.
+export const CMS_LAYOUT_SLUG = "counselo-cms-slug-placeholder";
+export const CMS_LAYOUT_BODY = "__COUNSELO_CMS_ARTICLE_OR_COLLECTION__";
 
 export const PUBLIC_BASE_URL = "https://counselo-legal.com";
 
@@ -71,6 +75,54 @@ export const LEGACY_REDIRECTS = {
   regionalArabicWork: ["/sa/ar/our-work", "/syr/ar/our-work", "/uae/ar/our-work"],
 } as const;
 
+/** Country corporate pages superseded by the bilingual global site. */
+export const COUNTRY_PAGE_REDIRECTS: Readonly<Record<string, string>> = Object.fromEntries(
+  PUBLIC_REGION_PREFIXES.flatMap(prefix => {
+    const language = prefix.endsWith("/ar") ? "ar" : "en";
+    return [
+      [prefix, `${prefix}/services`],
+      [`${prefix}/about`, COUNSELO_ABOUT_PATHS[language]],
+      [`${prefix}/contact`, COUNSELO_CONTACT_PATHS[language]],
+    ];
+  }),
+);
+
+/** Resolve the full request in one hop, including old flat-file and slash variants. */
+export function countryPageRedirect(input: string): string | undefined {
+  const suffixStart = input.search(/[?#]/);
+  const path = (suffixStart < 0 ? input : input.slice(0, suffixStart)).replace(/\/+$/, "");
+  const flat = /^\/__pages\/(sa|syr|uae)(-ar)?(?:-(about|contact))?\.html$/i.exec(path);
+  const source = (flat ? `/${flat[1]}${flat[2] ? "/ar" : ""}${flat[3] ? `/${flat[3]}` : ""}` : path).toLowerCase();
+  const target = COUNTRY_PAGE_REDIRECTS[source];
+  if (!target) return undefined;
+  const suffix = suffixStart < 0 ? "" : input.slice(suffixStart);
+  // Preserve the originating jurisdiction for legacy, service-specific contact links.
+  if (source.endsWith("/contact") && /^\?/.test(suffix)) {
+    const [search, hash] = suffix.slice(1).split("#", 2);
+    const params = new URLSearchParams(search);
+    if (["service", "problem", "topic", "work", "consultation"].some(key => params.has(key))) {
+      params.set("region", source.split("/")[1]);
+      return `${target}?${params}${hash === undefined ? "" : `#${hash}`}`;
+    }
+  }
+  return target + suffix;
+}
+
+/** Language counterpart for every canonical route, preserving filters and fragments. */
+export function getAlternateLanguagePath(input: string): string {
+  const suffixStart = input.search(/[?#]/);
+  const path = suffixStart < 0 ? input : input.slice(0, suffixStart);
+  const suffix = suffixStart < 0 ? "" : input.slice(suffixStart);
+  if (path === "/blog") return "/blog/ar" + suffix;
+  if (path === "/blog/ar") return "/blog" + suffix;
+  if (path.startsWith("/blog/en/")) return path.replace("/blog/en/", "/blog/ar/") + suffix;
+  if (path.startsWith("/blog/ar/")) return path.replace("/blog/ar/", "/blog/en/") + suffix;
+  const regional = /^\/(sa|syr|uae)(\/ar)?(\/.*)?$/.exec(path);
+  if (regional) return `/${regional[1]}${regional[2] ? "" : "/ar"}${regional[3] ?? ""}${suffix}`;
+  if (path === "/" || path === "/ar") return (path === "/" ? "/ar" : "/") + suffix;
+  return (path.startsWith("/ar/") ? path.slice(3) : "/ar" + path) + suffix;
+}
+
 export function routeToFlatFilename(route: string): string {
   return `${route.replace(/^\//, "").replace(/\//g, "-")}.html`;
 }
@@ -84,10 +136,7 @@ export function toArabicRoute(route: string): string {
 /** The complete build-time inventory for the public renderer. */
 export function getPublicRouteInventory(): string[] {
   const englishRoutes = REGIONAL_SEO_REGISTRY.flatMap(({ region, pathPrefix }) => [
-    pathPrefix,
     `${pathPrefix}/services`,
-    `${pathPrefix}/about`,
-    `${pathPrefix}/contact`,
     `${pathPrefix}/terms-of-service`,
     `${pathPrefix}/privacy-policy`,
     ...getServicesForRegion(region as Region).map((service) => `${pathPrefix}/services/${service.slug}`),
@@ -96,6 +145,7 @@ export function getPublicRouteInventory(): string[] {
     "/",
     "/ar",
     ...Object.values(COUNSELO_ABOUT_PATHS),
+    ...Object.values(COUNSELO_CONTACT_PATHS),
     ...Object.values(ABDULLAH_PROFILE_PATHS),
     ...Object.values(OMAR_ABDULLAH_PROFILE_PATHS),
     ...Object.values(BAGHDADI_LAW_PROFILE_PATHS),
@@ -286,7 +336,7 @@ export function buildHreflangLinks(path: string): string[] {
       ["ar", "/ar"],
     ].map(([language, target]) => `${language}|${canonicalPublicUrl(target)}`);
   }
-  const sharedPair = [COUNSELO_ABOUT_PATHS, UAE_SYRIA_CONSULTATION_PATHS].find(({ en, ar }) => path === en || path === ar);
+  const sharedPair = [COUNSELO_ABOUT_PATHS, COUNSELO_CONTACT_PATHS, UAE_SYRIA_CONSULTATION_PATHS].find(({ en, ar }) => path === en || path === ar);
   if (sharedPair) {
     return [
       ["en", sharedPair.en],
@@ -296,6 +346,15 @@ export function buildHreflangLinks(path: string): string[] {
   }
   const regionMatch = path.match(new RegExp(`^/(${REGION_PREFIX_PATTERN})(/ar)?(?=/|$)`));
   const currentRegion = regionMatch?.[1] as Region | undefined;
+  if (currentRegion && /^\/(?:sa|syr|uae)(?:\/ar)?\/services$/.test(path)) {
+    const profile = REGIONAL_SEO_REGISTRY.find(entry => entry.region === currentRegion)!;
+    const english = `${profile.pathPrefix}/services`;
+    return [
+      [profile.hreflang.en, english],
+      [profile.hreflang.ar, `${profile.pathPrefix}/ar/services`],
+      ["x-default", english],
+    ].map(([language, target]) => `${language}|${canonicalPublicUrl(target)}`);
+  }
   if (currentRegion === "uae") {
     const basePath = path.replace(/^\/uae(\/ar)?/, "");
     const profile = REGIONAL_SEO_REGISTRY.find((entry) => entry.region === currentRegion)!;

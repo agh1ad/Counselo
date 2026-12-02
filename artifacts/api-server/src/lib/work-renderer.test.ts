@@ -151,7 +151,7 @@ test("unprerendered work retains localized evidence, service and collection rela
     assert.equal(work.encoding.creator["@id"], work.creator["@id"]);
     assert.equal(work.encoding.publisher["@id"], COUNSELO_ENTITY_IDS.organization);
     assert.ok(html.includes(`href="/syr${ar ? "/ar" : ""}/services/contracts"`));
-    assert.ok(html.includes(`href="/syr${ar ? "/ar" : ""}/contact"`));
+    assert.ok(html.includes(`href="${ar ? "/ar" : ""}/contact?region=syr"`));
     assert.doesNotMatch(JSON.stringify(work), /"(?:reviewedBy|aggregateRating|reviewCount|citation)"/);
   }
 });

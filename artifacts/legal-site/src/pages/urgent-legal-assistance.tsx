@@ -1,3 +1,4 @@
+import { regionalContactPath } from "@workspace/api-zod/browser";
 import { ServiceExperience, ServiceContact } from "@/components/legal/service-experience";
 import { servicePageCopy } from "@/lib/experience-page-copy";
 import { serviceSearchCopy } from "@/lib/search-intent-copy";
@@ -34,7 +35,7 @@ export default function UrgentLegalAssistance() {
   const schema = [
     { "@context": "https://schema.org", "@type": "Service", "@id": `${url}#service`, name: title, description: `${c.intro} ${c.timing} ${c.availability}`, url, serviceType: c.title, provider: { "@id": COUNSELO_ENTITY_IDS.organization }, availableChannel: [{ "@type": "ServiceChannel", serviceUrl: contacts.whatsapp, availableLanguage: ["Arabic", "English"] }] },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
-      { "@type": "ListItem", position: 1, name: isRTL ? "الرئيسية" : "Home", item: `https://counselo-legal.com${regional ? regionPrefix : isRTL ? "/ar" : "/"}` },
+      { "@type": "ListItem", position: 1, name: isRTL ? "الرئيسية" : "Home", item: `https://counselo-legal.com${isRTL ? "/ar" : "/"}` },
       ...(regional ? [{ "@type": "ListItem", position: 2, name: isRTL ? "الخدمات" : "Services", item: `https://counselo-legal.com${regionPrefix}/services` }] : []),
       { "@type": "ListItem", position: regional ? 3 : 2, name: c.title, item: url },
     ] },
@@ -57,7 +58,7 @@ export default function UrgentLegalAssistance() {
     pageCopy.introduction = isRTL ? `يعدّ فريق كاونسلو المذكرات القانونية ولوائح الدعاوى ومراجعات العقود العاجلة أونلاين، مستنداً إلى خبرة الفريق في الصياغة القانونية وفحص المستندات والتحضير للإجراءات. حدد الدولة والجهة المعنية ليقيّم الفريق طلبك وفق اختصاصه.` : `CounselO’s experienced legal team prepares urgent legal memoranda, statements of claim and contract reviews online, drawing on the team’s experience in legal drafting, document analysis and procedural preparation. Tell us the country and authority involved so we can assess your request in its jurisdiction.`;
   }
   pageCopy.invitation = isRTL ? "تواصل مع فريقنا لتقييم المستند المطلوب وموعده بسرعة. تشمل الخدمة العاجلة بهدف التسليم خلال ثلاث ساعات المستند أو مراجعة العقد القائم المتفق عليها. وإذا احتجت إلى الإيداع لدى المحكمة أو حضور الجلسات أو متابعة المواعيد، يتولى محامو فريقنا المرخصون محلياً ذلك بعد الاتفاق معك على النطاق والأتعاب والوقت اللازم." : "Contact our team for a prompt assessment of the document and deadline. The three-hour urgent package covers the agreed document or review of an existing contract. If you need court filing, hearing attendance or deadline management, our locally licensed team lawyers handle that work after we agree its scope, fees and timing with you.";
-  const contactHref = regional ? `${regionPrefix}/contact?service=urgent-legal-assistance#consultation-request` : contacts.email;
+  const contactHref = regional ? `${regionalContactPath(region, isRTL ? "ar" : "en")}&service=urgent-legal-assistance#consultation-request` : contacts.email;
 
   return <div className={`urgent-page service-reading-page legal-experience-page${regional && region === "sa" ? " saudi-reading-page" : ""}`} dir={isRTL ? "rtl" : "ltr"}>
     <Helmet>{regional && <meta name="geo.region" content={{ sa: "SA", syr: "SY", uae: "AE" }[region]} />}</Helmet>

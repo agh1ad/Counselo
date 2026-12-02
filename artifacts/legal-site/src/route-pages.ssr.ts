@@ -3,7 +3,6 @@
 // for the SSR bundle.
 export { default as RegionPicker } from "@/pages/region-picker";
 export { default as ArRegionPicker } from "@/pages/ar-region-picker";
-export { default as Home } from "@/pages/home";
 export { default as Services } from "@/pages/services";
 export { default as Contact } from "@/pages/contact";
 export { default as ServiceDetail } from "@/pages/service-detail";
@@ -11,7 +10,6 @@ export { default as LegalProblemDetail } from "@/pages/legal-problem-detail";
 export { default as AbdullahProfile } from "@/pages/abdullah-profile";
 export { default as BaghdadiLawProfile } from "@/pages/baghdadi-law-profile";
 export { default as OmarAbdullahProfile } from "@/pages/omar-abdullah-profile";
-export { default as About } from "@/pages/about";
 export { default as GlobalAbout } from "@/pages/global-about";
 export { default as Blog } from "@/pages/blog";
 export { default as BlogPost } from "@/pages/blog-post";

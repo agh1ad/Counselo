@@ -1,4 +1,4 @@
-import { isRetiredPublicPath, retiredPageHtml, RETIRED_RESPONSE_HEADERS } from "@workspace/api-zod";
+import { countryPageRedirect, isRetiredPublicPath, retiredPageHtml, RETIRED_RESPONSE_HEADERS } from "@workspace/api-zod";
 import { routeToFlatFilename, type LegalUpdate, type LegalUpdatesData, legalUpdatesData } from "@workspace/api-zod";
 /**
  * Production SSR server for the legal-site artifact.
@@ -13,7 +13,7 @@ import { routeToFlatFilename, type LegalUpdate, type LegalUpdatesData, legalUpda
  *   3. "/blog/en/:slug" or "/blog/ar/:slug" → matching prerendered HTML,
  *                      otherwise SSR render on-demand via entry-server.js
  *   4. Any other path → flat prerendered file __pages/<path-as-filename>.html
- *                       if it exists (e.g. /sa/about → sa-about.html)
+ *                       if it exists (e.g. /sa/services → sa-services.html)
  *   5. Catch-all → a real HTTP 404 with noindex metadata
  */
 
@@ -578,11 +578,13 @@ app.use((req, res, next) => {
   res.status(410).set(RETIRED_RESPONSE_HEADERS).send(retiredPageHtml(req.path));
 });
 app.use((req, res, next) => {
+  const migrated = ["GET", "HEAD"].includes(req.method) ? countryPageRedirect(req.originalUrl) : undefined;
   const destination = canonicalHostRedirect(
     req.get("host"),
     req.get("x-forwarded-host"),
-    req.originalUrl,
+    migrated ?? req.originalUrl,
   );
+  if (migrated) return res.set("Cache-Control", "public, max-age=86400").redirect(301, destination ?? migrated);
   if (destination) return res.redirect(308, destination);
   next();
 });
@@ -694,10 +696,6 @@ app.get("/counselo-admin", (_req: Request, res: Response) => {
 // URL surfaces without waiting for a redeploy.
 app.get(
   [
-    "/sa",
-    "/sa/ar",
-    "/syr",
-    "/syr/ar",
     "/blog",
     "/blog/ar",
     "/legal-library",
@@ -975,7 +973,7 @@ app.get("/our-work/:slug", async (req: Request, res: Response) => {
 app.use((req: Request, res: Response, _next: NextFunction) => {
   const urlPath = req.path;
 
-  // Compute the flat filename: "/sa/about" → "sa-about.html"
+  // Compute the flat filename: "/sa/services" → "sa-services.html"
   if (urlPath !== "/") {
     const flatFile = `${urlPath.slice(1).replace(/\//g, "-")}.html`;
     const prerendered = resolve(pagesDir, flatFile);

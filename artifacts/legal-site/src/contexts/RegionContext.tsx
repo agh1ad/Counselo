@@ -2,7 +2,7 @@
 import { createContext, useContext, useState, useEffect, useCallback, startTransition } from "react";
 import type { ReactNode } from "react";
 import { useLocation } from "wouter";
-import { COUNSELO_ABOUT_PATHS, UAE_SYRIA_CONSULTATION_PATHS } from "@workspace/api-zod/browser";
+import { COUNSELO_ABOUT_PATHS, COUNSELO_CONTACT_PATHS, UAE_SYRIA_CONSULTATION_PATHS } from "@workspace/api-zod/browser";
 
 export type Region = "sa" | "syr" | "uae";
 export type Lang = "en" | "ar";
@@ -40,8 +40,6 @@ interface RegionContextType {
   regionPrefix: string;
   /** True for region-independent content such as blog, Legal Library and Our Work pages. */
   isSharedPath: boolean;
-  /** Updates the blog-page language preference (localStorage-backed). */
-  setBlogLang: (lang: Lang) => void;
   syncPreferences: () => void;
 }
 
@@ -54,7 +52,7 @@ function detectRegion(path: string): Region {
 }
 
 /**
- * Language is a real URL segment (e.g. /sa/ar/about), not a client-side-only
+ * Language is a real URL segment (e.g. /sa/ar/services), not a client-side-only
  * preference. This makes Arabic a genuinely separate, crawlable page so
  * hreflang annotations point to distinct URLs with matching content —
  * required for Google to treat them as real language alternates.
@@ -82,10 +80,11 @@ export function RegionProvider({ children }: { children: ReactNode }) {
     location.startsWith("/ar/our-work/");
   const isLibraryPath = location === "/legal-library" || location === "/ar/legal-library";
   const isCrossBorderConsultation = location === UAE_SYRIA_CONSULTATION_PATHS.en || location === UAE_SYRIA_CONSULTATION_PATHS.ar;
-  const isGlobalAboutPath = location === COUNSELO_ABOUT_PATHS.en || location === COUNSELO_ABOUT_PATHS.ar;
+  const isCorporatePath = location === "/" || location === "/ar" ||
+    [COUNSELO_ABOUT_PATHS, COUNSELO_CONTACT_PATHS].some(paths => location === paths.en || location === paths.ar);
   const isUrgentPath = location === "/urgent-legal-assistance" || location === "/ar/urgent-legal-assistance";
   const isLegalUpdatesHub = /^\/(?:ar\/)?legal-updates(?:\/|$)/.test(location);
-  const isSharedPath = isBlogPath || isLibraryPath || isWorkPath || isGlobalAboutPath || isCrossBorderConsultation || isUrgentPath || isLegalUpdatesHub;
+  const isSharedPath = isBlogPath || isLibraryPath || isWorkPath || isCorporatePath || isCrossBorderConsultation || isUrgentPath || isLegalUpdatesHub;
 
   const region = isSharedPath ? sharedRegion : detectRegion(location);
   const lang: Lang = isBlogPath
@@ -117,18 +116,11 @@ export function RegionProvider({ children }: { children: ReactNode }) {
     }
   }, [location, isSharedPath]);
 
-  const setBlogLang = (newLang: Lang) => {
-    localStorage.setItem(BLOG_LANG_KEY, newLang);
-    setBlogLangState(newLang);
-  };
-
-  // On blog pages, use a real region prefix so navbar links (About, Contact, etc.)
-  // still navigate to the correct language region. Blog links bypass this prefix
-  // because their language URL policy is content-dependent.
+  // Preserve the last jurisdiction for links to its services and policies.
   const regionPrefix = `/${region}${lang === "ar" ? "/ar" : ""}`;
 
   return (
-    <RegionContext.Provider value={{ region, lang, regionPrefix, isSharedPath, setBlogLang, syncPreferences }}>
+    <RegionContext.Provider value={{ region, lang, regionPrefix, isSharedPath, syncPreferences }}>
       {children}
     </RegionContext.Provider>
   );

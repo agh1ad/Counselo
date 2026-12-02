@@ -27,23 +27,23 @@ export const serviceDirectoryContent: Record<Region, Record<"en" | "ar", { intro
   },
   syr: {
     en: {
-      introLead: "Experienced legal support. Wherever you are.",
-      intro: "Handle your Syrian legal matter with one CounselO team, whether you live in Syria or abroad. Our team comprises lawyers and law offices in Syria, delivering consultation, drafting, negotiation, representation and follow-up for property, family, business and disputes.",
+      introLead: "Consult a Syrian lawyer online, from Syria or abroad.",
+      intro: "Arrange an online legal consultation with CounselO about Syrian property, inheritance, family or business matters. We serve most areas of Syria. Our lawyers review local records, draft contracts, negotiate settlements and represent clients before the competent courts, including clients who live abroad.",
       framework: "How the Syrian legal framework shapes your matter",
       points: [
         ["Operative rules and amendments", "The review identifies the applicable legal text, amendments and relevant dates for the specific matter. A law number, earlier approval or old document alone does not establish the current legal position."],
-        ["Property, family and case records", "Identify the location of property or records, the issuing authority, the parties involved and any existing judgment. The assessment separates missing evidence or record issues from questions requiring a claim or local procedure."],
+        ["Property, family and case records", "For property or inheritance, identify the location of the records, the issuing authority, the parties and any existing judgment or power of attorney. The assessment separates missing evidence or record issues from questions requiring a claim or local procedure."],
         ["Clients and documents abroad", "For documents issued outside Syria, identify the issuing country, intended use and receiving authority. Any translation, certification or authorisation requirements are checked against the proposed local step before it is agreed."],
       ],
       preparation: "Provide a brief summary, where you and the relevant records are located, and any deadline or pending proceeding. Mention documents already available; we confirm what our team needs to advise you and carry out the agreed local steps.",
     },
     ar: {
-      introLead: "خبرة قانونية راسخة. أينما كنت.",
-      intro: "تابع مسألتك السورية مع فريق كاونسلو، سواء كنت داخل سوريا أو خارجها. يتكوّن فريقنا من محامين ومكاتب محاماة في سوريا، يتولون الاستشارة والصياغة والتفاوض والتمثيل والمتابعة في مسائل العقارات والأسرة والأعمال والمنازعات.",
+      introLead: "استشر محامياً في سوريا أونلاين، أينما كنت.",
+      intro: "اطلب استشارة قانونية أونلاين بشأن عقار أو ميراث أو مسألة أسرية أو تجارية في سوريا. يخدم كاونسلو معظم المناطق السورية. يراجع محامونا السجلات ويصوغون العقود ويفاوضون على التسويات ويتولّون التمثيل أمام المحاكم المختصة، بما في ذلك لعملائنا المقيمين في الخارج.",
       framework: "كيف يحدد الإطار القانوني السوري مسار مسألتك؟",
       points: [
         ["النص النافذ والتعديلات", "تحدد المراجعة النص القانوني المنطبق وتعديلاته والتواريخ ذات الصلة بالمسألة. ولا يكفي رقم قانون أو موافقة سابقة أو مستند قديم وحده لإثبات الموقف القانوني الحالي."],
-        ["السجلات العقارية والأسرية والقضائية", "حدد موقع العقار أو السجلات والجهة المصدرة والأطراف وأي حكم قائم. يفصل التقييم بين نقص الأدلة أو مشكلات السجلات والمسائل التي تحتاج إلى دعوى أو إجراء محلي."],
+        ["السجلات العقارية والأسرية والقضائية", "في مسائل العقار أو الميراث، حدّد مكان السجلات والجهة التي أصدرتها والأطراف وأي حكم أو وكالة قائمة. يفصل التقييم بين نقص الأدلة أو مشكلات السجلات والمسائل التي تحتاج إلى دعوى أو إجراء محلي."],
         ["العملاء والمستندات في الخارج", "للمستندات الصادرة خارج سوريا، حدد بلد الإصدار والغرض والجهة التي ستتلقاها. يُتحقق من متطلبات الترجمة أو التصديق أو الوكالة بحسب الخطوة المحلية المقترحة قبل الاتفاق عليها."],
       ],
       preparation: "قدم ملخصاً موجزاً ومكان إقامتك وموقع السجلات المعنية وأي مهلة أو إجراء قائم. اذكر المستندات المتاحة؛ نؤكد ما يحتاجه فريقنا لتقديم المشورة وتنفيذ الإجراءات المحلية المتفق عليها.",
@@ -51,7 +51,7 @@ export const serviceDirectoryContent: Record<Region, Record<"en" | "ar", { intro
   },
   uae: {
     en: {
-      introLead: "Clear advice. Precise documents. A stronger legal position.",
+      introLead: "Consult our UAE legal team about a business, property or personal matter.",
       intro: "Choose CounselO for UAE legal services from consultation and documents to negotiation and representation. Our experienced team includes UAE-licensed lawyers and law offices, with the work tailored to the relevant emirate, authority and mainland or free-zone framework.",
       framework: "How the UAE legal framework shapes your matter",
       points: [
@@ -62,7 +62,7 @@ export const serviceDirectoryContent: Record<Region, Record<"en" | "ar", { intro
       preparation: "Start with the emirate or free zone if known, the relevant parties, your question and any deadline. Identify the documents and authority involved. If unsure of the jurisdiction, say so; the initial assessment helps identify the appropriate scope.",
     },
     ar: {
-      introLead: "مشورة واضحة. مستندات محكمة. وموقف قانوني أقوى.",
+      introLead: "استشر فريقنا القانوني في الإمارات بشأن أعمالك أو عقارك أو مسألتك الشخصية.",
       intro: "اختر كاونسلو لخدمات قانونية إماراتية من الاستشارة والمستندات إلى التفاوض والتمثيل. يضم فريقنا المتمرس محامين ومكاتب مرخصة في الإمارات، ويحدد العمل وفق الإمارة والجهة والإطار المنطبق في البر الرئيسي أو المنطقة الحرة.",
       framework: "كيف يحدد الإطار القانوني الإماراتي مسار مسألتك؟",
       points: [

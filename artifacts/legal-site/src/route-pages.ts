@@ -4,7 +4,6 @@ import { lazy } from "react";
 // each public page only when its route is visited.
 export const RegionPicker = lazy(() => import("@/pages/region-picker"));
 export const ArRegionPicker = lazy(() => import("@/pages/ar-region-picker"));
-export const Home = lazy(() => import("@/pages/home"));
 export const Services = lazy(() => import("@/pages/services"));
 export const Contact = lazy(() => import("@/pages/contact"));
 export const ServiceDetail = lazy(() => import("@/pages/service-detail"));
@@ -12,7 +11,6 @@ export const LegalProblemDetail = lazy(() => import("@/pages/legal-problem-detai
 export const AbdullahProfile = lazy(() => import("@/pages/abdullah-profile"));
 export const BaghdadiLawProfile = lazy(() => import("@/pages/baghdadi-law-profile"));
 export const OmarAbdullahProfile = lazy(() => import("@/pages/omar-abdullah-profile"));
-export const About = lazy(() => import("@/pages/about"));
 export const GlobalAbout = lazy(() => import("@/pages/global-about"));
 export const Blog = lazy(() => import("@/pages/blog"));
 export const BlogPost = lazy(() => import("@/pages/blog-post"));

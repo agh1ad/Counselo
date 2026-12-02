@@ -10,7 +10,7 @@ export const homepagePresentation = {
     about: "Your legal team, online. At every stage.",
     intro: `CounselO Legal brings together lawyers and licensed law offices in Saudi Arabia, Syria and the UAE. Our team advises individuals, families and businesses, drafts and negotiates agreements, and represents clients through lawyers licensed in the relevant jurisdiction. ${COUNSELO_CLIENT_TRUST.en}`,
     aboutTextLead: "Share your documents. Speak with our team. Follow up remotely.",
-    aboutText: "Consult us in writing, by phone or video, in Arabic or English. We handle straightforward questions, detailed contracts and complex disputes involving multiple parties or countries. Our team examines the evidence, develops the legal strategy and prepares the advice, agreements, claims and defence your matter needs.",
+    aboutText: "Consult us in writing, by phone or video, in Arabic or English. We handle straightforward questions, detailed contracts and complex disputes involving multiple parties or countries. For a Saudi dispute, we can negotiate a settlement or prepare a court claim. For Syrian property or inheritance matters, we review local records with clients in Syria and abroad. For UAE contracts and disputes, we identify the emirate and any free-zone rules that apply.",
     aboutNote: "Our team includes Abdullah Al-Anzi Law Office in Saudi Arabia, and Al-Baghdadi Law Firm and Omar Al-Abdullah Law Office in Syria. The licensed lawyers at these firms are part of CounselO. CounselO and its founder, Omar Al-Baghdadi, independently verify each lawyer’s professional experience.",
     aboutPrimary: "Discuss your legal matter online",
     strengths: [
@@ -39,7 +39,7 @@ export const homepagePresentation = {
     about: "فريقك القانوني أونلاين. في كل مرحلة.",
     intro: `تجمع كاونسلو محامين ومكاتب محاماة مرخّصة في السعودية وسوريا والإمارات. يقدّم فريقنا المشورة للأفراد والأسر والشركات، ويصوغ الاتفاقيات ويتفاوض على بنودها، ويتولى التمثيل أمام القضاء محامون مرخّصون في الدولة المعنية. ${COUNSELO_CLIENT_TRUST.ar}`,
     aboutTextLead: "أرسل مستنداتك. ناقش مسألتك. وتابع معنا عن بُعد.",
-    aboutText: "استشرنا كتابةً أو هاتفياً أو عبر الفيديو، بالعربية أو الإنجليزية. نتولى الأسئلة المباشرة والعقود التفصيلية والنزاعات المعقدة التي تتعدد أطرافها أو تمتد إلى أكثر من دولة. يفحص فريقنا الأدلة، ويضع الاستراتيجية القانونية، ويعدّ المشورة والاتفاقيات والمطالبات ومذكرات الدفاع التي تحتاجها مسألتك.",
+    aboutText: "استشرنا كتابةً أو هاتفياً أو عبر الفيديو، بالعربية أو الإنجليزية. نتولى الأسئلة المباشرة والعقود التفصيلية والنزاعات المعقدة التي تتعدد أطرافها أو تمتد إلى أكثر من دولة. في المنازعات السعودية نفاوض على التسوية أو نعدّ الدعوى. وفي مسائل العقار والميراث في سوريا نراجع السجلات المحلية مع عملائنا داخل البلاد وخارجها. أما في العقود والمنازعات الإماراتية فنحدّد الإمارة وما ينطبق من قواعد المناطق الحرة.",
     aboutNote: "يضمّ فريقنا مكتب المحامي عبدالله العنزي في السعودية، ومكتب البغدادي للمحاماة ومكتب المحامي عمر العبد الله في سوريا. محامو هذه المكاتب المرخّصون أعضاء في فريق كاونسلو، وتتحقّق كاونسلو ومؤسسها المحامي عمر البغدادي بصورة مستقلة من خبراتهم المهنية.",
     aboutPrimary: "ناقش مسألتك القانونية أونلاين",
     strengths: [

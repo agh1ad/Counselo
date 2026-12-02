@@ -2,6 +2,7 @@ import {
   getRegionalSeoRegion,
   getRegionalSeoServices,
   regionalSeoRoutePrefix,
+  regionalContactPath,
   type RegionalSeoIntent,
   type Region,
 } from "@workspace/api-zod/browser";
@@ -50,7 +51,7 @@ function serviceRows(region: Region): RegionalSeoMatrixRow[] {
         { ...subject, pathEn, pathAr, intent: "service" as const, pageType: "service" as const,
           publishStatus: "live" as const, contentBrief: en.description },
         { ...subject, intent: "conversion" as const, pageType: "conversion" as const, publishStatus: "funnel" as const,
-          pathEn: `/sa/contact?service=${service.slug}`, pathAr: `/sa/ar/contact?service=${service.slug}`,
+          pathEn: `${regionalContactPath("sa", "en")}&service=${service.slug}`, pathAr: `${regionalContactPath("sa", "ar")}&service=${service.slug}`,
           contentBrief: "Attribute contact, WhatsApp and email enquiries to the originating Saudi practice or matter. The canonical service owns the search intent." },
       ];
     }
@@ -88,8 +89,8 @@ function serviceRows(region: Region): RegionalSeoMatrixRow[] {
         pageType: "conversion" as const,
         serviceSlug: service.slug,
         slug: service.slug,
-        pathEn: `${regionalSeoRoutePrefix(region)}/contact?service=${service.slug}`,
-        pathAr: `${regionalSeoRoutePrefix(region, "ar")}/contact?service=${service.slug}`,
+        pathEn: `${regionalContactPath(region, "en")}&service=${service.slug}`,
+        pathAr: `${regionalContactPath(region, "ar")}&service=${service.slug}`,
         keywordEn: `${service.titleEn} legal consultation ${modifier.en}`,
         keywordAr: `استشارة ${service.titleAr} ${modifier.ar}`,
         keywordVariantsEn: [`${service.titleEn} consultation cost ${modifier.en}`, `urgent ${service.titleEn} lawyer ${modifier.en}`],

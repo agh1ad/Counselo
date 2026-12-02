@@ -1,4 +1,4 @@
-import type { Region } from "@workspace/api-zod/browser";
+import { COUNSELO_CONTACT_PATHS, type Region } from "@workspace/api-zod/browser";
 import { getLegalProblemPages, legalProblemPath } from "./legal-problem-pages";
 
 import { SEARCH_INTENT_EDITORIAL, type SearchIntentEditorial } from "./search-intent-editorial-data";
@@ -16,8 +16,8 @@ const UAE: Record<string, string> = {
 export function editorialTarget(entry: SearchIntentEditorial, region: Region, ar: boolean): string {
   if (entry.shared === "library") return ar ? "/ar/legal-library" : "/legal-library";
   const prefix = `/${region}${ar ? "/ar" : ""}`;
-  if (entry.shared === "home") return prefix;
-  if (entry.shared === "contact") return `${prefix}/contact`;
+  if (entry.shared === "home") return `${prefix}/services`;
+  if (entry.shared === "contact") return COUNSELO_CONTACT_PATHS[ar ? "ar" : "en"];
   const service = region === "uae" ? UAE[entry.service!] ?? entry.service! : entry.service!;
   const problem = entry.problem && getLegalProblemPages(region, service).find(page => page.slug === entry.problem);
   return problem ? legalProblemPath(region, ar ? "ar" : "en", service, problem.slug) : `${prefix}/services/${service}`;

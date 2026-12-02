@@ -1,3 +1,4 @@
+import { regionalContactPath } from "@workspace/api-zod/browser";
 import * as m from "framer-motion/m";
 import { Link } from "wouter";
 import { CheckCircle2, MessageCircle, Mail, CreditCard, FileText, ArrowRight } from "lucide-react";
@@ -12,8 +13,8 @@ export default function TermsOfService() {
   const isUae = region === "uae";
   const countryEn = isUae ? "the United Arab Emirates" : region === "syr" ? "Syria" : "Saudi Arabia";
   const countryAr = isUae ? "الإمارات العربية المتحدة" : region === "syr" ? "سوريا" : "المملكة العربية السعودية";
-  const homeUrl = `https://counselo-legal.com${regionPrefix}`;
-  const pageUrl = `${homeUrl}/terms-of-service`;
+  const homeUrl = `https://counselo-legal.com${isRTL ? "/ar" : "/"}`;
+  const pageUrl = `https://counselo-legal.com${regionPrefix}/terms-of-service`;
 
   const content = {
     en: {
@@ -257,7 +258,7 @@ export default function TermsOfService() {
           <h2 className="text-2xl font-serif font-bold text-white mb-3">{content.ctaHeading}</h2>
           <p className="text-white/90 mb-8 leading-relaxed">{content.ctaDesc}</p>
           <p className="mb-6"><Link href={`${regionPrefix}/services#complete-service-directory`} className="text-white underline underline-offset-4">{isRTL ? "اطّلع على الخدمات وأسعار الاستشارات" : "View services and consultation fees"}</Link></p>
-          <Link href={`${regionPrefix}/contact`}>
+          <Link href={`${regionalContactPath(region, isRTL ? "ar" : "en")}`}>
             <span className="inline-flex items-center gap-2 bg-white text-primary font-semibold px-8 py-4 hover:bg-white/90 transition-colors cursor-pointer">
               {content.ctaBtn}
               <ArrowRight className={`h-4 w-4 ${isRTL ? "rotate-180" : ""}`} />

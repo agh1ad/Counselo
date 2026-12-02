@@ -37,7 +37,12 @@ export function measurementParameters(page: string, details: AnalyticsDetails = 
   const path = publicMeasurementPath(page);
   if (!path) return undefined;
   const params: Record<string, string | number | boolean> = { page_path: path, page_location: `https://counselo-legal.com${path}` };
-  const region = path.match(/^\/(sa|syr|uae)(?:\/|$)/)?.[1];
+  // A global contact can carry the jurisdiction deliberately selected at intake.
+  // An unqualified contact visit belongs to the platform, with no regional default.
+  const search = page.includes("?") ? page.slice(page.indexOf("?")).split("#", 1)[0]
+    : typeof window !== "undefined" && window.location?.pathname === path ? window.location.search : "";
+  const selected = /^\/(?:ar\/)?contact$/.test(path) ? new URLSearchParams(search).get("region") : null;
+  const region = ["sa", "syr", "uae"].includes(selected ?? "") ? selected : path.match(/^\/(sa|syr|uae)(?:\/|$)/)?.[1];
   if (region) params.region = region;
   params.language = /(?:^|\/)ar(?:\/|$)/.test(path) ? "ar" : "en";
   for (const key of ["cta", "conversion_position", "service", "consultation_product", "form_name", "form_id", "element_tag"] as const) {

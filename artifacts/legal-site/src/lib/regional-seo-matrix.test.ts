@@ -80,8 +80,13 @@ test("keyword/content matrix covers every service, problem, language, and conver
       assert.ok(rows.some((row) => row.intent === "conversion" && row.serviceSlug === slug));
     }
     for (const row of rows) {
-      assert.match(row.pathEn, new RegExp(`^/${region}/`));
-      assert.match(row.pathAr, new RegExp(`^/${region}/ar/`));
+      if (row.intent === "conversion") {
+        assert.equal(row.pathEn, `/contact?region=${region}&service=${row.serviceSlug}`);
+        assert.equal(row.pathAr, `/ar/contact?region=${region}&service=${row.serviceSlug}`);
+      } else {
+        assert.match(row.pathEn, new RegExp(`^/${region}/`));
+        assert.match(row.pathAr, new RegExp(`^/${region}/ar/`));
+      }
       assert.ok(row.keywordEn.trim());
       assert.ok(row.keywordAr.trim());
       const minimum = region !== "sa" && row.intent === "problem" ? 12 : 2;

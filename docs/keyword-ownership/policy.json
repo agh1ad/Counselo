@@ -5,12 +5,12 @@
   "owners": [
     {
       "key": "sa:ar:online-consultation",
-      "url": "https://counselo-legal.com/sa/ar",
+      "url": "https://counselo-legal.com/sa/ar/services",
       "status": "existing"
     },
     {
       "key": "sa:en:online-consultation",
-      "url": "https://counselo-legal.com/sa",
+      "url": "https://counselo-legal.com/sa/services",
       "status": "existing"
     },
     {
@@ -205,12 +205,12 @@
     },
     {
       "key": "uae:ar:online-consultation",
-      "url": "https://counselo-legal.com/uae/ar",
+      "url": "https://counselo-legal.com/uae/ar/services",
       "status": "existing"
     },
     {
       "key": "uae:en:online-consultation",
-      "url": "https://counselo-legal.com/uae",
+      "url": "https://counselo-legal.com/uae/services",
       "status": "existing"
     },
     {
@@ -405,12 +405,12 @@
     },
     {
       "key": "syr:ar:online-consultation",
-      "url": "https://counselo-legal.com/syr/ar",
+      "url": "https://counselo-legal.com/syr/ar/services",
       "status": "existing"
     },
     {
       "key": "syr:en:online-consultation",
-      "url": "https://counselo-legal.com/syr",
+      "url": "https://counselo-legal.com/syr/services",
       "status": "existing"
     },
     {
@@ -620,7 +620,7 @@
     },
     {
       "key": "syr:ar:local-practitioner-selection",
-      "url": "https://counselo-legal.com/syr/ar",
+      "url": "https://counselo-legal.com/syr/ar/services",
       "status": "conditional"
     },
     {

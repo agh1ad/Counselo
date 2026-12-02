@@ -8,6 +8,7 @@
  *   - seo-validation-report.json (machine-readable full detail)
  */
 
+import { getAlternateLanguagePath } from "@workspace/api-zod/browser";
 import { jurisdictionEditorialContent, jurisdictionAdviceForContaminationCheck } from "../lib/jurisdiction-audit-content";
 import { readJsonLd, auditStructuredData, schemaTypes as typesOfSchema } from "../lib/structured-data-audit";
 import { siteSectionMeta } from "../lib/site-section-meta";
@@ -105,6 +106,7 @@ function imagesWithoutAlt(html: string): number {
 
 function internalLinksFromBody(html: string): string[] {
   const body = html
+    .replace(/<header\b[^>]*class="[^"]*\bcounselo-header\b[^"]*"[^>]*>[\s\S]*?<\/header>/gi, "")
     .replace(/<nav\b[\s\S]*?<\/nav>/gi, "")
     .replace(/<footer\b[\s\S]*?<\/footer>/gi, "");
   const re = /<a\b[^>]*\bhref="(\/[^"]*)"/gi;
@@ -208,21 +210,28 @@ function validatePage(filepath: string): PageResult {
     if (meta(html, "property", "og:locale") !== (isAr ? "ar_SA" : "en_SA") || meta(html, "property", "og:locale:alternate") !== (isAr ? "en_SA" : "ar_SA")) {
       issues.push({ severity: "error", rule: "saudi-social-locale", detail: "Saudi social metadata must match both regional editions" });
     }
-    const alternate = isAr ? route.replace(/^\/sa\/ar(?=\/|$)/, "/sa") : route.replace(/^\/sa(?=\/|$)/, "/sa/ar");
-    const links = [...header.matchAll(/<a\b[^>]*>/gi)].map(match => match[0]);
-    if (!links.some(link => link.includes(`href="${alternate}"`) && link.toLowerCase().includes(`hreflang="${isAr ? "en" : "ar"}"`))) {
-      issues.push({ severity: "error", rule: "saudi-language-switch-link", detail: `The header must link to ${alternate} in the server-rendered HTML` });
-    }
   }
-  if (sectionMeta) {
-    const prefix = route.match(/^\/(?:sa|syr|uae)(?:\/ar)?/)?.[0];
-    const expectedLinks = prefix
-      ? [prefix, `${prefix}/services`, `${prefix}/contact`, `${prefix}/about`]
-      : [isAr ? "/ar" : "/", `${isAr ? "/ar" : ""}/about`, `${isAr ? "/ar" : ""}/our-work`, `${isAr ? "/ar" : ""}/legal-library`];
-    const navigation = header.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/i)?.[1] ?? "";
-    const actualLinks = [...navigation.matchAll(/<a\b[^>]*\bhref="([^"]*)"/gi)].map(match => decode(match[1]));
-    if (JSON.stringify(actualLinks) !== JSON.stringify(expectedLinks)) {
-      issues.push({ severity: "error", rule: "section-navigation-hierarchy", detail: `Primary navigation must link to ${expectedLinks.join(", ")} in order; found ${actualLinks.join(", ") || "no links"}` });
+  // Check the public shell on every indexable route, including both language editions.
+  const navigation = header.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/i)?.[1] ?? "";
+  const langPrefix = isAr ? "/ar" : "";
+  const expectedLinks = [langPrefix || "/", ...["about", "our-work", "legal-library", "contact"].map(slug => `${langPrefix}/${slug}`)];
+  const actualLinks = [...navigation.matchAll(/<a\b[^>]*\bhref="([^"]*)"/gi)].map(match => decode(match[1]));
+  if (JSON.stringify(actualLinks) !== JSON.stringify(expectedLinks)) {
+    issues.push({ severity: "error", rule: "section-navigation-hierarchy", detail: `Primary navigation must link to ${expectedLinks.join(", ")} in order; found ${actualLinks.join(", ") || "no links"}` });
+  }
+  const alternateLanguage = isAr ? "en" : "ar";
+  const alternate = getAlternateLanguagePath(route);
+  const headIncludesAlternate = Object.entries(hreflangTags(html)).some(([language, href]) =>
+    (language === alternateLanguage || language.startsWith(`${alternateLanguage}-`)) && href === BASE + alternate);
+  const headerLinks = [...header.matchAll(/<a\b[^>]*>/gi)].map(match => match[0]);
+  if (!headIncludesAlternate || !headerLinks.some(link => link.includes(`href="${alternate}"`) && link.toLowerCase().includes(`hreflang="${alternateLanguage}"`))) {
+    issues.push({ severity: "error", rule: "language-switch-link", detail: `Server-rendered header must link to the ${alternateLanguage} edition of ${route}` });
+  }
+  const footer = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/i)?.[1] ?? "";
+  for (const region of ["sa", "syr", "uae"]) {
+    const directory = `/${region}${langPrefix}/services`;
+    if (!footer.includes(`href="${directory}"`)) {
+      issues.push({ severity: "error", rule: "footer-directory-link", detail: `Shared footer must link to ${directory}` });
     }
   }
 
@@ -516,20 +525,10 @@ function validatePage(filepath: string): PageResult {
   }
 
   // ── blog hubs — must have article links ──
-  if (
-    route === "/blog" ||
-    route === "/blog/ar" ||
-    route === "/sa/blog" ||
-    route === "/syr/blog" ||
-    route === "/uae/blog" ||
-    route === "/sa/ar/blog" ||
-    route === "/syr/ar/blog" ||
-    route === "/uae/ar/blog"
-  ) {
-    const links = internalLinksFromBody(html);
-    const articleLinks = links.filter(
-      (l) => l.includes("/blog/") && l !== route,
-    );
+  if (route === "/blog" || route === "/blog/ar") {
+    const articleLinks = [...html.matchAll(/<article\b[^>]*class="[^"]*\breading-result\b[^"]*"[^>]*>([\s\S]*?)<\/article>/gi)]
+      .flatMap(match => internalLinksFromBody(match[1]))
+      .filter(href => new RegExp(`^/blog/${isAr ? "ar" : "en"}/[^/?#]+$`).test(href));
     if (articleLinks.length === 0)
       issues.push({
         severity: "error",

@@ -10,7 +10,7 @@ const policy = read("policy.json") as OwnershipPolicy;
 const paths = getLegalProblemPaths();
 for (const country of ["sa", "syr", "uae"] as const) for (const lang of ["ar", "en"] as const) {
   const prefix = `/${country}${lang === "ar" ? "/ar" : ""}`;
-  paths.push(prefix, ...getServicesForRegion(country).map(service => `${prefix}/services/${service.slug}`));
+  paths.push(`${prefix}/services`, ...getServicesForRegion(country).map(service => `${prefix}/services/${service.slug}`));
 }
 const errors = validateKeywordOwnership(matrix.rows, policy, new Set(paths.map(path => `https://counselo-legal.com${path}`)));
 const evidence = read("search-evidence.json") as Array<{ id: string; query: string; selected_competitor_url: string | null; returned_urls: string[] }>;

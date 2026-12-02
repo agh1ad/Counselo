@@ -5,10 +5,10 @@
   "defaultCanonical": "/",
   "pageTypes": [
     {
-      "id": "region-picker",
+      "id": "global-home",
       "paths": ["/", "/ar"],
       "canonical": "self",
-      "hreflang": "region-home-alternates",
+      "hreflang": "reciprocal-en-ar",
       "indexable": true
     },
     {
@@ -36,12 +36,10 @@
       "indexable": true
     },
     {
-      "id": "regional-home",
-      "paths": ["/{region}", "/{region}/ar"],
-      "regions": ["sa", "syr", "uae"],
-      "languages": ["en", "ar"],
+      "id": "global-contact",
+      "paths": ["/contact", "/ar/contact"],
       "canonical": "self",
-      "hreflang": "same-region-language",
+      "hreflang": "reciprocal-en-ar",
       "indexable": true
     },
     {
@@ -50,7 +48,7 @@
         "/{region}/{page}",
         "/{region}/ar/{page}"
       ],
-      "pages": ["about", "vision", "contact", "terms-of-service", "privacy-policy"],
+      "pages": ["terms-of-service", "privacy-policy"],
       "regions": ["sa", "syr", "uae"],
       "languages": ["en", "ar"],
       "canonical": "self",
@@ -63,7 +61,7 @@
       "regions": ["sa", "syr", "uae"],
       "languages": ["en", "ar"],
       "canonical": "self",
-      "hreflang": "same-page-all-regions",
+      "hreflang": "same-region-language",
       "indexable": true
     },
     {
@@ -94,6 +92,13 @@
       "indexable": true,
       "source": "published-blog-post-slug-with-complete-distinct-bilingual-content",
       "fallback": "unqualified-blog-slug-redirects-to-english"
+    },
+    {
+      "id": "urgent-assistance",
+      "paths": ["/urgent-legal-assistance", "/ar/urgent-legal-assistance"],
+      "canonical": "self",
+      "hreflang": "global-and-regional-urgent-services",
+      "indexable": true
     },
     {
       "id": "cross-border-consultation",
@@ -128,6 +133,9 @@
     {
       "id": "legacy-redirect",
       "paths": [
+        "/{region}", "/{region}/ar",
+        "/{region}/about", "/{region}/ar/about",
+        "/{region}/contact", "/{region}/ar/contact",
         "/sa/blog",
         "/syr/blog",
         "/uae/blog",
