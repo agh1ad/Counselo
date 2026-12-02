@@ -18,7 +18,7 @@ const revisedSaudiPages = new Set(["", "/services", "/contact", "/about", "/abou
 
 export function latestPageUpdate(path: string, previous?: string): string | undefined {
   const pathname = path.startsWith("http") ? new URL(path).pathname : path || "/";
-  if (/^\/(?:(?:ar\/)?(?:about|contact)|ar|(?:sa|syr|uae)(?:\/ar)?\/services)?$/.test(pathname)) {
+  if (/^\/(?:(?:ar\/)?(?:about|contact|privacy-and-terms)|ar|(?:sa|syr|uae)(?:\/ar)?\/services)?$/.test(pathname)) {
     return [previous ?? "", "2026-12-03"].sort().at(-1);
   }
   const saudiPath = pathname.match(/^\/sa(?:\/ar)?(?=\/|$)(.*)$/)?.[1];
@@ -33,7 +33,7 @@ export function latestPageUpdate(path: string, previous?: string): string | unde
   const entityContentUpdated = /^(?:\/(?:sa|syr|uae)(?:\/ar)?(?:\/about)?|\/sa(?:\/ar)?\/services\/contracts\/contract-drafting-and-review)$/.test(pathname);
   if (entityContentUpdated) return [previous ?? "", "2026-11-24"].sort().at(-1);
   // Team positioning and portfolio presentation revised these owned pages, not CMS publications.
-  if (/^(?:\/|\/ar|\/(?:sa|syr|uae)(?:\/ar)?(?:\/(?:about|contact|terms-of-service|privacy-policy|services)(?:\/.*)?)?|\/(?:ar\/)?(?:urgent-legal-assistance|our-work))$/.test(pathname)) {
+  if (/^(?:\/|\/ar|\/(?:sa|syr|uae)(?:\/ar)?(?:\/(?:about|contact|services)(?:\/.*)?)?|\/(?:ar\/)?(?:urgent-legal-assistance|our-work))$/.test(pathname)) {
     return [previous ?? "", "2026-11-18"].sort().at(-1);
   }
   if (/^(?:\/(?:ar\/)?|\/(?:sa|syr|uae)(?:\/ar)?\/services\/)urgent-legal-assistance$/.test(pathname)) {

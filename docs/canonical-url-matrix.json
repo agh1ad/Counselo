@@ -43,16 +43,10 @@
       "indexable": true
     },
     {
-      "id": "regional-static",
-      "paths": [
-        "/{region}/{page}",
-        "/{region}/ar/{page}"
-      ],
-      "pages": ["terms-of-service", "privacy-policy"],
-      "regions": ["sa", "syr", "uae"],
-      "languages": ["en", "ar"],
+      "id": "privacy-and-terms",
+      "paths": ["/privacy-and-terms", "/ar/privacy-and-terms"],
       "canonical": "self",
-      "hreflang": "same-page-all-regions",
+      "hreflang": "reciprocal-en-ar",
       "indexable": true
     },
     {
@@ -136,6 +130,9 @@
         "/{region}", "/{region}/ar",
         "/{region}/about", "/{region}/ar/about",
         "/{region}/contact", "/{region}/ar/contact",
+        "/{region}/privacy-policy", "/{region}/ar/privacy-policy",
+        "/{region}/terms-of-service", "/{region}/ar/terms-of-service",
+        "/privacy-policy", "/ar/privacy-policy", "/terms-of-service", "/ar/terms-of-service",
         "/sa/blog",
         "/syr/blog",
         "/uae/blog",

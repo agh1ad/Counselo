@@ -1,5 +1,63 @@
 {
-  "checks": 33,
+  "checks": 37,
+  "resolvedCaseLinks": [
+    "/our-work/astratyjyh-kawnslw-lastrdad-sndat-lamr-bqymh-17-mlywn-ryal",
+    "/our-work/kyf-qadt-astratyjyh-kawnslw-ila-rfd-dawa-fskh-aqd-bya-wtawydat-bmlayyn-alryalat",
+    "/our-work/ray-qanwny-fy-tlb-aflas",
+    "/ar/our-work/astratyjyh-kawnslw-lastrdad-sndat-lamr-bqymh-17-mlywn-ryal",
+    "/ar/our-work/kyf-qadt-astratyjyh-kawnslw-ila-rfd-dawa-fskh-aqd-bya-wtawydat-bmlayyn-alryalat",
+    "/ar/our-work/ray-qanwny-fy-tlb-aflas"
+  ],
+  "autoplay": [
+    {
+      "route": "/",
+      "width": 390,
+      "initial": [
+        "1 / 6",
+        "1 / 6"
+      ],
+      "positions": [
+        "2 / 6",
+        "2 / 6"
+      ]
+    },
+    {
+      "route": "/ar",
+      "width": 390,
+      "initial": [
+        "1 / 6",
+        "1 / 6"
+      ],
+      "positions": [
+        "2 / 6",
+        "2 / 6"
+      ]
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "initial": [
+        "1 / 6",
+        "1 / 6"
+      ],
+      "positions": [
+        "2 / 6",
+        "2 / 6"
+      ]
+    },
+    {
+      "route": "/ar",
+      "width": 1440,
+      "initial": [
+        "1 / 6",
+        "1 / 6"
+      ],
+      "positions": [
+        "2 / 6",
+        "2 / 6"
+      ]
+    }
+  ],
   "runtimeErrors": [],
   "results": [
     {
@@ -30,7 +88,7 @@
       "width": 390,
       "route": "/contact",
       "lang": "en",
-      "overflow": -15
+      "overflow": -11
     },
     {
       "width": 390,
@@ -71,6 +129,18 @@
     {
       "width": 390,
       "route": "/uae/ar/services",
+      "lang": "ar",
+      "overflow": -15
+    },
+    {
+      "width": 390,
+      "route": "/privacy-and-terms",
+      "lang": "en",
+      "overflow": -15
+    },
+    {
+      "width": 390,
+      "route": "/ar/privacy-and-terms",
       "lang": "ar",
       "overflow": -15
     },
@@ -143,6 +213,18 @@
     {
       "width": 1440,
       "route": "/uae/ar/services",
+      "lang": "ar",
+      "overflow": -15
+    },
+    {
+      "width": 1440,
+      "route": "/privacy-and-terms",
+      "lang": "en",
+      "overflow": -15
+    },
+    {
+      "width": 1440,
+      "route": "/ar/privacy-and-terms",
       "lang": "ar",
       "overflow": -15
     },
@@ -192,6 +274,6 @@
       "field": "family-personal-status"
     }
   ],
-  "target": "http://127.0.0.1:24563",
+  "origin": "http://127.0.0.1:24562",
   "readOnlyCms": "http://127.0.0.1:24562"
 }

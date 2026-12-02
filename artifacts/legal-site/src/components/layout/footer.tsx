@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { ArrowRight, Mail, MessageCircle } from "lucide-react";
-import { COUNSELO_ABOUT_PATHS, COUNSELO_BRAND, COUNSELO_CONTACT_PATHS } from "@workspace/api-zod/browser";
+import { COUNSELO_ABOUT_PATHS, COUNSELO_BRAND, COUNSELO_CONTACT_PATHS, COUNSELO_PRIVACY_TERMS_PATHS } from "@workspace/api-zod/browser";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { navigationCountries } from "./navigation-countries";
 import { useRegion } from "@/contexts/RegionContext";
@@ -80,14 +80,7 @@ export function Footer() {
       </section>
       <div className="uae-reference-footer__bottom">
         <span>&copy; {new Date().getFullYear()} {brandName}. {f.copyright}</span>
-        <details className="footer-practice-contents">
-          <summary>{isArabic ? "الخصوصية وشروط الخدمة" : "Privacy and terms"}</summary>
-          {navigationCountries.map(country => <div key={country.id} className="counselo-footer-policy">
-            <strong>{country[lang]}</strong>
-            <Link href={`/${country.id}${prefix}/privacy-policy`} aria-label={`${f.privacy} · ${country[lang]}`}>{f.privacy}</Link>
-            <Link href={`/${country.id}${prefix}/terms-of-service`} aria-label={`${f.terms} · ${country[lang]}`}>{f.terms}</Link>
-          </div>)}
-        </details>
+        <Link href={COUNSELO_PRIVACY_TERMS_PATHS[lang]} className="counselo-footer-policy">{isArabic ? "الخصوصية وشروط الخدمة" : "Privacy and terms"}</Link>
       </div>
     </footer>
   );

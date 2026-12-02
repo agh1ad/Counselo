@@ -17,8 +17,6 @@ export const homepageContent = {
     about: "What is CounselO Legal?",
     aboutText:
       "CounselO Legal brings consultation, document review, negotiation and representation together in one legal service. Share the essential facts, agree on the work with our team, and we guide and support you through the stages your matter needs.",
-    aboutNote:
-      "The same CounselO team handles your online communication, filings and court representation through its members authorised in the relevant country, as part of the work agreed with you.",
     founder: "Who is behind CounselO Legal?",
     founderName: "Omar Al-Baghdadi",
     founderRole: "Founder · Lawyer and legal counsel",
@@ -151,8 +149,6 @@ export const homepageContent = {
     about: "ما هي كاونسلو؟",
     aboutText:
       "تجمع كاونسلو الاستشارة ومراجعة المستندات والتفاوض والتمثيل في خدمة قانونية متكاملة. شارك الوقائع الأساسية واتفق مع فريقنا على العمل، لنتولى دعمك ومتابعة المراحل التي تحتاجها مسألتك.",
-    aboutNote:
-      "يتولى فريق كاونسلو نفسه التواصل معك أونلاين وتقديم الطلبات والدعاوى والتمثيل أمام المحاكم بأعضائه المخوّلين في الدولة المعنية، ضمن العمل المتفق عليه معك.",
     founder: "من يقف وراء كاونسلو؟",
     founderName: "عمر البغدادي",
     founderRole: "المؤسس · محامٍ ومستشار قانوني",

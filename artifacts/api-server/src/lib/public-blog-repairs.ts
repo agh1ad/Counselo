@@ -1,4 +1,4 @@
-import { countryPageRedirect, articleContextRegion, currentBrandRecord } from "@workspace/api-zod";
+import { migratedPublicPageRedirect, articleContextRegion, currentBrandRecord } from "@workspace/api-zod";
 import { repairSaudiServiceAssignment } from "./saudi-service-assignment.js";
 import { createHash } from "node:crypto";
 import { ARTICLE_CONTEXT, containsPublishingPlaceholder } from "@workspace/api-zod";
@@ -185,7 +185,7 @@ export { CONTRACT_INTERPRETATION_ENGLISH_BODY };
 function updatedArticleLinks(html: string | null | undefined) {
   return html?.replace(/(<a\b[^<>]*?\shref\s*=\s*)(["'])(?:https?:\/\/(?:www\.)?counselo-legal\.com)?(\/[^"']*)\2/gi,
     (anchor, attribute, quote, path: string) => {
-      const destination = countryPageRedirect(path.replace(/&amp;/g, "&"));
+      const destination = migratedPublicPageRedirect(path.replace(/&amp;/g, "&"));
       return destination ? attribute + quote + destination.replace(/&/g, "&amp;") + quote : anchor;
     }) ?? html;
 }

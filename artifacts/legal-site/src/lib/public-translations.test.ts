@@ -35,7 +35,7 @@ async function renderPublicCopy(Provider: ComponentType<{ children: ReactNode }>
 test("SSR and the lazy browser provider expose identical public copy for all six regional variants", async () => {
   for (const region of ["sa", "syr", "uae"]) {
     for (const locale of ["", "/ar"]) {
-      const path = `/${region}${locale}/contact`;
+      const path = `/${region}${locale}/services`;
       const server = await renderPublicCopy(ServerLanguageProvider, path);
       const browser = await renderPublicCopy(BrowserLanguageProvider, path);
       assert.deepEqual(server, browser, `${path}: every public translation must match before hydration`);

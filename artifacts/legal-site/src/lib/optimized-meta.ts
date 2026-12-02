@@ -73,49 +73,6 @@ export const COUNSELO_OPTIMIZED_META: Record<string, OptimizedMeta> = {
       "مقالات وإرشادات قانونية عملية في سوريا حول الأسرة والعمل والعقارات والشركات والعقود والاستثمار وتسوية النزاعات.",
   },
 
-  // ─── LEGAL PAGES ─────────────────────────────────────────────────────────
-
-  "/sa/terms-of-service": {
-    title: "Terms of Service | CounselO Legal Saudi Arabia",
-    description:
-      "Read how CounselO’s team handles legal matters in Saudi Arabia, from agreeing the work, fees and authorization to advice, representation and follow-up.",
-  },
-  "/sa/ar/terms-of-service": {
-    title: "شروط الخدمة في السعودية | كاونسلو",
-    description:
-      "تعرّف على آلية عمل فريق كاونسلو في السعودية، من الاتفاق على نطاق العمل والأتعاب والتفويض إلى الاستشارة والتمثيل القانوني والمتابعة.",
-  },
-  "/syr/terms-of-service": {
-    title: "Terms of Service | CounselO Legal Syria",
-    description:
-      "Read how CounselO’s team handles legal matters in Syria, from agreeing the work, fees and authorization to advice, representation and follow-up.",
-  },
-  "/syr/ar/terms-of-service": {
-    title: "شروط الخدمة في سوريا | كاونسلو",
-    description:
-      "تعرّف على آلية عمل فريق كاونسلو في سوريا، من الاتفاق على نطاق العمل والأتعاب والتفويض إلى الاستشارة والتمثيل القانوني والمتابعة.",
-  },
-  "/sa/privacy-policy": {
-    title: "Privacy Policy | CounselO Legal Saudi Arabia",
-    description:
-      "How CounselO Legal handles personal data and confidential information for legal services in Saudi Arabia, from online advice and contracts to representation.",
-  },
-  "/sa/ar/privacy-policy": {
-    title: "سياسة الخصوصية | كاونسلو السعودية",
-    description:
-      "كيف تتعامل كاونسلو مع البيانات الشخصية والمعلومات السرية للخدمات القانونية في المملكة العربية السعودية، من الاستشارة أونلاين والعقود إلى التمثيل القانوني.",
-  },
-  "/syr/privacy-policy": {
-    title: "Privacy Policy | CounselO Legal Syria",
-    description:
-      "How CounselO Legal handles personal data and confidential information for legal services in Syria, from online advice and contracts to representation.",
-  },
-  "/syr/ar/privacy-policy": {
-    title: "سياسة الخصوصية | كاونسلو سوريا",
-    description:
-      "كيف تتعامل كاونسلو مع البيانات الشخصية والمعلومات السرية للخدمات القانونية في سوريا، من الاستشارة أونلاين والعقود إلى التمثيل القانوني.",
-  },
-
   // ─── SA ENGLISH SERVICE PAGES ────────────────────────────────────────────
 
   "/sa/services/family-law": {

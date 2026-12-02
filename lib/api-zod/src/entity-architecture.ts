@@ -4,7 +4,7 @@ export const BAGHDADI_LAW_PROFILE_URL = "https://www.baghdadilaw.co/who-we-are";
 export const OMAR_CANONICAL_ENTITY_ID = `${OMAR_OFFICIAL_PROFILE_URL}/#omar-al-baghdadi`;
 export const BAGHDADI_LAW_CANONICAL_ENTITY_ID = "https://www.baghdadilaw.co/#legalservice";
 import { COUNSELO_PLATFORM_POSITIONING } from "./platform-positioning";
-import { COUNSELO_ABOUT_PATHS, COUNSELO_BRAND } from "./brand";
+import { COUNSELO_ABOUT_PATHS, COUNSELO_BRAND, COUNSELO_PRIVACY_TERMS_PATHS } from "./brand";
 import { ABDULLAH_PROFILE_PATHS, OMAR_ABDULLAH_PROFILE_PATHS } from "./public-site-policy";
 
 // The official profile, BaghdadiLaw and this site's /omar-baghdadi.jpg publish
@@ -125,7 +125,7 @@ export const COUNSELO_ORGANIZATION = {
           provider: { "@id": COUNSELO_ENTITY_IDS.organization },
           areaServed: { "@type": "Country", name: country },
           url: `${ENTITY_BASE_URL}/${region}/services`,
-          termsOfService: `${ENTITY_BASE_URL}/${region}/terms-of-service`,
+          termsOfService: `${ENTITY_BASE_URL}${COUNSELO_PRIVACY_TERMS_PATHS.en}#terms`,
         },
       })),
     ],

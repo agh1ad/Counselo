@@ -53,7 +53,6 @@
 .home-refined .home-intro-copy p { font-size: .98rem; margin-bottom: 1rem; }
 .home-refined .home-intro-copy .home-intro-lead { font-size: 1.1rem; font-weight: 650; line-height: 1.7; }
 .home-refined .home-professional-standard { display: block; font-weight: 700; margin-bottom: .45rem; }
-.home-refined .home-intro-copy .home-intro-note { color: var(--home-muted); margin-bottom: 0; }
 .home-refined .home-directory-section { background: #e9f0ec; border-block: 1px solid #d3dfd7; }
 .home-refined .home-practice-directory { padding-block: 3rem; width: min(100% - 3rem,1180px); }
 .home-refined .home-directory-heading { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: end; margin-bottom: 1.75rem; }

@@ -1,4 +1,4 @@
-import { COUNSELO_ABOUT_PATHS } from "@workspace/api-zod/browser";
+import { COUNSELO_ABOUT_PATHS, COUNSELO_PRIVACY_TERMS_PATHS } from "@workspace/api-zod/browser";
 import { Link } from "wouter";
 import "./saudi-service-journey.css";
 import type { Region } from "@workspace/api-zod/browser";
@@ -43,7 +43,7 @@ export function ServiceReasons({ isArabic: ar, regionPrefix, aboutHref }: Props 
   </section>;
 }
 
-export function ServiceCosts({ isArabic: ar, regionPrefix, contactHref, region }: Props & { contactHref: string; region: Region }) {
+export function ServiceCosts({ isArabic: ar, contactHref, region }: Props & { contactHref: string; region: Region }) {
   const QuoteLink = contactHref.startsWith("#") ? "a" : Link;
   const steps = ar ? [
     ["عرض واضح", "نرسل النطاق والأتعاب وموعد التسليم لتراجعها قبل الموافقة."],
@@ -63,8 +63,8 @@ export function ServiceCosts({ isArabic: ar, regionPrefix, contactHref, region }
     <ol className="sa-payment-steps">{steps.map(([title, description], index) => <li key={title}><span aria-hidden="true">{index + 1}</span><div><h3>{title}</h3><p>{description}</p></div></li>)}</ol>
     <p className="sa-cost-boundary">{ar ? "نتفق معك على العمل والأتعاب قبل البدء. ويشمل فريق كاونسلو المحامين المرخصين الذين يتولون التمثيل والإيداع في الدولة المعنية." : "We agree the work and fees with you before starting. The CounselO team includes the licensed lawyers who handle representation and filing in the relevant country."}</p>
     <nav aria-label={ar ? "شروط الخدمة والخصوصية" : "Service terms and privacy"}>
-      <Link href={`${regionPrefix}/terms-of-service`} className="sa-text-link">{ar ? "شروط الدفع والخدمة" : "Payment and service terms"}</Link>
-      <Link href={`${regionPrefix}/privacy-policy`} className="sa-text-link">{ar ? "الخصوصية" : "Privacy"}</Link>
+      <Link href={`${COUNSELO_PRIVACY_TERMS_PATHS[ar ? "ar" : "en"]}#terms`} className="sa-text-link">{ar ? "شروط الدفع والخدمة" : "Payment and service terms"}</Link>
+      <Link href={`${COUNSELO_PRIVACY_TERMS_PATHS[ar ? "ar" : "en"]}#privacy`} className="sa-text-link">{ar ? "الخصوصية" : "Privacy"}</Link>
     </nav>
   </section>;
 }

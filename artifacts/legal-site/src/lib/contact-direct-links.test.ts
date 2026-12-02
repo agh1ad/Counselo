@@ -1,6 +1,13 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { HelmetProvider } from "react-helmet-async";
+import { Router } from "wouter";
+import Contact from "../pages/contact";
+import { LanguageProvider } from "../contexts/LanguageContext.ssr";
+import { RegionProvider } from "../contexts/RegionContext";
 import { COUNSELO_ORGANIZATION, getConsultationPrice, getConsultationPrices } from "@workspace/api-zod/browser";
 import { getDirectContactDetails } from "./contact-direct-links";
 import { LEGAL_PROBLEM_PAGES } from "./legal-problem-pages";
@@ -21,6 +28,25 @@ test("the contact page offers direct channels at the existing anchor without a f
   assert.equal(contactPoint.telephone, new URL(direct.phoneUrl).pathname);
   assert.equal(contactPoint.email, new URL(direct.emailUrl).pathname);
   assert.equal(new URL(direct.whatsappUrl).pathname, `/${contactPoint.telephone.slice(1)}`);
+});
+
+test("both contact pages place the process between the hero and direct contact channels", () => {
+  for (const path of ["/contact", "/ar/contact"]) {
+    const content = createElement(RegionProvider, { children:
+      createElement(LanguageProvider, { children: createElement(Contact) }),
+    });
+    const html = renderToStaticMarkup(createElement(HelmetProvider, {},
+      createElement(Router, { ssrPath: path }, content)));
+    const sections = [...html.matchAll(/<section\b([^>]*)>/g)].map(match => match[1]);
+    assert.match(sections[0], /premium-page-hero/, path);
+    assert.match(sections[1], /id="consultation-process"/, path);
+    assert.match(sections[2], /id="consultation-request"/, path);
+    assert.doesNotMatch(html, /href="#consultation-request"|Contact our team directly|تواصل مباشرة مع فريقنا|href="(?:\/ar)?\/uae-syria-legal-consultation"|Services and enquiries by country|خدماتنا وطرق التواصل حسب الدولة/, path);
+    for (const channel of ["whatsapp", "email", "phone"]) {
+      assert.ok(html.includes(`data-cta="${channel}"`), `${path} ${channel}`);
+    }
+    assert.ok(html.includes('id="contact-details-heading"'), path);
+  }
 });
 
 test("a global enquiry carries no implied jurisdiction, topic or fee", () => {

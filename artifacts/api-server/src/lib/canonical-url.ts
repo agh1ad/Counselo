@@ -1,4 +1,4 @@
-import { countryPageRedirect } from "@workspace/api-zod";
+import { migratedPublicPageRedirect } from "@workspace/api-zod";
 import type { NextFunction, Request, Response } from "express";
 
 export const CANONICAL_HOST = "counselo-legal.com";
@@ -30,7 +30,7 @@ export function canonicalDestination(req: CanonicalRequest): string | null {
     !isApi && pathAndMaybeQuery.length > 1
       ? pathAndMaybeQuery.replace(/\/+$/, "")
       : pathAndMaybeQuery;
-  const normalizedUrl = countryPageRedirect(req.originalUrl) ?? `${slashlessPath}${query === undefined ? "" : `?${query}`}`;
+  const normalizedUrl = migratedPublicPageRedirect(req.originalUrl) ?? `${slashlessPath}${query === undefined ? "" : `?${query}`}`;
 
   if (req.hostname.toLowerCase() === `www.${CANONICAL_HOST}`) {
     return `https://${CANONICAL_HOST}${normalizedUrl}`;

@@ -30,8 +30,14 @@ for (const route of routes) {
     for(const source of item.sources) if(!links.includes(source.href)) issues.push(`Missing visible source ${source.href}`);
     answers++;
   }
-  if(route.endsWith('/contact')) for(const suffix of ['privacy-policy','terms-of-service']) if(!links.includes(route.replace(/contact$/,suffix))) issues.push(`Missing ${suffix} link`);
-  if(route.endsWith('/about')&&!links.includes(route.replace(/about$/,'vision'))) issues.push('Missing vision link');
+  if (route.endsWith("/contact")) {
+    const policy = route.startsWith("/ar/") ? "/ar/privacy-and-terms" : "/privacy-and-terms";
+    if (!links.some(href => href.split("#")[0] === policy)) issues.push("Missing same-language policy link");
+  }
+  if (route.endsWith("/about")) {
+    const contact = route.startsWith("/ar/") ? "/ar/contact" : "/contact";
+    if (!links.includes(contact)) issues.push("Missing same-language contact link");
+  }
   if(route.endsWith('/legal-library')) {
     const language=route.startsWith('/ar/')?'ar':'en';
     const section=html.match(/<section\b[^>]*id="reading-by-question"[^>]*>([\s\S]*?)<\/section>/)?.[1]??'';
@@ -42,7 +48,7 @@ for (const route of routes) {
   }
   rows.push({route,answers,topicLinks,issues});
 }
-const result={generatedAt:new Date().toISOString(),origin:origin??'local-initial-html',scope:'All routes affected by the new source-backed answers, article reading paths, contact policy links and about-to-vision links. Shared hydration and full-inventory checks are separate.',summary:{pages:rows.length,failed:rows.filter(r=>r.issues.length).length,visibleAnswers:rows.reduce((n,r)=>n+r.answers,0),topicArticleLinks:rows.reduce((n,r)=>n+r.topicLinks,0)},pages:rows};
+const result={generatedAt:new Date().toISOString(),origin:origin??'local-initial-html',scope:'All routes affected by the new source-backed answers, article reading paths, global Contact policy links and About contact links. Shared hydration and full-inventory checks are separate.',summary:{pages:rows.length,failed:rows.filter(r=>r.issues.length).length,visibleAnswers:rows.reduce((n,r)=>n+r.answers,0),topicArticleLinks:rows.reduce((n,r)=>n+r.topicLinks,0)},pages:rows};
 writeFileSync(resolve(root,reportPath),JSON.stringify(result,null,2)+'\n');
 console.log(JSON.stringify(result.summary));
 if(result.summary.failed){console.error(JSON.stringify(rows.filter(r=>r.issues.length)));process.exitCode=1;}

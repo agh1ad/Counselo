@@ -2,7 +2,7 @@ import { getServicesForRegion, type Region } from "./region-services";
 import { ARTICLE_CONTEXT, articleModifiedAt } from "./article-context";
 import { workModifiedAt } from "./work-context";
 import { REGIONAL_SEO_REGISTRY } from "./regional-seo";
-import { COUNSELO_ABOUT_PATHS, COUNSELO_CONTACT_PATHS } from "./brand";
+import { COUNSELO_ABOUT_PATHS, COUNSELO_CONTACT_PATHS, COUNSELO_PRIVACY_TERMS_PATHS } from "./brand";
 import { publicWorkDocumentPath, type WorkDocumentMetadata } from "./public-work-documents";
 
 // Used only in server-generated layouts for live CMS publications.
@@ -108,6 +108,37 @@ export function countryPageRedirect(input: string): string | undefined {
   return target + suffix;
 }
 
+/** Legacy policy documents share one bilingual destination with two section anchors. */
+export const POLICY_PAGE_REDIRECTS: Readonly<Record<string, string>> = Object.fromEntries(
+  ["", "/ar", ...PUBLIC_REGION_PREFIXES].flatMap(prefix => {
+    const destination = COUNSELO_PRIVACY_TERMS_PATHS[prefix.endsWith("/ar") ? "ar" : "en"];
+    return [
+      [`${prefix}/privacy-policy`, destination + "#privacy"],
+      [`${prefix}/terms-of-service`, destination + "#terms"],
+    ];
+  }),
+);
+
+export function policyPageRedirect(input: string): string | undefined {
+  const [resource] = input.split("#", 1);
+  const queryStart = resource.indexOf("?");
+  const path = (queryStart < 0 ? resource : resource.slice(0, queryStart)).replace(/\/+$/, "").toLowerCase();
+  // Both production servers also matched slash/hyphen aliases by the old flat
+  // filename and served that same file directly from /__pages/.
+  const filename = path.startsWith("/__pages/") ? path.slice("/__pages/".length) : routeToFlatFilename(path);
+  const flat = /^(?:(sa|syr|uae)-)?(ar-)?(privacy-policy|terms-of-service)\.html$/.exec(filename);
+  if (!flat) return undefined;
+  const source = `${flat[1] ? "/" + flat[1] : ""}${flat[2] ? "/ar" : ""}/${flat[3]}`;
+  const target = POLICY_PAGE_REDIRECTS[source];
+  if (!target || queryStart < 0) return target;
+  const [document, section] = target.split("#");
+  return `${document}${resource.slice(queryStart)}#${section}`;
+}
+
+export function migratedPublicPageRedirect(input: string): string | undefined {
+  return countryPageRedirect(input) ?? policyPageRedirect(input);
+}
+
 /** Language counterpart for every canonical route, preserving filters and fragments. */
 export function getAlternateLanguagePath(input: string): string {
   const suffixStart = input.search(/[?#]/);
@@ -137,8 +168,6 @@ export function toArabicRoute(route: string): string {
 export function getPublicRouteInventory(): string[] {
   const englishRoutes = REGIONAL_SEO_REGISTRY.flatMap(({ region, pathPrefix }) => [
     `${pathPrefix}/services`,
-    `${pathPrefix}/terms-of-service`,
-    `${pathPrefix}/privacy-policy`,
     ...getServicesForRegion(region as Region).map((service) => `${pathPrefix}/services/${service.slug}`),
   ]);
   return [
@@ -146,6 +175,7 @@ export function getPublicRouteInventory(): string[] {
     "/ar",
     ...Object.values(COUNSELO_ABOUT_PATHS),
     ...Object.values(COUNSELO_CONTACT_PATHS),
+    ...Object.values(COUNSELO_PRIVACY_TERMS_PATHS),
     ...Object.values(ABDULLAH_PROFILE_PATHS),
     ...Object.values(OMAR_ABDULLAH_PROFILE_PATHS),
     ...Object.values(BAGHDADI_LAW_PROFILE_PATHS),
@@ -336,7 +366,7 @@ export function buildHreflangLinks(path: string): string[] {
       ["ar", "/ar"],
     ].map(([language, target]) => `${language}|${canonicalPublicUrl(target)}`);
   }
-  const sharedPair = [COUNSELO_ABOUT_PATHS, COUNSELO_CONTACT_PATHS, UAE_SYRIA_CONSULTATION_PATHS].find(({ en, ar }) => path === en || path === ar);
+  const sharedPair = [COUNSELO_ABOUT_PATHS, COUNSELO_CONTACT_PATHS, COUNSELO_PRIVACY_TERMS_PATHS, UAE_SYRIA_CONSULTATION_PATHS].find(({ en, ar }) => path === en || path === ar);
   if (sharedPair) {
     return [
       ["en", sharedPair.en],

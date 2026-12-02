@@ -1,4 +1,4 @@
-import { countryPageRedirect, isRetiredPublicPath, retiredPageHtml, RETIRED_RESPONSE_HEADERS } from "@workspace/api-zod";
+import { migratedPublicPageRedirect, isRetiredPublicPath, retiredPageHtml, RETIRED_RESPONSE_HEADERS } from "@workspace/api-zod";
 import { routeToFlatFilename, type LegalUpdate, type LegalUpdatesData, legalUpdatesData } from "@workspace/api-zod";
 /**
  * Production SSR server for the legal-site artifact.
@@ -578,7 +578,7 @@ app.use((req, res, next) => {
   res.status(410).set(RETIRED_RESPONSE_HEADERS).send(retiredPageHtml(req.path));
 });
 app.use((req, res, next) => {
-  const migrated = ["GET", "HEAD"].includes(req.method) ? countryPageRedirect(req.originalUrl) : undefined;
+  const migrated = ["GET", "HEAD"].includes(req.method) ? migratedPublicPageRedirect(req.originalUrl) : undefined;
   const destination = canonicalHostRedirect(
     req.get("host"),
     req.get("x-forwarded-host"),

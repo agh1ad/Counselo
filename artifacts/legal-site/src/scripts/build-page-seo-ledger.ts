@@ -6,7 +6,7 @@ import { buildUaeServicePageContent } from "../data/uae-service-page-content";
 import { LEGAL_PROBLEM_PAGES, LEGAL_PROBLEM_REDIRECTS, legalProblemPath } from "../lib/legal-problem-pages";
 import { getMatterEditorial } from "../lib/matter-editorial";
 import { getMatterIntentBrief } from "../lib/matter-intent-briefs/index";
-import { countryPageRedirect, getServicesForRegion, regionalContactPath } from "@workspace/api-zod/browser";
+import { migratedPublicPageRedirect, getServicesForRegion, regionalContactPath } from "@workspace/api-zod/browser";
 import { serviceTopicFaq } from "../lib/service-topic-faqs";
 import { reconcileSeoLedgerInventory } from "../lib/seo-ledger-inventory";
 import { problemPageCopy } from "../lib/experience-page-copy";
@@ -133,7 +133,7 @@ const entries = pages.map((p: any) => {
     const url = new URL(href, base);
     if (url.origin !== base) continue;
     const target = url.pathname.replace(/\/$/, "") || "/";
-    if (countryPageRedirect(target)) issues.push({ route: p.route, issue: "Internal link still points to a retired country page: " + target });
+    if (migratedPublicPageRedirect(target)) issues.push({ route: p.route, issue: "Internal link still points to a retired page: " + target });
     if (routes.has(target) || redirects.has(target) || /^\/(?:api|admin|auth|assets|attached_assets)(?:\/|$)/.test(target) || /\.[a-z0-9]{2,5}$/i.test(target)) continue;
     missingLinks.add(target);
   }
@@ -153,7 +153,7 @@ const entries = pages.map((p: any) => {
     if (!experienceLayout && !text.includes(ar ? "ترتبط هذه المسألة بخدمة" : "This matter falls within")) issues.push({ route: p.route, issue: "Safe service-scope explanation missing" });
     if (nodes.some(node => node["@type"] === "WebPage" && node.reviewedBy)) issues.push({ route: p.route, issue: "Professional review asserted without a recorded approval for this revision" });
   }
-  const utility = /(?:privacy-policy|terms-of-service|editorial-policy|corrections-policy|disclaimer|accessibility)/.test(p.route);
+  const utility = /(?:privacy-and-terms|editorial-policy|corrections-policy|disclaimer|accessibility)/.test(p.route);
   const primaryIntent = matter ? getMatterIntentBrief(matter.titleEn)?.question[ar ? "ar" : "en"] ?? h1 : h1;
   const supportingIntents = family === "legal matter" ? ["Issue-specific first steps", "Relevant evidence", "Jurisdiction and source limits", "Consultation process and contact"]
     : family === "service" ? ["Service scope", "Documents for assessment", "Common questions", "Relevant matters and articles", "Start a consultation"]

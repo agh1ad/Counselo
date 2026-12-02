@@ -1,10 +1,10 @@
 # CounselO bilingual site migration
 
-Verified on 3 December 2026 against local production builds based on `a1b55cd4f20d`. The English and Arabic editions now share one homepage, About page and Contact page per language. Country service directories own the geographic search intent. The six local office profile URLs still resolve directly.
+Verified on 3 December 2026 against local production builds based on `a1b55cd4f20d`. The English and Arabic editions now share one homepage, About page, Contact page and combined Privacy and Terms page per language. Country service directories own the geographic search intent. The six local office profile URLs still resolve directly.
 
 ## Permanent redirects
 
-Each cell shows the former URL and its destination on `https://counselo-legal.com`. Each of the 18 source URLs returned a server-side 301 followed by a same-language 200. Incoming service-specific Contact links retain their case context and jurisdiction. Bare Contact URLs land on the global contact page.
+Each cell shows the former URL and its destination on `https://counselo-legal.com`. Each of the 18 former Home, About and Contact URLs returned a server-side 301 followed by a same-language 200. Incoming service-specific Contact links retain their case context and jurisdiction. Bare Contact URLs land on the global contact page.
 
 | Jurisdiction and language | Home | About | Contact |
 | --- | --- | --- | --- |
@@ -15,28 +15,43 @@ Each cell shows the former URL and its destination on `https://counselo-legal.co
 | UAE, English | `/uae` → `/uae/services` | `/uae/about` → `/about` | `/uae/contact` → `/contact` |
 | UAE, Arabic | `/uae/ar` → `/uae/ar/services` | `/uae/ar/about` → `/ar/about` | `/uae/ar/contact` → `/ar/contact` |
 
+### Privacy and Terms redirects
+
+The former country policy pages and the four unprefixed policy aliases redirect to the corresponding section of one global document per language. The two canonical pages are `/privacy-and-terms` and `/ar/privacy-and-terms`.
+
+| Country or alias | Former Privacy URLs | Former Terms URLs |
+| --- | --- | --- |
+| Saudi Arabia | `/sa/privacy-policy` → `/privacy-and-terms#privacy` · `/sa/ar/privacy-policy` → `/ar/privacy-and-terms#privacy` | `/sa/terms-of-service` → `/privacy-and-terms#terms` · `/sa/ar/terms-of-service` → `/ar/privacy-and-terms#terms` |
+| Syria | `/syr/privacy-policy` → `/privacy-and-terms#privacy` · `/syr/ar/privacy-policy` → `/ar/privacy-and-terms#privacy` | `/syr/terms-of-service` → `/privacy-and-terms#terms` · `/syr/ar/terms-of-service` → `/ar/privacy-and-terms#terms` |
+| UAE | `/uae/privacy-policy` → `/privacy-and-terms#privacy` · `/uae/ar/privacy-policy` → `/ar/privacy-and-terms#privacy` | `/uae/terms-of-service` → `/privacy-and-terms#terms` · `/uae/ar/terms-of-service` → `/ar/privacy-and-terms#terms` |
+| Global aliases | `/privacy-policy` → `/privacy-and-terms#privacy` · `/ar/privacy-policy` → `/ar/privacy-and-terms#privacy` | `/terms-of-service` → `/privacy-and-terms#terms` · `/ar/terms-of-service` → `/ar/privacy-and-terms#terms` |
+
 ## Content and search coverage
 
 - Global About brings together the Saudi, Syrian and UAE team information, office profiles, professional credentials and verification links. Global Contact supports the existing phone, WhatsApp and email journeys. Links from a particular service or legal matter carry its jurisdiction, topic and applicable published fee.
 - The Syrian directory covers online consultations from abroad, commercial contract review and representation in Syria. It links directly to the contract-review matter and retains the earlier homepage's local coverage and document guidance. The repository's historical search observations include the old Syrian homepage for consultation and contract-review queries in both languages.
 - The Saudi directory covers consultation, contract work, disputes and court representation. It distinguishes the free initial discussion from paid written advice and links to the existing Saudi practice and matter pages. The UAE directory covers consultation and representation in the relevant emirate and highlights mainland and free-zone distinctions.
+- Each homepage features the three largest published matters by the documented amount at issue. Separate article and work carousels show the six latest publications in each category, with manual navigation, three-second rotation and reduced-motion support.
+- The combined policy pages retain the privacy frameworks for each jurisdiction, data-handling terms, consultation fees, engagement and representation conditions.
 - Existing case studies, legal articles, service URLs and their translations remain available. Stored article-body links and legacy editorial profile and correction URLs resolve to their localized successors. The database migration changes defaults for future records. Existing editorial credits and sources remain intact.
 
 ## Verification
 
 | Check | Result |
 | --- | --- |
-| Sitemap comparison against the Git base | 1,599 entries before and 1,583 after. Exactly 18 retired and two added, `/contact` and `/ar/contact`. |
-| Production build and typechecking | The workspace production build passed. Client assets, SSR, API and prerender completed. All 1,522 HTML routes rendered. |
-| Regression suites | 310 legal-site tests and 240 API tests passed. |
-| Crawlable HTML | All 1,522 canonical pages returned 200 in the local production HTTP crawl. The audit checked initial H1, title, canonical, language, direction, indexability, hreflang, links and JSON-LD. All internal page links and fragment targets resolved. |
-| Sitewide SEO validation | 1,522 pages, zero errors and zero warnings. The SEO ledger also reconciled 61 document URLs with zero additional issues. |
-| Redirect behavior | All 624 requests passed against the standalone SSR and Replit application entry points. Coverage included GET, HEAD, apex/www, slash variants, flat files and queries. The production-handler regression also checked 345 redirect sources and 44 unique destinations. |
+| Sitemap comparison against the Git base | 1,599 entries before and 1,573 after. Removed 30 regional pages. Added `/contact`, `/ar/contact`, `/privacy-and-terms` and `/ar/privacy-and-terms`. |
+| Production build and typechecking | The workspace production build passed. Client assets, SSR, API and prerender completed. All 1,512 HTML routes rendered. |
+| Regression suites | 315 legal-site tests and 242 API tests passed. |
+| Crawlable HTML | All 1,512 canonical pages returned 200 in the local production HTTP crawl. The audit checked initial H1, title, canonical, language, direction, indexability, hreflang, links and JSON-LD. All internal page links and fragment targets resolved. All 3,208 localized hreflang links were reciprocal. |
+| Sitewide SEO validation | 1,512 pages, zero errors and zero warnings. The SEO ledger also reconciled 61 document URLs with zero additional issues. |
+| Redirect behavior | All 1,392 requests passed against the standalone SSR and Replit application entry points. The checks covered 624 corporate URL requests and 768 policy URL requests, including GET, HEAD, apex/www, slash variants, flat files and queries. The production-handler regression also checked 361 redirect sources and 44 unique destinations. |
 | CMS serving | All 242 article and work detail/collection routes passed the Replit HTTP layout check, including same-language navigation and reciprocal detail-page switching. |
 | Published documents | 61 PDF URLs and 60 linked text alternatives returned 200 on the public domain with the expected media type. |
-| Browser regression | 33 checks across 390 px and 1,440 px, both languages and all three jurisdictions. Checks covered menu focus, Escape, horizontal overflow, language switching and preservation of the selected contact topic. |
+| Browser regression | 37 checks across 390 px and 1,440 px, both languages and all three jurisdictions. Checks covered menu focus, Escape, horizontal overflow, language switching the selected contact topic, policy anchors, country credentials and the rotation of both six-item homepage panels. |
 | Database defaults | The migration passed in an isolated PostgreSQL runtime. Existing records, overrides and bilingual attribution survived reapplication. A new record received the global defaults. Rollback restored the original defaults. |
 
 [Per-URL HTTP ledger](urls.csv) · [Per-request redirect checks](redirect-checks.csv) · [Browser checks](browser-checks.json) · [SEO validation report](../../artifacts/legal-site/seo-validation-report.md)
 
-The HTTP and browser checks used local production code with a read-only capture of the public CMS collections (58 articles and 61 case studies). Public document checks used the existing live document endpoints. Publishing the migrated site and applying the database migration are separate release steps. Post-release indexing, backlink recrawls and ranking movements require search-engine observations.
+The HTTP and browser checks used local production code with a read-only capture of the public CMS collections (58 articles and 61 case studies). Public document checks used the existing live document endpoints. The separate September 2026 editorial comparison still flags 120 service and library pages for missing passages, sources or reading groups from that earlier design. Comparing its output with the preceding migration build found identical findings on all 120 pages. The four global About and Contact routes now pass that comparison.
+
+Publishing the migrated site and applying the database migration are separate release steps. Post-release indexing, backlink recrawls and ranking movements require search-engine observations.

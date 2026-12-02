@@ -17,8 +17,7 @@ export const BlogPost = lazy(() => import("@/pages/blog-post"));
 export const OurWork = lazy(() => import("@/pages/our-work"));
 export const LegalLibrary = lazy(() => import("@/pages/legal-library"));
 export const WorkSample = lazy(() => import("@/pages/work-sample"));
-export const TermsOfService = lazy(() => import("@/pages/terms-of-service"));
-export const PrivacyPolicy = lazy(() => import("@/pages/privacy-policy"));
+export const PrivacyAndTerms = lazy(() => import("@/pages/privacy-and-terms"));
 export const NotFound = lazy(() => import("@/pages/not-found"));
 
 export const UaeSyriaConsultation = lazy(() => import("@/pages/uae-syria-consultation"));

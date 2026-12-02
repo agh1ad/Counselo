@@ -3,23 +3,23 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { PlatformFacts } from "@/components/legal/platform-facts";
 import "./published-work-evidence.css";
 
-// Selected from the published Our Work records and their attached case studies.
-// Describe the work performed; the linked records retain their evidence and outcome context.
+// Order by the documented amount at issue in each published file.
+// A commission dispute concerns its commission claim, not the underlying project's value.
 const examples = [
   {
-    slug: "mnhj-kawnslw-fy-mrajah-alaqwd-altjaryh",
-    en: ["Commercial contract review", "Risk assessment, negotiating positions and revised terms covering commissions, liability and termination."],
-    ar: ["مراجعة العقود التجارية", "تحليل المخاطر وبناء موقف تفاوضي وتعديل شروط العمولة والمسؤولية والإنهاء."],
+    slug: "astratyjyh-kawnslw-lastrdad-sndat-lamr-bqymh-17-mlywn-ryal",
+    en: ["Return of 16 promissory notes", "The notes had a combined face value of more than SAR 17 million. CounselO analysed the contract and accounts. The court set the amount due on the note in enforcement at SAR 334,143 and ordered the return of all 16 originals."],
+    ar: ["الحكم بتسليم أصول 16 سنداً لأمر", "تجاوزت القيمة الاسمية للسندات مجتمعة 17 مليون ريال. حلّل فريق كاونسلو العقد والحسابات، وحدّدت المحكمة المبلغ المستحق بموجب السند محل التنفيذ بـ334,143 ريالاً، وحكمت بتسليم أصول السندات الستة عشر."],
   },
   {
-    slug: "kawnslw-w-tkhfyd-mtalbh-amwlh-tjaryh-mn-348-mlywn-ryal-ila-584-alf-ryal",
-    en: ["Defence in a Saudi commercial claim", "Analysis of a commission undertaking, payment conditions and the evidence supporting the amount claimed."],
-    ar: ["الدفاع في مطالبة تجارية سعودية", "تحليل خطاب الالتزام بالعمولة وشروط السداد والأدلة المؤيدة للمبالغ المطالب بها."],
+    slug: "kyf-qadt-astratyjyh-kawnslw-ila-rfd-dawa-fskh-aqd-bya-wtawydat-bmlayyn-alryalat",
+    en: ["Defence of a sale contract", "The buyer sought a SAR 3 million refund and SAR 12 million in damages. CounselO’s defence drew on evidence that the buyer had taken possession and operated the complex. The court dismissed the claim, and the appeal court upheld the judgment."],
+    ar: ["الدفاع في دعوى فسخ عقد بيع", "طلب المشتري ردّ 3 ملايين ريال وتعويضاً قدره 12 مليون ريال. استند دفاع كاونسلو إلى ما يثبت تسلّم المشتري الأصول وتشغيله المجمع. رفضت المحكمة الدعوى وأيّدت محكمة الاستئناف الحكم."],
   },
   {
-    slug: "msandh-kawnslw-fy-qdyh-aabrh-llhdwd",
-    en: ["A dispute across Saudi Arabia and Bahrain", "Document analysis, claims strategy and coordination with the local legal representative."],
-    ar: ["نزاع بين السعودية والبحرين", "تحليل المستندات وبناء استراتيجية المطالبة والتنسيق مع الممثل القانوني المحلي."],
+    slug: "ray-qanwny-fy-tlb-aflas",
+    en: ["Insolvency advice for a Saudi contractor", "The company’s financial statements showed about SAR 5.53 million in liabilities and SAR 1.09 million in assets. CounselO reviewed the accounts and enforcement orders and recommended applying for ordinary liquidation."],
+    ar: ["رأي قانوني في إفلاس شركة مقاولات سعودية", "أظهرت القوائم المالية للشركة التزامات بنحو 5.53 مليون ريال مقابل أصول دفترية بنحو 1.09 مليون ريال. راجعت كاونسلو الحسابات وأوامر التنفيذ وأوصت الشركة بطلب افتتاح إجراء التصفية العادية."],
   },
 ] as const;
 
@@ -30,8 +30,8 @@ export function PublishedWorkEvidence({ isArabic }: { isArabic: boolean }) {
     <div className="published-work-evidence__intro">
       <div>
         <p className="published-work-evidence__eyebrow">{isArabic ? "من ملفات أعمالنا المنشورة" : "From our published work"}</p>
-        <h2 id="published-work-evidence-title">{isArabic ? "خبرة تظهر في العمل الذي نقدمه." : "Legal experience you can examine."}</h2>
-        <p>{isArabic ? "اطّلع على سجل أعمال كاونسلو ودراسات القضايا ومراجعات العقود. تعرّف على دور فريقنا والقرارات الاستراتيجية والعمل القانوني الذي أنجزناه في كل مسألة." : "Explore CounselO’s legal portfolio, case studies and contract reviews. Discover our team’s role, strategic decisions and the legal work delivered in each matter."}</p>
+        <h2 id="published-work-evidence-title">{isArabic ? "أكبر ثلاثة ملفات منشورة بحسب القيمة المالية" : "Our three largest published matters by value"}</h2>
+        <p>{isArabic ? "من أعمال فريقنا في السعودية نزاع على سندات لأمر، ودعوى فسخ عقد بيع، ورأي قانوني لشركة متعثرة." : "These Saudi files cover a dispute over promissory notes, a contested sale and advice to a company facing insolvency."}</p>
       </div>
       <Link href={base} className="published-work-evidence__all">{isArabic ? "استعرض أعمالنا" : "Explore Our Work"}<Arrow size={18} aria-hidden="true" /></Link>
     </div>

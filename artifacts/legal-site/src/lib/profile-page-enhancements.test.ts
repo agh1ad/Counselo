@@ -9,7 +9,7 @@ import { HelmetProvider } from "react-helmet-async";
 import { Router } from "wouter";
 import { ABDULLAH_PROFILE_PATHS, COOPERATING_OFFICES, COUNSELO_ENTITY_IDS, OMAR_OFFICIAL_PROFILE_URL, OMAR_PORTRAIT, PUBLIC_BASE_URL } from "@workspace/api-zod/browser";
 import { globalAboutContent } from "../components/about/global-about-content";
-import { aboutRegions, regionalCredentialLookup, syrianPartners } from "../components/about/about-content";
+import { regionalCredentialLookup, syrianPartners } from "../components/about/about-content";
 import { LanguageContext, type Translations } from "../contexts/LanguageContextCore";
 import { RegionProvider } from "../contexts/RegionContext";
 import { readJsonLd, schemaTypes } from "./structured-data-audit";
@@ -53,11 +53,12 @@ test("Global About retains the founder, professional credentials, country scope 
         for (const target of ["#team-office", `${languagePath}/our-work`, OMAR_OFFICIAL_PROFILE_URL + languagePath]) assert.ok(links.includes(target), target);
         for (const region of ["sa", "syr", "uae"] as const) {
           const prefix = `/${region}${languagePath}`;
-          for (const suffix of ["/services", "/privacy-policy", "/terms-of-service"]) assert.ok(links.includes(prefix + suffix));
+          assert.ok(links.includes(prefix + "/services"));
           assert.ok(links.includes(regionalCredentialLookup[region][lang].directory.url));
-          assert.ok(body.includes(aboutRegions[region][lang].focus));
+          assert.ok(body.includes(`id="about-country-${region}"`));
         }
         assert.ok(body.includes("37/440") && body.includes("4519"));
+        for (const anchor of ["privacy", "terms"]) assert.ok(links.includes(`${languagePath}/privacy-and-terms#${anchor}`));
         const firmLinks = links.filter(href => /^\/(?:sa|syr|uae)\/(?:ar\/)?about\//.test(href));
         assert.deepEqual(firmLinks, [ABDULLAH_PROFILE_PATHS[lang], ...syrianPartners[lang].map(firm => firm.profileHref)]);
         const { documents, errors } = readJsonLd(html);

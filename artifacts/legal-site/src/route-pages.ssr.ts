@@ -16,8 +16,7 @@ export { default as BlogPost } from "@/pages/blog-post";
 export { default as OurWork } from "@/pages/our-work";
 export { default as LegalLibrary } from "@/pages/legal-library";
 export { default as WorkSample } from "@/pages/work-sample";
-export { default as TermsOfService } from "@/pages/terms-of-service";
-export { default as PrivacyPolicy } from "@/pages/privacy-policy";
+export { default as PrivacyAndTerms } from "@/pages/privacy-and-terms";
 export { default as NotFound } from "@/pages/not-found";
 
 export { default as UaeSyriaConsultation } from "@/pages/uae-syria-consultation";

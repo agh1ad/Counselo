@@ -2,10 +2,10 @@ import { ConsultationSteps } from "@/components/contact/consultation-steps";
 import { urgentPath } from "@/lib/urgent-legal-assistance";
 import { Link, useSearch } from "wouter";
 import { useEffect, useState } from "react";
-import { Clock, Mail, Phone, MessageCircle, ArrowRight } from "lucide-react";
+import { Clock, Mail, Phone, MessageCircle } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { aboutRegions } from "@/components/about/about-content";
-import { COUNSELO_CONTACT_PATHS, COUNSELO_ENTITY_IDS, COUNSELO_ORGANIZATION, ENTITY_BASE_URL, regionalContactPath, type Region, CONSULTATION_SCOPE, UAE_SYRIA_CONSULTATION_PATHS } from "@workspace/api-zod/browser";
+import { COUNSELO_CONTACT_PATHS, COUNSELO_ENTITY_IDS, COUNSELO_ORGANIZATION, ENTITY_BASE_URL, type Region, CONSULTATION_SCOPE } from "@workspace/api-zod/browser";
 import { latestPageUpdate } from "@/lib/site-content-dates";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { getDirectContactDetails } from "@/lib/contact-direct-links";
@@ -27,7 +27,6 @@ export default function Contact() {
   useEffect(() => { setHydrated(true); }, []);
   const requestedRegion = hydrated ? new URLSearchParams(search).get("region") : null;
   const region = countries.find(country => country === requestedRegion);
-  const regionPrefix = (country: Region) => `/${country}${isRTL ? "/ar" : ""}`;
   const countryName = (country: Region) => country === "uae" && !isRTL ? "United Arab Emirates" : aboutRegions[country][language].country;
   const details = getDirectContactDetails(region, hydrated ? search : "", isRTL);
   const isConsultation = Boolean(details.consultationPrice);
@@ -87,11 +86,10 @@ export default function Contact() {
           <p className="text-xl text-white/75 max-w-2xl mx-auto leading-relaxed">{isRTL
             ? "راسل فريقنا بالعربية أو الإنجليزية. اذكر الدولة المعنيّة، وموضوع العقد أو النزاع، وما تودّ أن نساعدك فيه، وأي موعد جلسة أو مهلة قريبة."
             : "Tell us which country your matter concerns, the contract or dispute involved, what you need from us and any hearing date or deadline. You can write in Arabic or English."}</p>
-          <a href="#consultation-request" className="mt-7 inline-flex min-h-11 items-center gap-3 bg-[#d4af60] px-5 py-3 font-semibold text-[#003d22] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
-            {isRTL ? "تواصل مباشرة مع فريقنا" : "Contact our team directly"}<ArrowRight size={18} className="rtl:rotate-180" aria-hidden="true" />
-          </a>
         </div>
       </section>
+
+      <ConsultationSteps isArabic={isRTL} isConsultation={isConsultation} />
 
       <section id="consultation-request" tabIndex={-1} aria-labelledby="consultation-request-heading" className="scroll-mt-28 bg-background py-14 lg:py-20" data-selected-service={details.selectedService || undefined}>
         <div className="premium-content-shell grid gap-10 lg:grid-cols-12 lg:gap-16">
@@ -140,21 +138,9 @@ export default function Contact() {
             {region !== "sa" && !isConsultation && <p className="mt-5 max-w-3xl text-sm leading-7 text-muted-foreground">{isRTL
               ? "للاستشارات الأونلاين رسوم ثابتة منشورة. ويتولى فريق كاونسلو نفسه الصياغة والتمثيل وسائر الأعمال القانونية بأتعاب نتفق عليها قبل البدء."
               : "Online consultations have published fixed fees. The same CounselO team handles drafting, representation and other legal work at fees agreed before work begins."}</p>}
-            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-              {region === "sa" && !details.representationRequested && !details.urgentSelected && <Link href={`${pagePath}?${representationQuery}#consultation-request`} className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">{isRTL ? "اطلب توكيل كاونسلو في قضيتك" : "Ask CounselO to represent you"}</Link>}
-              <Link href={UAE_SYRIA_CONSULTATION_PATHS[language]} className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">{isRTL ? "استشارة قانونية بين الإمارات وسوريا" : "UAE–Syria legal consultation"}</Link>
-            </div>
-            <h3 className="mt-8 text-xl font-semibold">{isRTL ? "خدماتنا وطرق التواصل حسب الدولة" : "Services and enquiries by country"}</h3>
-            <div className="mt-3 divide-y divide-border">{countries.map(country => <div key={country} className="py-4">
-              <h4 className="font-semibold">{countryName(country)}</h4>
-              {country === "sa" && <p className="mt-1 text-sm leading-7">{isRTL ? "التواصل الأولي لتحديد أسئلتك القانونية مجاني. نؤكد الأتعاب قبل تقديم الاستشارة المكتوبة أو مباشرة التمثيل أمام المحاكم السعودية." : "The first discussion to identify your Saudi legal questions is free. We confirm fees before providing a written opinion or representing you in court."}</p>}
-              <div className="flex flex-wrap gap-x-5 text-sm">
-                <Link href={`${regionalContactPath(country, language)}#consultation-request`} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{isRTL ? `تواصل بشأن مسألة في ${countryName(country)}` : `Discuss a matter in ${country === "uae" ? "the UAE" : countryName(country)}`}</Link>
-                <Link href={`${regionPrefix(country)}/services`} className="inline-flex min-h-11 items-center text-primary underline">{isRTL ? "الخدمات وأسعار الاستشارات" : "Services and consultation fees"}</Link>
-                <Link href={`${regionPrefix(country)}/privacy-policy`} className="inline-flex min-h-11 items-center text-muted-foreground underline">{isRTL ? "سياسة الخصوصية" : "Privacy policy"}</Link>
-              </div>
-            </div>)}
-            </div>
+            {region === "sa" && !details.representationRequested && !details.urgentSelected && (
+              <Link href={`${pagePath}?${representationQuery}#consultation-request`} className="mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4">{isRTL ? "اطلب توكيل كاونسلو في قضيتك" : "Ask CounselO to represent you"}</Link>
+            )}
           </div>
 
           <aside className="min-w-0 border-t border-border pt-8 lg:col-span-4 lg:border-s lg:border-t-0 lg:ps-8 lg:pt-0" aria-labelledby="contact-details-heading">
@@ -177,8 +163,6 @@ export default function Contact() {
           </aside>
         </div>
       </section>
-
-      <ConsultationSteps isArabic={isRTL} isConsultation={isConsultation} />
     </div>
   );
 }

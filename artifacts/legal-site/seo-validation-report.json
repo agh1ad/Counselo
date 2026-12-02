@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-02 23:20:37 UTC",
+  "generatedAt": "2026-12-02 23:45:45 UTC",
   "summary": {
-    "pages": 1522,
+    "pages": 1512,
     "redirects": 327,
-    "ok": 1522,
+    "ok": 1512,
     "warnOnly": 0,
     "errors": 0,
     "totalErrors": 0,
@@ -48,7 +48,7 @@
         "WebPage"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 77
+      "internalLinkCount": 83
     },
     {
       "file": "__pages/about.html",
@@ -83,7 +83,7 @@
         "Answer"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 4
+      "internalLinkCount": 6
     },
     {
       "file": "__pages/ar-about.html",
@@ -112,7 +112,7 @@
         "Answer"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 4
+      "internalLinkCount": 6
     },
     {
       "file": "__pages/ar-blog.html",
@@ -146,7 +146,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 10
+      "internalLinkCount": 0
     },
     {
       "file": "__pages/ar-legal-library.html",
@@ -178,6 +178,22 @@
       ],
       "hreflangCount": 3,
       "internalLinkCount": 76
+    },
+    {
+      "file": "__pages/ar-privacy-and-terms.html",
+      "route": "/ar/privacy-and-terms",
+      "isRedirect": false,
+      "title": "سياسة الخصوصية وشروط الخدمة | كاونسلو",
+      "description": "تعرّف على كيفية تعامل كاونسلو مع معلوماتك، وعلى شروط الاستشارة والدفع والتفويض والتمثيل في المسائل القانونية في السعودية وسوريا والإمارات.",
+      "issues": [],
+      "schemaTypes": [
+        "WebPage",
+        "WebPageElement",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "hreflangCount": 3,
+      "internalLinkCount": 5
     },
     {
       "file": "__pages/ar-uae-syria-legal-consultation.html",
@@ -234,7 +250,7 @@
         "WebPage"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 77
+      "internalLinkCount": 83
     },
     {
       "file": "__pages/blog-Termination-of-Commercial-Contracts-under-Saudi-Law.html",
@@ -2466,7 +2482,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 10
+      "internalLinkCount": 0
     },
     {
       "file": "__pages/legal-library.html",
@@ -2504,6 +2520,22 @@
       ],
       "hreflangCount": 3,
       "internalLinkCount": 76
+    },
+    {
+      "file": "__pages/privacy-and-terms.html",
+      "route": "/privacy-and-terms",
+      "isRedirect": false,
+      "title": "Privacy Policy and Terms of Service | CounselO Legal",
+      "description": "Read how CounselO handles your personal information and the terms for consultations, payment and legal representation in Saudi Arabia, Syria and the UAE.",
+      "issues": [],
+      "schemaTypes": [
+        "WebPage",
+        "WebPageElement",
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "hreflangCount": 3,
+      "internalLinkCount": 5
     },
     {
       "file": "__pages/sa-about-abdullah-al-anzi.html",
@@ -2674,22 +2706,6 @@
       "schemaTypes": [],
       "hreflangCount": 0,
       "internalLinkCount": 0
-    },
-    {
-      "file": "__pages/sa-ar-privacy-policy.html",
-      "route": "/sa/ar/privacy-policy",
-      "isRedirect": false,
-      "title": "سياسة الخصوصية | كاونسلو السعودية",
-      "description": "كيف تتعامل كاونسلو مع البيانات الشخصية والمعلومات السرية للخدمات القانونية في المملكة العربية السعودية، من الاستشارة أونلاين والعقود إلى التمثيل القانوني.",
-      "issues": [],
-      "schemaTypes": [
-        "WebPage",
-        "WebSite",
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "hreflangCount": 5,
-      "internalLinkCount": 2
     },
     {
       "file": "__pages/sa-ar-services-administrative-law-administrative-objections-and-appeals.html",
@@ -8849,22 +8865,7 @@
         "BreadcrumbList"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 43
-    },
-    {
-      "file": "__pages/sa-ar-terms-of-service.html",
-      "route": "/sa/ar/terms-of-service",
-      "isRedirect": false,
-      "title": "شروط الخدمة في السعودية | كاونسلو",
-      "description": "تعرّف على آلية عمل فريق كاونسلو في السعودية، من الاتفاق على نطاق العمل والأتعاب والتفويض إلى الاستشارة والتمثيل القانوني والمتابعة.",
-      "issues": [],
-      "schemaTypes": [
-        "WebPage",
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "hreflangCount": 5,
-      "internalLinkCount": 2
+      "internalLinkCount": 42
     },
     {
       "file": "__pages/sa-blog-board-of-grievances-saudi-arabia.html",
@@ -8949,22 +8950,6 @@
       "schemaTypes": [],
       "hreflangCount": 0,
       "internalLinkCount": 0
-    },
-    {
-      "file": "__pages/sa-privacy-policy.html",
-      "route": "/sa/privacy-policy",
-      "isRedirect": false,
-      "title": "Privacy Policy | CounselO Legal Saudi Arabia",
-      "description": "How CounselO Legal handles personal data and confidential information for legal services in Saudi Arabia, from online advice and contracts to representation.",
-      "issues": [],
-      "schemaTypes": [
-        "WebPage",
-        "WebSite",
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "hreflangCount": 5,
-      "internalLinkCount": 2
     },
     {
       "file": "__pages/sa-services-administrative-law-administrative-objections-and-appeals.html",
@@ -15624,22 +15609,7 @@
         "BreadcrumbList"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 43
-    },
-    {
-      "file": "__pages/sa-terms-of-service.html",
-      "route": "/sa/terms-of-service",
-      "isRedirect": false,
-      "title": "Terms of Service | CounselO Legal Saudi Arabia",
-      "description": "Read how CounselO’s team handles legal matters in Saudi Arabia, from agreeing the work, fees and authorization to advice, representation and follow-up.",
-      "issues": [],
-      "schemaTypes": [
-        "WebPage",
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "hreflangCount": 5,
-      "internalLinkCount": 2
+      "internalLinkCount": 42
     },
     {
       "file": "__pages/syr-about-baghdadi-law.html",
@@ -15894,22 +15864,6 @@
       "schemaTypes": [],
       "hreflangCount": 0,
       "internalLinkCount": 0
-    },
-    {
-      "file": "__pages/syr-ar-privacy-policy.html",
-      "route": "/syr/ar/privacy-policy",
-      "isRedirect": false,
-      "title": "سياسة الخصوصية | كاونسلو سوريا",
-      "description": "كيف تتعامل كاونسلو مع البيانات الشخصية والمعلومات السرية للخدمات القانونية في سوريا، من الاستشارة أونلاين والعقود إلى التمثيل القانوني.",
-      "issues": [],
-      "schemaTypes": [
-        "WebPage",
-        "WebSite",
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "hreflangCount": 5,
-      "internalLinkCount": 2
     },
     {
       "file": "__pages/syr-ar-services-administrative-law-administrative-compensation-claim.html",
@@ -22575,21 +22529,6 @@
       "internalLinkCount": 39
     },
     {
-      "file": "__pages/syr-ar-terms-of-service.html",
-      "route": "/syr/ar/terms-of-service",
-      "isRedirect": false,
-      "title": "شروط الخدمة في سوريا | كاونسلو",
-      "description": "تعرّف على آلية عمل فريق كاونسلو في سوريا، من الاتفاق على نطاق العمل والأتعاب والتفويض إلى الاستشارة والتمثيل القانوني والمتابعة.",
-      "issues": [],
-      "schemaTypes": [
-        "WebPage",
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "hreflangCount": 5,
-      "internalLinkCount": 2
-    },
-    {
       "file": "__pages/syr-blog-administrative-court-disputes-syria.html",
       "route": "/syr/blog/administrative-court-disputes-syria",
       "isRedirect": true,
@@ -22744,22 +22683,6 @@
       "schemaTypes": [],
       "hreflangCount": 0,
       "internalLinkCount": 0
-    },
-    {
-      "file": "__pages/syr-privacy-policy.html",
-      "route": "/syr/privacy-policy",
-      "isRedirect": false,
-      "title": "Privacy Policy | CounselO Legal Syria",
-      "description": "How CounselO Legal handles personal data and confidential information for legal services in Syria, from online advice and contracts to representation.",
-      "issues": [],
-      "schemaTypes": [
-        "WebPage",
-        "WebSite",
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "hreflangCount": 5,
-      "internalLinkCount": 2
     },
     {
       "file": "__pages/syr-services-administrative-law-administrative-compensation-claim.html",
@@ -29768,21 +29691,6 @@
       "internalLinkCount": 39
     },
     {
-      "file": "__pages/syr-terms-of-service.html",
-      "route": "/syr/terms-of-service",
-      "isRedirect": false,
-      "title": "Terms of Service | CounselO Legal Syria",
-      "description": "Read how CounselO’s team handles legal matters in Syria, from agreeing the work, fees and authorization to advice, representation and follow-up.",
-      "issues": [],
-      "schemaTypes": [
-        "WebPage",
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "hreflangCount": 5,
-      "internalLinkCount": 2
-    },
-    {
       "file": "__pages/uae-ar-ar-services-arbitration-mediation-missing-or-inconsistent-records-concerning-arbitration-clauses-and-jurisdiction.html",
       "route": "/uae/ar/ar/services/arbitration-mediation/missing-or-inconsistent-records-concerning-arbitration-clauses-and-jurisdiction",
       "isRedirect": true,
@@ -29805,22 +29713,6 @@
       "schemaTypes": [],
       "hreflangCount": 0,
       "internalLinkCount": 0
-    },
-    {
-      "file": "__pages/uae-ar-privacy-policy.html",
-      "route": "/uae/ar/privacy-policy",
-      "isRedirect": false,
-      "title": "سياسة الخصوصية | كيف تحمي كاونسلو بياناتك | كاونسلو",
-      "description": "كيف تتعامل كاونسلو مع البيانات الشخصية والمعلومات السرية للخدمات القانونية في الإمارات العربية المتحدة، من الاستشارة أونلاين والعقود إلى التمثيل القانوني.",
-      "issues": [],
-      "schemaTypes": [
-        "WebPage",
-        "WebSite",
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "hreflangCount": 3,
-      "internalLinkCount": 2
     },
     {
       "file": "__pages/uae-ar-services-administrative-regulatory-a-missed-notice-filing-objection-or-appeal-deadline-affecting-administrative-regulatory-law.html",
@@ -34850,21 +34742,6 @@
       "internalLinkCount": 28
     },
     {
-      "file": "__pages/uae-ar-terms-of-service.html",
-      "route": "/uae/ar/terms-of-service",
-      "isRedirect": false,
-      "title": "شروط الخدمة | الاستشارة والتمثيل القانوني | كاونسلو",
-      "description": "شروط الخدمات القانونية من كاونسلو في الإمارات العربية المتحدة: فريق واحد من الاستشارة إلى التمثيل، مع الاتفاق على العمل والأتعاب والتفويض قبل البدء.",
-      "issues": [],
-      "schemaTypes": [
-        "WebPage",
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "hreflangCount": 3,
-      "internalLinkCount": 2
-    },
-    {
       "file": "__pages/uae-blog.html",
       "route": "/uae/blog",
       "isRedirect": true,
@@ -34875,28 +34752,6 @@
       "schemaTypes": [],
       "hreflangCount": 0,
       "internalLinkCount": 0
-    },
-    {
-      "file": "__pages/uae-privacy-policy.html",
-      "route": "/uae/privacy-policy",
-      "isRedirect": false,
-      "title": "Privacy Policy | How CounselO Legal Protects Your Data | CounselO Legal",
-      "description": "How CounselO Legal handles personal data and confidential information for legal services in the United Arab Emirates, from online advice and contracts to representation.",
-      "issues": [
-        {
-          "severity": "info",
-          "rule": "title-too-long",
-          "detail": "71 characters; search results may truncate the title. There is no fixed character limit."
-        }
-      ],
-      "schemaTypes": [
-        "WebPage",
-        "WebSite",
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "hreflangCount": 3,
-      "internalLinkCount": 2
     },
     {
       "file": "__pages/uae-services-administrative-regulatory-a-missed-notice-filing-objection-or-appeal-deadline-affecting-administrative-regulatory-law.html",
@@ -40065,27 +39920,6 @@
       ],
       "hreflangCount": 3,
       "internalLinkCount": 6
-    },
-    {
-      "file": "__pages/uae-terms-of-service.html",
-      "route": "/uae/terms-of-service",
-      "isRedirect": false,
-      "title": "Terms of Service | Legal Advice and Representation | CounselO Legal",
-      "description": "CounselO’s legal service terms in the United Arab Emirates: one team for consultation through representation, with the work, fees and authorisation agreed before starting.",
-      "issues": [
-        {
-          "severity": "info",
-          "rule": "desc-too-long",
-          "detail": "171 characters; snippet display length varies by query and device."
-        }
-      ],
-      "schemaTypes": [
-        "WebPage",
-        "BreadcrumbList",
-        "ListItem"
-      ],
-      "hreflangCount": 3,
-      "internalLinkCount": 2
     },
     {
       "file": "__pages/urgent-legal-assistance.html",

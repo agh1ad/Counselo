@@ -1,5 +1,5 @@
 import RemovedPage from "@/pages/removed";
-import { ABDULLAH_PROFILE_PATHS, BAGHDADI_LAW_PROFILE_PATHS, COUNSELO_ABOUT_PATHS, COUNSELO_CONTACT_PATHS, countryPageRedirect, OMAR_ABDULLAH_PROFILE_PATHS, UAE_SYRIA_CONSULTATION_PATHS, isRetiredPublicPath } from "@workspace/api-zod/browser";
+import { ABDULLAH_PROFILE_PATHS, BAGHDADI_LAW_PROFILE_PATHS, COUNSELO_ABOUT_PATHS, COUNSELO_CONTACT_PATHS, COUNSELO_PRIVACY_TERMS_PATHS, migratedPublicPageRedirect, OMAR_ABDULLAH_PROFILE_PATHS, UAE_SYRIA_CONSULTATION_PATHS, isRetiredPublicPath } from "@workspace/api-zod/browser";
 import "@/components/legal/public-readability.css";
 import { legalUpdatesData, type LegalUpdatesData } from "@workspace/api-zod/browser";
 import {
@@ -38,11 +38,10 @@ import {
   LegalProblemDetail,
   NotFound,
   OurWork,
-  PrivacyPolicy,
+  PrivacyAndTerms,
   RegionPicker,
   ServiceDetail,
   Services,
-  TermsOfService,
   UaeSyriaConsultation,
   UrgentLegalAssistance,
   WorkSample,
@@ -185,16 +184,6 @@ function buildRegionRoutes() {
       path={`${prefix}/services`}
       component={Services}
     />,
-    <Route
-      key={`${prefix}-tos`}
-      path={`${prefix}/terms-of-service`}
-      component={TermsOfService}
-    />,
-    <Route
-      key={`${prefix}-privacy`}
-      path={`${prefix}/privacy-policy`}
-      component={PrivacyPolicy}
-    />,
   ]);
 }
 
@@ -234,7 +223,7 @@ function Router() {
   const [location] = useLocation();
   const isAdmin = location.startsWith("/counselo-admin");
 
-  const destination = countryPageRedirect(location + (typeof window === "undefined" ? "" : window.location.search + window.location.hash));
+  const destination = migratedPublicPageRedirect(location + (typeof window === "undefined" ? "" : window.location.search + window.location.hash));
   if (destination) return <Redirect to={destination} replace />;
   if (isRetiredPublicPath(location)) return <RemovedPage />;
 
@@ -298,8 +287,8 @@ function Router() {
         <Route path="/blog" component={Blog} />
         <Route path={COUNSELO_CONTACT_PATHS.en} component={Contact} />
         <Route path={COUNSELO_CONTACT_PATHS.ar} component={Contact} />
-        <Route path="/terms-of-service" component={TermsOfService} />
-        <Route path="/privacy-policy" component={PrivacyPolicy} />
+        <Route path={COUNSELO_PRIVACY_TERMS_PATHS.en} component={PrivacyAndTerms} />
+        <Route path={COUNSELO_PRIVACY_TERMS_PATHS.ar} component={PrivacyAndTerms} />
 
         {/* Catch-all: redirect old sub-area URLs to their parent service/blog page */}
         {buildRegionRedirects()}

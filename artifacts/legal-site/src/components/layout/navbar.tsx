@@ -31,6 +31,7 @@ export function Navbar() {
   const work = ar ? "/ar/our-work" : "/our-work";
   const contact = COUNSELO_CONTACT_PATHS[lang];
   const serviceIndex = `${regionPrefix}/services`;
+  const isSaudiPage = /^\/sa(?:\/|$)/.test(location);
   const directory = (id: string) => `/${id}${ar ? "/ar" : ""}/services`;
   const label = ar ? {
     menu: "القائمة", open: "فتح قائمة التصفح", close: "إغلاق قائمة التصفح", title: "تصفّح كاونسلو",
@@ -80,7 +81,7 @@ export function Navbar() {
           <img src={brandMark} width="38" height="38" alt="" />
           <span><strong>{COUNSELO_BRAND[lang]}</strong><small>{label.online}</small></span>
         </Link>
-        <a href={`${home}#services`} className="counselo-header__region"><Globe2 aria-hidden="true" />{label.global}</a>
+        <a href={isSaudiPage ? serviceIndex : `${home}#services`} className="counselo-header__region"><Globe2 aria-hidden="true" />{isSaudiPage ? country[lang] : label.global}</a>
         <nav className="counselo-header__links" aria-label={label.primary}>
           <Link href={home} aria-current={location === home ? "page" : undefined}>{t.nav.home}</Link>
           <Link href={about} data-active={active(about)}>{label.about}</Link>

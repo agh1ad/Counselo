@@ -224,10 +224,9 @@ const feedPosts: Array<{
 
 entries.push("  <!-- ===== ROOT & CORE PAGES ===== -->");
 for (const page of CORE_PAGES) {
-  const consolidated = /^(?:|\/ar|(?:\/ar)?\/(?:about|contact)|\/(?:sa|syr|uae)(?:\/ar)?\/services)$/.test(page.path);
+  const consolidated = /^(?:|\/ar|(?:\/ar)?\/(?:about|contact|privacy-and-terms)|\/(?:sa|syr|uae)(?:\/ar)?\/services)$/.test(page.path);
   const updated = consolidated ? "2026-12-03"
     : /urgent-legal-assistance$/.test(page.path) ? "2026-09-11"
-    : /(?:privacy-policy|terms-of-service)$/.test(page.path) ? "2026-09-07"
     : STATIC_CONTENT_LASTMOD;
   entries.push(urlEntry(page.path, page.changefreq, page.priority, updated));
 }

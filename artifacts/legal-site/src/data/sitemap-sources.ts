@@ -1,4 +1,4 @@
-import { ABDULLAH_PROFILE_PATHS, BAGHDADI_LAW_PROFILE_PATHS, COUNSELO_ABOUT_PATHS, COUNSELO_CONTACT_PATHS, OMAR_ABDULLAH_PROFILE_PATHS, UAE_SYRIA_CONSULTATION_PATHS } from "@workspace/api-zod";
+import { ABDULLAH_PROFILE_PATHS, BAGHDADI_LAW_PROFILE_PATHS, COUNSELO_ABOUT_PATHS, COUNSELO_CONTACT_PATHS, COUNSELO_PRIVACY_TERMS_PATHS, OMAR_ABDULLAH_PROFILE_PATHS, UAE_SYRIA_CONSULTATION_PATHS } from "@workspace/api-zod";
 
 export const BASE_URL = "https://counselo-legal.com";
 export const TODAY = new Date().toISOString().slice(0, 10);
@@ -18,18 +18,13 @@ const CORE_PAGES_EN: CorePage[] = [
   { path: "/ar", changefreq: "weekly", priority: "1.0", isRoot: true },
   ...Object.values(COUNSELO_CONTACT_PATHS).map((path) => ({ path, changefreq: "monthly", priority: "0.8", isRoot: true })),
   ...Object.values(COUNSELO_ABOUT_PATHS).map((path) => ({ path, changefreq: "monthly", priority: "0.8", isRoot: true })),
+  ...Object.values(COUNSELO_PRIVACY_TERMS_PATHS).map(path => ({ path, changefreq: "yearly", priority: "0.4", isRoot: true })),
   ...Object.values(ABDULLAH_PROFILE_PATHS).map(path => ({ path, changefreq: "monthly", priority: "0.7", isRoot: true })),
   ...Object.values(OMAR_ABDULLAH_PROFILE_PATHS).map(path => ({ path, changefreq: "monthly", priority: "0.7", isRoot: true })),
   ...Object.values(BAGHDADI_LAW_PROFILE_PATHS).map(path => ({ path, changefreq: "monthly", priority: "0.7", isRoot: true })),
   { path: "/sa/services", changefreq: "monthly", priority: "0.9" },
-  { path: "/sa/terms-of-service", changefreq: "yearly", priority: "0.4" },
-  { path: "/sa/privacy-policy", changefreq: "yearly", priority: "0.4" },
   { path: "/syr/services", changefreq: "monthly", priority: "0.9" },
-  { path: "/syr/terms-of-service", changefreq: "yearly", priority: "0.4" },
-  { path: "/syr/privacy-policy", changefreq: "yearly", priority: "0.4" },
   { path: "/uae/services", changefreq: "monthly", priority: "0.9" },
-  { path: "/uae/terms-of-service", changefreq: "yearly", priority: "0.4" },
-  { path: "/uae/privacy-policy", changefreq: "yearly", priority: "0.4" },
 ] as const;
 
 /**

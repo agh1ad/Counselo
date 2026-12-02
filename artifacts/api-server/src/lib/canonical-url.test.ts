@@ -75,3 +75,19 @@ test("country URLs and legacy files redirect directly with their original langua
     }
   }
 });
+
+test("legacy privacy and terms URLs redirect to the matching document section in one HTTP hop", () => {
+  for (const region of ["", "/sa", "/syr", "/uae"]) for (const lang of ["", "/ar"]) {
+    for (const [page, section] of [["privacy-policy", "privacy"], ["terms-of-service", "terms"]]) {
+      const source = `${region}${lang}/${page}`;
+      const flat = "/__pages/" + source.slice(1).replaceAll("/", "-") + ".html";
+      for (const request of [source, source + "/", flat, "/" + source.slice(1).replaceAll("/", "-")]) for (const method of ["GET", "HEAD"]) {
+        const query = "?utm_source=old%20article&tag=one&tag=two";
+        const target = `${lang}/privacy-and-terms${query}#${section}`;
+        assert.equal(canonicalDestination({ method, originalUrl: request + query, hostname: "counselo-legal.com" }), target);
+        assert.equal(canonicalDestination({ method, originalUrl: request + query, hostname: "www.counselo-legal.com" }), "https://counselo-legal.com" + target);
+      }
+    }
+    assert.equal(canonicalDestination({ method: "GET", originalUrl: lang + "/privacy-and-terms", hostname: "counselo-legal.com" }), null);
+  }
+});

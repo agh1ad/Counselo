@@ -128,7 +128,6 @@ export default function GlobalHomepage({ isArabic = false }: { isArabic?: boolea
           <div className="home-intro-copy">
             <p className="home-intro-lead">{c.intro}</p>
             <p><strong className="home-professional-standard">{c.aboutTextLead}</strong>{" "}{c.aboutText}</p>
-            <p className="home-intro-note">{c.aboutNote}</p>
             <div className="home-actions">
               <Link className="home-button" href={COUNSELO_CONTACT_PATHS[lang]}>{c.aboutPrimary}{arrow}</Link>
               <Link className="home-text-link" href={aboutPath}>{aboutLabel}{arrow}</Link>

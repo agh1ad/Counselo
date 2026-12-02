@@ -2,7 +2,7 @@
 import { createContext, useContext, useState, useEffect, useCallback, startTransition } from "react";
 import type { ReactNode } from "react";
 import { useLocation } from "wouter";
-import { COUNSELO_ABOUT_PATHS, COUNSELO_CONTACT_PATHS, UAE_SYRIA_CONSULTATION_PATHS } from "@workspace/api-zod/browser";
+import { COUNSELO_ABOUT_PATHS, COUNSELO_CONTACT_PATHS, COUNSELO_PRIVACY_TERMS_PATHS, UAE_SYRIA_CONSULTATION_PATHS } from "@workspace/api-zod/browser";
 
 export type Region = "sa" | "syr" | "uae";
 export type Lang = "en" | "ar";
@@ -81,7 +81,7 @@ export function RegionProvider({ children }: { children: ReactNode }) {
   const isLibraryPath = location === "/legal-library" || location === "/ar/legal-library";
   const isCrossBorderConsultation = location === UAE_SYRIA_CONSULTATION_PATHS.en || location === UAE_SYRIA_CONSULTATION_PATHS.ar;
   const isCorporatePath = location === "/" || location === "/ar" ||
-    [COUNSELO_ABOUT_PATHS, COUNSELO_CONTACT_PATHS].some(paths => location === paths.en || location === paths.ar);
+    [COUNSELO_ABOUT_PATHS, COUNSELO_CONTACT_PATHS, COUNSELO_PRIVACY_TERMS_PATHS].some(paths => location === paths.en || location === paths.ar);
   const isUrgentPath = location === "/urgent-legal-assistance" || location === "/ar/urgent-legal-assistance";
   const isLegalUpdatesHub = /^\/(?:ar\/)?legal-updates(?:\/|$)/.test(location);
   const isSharedPath = isBlogPath || isLibraryPath || isWorkPath || isCorporatePath || isCrossBorderConsultation || isUrgentPath || isLegalUpdatesHub;

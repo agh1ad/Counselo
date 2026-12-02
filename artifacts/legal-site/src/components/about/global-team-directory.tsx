@@ -18,7 +18,6 @@ function CountryGroup({ region, language }: { region: Region; language: Language
       <h3 id={`${id}-heading`}>{name}</h3>
     </header>
     <div className="team-directory__entries">
-      <p>{aboutRegions[region][language].focus}</p>
       <TeamDirectoryEntries region={region} language={language} />
       <div className="team-directory__description">
         {region === "sa" && <p>{ar ? "رخصة المحامي عبدالله العنزي" : "Abdullah Al-Anzi’s lawyer licence"} <bdi dir="ltr">{SAUDI_PARTNER_LICENCE}</bdi>. <a className="about-text-link" href={SAUDI_LAWYER_DIRECTORY[language]}>{ar ? "تحقّق من حالة الترخيص" : "Check the lawyer’s licence"}</a></p>}

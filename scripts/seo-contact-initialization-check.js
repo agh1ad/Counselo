@@ -8,7 +8,7 @@ async (page) => {
       const channels = await Promise.all(["https://wa.me/", "mailto:", "tel:"].map(prefix =>
         main.locator(`a[href^="${prefix}"]`).count()));
       const directories = await Promise.all(["sa", "syr", "uae"].map(region =>
-        main.locator(`a[href="/${region}${path.startsWith("/ar/") ? "/ar" : ""}/services"]`).count()));
+        page.locator("footer").locator(`a[href="/${region}${path.startsWith("/ar/") ? "/ar" : ""}/services"]`).count()));
       rows.push({ path, status: response.status(), pass: response.status() === 200 && [...channels, ...directories].every(count => count > 0) });
     }
     return { rows, pass: rows.every(row => row.pass) };

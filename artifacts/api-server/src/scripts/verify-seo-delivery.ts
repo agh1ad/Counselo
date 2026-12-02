@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import express from "express";
-import { COUNTRY_PAGE_REDIRECTS, getAlternateLanguagePath, LEGACY_BLOG_REDIRECTS, LEGACY_SEARCH_REDIRECTS } from "@workspace/api-zod";
+import { COUNTRY_PAGE_REDIRECTS, POLICY_PAGE_REDIRECTS, getAlternateLanguagePath, LEGACY_BLOG_REDIRECTS, LEGACY_SEARCH_REDIRECTS } from "@workspace/api-zod";
 import { enforceCanonicalUrl } from "../lib/canonical-url.js";
 import { prerenderedRedirect } from "../lib/prerendered-redirect.js";
 import { repairPublicBlogPost } from "../lib/public-blog-repairs.js";
@@ -47,7 +47,7 @@ function checkCmsLayout(html: string, route: string) {
 let workPages = 0;
 let articlePages = 0;
 try {
-  for (const { source, target } of [...redirects, ...Object.entries({ ...COUNTRY_PAGE_REDIRECTS, ...LEGACY_BLOG_REDIRECTS, ...LEGACY_SEARCH_REDIRECTS }).map(([source, target]) => ({ source, target }))]) {
+  for (const { source, target } of [...redirects, ...Object.entries({ ...COUNTRY_PAGE_REDIRECTS, ...POLICY_PAGE_REDIRECTS, ...LEGACY_BLOG_REDIRECTS, ...LEGACY_SEARCH_REDIRECTS }).map(([source, target]) => ({ source, target }))]) {
     const response = await fetch(`${origin}${source}`, { redirect: "manual", signal: AbortSignal.timeout(15000) });
     if (response.status !== 301 || response.headers.get("location") !== target) issues.push(`Redirect failed: ${source}`);
     await response.body?.cancel();
@@ -93,7 +93,7 @@ try {
 } finally {
   await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
 }
-const report = { generatedAt: new Date().toISOString(), scope: "Isolated production API route handler and renderer; public work and article records; no deployment or indexing assertion", redirectsChecked: redirects.length + Object.keys(COUNTRY_PAGE_REDIRECTS).length + Object.keys(LEGACY_BLOG_REDIRECTS).length + Object.keys(LEGACY_SEARCH_REDIRECTS).length, targetsChecked: new Set(redirects.map(item => item.target)).size, workPagesChecked: workPages, articlePagesChecked: articlePages, cmsLayoutsChecked: cmsPages.length, issues };
+const report = { generatedAt: new Date().toISOString(), scope: "Isolated production API route handler and renderer; public work and article records; no deployment or indexing assertion", redirectsChecked: redirects.length + Object.keys(COUNTRY_PAGE_REDIRECTS).length + Object.keys(POLICY_PAGE_REDIRECTS).length + Object.keys(LEGACY_BLOG_REDIRECTS).length + Object.keys(LEGACY_SEARCH_REDIRECTS).length, targetsChecked: new Set(redirects.map(item => item.target)).size, workPagesChecked: workPages, articlePagesChecked: articlePages, cmsLayoutsChecked: cmsPages.length, issues };
 writeFileSync(resolve(root, process.env.SEO_DELIVERY_REPORT || "artifacts/legal-site/dist/production-handler-seo-verification.json"), JSON.stringify(report, null, 2) + "\n");
 console.log(JSON.stringify(report));
 if (issues.length) process.exitCode = 1;

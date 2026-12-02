@@ -1,28 +1,20 @@
 import type { Region } from "@workspace/api-zod/browser";
 
-export const serviceDirectoryContent: Record<Region, Record<"en" | "ar", { intro: string; introLead?: string; framework: string; points: [string, string][]; preparation: string }>> = {
+type DirectoryIntroduction = { intro: string; introLead?: string };
+type DirectoryContent = DirectoryIntroduction & (
+  | { framework: string; points: [string, string][]; preparation: string }
+  | { framework?: undefined }
+);
+
+export const serviceDirectoryContent: Record<Region, Record<"en" | "ar", DirectoryContent>> = {
   sa: {
     en: {
       introLead: "Find a Saudi lawyer for your contract, claim or court case.",
       intro: "Choose a practice area to see how our team advises, drafts and negotiates, and how our Saudi-licensed lawyers can represent you. An initial discussion to identify your legal questions is free. Each service lists its written consultation fee. We agree the work and fees for drafting, negotiation or representation before we begin.",
-      framework: "How the Saudi legal framework shapes your matter",
-      points: [
-        ["Applicable law and documents", "The assessment starts with the type of relationship, relevant Saudi rules, contract terms and dates. Employment, family, company, property and commercial matters require different documents and legal checks."],
-        ["Competent authority and procedure", "Identify any court, regulator or authority already involved and the notice or decision received. We assess the appropriate route and procedural stage before recommending a response, claim or further review."],
-        ["Business and investment scope", "For a company or investment, identify the activity, legal form, registration status and approvals already obtained. Formation, sector permissions, contracts and disputes are assessed as separate questions within the agreed scope."],
-      ],
-      preparation: "Start with a short chronology, your objective and any deadline. Identify the contract, notice, decision or case reference if available. We confirm the necessary documents before you send the full file.",
     },
     ar: {
       introLead: "اختر المحامي المناسب لعقدك أو مطالبتك أو قضيتك في السعودية.",
       intro: "اختر مجال مسألتك لتتعرّف على ما يقدّمه فريقنا من استشارات وصياغة وتفاوض وتمثيل أمام القضاء بأعضائه المرخّصين في السعودية. التواصل الأولي لتحديد أسئلتك القانونية مجاني. تجد أتعاب الاستشارة المكتوبة في صفحة كل خدمة، ونتفق معك على نطاق الصياغة أو التفاوض أو التمثيل وأتعابه قبل البدء.",
-      framework: "كيف يحدد الإطار القانوني السعودي مسار مسألتك؟",
-      points: [
-        ["النظام المنطبق والمستندات", "يبدأ التقييم بنوع العلاقة والأنظمة السعودية ذات الصلة وشروط العقد والتواريخ. وتحتاج مسائل العمل والأسرة والشركات والعقارات والتجارة إلى مستندات وفحوص قانونية مختلفة."],
-        ["الجهة المختصة والإجراء", "حدد أي محكمة أو جهة تنظيمية أو رسمية تنظر في المسألة، والإخطار أو القرار الذي تسلمته. نقيّم المسار المناسب ومرحلة الإجراءات قبل اقتراح الرد أو المطالبة أو المراجعة الإضافية."],
-        ["نطاق الأعمال والاستثمار", "للشركة أو الاستثمار، حدد النشاط والشكل القانوني وحالة التسجيل والموافقات القائمة. تُقيّم مسائل التأسيس والتصاريح القطاعية والعقود والنزاعات كأسئلة مستقلة ضمن النطاق المتفق عليه."],
-      ],
-      preparation: "ابدأ بتسلسل موجز للوقائع وهدفك وأي مهلة. حدد العقد أو الإنذار أو القرار أو رقم القضية إن توفر. نؤكد المستندات اللازمة قبل إرسال الملف كاملاً.",
     },
   },
   syr: {

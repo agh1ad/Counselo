@@ -28,7 +28,7 @@ test("sitemap revisions cover revised policies and preserve CMS dates and never 
   for (const route of ["/blog/en/sample", "/ar/our-work/sample"]) {
     assert.equal(latestPageUpdate(route, "2026-09-07"), "2026-09-07");
   }
-  for (const route of ["/sa/terms-of-service", "/syr/ar/privacy-policy"]) assert.equal(latestPageUpdate(route), "2026-11-18");
+  for (const route of ["/privacy-and-terms", "/ar/privacy-and-terms"]) assert.equal(latestPageUpdate(route), "2026-12-03");
   assert.equal(latestPageUpdate("https://counselo-legal.com/uae/contact", "2026-11-27"), "2026-11-27");
 });
 

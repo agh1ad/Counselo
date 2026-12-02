@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { ArrowLeft, ArrowRight, MonitorSmartphone, UsersRound, Scale, Globe2, Check } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { SEOHead } from "@/components/seo/SEOHead";
-import { COUNSELO_ABOUT_PATHS, COUNSELO_ORGANIZATION, COUNSELO_WEBSITE, OMAR_AL_BAGHDADI, OMAR_PORTRAIT, COOPERATING_OFFICES, COUNSELO_ENTITY_IDS, ENTITY_BASE_URL } from "@workspace/api-zod/browser";
+import { COUNSELO_ABOUT_PATHS, COUNSELO_PRIVACY_TERMS_PATHS, COUNSELO_ORGANIZATION, COUNSELO_WEBSITE, OMAR_AL_BAGHDADI, OMAR_PORTRAIT, COOPERATING_OFFICES, COUNSELO_ENTITY_IDS, ENTITY_BASE_URL } from "@workspace/api-zod/browser";
 import { ABOUT_UPDATED, globalAboutContent, aboutRegions } from "@/components/about/global-about-content";
 import { GlobalTeamDirectory } from "@/components/about/global-team-directory";
 import { EngagementStandards } from "@/components/legal/engagement-standards";
@@ -29,10 +29,6 @@ export default function GlobalAbout() {
   const countryName = (country: typeof countries[number]) => country === "uae"
     ? (isRTL ? "الإمارات العربية المتحدة" : "United Arab Emirates")
     : aboutRegions[country][language].country;
-  const termsLinks = countries.map(country => ({
-    href: `/${country}${languagePath}/terms-of-service`,
-    label: countryName(country),
-  }));
   const schema = [
     { "@context": "https://schema.org", ...COUNSELO_ORGANIZATION },
     { "@context": "https://schema.org", ...COUNSELO_WEBSITE },
@@ -122,7 +118,7 @@ export default function GlobalAbout() {
       </div>
       <div className="about-story__row">
         <h3>{c.standardsTitle}</h3>
-        <div><p>{c.standards}</p><p>{c.privacy}</p><details className="about-country-disclosure"><summary>{isRTL ? "سياسات الخصوصية حسب الدولة" : "Privacy policies by country"}</summary><nav aria-label={c.privacyLink} className="global-about-country-links">{countries.map(country => <Link key={country} href={`/${country}${languagePath}/privacy-policy`} className="about-text-link" aria-label={`${c.privacyLink}: ${countryName(country)}`}>{countryName(country)}<Arrow size={17} aria-hidden="true" /></Link>)}</nav></details></div>
+        <div><p>{c.standards}</p><p>{c.privacy}</p><Link href={`${COUNSELO_PRIVACY_TERMS_PATHS[language]}#privacy`} className="about-text-link">{c.privacyLink}<Arrow size={17} aria-hidden="true" /></Link></div>
       </div>
       <div className="about-story__row">
         <h3>{c.workTitle}</h3>
@@ -131,7 +127,7 @@ export default function GlobalAbout() {
     </section>
 
     <div className="about-shell about-platform-proof"><PlatformFacts isArabic={isRTL} embedded linkWork={false} /></div>
-    <div className="about-shell"><EngagementStandards isArabic={isRTL} termsLinks={termsLinks} /></div>
+    <div className="about-shell"><EngagementStandards isArabic={isRTL} /></div>
 
     <AboutFounder content={c} language={language} />
 

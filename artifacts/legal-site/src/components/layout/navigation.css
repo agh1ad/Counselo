@@ -134,5 +134,4 @@
 .counselo-menu :is(h2,h3) { font-family:var(--app-font-sans); }
 .counselo-menu [lang="ar"],.counselo-language [lang="ar"] { font-family:Tajawal,Arial,sans-serif; }
 
-.counselo-footer-policy { display:flex; flex-wrap:wrap; align-items:center; gap:.8rem; }
-.counselo-footer-policy a { display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; text-underline-offset:3px; }
+.counselo-footer-policy { display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; text-underline-offset:3px; }

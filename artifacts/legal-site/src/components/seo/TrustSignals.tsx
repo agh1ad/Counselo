@@ -1,4 +1,4 @@
-import { COUNSELO_ABOUT_PATHS, COUNSELO_CONTACT_PATHS } from "@workspace/api-zod/browser";
+import { COUNSELO_ABOUT_PATHS, COUNSELO_CONTACT_PATHS, COUNSELO_PRIVACY_TERMS_PATHS } from "@workspace/api-zod/browser";
 import { Award, BriefcaseBusiness, Languages, LockKeyhole, Scale, ShieldCheck } from "lucide-react";
 import { Link } from "wouter";
 
@@ -64,12 +64,12 @@ export function TrustSignals({ isArabic, regionPrefix, compact = false }: TrustS
           <Link href={COUNSELO_ABOUT_PATHS[language]} className="text-primary hover:underline">
             {isArabic ? "عن المؤسس والفريق" : "Founder and team"}
           </Link>
-          {regional && <><Link href={`${regionPrefix}/privacy-policy`} className="text-primary hover:underline">
+          <Link href={`${COUNSELO_PRIVACY_TERMS_PATHS[language]}#privacy`} className="text-primary hover:underline">
             {isArabic ? "الخصوصية والسرية" : "Privacy and confidentiality"}
           </Link>
-          <Link href={`${regionPrefix}/terms-of-service`} className="text-primary hover:underline">
+          <Link href={`${COUNSELO_PRIVACY_TERMS_PATHS[language]}#terms`} className="text-primary hover:underline">
             {isArabic ? "شروط ونطاق الخدمة" : "Terms and service scope"}
-          </Link></>}
+          </Link>
           <Link href={COUNSELO_CONTACT_PATHS[language]} className="text-primary hover:underline">
             {isArabic ? "تواصل مع كاونسلو" : "Contact CounselO Legal"}
           </Link>

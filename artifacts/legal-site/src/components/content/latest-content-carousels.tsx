@@ -27,6 +27,13 @@ function newestFirst<T extends { date: string }>(items: T[]): T[] {
   return [...items].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 }
 
+function latestHomeRecords<T extends { slug: string; id: number; date: string; published?: boolean; titleAr: string; titleEn: string }>(records: T[], isArabic: boolean): T[] {
+  // The CMS publication date is day-granular. A newer record ID breaks same-day ties.
+  return records.filter(record => record.published !== false && (isArabic ? record.titleAr : record.titleEn)?.trim())
+    .sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id || a.slug.localeCompare(b.slug, "en"))
+    .slice(0, 6);
+}
+
 function matchesRegion(text: string, region?: "sa" | "syr" | "uae"): boolean {
   if (!region) return true;
   const normalized = text.toLowerCase();
@@ -160,6 +167,7 @@ export function LatestContentCarousels({
   });
 
   const latestPosts = useMemo(() => {
+    if (variant === "home") return latestHomeRecords(posts, isArabic);
     const regionalPosts = posts
       .filter((post) => post.published !== false)
       .filter((post) => region === "sa" && serviceSlug ? articleContextRegion(post) === "sa" : matchesRegion(
@@ -171,9 +179,10 @@ export function LatestContentCarousels({
       : regionalPosts;
     // Service pages show assigned context only; the libraries retain all records.
     return newestFirst(assignedPosts).slice(0, serviceSlug ? 3 : 10);
-  }, [posts, region, serviceSlug]);
+  }, [posts, region, serviceSlug, variant, isArabic]);
   const latestWork = useMemo(
     () => {
+      if (variant === "home") return latestHomeRecords(workSamples, isArabic);
       const regionalWork = workSamples
         .filter((sample) => sample.published !== false)
         .filter((sample) => !region || workJurisdictionRegion(sample.jurisdictionEn, sample.jurisdictionAr) === region);
@@ -182,7 +191,7 @@ export function LatestContentCarousels({
         : regionalWork;
       return newestFirst(assigned).slice(0, serviceSlug ? 3 : 10);
     },
-    [region, serviceSlug, workSamples],
+    [region, serviceSlug, workSamples, variant, isArabic],
   );
   const carouselOptions = useMemo(
     () => ({ align: "start" as const, direction: isArabic ? ("rtl" as const) : ("ltr" as const) }),
@@ -201,24 +210,19 @@ export function LatestContentCarousels({
 
   if (variant === "home") {
     return <HomeLatestContent isArabic={isArabic}
-      posts={latestPosts.map(post => {
-        const useArabic = Boolean(post.titleAr) && (isArabic || !post.titleEn);
-        return {
-          href: blogPath(post.slug, useArabic ? "ar" : "en"),
-          title: (useArabic ? post.titleAr : post.titleEn) || "",
-          summary: (useArabic ? post.excerptAr : post.excerptEn) || "",
-          category: (useArabic ? post.categoryAr : post.categoryEn) || "",
-          meta: post.readTime ? `${post.readTime} ${useArabic ? "دقائق قراءة" : "min read"}` : "",
-          isArabic: useArabic,
-        };
-      })}
+      posts={latestPosts.map(post => ({
+        href: blogPath(post.slug, isArabic ? "ar" : "en"),
+        title: isArabic ? post.titleAr : post.titleEn,
+        summary: isArabic ? post.excerptAr : post.excerptEn,
+        category: isArabic ? post.categoryAr : post.categoryEn,
+        meta: post.readTime ? `${post.readTime} ${isArabic ? "دقائق قراءة" : "min read"}` : "",
+      }))}
       work={latestWork.map(sample => ({
         href: workSamplePath(sample, isArabic),
-        title: localized(sample.titleEn, sample.titleAr, isArabic ? "ar" : "en"),
-        summary: localized(sample.summaryEn, sample.summaryAr, isArabic ? "ar" : "en"),
-        category: localized(sample.workTypeEn, sample.workTypeAr, isArabic ? "ar" : "en"),
-        meta: localized(sample.jurisdictionEn, sample.jurisdictionAr, isArabic ? "ar" : "en"),
-        isArabic,
+        title: isArabic ? sample.titleAr : sample.titleEn,
+        summary: isArabic ? sample.summaryAr : sample.summaryEn,
+        category: isArabic ? sample.workTypeAr : sample.workTypeEn,
+        meta: isArabic ? sample.jurisdictionAr : sample.jurisdictionEn,
       }))}
     />;
   }

@@ -1,4 +1,6 @@
-import { ArrowLeft, ArrowRight, BookOpen, BriefcaseBusiness } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, BriefcaseBusiness, Pause, Play } from "lucide-react";
+import { useEffect, useState } from "react";
+import useEmblaCarousel from "embla-carousel-react";
 import { Link } from "wouter";
 import "./home-latest-content.css";
 
@@ -8,8 +10,80 @@ export type HomeContentItem = {
   summary: string;
   category: string;
   meta: string;
-  isArabic: boolean;
 };
+
+function HomeFeed({ items, isArabic, labelId }: { items: HomeContentItem[]; isArabic: boolean; labelId: string }) {
+  const [viewport, api] = useEmblaCarousel({ loop: true, direction: isArabic ? "rtl" : "ltr" });
+  const [selected, setSelected] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(true);
+  const [visible, setVisible] = useState(false);
+  const multiple = items.length > 1;
+  const Next = isArabic ? ArrowLeft : ArrowRight;
+  const Previous = isArabic ? ArrowRight : ArrowLeft;
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMotion = () => setReducedMotion(media.matches);
+    const updateVisibility = () => setVisible(!document.hidden);
+    updateMotion();
+    updateVisibility();
+    media.addEventListener("change", updateMotion);
+    document.addEventListener("visibilitychange", updateVisibility);
+    return () => {
+      media.removeEventListener("change", updateMotion);
+      document.removeEventListener("visibilitychange", updateVisibility);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!api) return;
+    const sync = () => setSelected(api.selectedScrollSnap());
+    sync();
+    api.on("select", sync).on("reInit", sync);
+    return () => { api.off("select", sync).off("reInit", sync); };
+  }, [api]);
+
+  useEffect(() => {
+    if (!api || !multiple || reducedMotion || paused || hovered || focused || !visible) return;
+    const timer = window.setInterval(() => api.scrollNext(), 3_000);
+    return () => window.clearInterval(timer);
+  }, [api, multiple, reducedMotion, paused, hovered, focused, visible]);
+
+  if (!items.length) return <p className="home-latest-panel__empty">{isArabic ? "تصفّح المكتبة للاطلاع على المحتوى القانوني المتاح." : "Browse the library for available legal content."}</p>;
+  const pauseLabel = paused
+    ? (isArabic ? "تشغيل التمرير التلقائي" : "Start automatic scrolling")
+    : (isArabic ? "إيقاف التمرير التلقائي" : "Pause automatic scrolling");
+
+  return <div className="home-latest-feed" role="group" aria-labelledby={labelId}
+    onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
+    onFocusCapture={() => setFocused(true)}
+    onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}>
+    <div ref={viewport} className="home-latest-feed__viewport" data-enhanced={Boolean(api)}>
+      <ul className="home-latest-list" id={labelId + "-items"}>
+        {items.map((item, index) => <li key={item.href} className="home-latest-item home-latest-item--featured">
+          <Link href={item.href} aria-label={item.title} tabIndex={api && index !== selected ? -1 : undefined}>
+            <div className="home-latest-item__copy">
+              <span className="home-latest-item__category">{item.category}</span>
+              <h4 dir="auto">{item.title}</h4>
+              {item.summary && <p dir="auto">{item.summary}</p>}
+              {item.meta && <span className="home-latest-item__meta">{item.meta}</span>}
+            </div>
+            <Next className="home-latest-item__arrow" size={20} aria-hidden="true" />
+          </Link>
+        </li>)}
+      </ul>
+    </div>
+    {multiple && <div className="home-latest-feed__controls" data-ready={Boolean(api)} aria-controls={labelId + "-items"}>
+      <button type="button" onClick={() => api?.scrollPrev(reducedMotion)} aria-label={isArabic ? "العنصر السابق" : "Previous item"}><Previous size={17} /></button>
+      <span dir="ltr" aria-live={paused || focused || reducedMotion ? "polite" : "off"}>{(selected + 1).toLocaleString(isArabic ? "ar" : "en")} / {items.length.toLocaleString(isArabic ? "ar" : "en")}</span>
+      <button type="button" onClick={() => api?.scrollNext(reducedMotion)} aria-label={isArabic ? "العنصر التالي" : "Next item"}><Next size={17} /></button>
+      <button className="home-latest-feed__playback" type="button" onClick={() => setPaused(!paused)} aria-label={pauseLabel} title={pauseLabel}>{paused ? <Play size={16} /> : <Pause size={16} />}</button>
+    </div>}
+  </div>;
+}
 
 export function HomeLatestContent({ isArabic, posts, work }: {
   isArabic: boolean;
@@ -38,21 +112,7 @@ export function HomeLatestContent({ isArabic, posts, work }: {
             <h3 id={`home-latest-${key}`}><Icon size={23} aria-hidden="true" />{title}</h3>
             <Link href={href}>{link}<Arrow size={16} aria-hidden="true" /></Link>
           </div>
-          {items.length > 0 ? <ul className="home-latest-list">
-            {items.slice(0,3).map((item, index) => {
-              const ItemArrow = item.isArabic ? ArrowLeft : ArrowRight;
-              return <li key={item.href} className={index === 0 ? "home-latest-item home-latest-item--featured" : "home-latest-item"} dir={item.isArabic ? "rtl" : "ltr"}>
-                <Link href={item.href} aria-label={item.title}>
-                  <div className="home-latest-item__copy">
-                    <span className="home-latest-item__category">{item.category}</span>
-                    <h4 dir="auto">{item.title}</h4>
-                    {index === 0 && <><p dir="auto">{item.summary}</p>{item.meta && <span className="home-latest-item__meta">{item.meta}</span>}</>}
-                  </div>
-                  <ItemArrow className="home-latest-item__arrow" size={20} aria-hidden="true" />
-                </Link>
-              </li>;
-            })}
-          </ul> : <p className="home-latest-panel__empty">{isArabic ? "تصفّح المكتبة للاطلاع على المحتوى القانوني المتاح." : "Browse the library for available legal content."}</p>}
+          <HomeFeed items={items} isArabic={isArabic} labelId={`home-latest-${key}`} />
         </section>)}
       </div>
     </div>

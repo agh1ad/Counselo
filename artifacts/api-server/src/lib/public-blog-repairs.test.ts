@@ -111,3 +111,13 @@ test("stored editorial links resolve directly without changing office profiles o
   assert.equal(article.bodyEn, '<a href="/syr/services">Services</a> <a href="/sa/about/abdullah-al-anzi">Profile</a>');
   assert.equal(article.bodyAr, '<a href="/ar/contact?service=contracts&amp;utm_source=blog&amp;region=syr">تواصل</a> <a href="https://example.com/syr/ar/about">مصدر</a>');
 });
+
+test("CMS policy links reach the matching section and language directly", () => {
+  const article = repairPublicBlogPost({
+    slug: "existing-policy-references",
+    bodyEn: '<a href="/sa/terms-of-service?utm_source=article">Terms</a> <a href="https://example.com/privacy-policy">Source</a>',
+    bodyAr: '<a href="https://counselo-legal.com/syr/ar/privacy-policy">الخصوصية</a>',
+  });
+  assert.equal(article.bodyEn, '<a href="/privacy-and-terms?utm_source=article#terms">Terms</a> <a href="https://example.com/privacy-policy">Source</a>');
+  assert.equal(article.bodyAr, '<a href="/ar/privacy-and-terms#privacy">الخصوصية</a>');
+});

@@ -217,7 +217,7 @@ export default function Services() {
           </div>
         </div>
       </section>
-      <section id="service-legal-checks" aria-labelledby="service-legal-checks-heading" className="border-y border-border bg-background py-12">
+      {copy.framework && <section id="service-legal-checks" aria-labelledby="service-legal-checks-heading" className="border-y border-border bg-background py-12">
         <div className="premium-content-shell">
           <h2 id="service-legal-checks-heading" className="font-serif text-3xl mb-7">{copy.framework}</h2>
           <dl className="grid gap-7 lg:grid-cols-3">
@@ -234,7 +234,7 @@ export default function Services() {
           </p>}
           <Link className="mt-4 inline-flex min-h-11 items-center text-primary underline underline-offset-4" href={`${COUNSELO_ABOUT_PATHS[language]}#about-country-${region}`}>{isRTL ? `تعرّف على فريقنا القانوني في ${country}` : `Meet our legal team in ${country}`}</Link>
         </div>
-      </section>
+      </section>}
       <LatestContentCarousels isArabic={isRTL} region={region} />
       <section id="services-final-cta" className="bg-[#073d2b] py-14 lg:py-20 text-white" aria-labelledby="services-final-title">
         <div className="premium-content-shell">
