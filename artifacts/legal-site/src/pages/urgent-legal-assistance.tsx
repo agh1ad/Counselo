@@ -16,7 +16,8 @@ export default function UrgentLegalAssistance() {
   const { region, regionPrefix } = useRegion();
   const [location] = useLocation();
   const regional = /^\/(sa|syr|uae)\//.test(location);
-  const saudiSearch = regional && region === "sa" ? serviceSearchCopy("urgent-legal-assistance", region, lang) : undefined;
+  const regionalSearch = regional ? serviceSearchCopy("urgent-legal-assistance", region, lang) : undefined;
+  const saudiSearch = region === "sa" ? regionalSearch : undefined;
   const c = saudiUrgentCopy[lang];
   const jurisdiction = urgentJurisdictions[region][lang];
   const path = urgentPath(isRTL, regional ? region : undefined);
@@ -60,7 +61,7 @@ export default function UrgentLegalAssistance() {
 
   return <div className={`urgent-page service-reading-page legal-experience-page${regional && region === "sa" ? " saudi-reading-page" : ""}`} dir={isRTL ? "rtl" : "ltr"}>
     <Helmet>{regional && <meta name="geo.region" content={{ sa: "SA", syr: "SY", uae: "AE" }[region]} />}</Helmet>
-    <SEOHead title={saudiSearch?.title ?? title} description={description} canonical={path} noRegionPrefix
+    <SEOHead title={regionalSearch?.title ?? (isRTL ? "صياغة مذكرات قانونية ومراجعة عقود عاجلة" : "Urgent legal drafting and contract review")} description={description} canonical={path} noRegionPrefix
       contentLanguage={lang} regionalLanguageAlternates={alternates}
       sharedLanguageAlternates={{ en: urgentPath(false), ar: urgentPath(true), xDefault: urgentPath(false) }}
       ogImageAlt={isRTL ? "كاونسلو — المساعدة القانونية العاجلة" : "CounselO Legal — Urgent Legal Assistance"}
