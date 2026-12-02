@@ -35,15 +35,15 @@ export function siteSectionMeta(path: string) {
     return { ...copy[language], label: sectionLabels[section], section, region, language };
   }
   const titles: Record<Section, string> = ar ? {
-    home: `استشارات أونلاين وتمثيل قانوني في ${country} | كاونسلو`,
+    home: `استشارات قانونية وتمثيل قانوني في ${country} | كاونسلو`,
     services: `الخدمات القانونية في ${country} | كاونسلو`,
-    contact: `تواصل معنا أونلاين | كاونسلو في ${country}`,
-    about: `من نحن | كاونسلو في ${country}`,
+    contact: `تواصل مع فريق كاونسلو القانوني في ${country} | كاونسلو`,
+    about: `فريق المحامين ومكاتب المحاماة في ${country} | كاونسلو`,
   } : {
-    home: `Online Legal Advice & Representation in ${country} | ${COUNSELO_BRAND.en}`,
+    home: `Legal consultation and representation in ${country} | ${COUNSELO_BRAND.en}`,
     services: `Legal Services in ${country} | CounselO Legal`,
-    contact: `Contact Us Online | CounselO Legal in ${country}`,
-    about: `About Us | CounselO Legal in ${country}`,
+    contact: `Contact our legal team in ${country} | CounselO Legal`,
+    about: `Our lawyers and law offices in ${country} | CounselO Legal`,
   };
   if (region === "sa" && section === "contact") {
     const title = ar ? "تواصل مع كاونسلو في السعودية عبر واتساب أو البريد" : "Contact CounselO Legal in Saudi Arabia | WhatsApp and Email";
