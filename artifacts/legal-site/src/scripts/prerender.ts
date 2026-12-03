@@ -432,6 +432,7 @@ async function prerender(): Promise<void> {
   }
   writeFileSync(resolve(publicDir, "search-freshness.json"), JSON.stringify({
     version: 1, pages, redirects, staticDates, discovery: allRoutes.filter(displaysPublicationCards),
+    google: { version: 1 },
     // A new build can change the live CMS renderer independently of the prerendered pages.
     indexNow: { version: 2, build: new Date().toISOString(), pages: indexNowPages },
   }));

@@ -6,6 +6,7 @@ import cors from "cors";
 import pinoHttp from "pino-http";
 import router from "./routes";
 import { logger } from "./lib/logger";
+import { observeGoogleRelease } from "./lib/google-release.js";
 import { registerDiscoveryRoutes } from "./discovery-routes.js";
 import { registerOgPageRoutes } from "./og-pages.js";
 import { enforceCanonicalUrl } from "./lib/canonical-url.js";
@@ -44,7 +45,8 @@ function isStaticAssetRequest(url: string | undefined): boolean {
 
 app.disable("x-powered-by");
 app.set("trust proxy", 1);
-app.use((_req, res, next) => {
+app.use((req, res, next) => {
+  if (req.method === "GET" && req.hostname === "counselo-legal.com") observeGoogleRelease();
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("X-Frame-Options", "DENY");
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");

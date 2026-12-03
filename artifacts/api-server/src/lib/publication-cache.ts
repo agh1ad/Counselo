@@ -45,7 +45,7 @@ export function createPublicationStorage(
     delete: store.delete.bind(store),
     async epochGeneration() {
       try {
-        const [metadata] = await generationStorage.bucket(bucketId).file(epochObject).getMetadata();
+        const [metadata] = await replitCacheBucket(bucketId).file(epochObject).getMetadata();
         const generation = String(metadata.generation ?? "");
         if (!/^\d+$/.test(generation)) throw new Error("Invalid publication cache generation");
         return generation;
@@ -69,6 +69,10 @@ const generationStorage = new Storage({
     universe_domain: "googleapis.com",
   },
 });
+
+export function replitCacheBucket(bucketId: string) {
+  return generationStorage.bucket(bucketId);
+}
 
 /** Separate instances in tests model separate Autoscale processes. */
 export class PublicationCoordinator {

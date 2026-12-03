@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
+    <atom:link rel="self" href="https://counselo-legal.com/feed.xml" type="application/rss+xml"/>
+    <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
     <title>CounselO Legal Articles and Work</title>
     <link>https://counselo-legal.com/</link>
     <description>Recently published legal articles and redacted professional work from CounselO Legal.</description>

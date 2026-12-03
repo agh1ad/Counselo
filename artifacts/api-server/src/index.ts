@@ -1,5 +1,6 @@
 import app from "./app";
 import { logger } from "./lib/logger";
+import { observeGoogleRelease } from "./lib/google-release.js";
 import { startContactNotificationRecovery } from "./lib/contact-notifications";
 import { publicationCacheEnabled } from "./lib/publication-cache.js";
 
@@ -28,6 +29,7 @@ async function start(): Promise<void> {
     }
 
     logger.info({ port }, "Server listening");
+    if (process.env.REPLIT_DEPLOYMENT === "1") observeGoogleRelease(true);
     if (process.env.NODE_ENV === "production" && process.env.CONTACT_AUTOMATIC_RECOVERY !== "false") {
       startContactNotificationRecovery();
     }

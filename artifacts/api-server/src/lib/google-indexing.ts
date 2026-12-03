@@ -147,6 +147,14 @@ export function notifySitemapUpdated(): void {
   if (process.env.NODE_ENV === "production" && (process.env.REPLIT_DEPLOYMENT || process.env.GOOGLE_INDEXING_SA_KEY)) broadcastEditorialFeed();
 }
 
+export async function submitGoogleReleaseSitemap() {
+  const config = googleSitemapConfig();
+  if (!config) throw new Error("Search Console credentials are unavailable");
+  const url = config.sitemapUrls[0];
+  await putSitemap(sitemapResource(config, url), await searchConsoleAccess(config.key));
+  logger.info({ sitemap: url }, "[google] published release sitemap accepted by Search Console");
+}
+
 // Google's own receipt survives Autoscale restarts. The verified feed is already public when it is submitted.
 export async function submitGoogleFeedIfNew(updated: number): Promise<void> {
   const config = googleSitemapConfig();
