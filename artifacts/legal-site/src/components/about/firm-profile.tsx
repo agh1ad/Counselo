@@ -120,11 +120,6 @@ export function FirmProfile({ practice }: { practice: keyof typeof practices }) 
       <aside className="firm-profile__people" aria-labelledby="firm-team">
         <h2 id="firm-team">{isRTL ? "المكتب وفريق كاونسلو" : "The firm’s place in CounselO"}</h2>
         <p>{COUNSELO_FIRM_TEAM[lang]}</p>
-        {saudi && <p className="mt-4">{isRTL ? <>
-          يشير عمر البغدادي، مؤسس كاونسلو، في <a className="underline" href="https://omarbaghdadi.com/ar/companies-and-organizations">سجله المهني</a> إلى دوره مستشاراً أول لدى المكتب. ويُدرج <a className="underline" href="https://www.baghdadilaw.co/ar/who-we-are">مكتب البغدادي للمحاماة</a>، الذي يقوده عمر، هذا المكتب ضمن شركائه في السعودية.
-        </> : <>
-          In his <a className="underline" href="https://omarbaghdadi.com/companies-and-organizations">professional record</a>, CounselO founder Omar Al-Baghdadi describes his role as senior counsel to the firm. <a className="underline" href="https://www.baghdadilaw.co/who-we-are">Baghdadi Law</a>, which he leads, lists the firm among its Saudi partners.
-        </>}</p>}
       </aside>
     </div>
   </article>;
