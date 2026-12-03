@@ -1,7 +1,7 @@
 import { blogPostsTable, db, selectBlogPostSchema, selectWorkSampleSchema, workSamplesTable } from "@workspace/db";
 import { and, desc, eq } from "drizzle-orm";
 import { z } from "zod";
-import { publicationDataCache } from "./publication-data-cache.js";
+import { publicationDataCache, PublicSnapshotUnavailableError } from "./publication-data-cache.js";
 import { publicWorkFileCache, PublicWorkFileUnavailableError, type PublicWorkFile } from "./public-work-file-cache.js";
 import { publicWorkColumns, workSourceFileSHA256 } from "./public-work-columns.js";
 
@@ -140,12 +140,19 @@ export function publishedWork(): Promise<Work[]> {
     .where(eq(workSamplesTable.published, true)).orderBy(desc(workSamplesTable.date)), decodePublishedWork);
 }
 
-export function publishedWorkSummaries(): Promise<Work[]> {
-  return publicationDataCache.read("work-summaries", async () => {
-    const rows = await db.select(workSummaryColumns).from(workSamplesTable)
-      .where(eq(workSamplesTable.published, true)).orderBy(desc(workSamplesTable.date));
-    return rows.map((row) => toPublicWorkSummary(row));
-  }, decodePublishedWorkSummaries);
+export async function publishedWorkSummaries(): Promise<Work[]> {
+  try {
+    return await publicationDataCache.read("work-summaries", async () => {
+      const rows = await db.select(workSummaryColumns).from(workSamplesTable)
+        .where(eq(workSamplesTable.published, true)).orderBy(desc(workSamplesTable.date));
+      return rows.map((row) => toPublicWorkSummary(row));
+    }, decodePublishedWorkSummaries);
+  } catch (error) {
+    if (!(error instanceof PublicSnapshotUnavailableError)) throw error;
+    // The full public snapshot is fenced by the same publication revision.
+    // Project only the card fields, even when the summary object is unavailable.
+    return (await publishedWork()).map(row => toPublicWorkSummary(workSummarySchema.parse(row)));
+  }
 }
 
 export async function publishedWorkBySlug(slug: string): Promise<Work | undefined> {

@@ -1,7 +1,7 @@
 import { SiteBreadcrumbs } from "@/components/seo/site-breadcrumbs";
 import { breadcrumbSchema, publicationTrail } from "@workspace/api-zod/browser";
 import { regionalContactPath, COUNSELO_CONTACT_PATHS } from "@workspace/api-zod/browser";
-import { prepareArticleHtml } from "@/lib/article-reading";
+import { formatArticleDate, prepareArticleHtml } from "@/lib/article-reading";
 import { PageContents } from "@/components/legal/page-contents";
 import { useParams, Link, Redirect, useLocation } from "wouter";
 import * as m from "framer-motion/m";
@@ -95,16 +95,6 @@ interface ApiPost {
   contentMethodologyAr?: string;
   lastSubstantiveReviewAt?: string;
   correctionUrl?: string;
-}
-
-function formatDate(dateStr: string, lang: string) {
-  const date = new Date(dateStr);
-  if (isNaN(date.getTime())) return dateStr;
-  return date.toLocaleDateString(lang === "ar" ? "ar-SA" : "en-GB", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
 }
 
 function normalizeDescription(primary: string, fallback: string): string {
@@ -359,7 +349,7 @@ export default function BlogPost() {
                 {category}
               </span>
               <span className="text-white/50 text-xs flex items-center gap-1.5">
-                <Calendar className="h-3.5 w-3.5" /> {formatDate(post.date, useAr ? "ar" : "en")}
+                <Calendar className="h-3.5 w-3.5" /> <time dateTime={post.date}>{formatArticleDate(post.date, effectiveLanguage)}</time>
               </span>
               <span className="text-white/50 text-xs flex items-center gap-1.5">
                 <Clock className="h-3.5 w-3.5" /> {post.readTime} {ui.minRead}
@@ -399,9 +389,9 @@ export default function BlogPost() {
                 <div><dt className="font-semibold text-foreground">{useAr ? "كتب بواسطة" : "Written by"}</dt><dd><a className="text-primary hover:underline" rel="author" href={provenance.primaryAuthorUrl}>{authorByline}</a></dd></div>
                 <div><dt className="font-semibold text-foreground">{reviewDate ? useAr ? "تمت المراجعة بواسطة" : "Reviewed by" : useAr ? "القيادة القانونية" : "Legal leadership"}</dt><dd><a className="text-primary hover:underline" href={reviewerProfile}>{reviewerAttribution}</a></dd></div>
                 {contentType === "legal-guidance" && provenance.jurisdiction && <div><dt className="font-semibold text-foreground">{useAr ? "الاختصاص" : "Jurisdiction"}</dt><dd>{articleJurisdictionLabel(provenance.jurisdiction, useAr)}</dd></div>}
-                <div><dt className="font-semibold text-foreground">{useAr ? "تاريخ النشر" : "Publication date"}</dt><dd>{formatDate(post.date, useAr ? "ar" : "en")}</dd></div>
-                <div><dt className="font-semibold text-foreground">{useAr ? "تحديث المحتوى" : "Content updated"}</dt><dd>{formatDate(contentUpdatedAt, effectiveLanguage)}</dd></div>
-                {reviewDate && <div><dt className="font-semibold text-foreground">{useAr ? "آخر مراجعة قانونية" : "Last legal review"}</dt><dd>{formatDate(reviewDate, effectiveLanguage)}</dd></div>}
+                <div><dt className="font-semibold text-foreground">{useAr ? "تاريخ النشر" : "Publication date"}</dt><dd><time dateTime={post.date}>{formatArticleDate(post.date, effectiveLanguage)}</time></dd></div>
+                <div><dt className="font-semibold text-foreground">{useAr ? "تحديث المحتوى" : "Content updated"}</dt><dd><time dateTime={contentUpdatedAt}>{formatArticleDate(contentUpdatedAt, effectiveLanguage)}</time></dd></div>
+                {reviewDate && <div><dt className="font-semibold text-foreground">{useAr ? "آخر مراجعة قانونية" : "Last legal review"}</dt><dd><time dateTime={reviewDate}>{formatArticleDate(reviewDate, effectiveLanguage)}</time></dd></div>}
                 {contentType === "legal-guidance" && <div><dt className="font-semibold text-foreground">{useAr ? "القانون المنطبق" : "Applicable law"}</dt><dd>{useAr ? provenance.applicableLawAr : provenance.applicableLaw}</dd></div>}
               </dl>
               <div className="mt-4 space-y-3 text-sm">

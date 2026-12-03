@@ -20,11 +20,30 @@ const post = {
   bodyAr: "<p>تتضمن السجلات نص الشروط الموقعة والإشعار الحالي.</p>",
 };
 let published = true;
+const work = {
+  id: 3, slug: "saudi-contract-review-fixture", date: post.date, published: true,
+  titleEn: "Saudi contract review", titleAr: "مراجعة عقد سعودي",
+  summaryEn: post.excerptEn, summaryAr: post.excerptAr, workTypeEn: "Agreement", workTypeAr: "اتفاقية",
+  jurisdictionEn: "Saudi Arabia", jurisdictionAr: "السعودية", relatedServiceSlugs: ["contracts"],
+  fileMimeType: "", fileSize: 0, documentLanguage: "ar", testimonials: [],
+};
+const followUp = {
+  ...post, id: 9, slug: "saudi-contract-follow-up-fixture", titleEn: "Saudi contract follow-up", titleAr: "متابعة العقد السعودي",
+  relatedBlogSlugs: [slug], relatedWorkSlugs: [work.slug],
+};
+let showRelated = true;
+const failures = new Map<string, number>();
 const api = createServer((req, res) => {
   res.setHeader("Content-Type", "application/json");
-  if (req.url === "/api/work") return res.end("[]");
-  if (req.url === "/api/blog/posts/discovery") return res.end(JSON.stringify(published ? [post] : []));
+  const remaining = failures.get(req.url!) ?? 0;
+  if (remaining > 0) {
+    failures.set(req.url!, remaining - 1);
+    return res.writeHead(503).end("{}");
+  }
+  if (req.url === "/api/work") return res.end(JSON.stringify(showRelated ? [work] : []));
+  if (req.url === "/api/blog/posts/discovery") return res.end(JSON.stringify([...(published ? [post] : []), ...(showRelated ? [followUp] : [])]));
   if (req.url === "/api/blog/posts/" + slug && published) return res.end(JSON.stringify(post));
+  if (req.url === "/api/blog/posts/" + followUp.slug && showRelated) return res.end(JSON.stringify(followUp));
   return res.writeHead(404).end("{}");
 });
 api.listen(0, "127.0.0.1");
@@ -70,13 +89,44 @@ try {
     assert.ok(html.match(/<title\b[^>]*>(.*?)<\/title>/)?.[1].includes(post.seoTitleAr), agent);
     assert.ok(html.includes(post.bodyAr.slice(3, -4)), agent);
   }
+  for (const lang of ["en", "ar"]) {
+    const service = lang === "ar" ? "/sa/ar/services/contracts" : "/sa/services/contracts";
+    const articleLink = `href="/blog/${lang}/${slug}"`;
+    const caseLink = `href="${lang === "ar" ? "/ar" : ""}/our-work/${work.slug}"`;
+    for (const route of [`/blog/${lang}/${followUp.slug}`, service]) {
+      for (const [feed, healthyLink] of [["/api/work", articleLink], ["/api/blog/posts/discovery", caseLink]]) {
+        failures.set(feed, 1);
+        const recovered = await get(route);
+        const main = (await recovered.text()).split("</main>")[0];
+        assert.equal(recovered.status, 200, route);
+        assert.ok(main.includes(articleLink) && main.includes(caseLink), `Recovered links on ${route} after ${feed} failed`);
+
+        failures.set(feed, 2);
+        const partial = await get(route, "Googlebot");
+        const partialHtml = (await partial.text()).split("</main>")[0];
+        assert.equal(partial.status, 503, route);
+        assert.equal(partial.headers.get("retry-after"), "60");
+        assert.equal(partial.headers.get("cache-control"), "no-store");
+        assert.ok(partialHtml.includes(healthyLink), `Verified links on ${route} during ${feed} outage`);
+        assert.ok(partialHtml.includes("<h1"), route);
+        assert.equal(failures.get(feed), 0, "only the failed feed is retried once");
+      }
+    }
+  }
+  showRelated = false;
+  for (const route of ["/sa/services/contracts", "/sa/ar/services/contracts"]) {
+    const withdrawal = await get(route);
+    const main = (await withdrawal.text()).split("</main>")[0];
+    assert.equal(withdrawal.status, 200, route);
+    assert.ok(!main.includes(work.slug) && !main.includes(followUp.slug), route);
+  }
   published = false;
   assert.equal((await get(`/blog/ar/${slug}`)).status, 404);
   for (const path of paths) {
     const html = await (await get(path)).text();
     assert.ok(!html.includes(post.titleEn) && !html.includes(post.titleAr), path);
   }
-  console.log("Passed compiled checks for legacy redirects, bilingual CMS edits and withdrawals, and five user agents.");
+  console.log("Passed compiled checks for redirects, bilingual edits, related links through transient and sustained outages, withdrawals, and five user agents.");
 } finally {
   await Promise.all([server, api].map(s => new Promise<void>((done) => { s.close(() => done()); s.closeAllConnections(); })));
 }

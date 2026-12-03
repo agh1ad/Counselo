@@ -9,7 +9,7 @@ import { join } from "node:path";
 import express from "express";
 import type { Client } from "@replit/object-storage";
 import { PublicationCoordinator } from "./publication-cache.js";
-import { PublicationDataCache } from "./publication-data-cache.js";
+import { PublicationDataCache, PublicSnapshotUnavailableError } from "./publication-data-cache.js";
 import { PublicWorkFileCache, type PublicWorkFile } from "./public-work-file-cache.js";
 import { createPublicDocumentsRouter } from "./public-work-documents.js";
 import { createWorkDocumentRevisionResolver, publicWorkDocumentMetadata } from "./work-document-revisions.js";
@@ -18,7 +18,7 @@ import { cachePublicResponses } from "./public-response-cache.js";
 // This suite validates serialization only and never connects to PostgreSQL.
 process.env.DATABASE_URL ??= "postgres://test:test@127.0.0.1:1/test";
 const { blogPostsTable, workSamplesTable } = await import("@workspace/db");
-const { decodePublishedBlogs, decodePublishedWork, decodePublishedWorkSummaries, publishedWorkFileBySlug } =
+const { decodePublishedBlogs, decodePublishedWork, decodePublishedWorkSummaries, publishedWorkFileBySlug, publishedWorkSummaries } =
   await import("./published-content.js");
 const { publicationDataCache } = await import("./publication-data-cache.js");
 const { publicWorkFileCache } = await import("./public-work-file-cache.js");
@@ -149,6 +149,30 @@ test("public work summaries exclude document-detail prose and filenames", () => 
   assert.equal(decoded.fileName, "");
   assert.equal(decoded.fileSize, 1);
   assert.equal(decoded.published, true);
+});
+
+test("an unavailable summary uses only the current published work fields and respects withdrawals", async t => {
+  const raw = { ...record(workSamplesTable), updatedAt: "2026-11-23T23:23:33.661Z" };
+  let full = decodePublishedWork([raw]);
+  let summariesAvailable = false;
+  const reads: string[] = [];
+  t.mock.method(publicationDataCache, "read", async (collection: string) => {
+    reads.push(collection);
+    if (collection === "work-summaries") {
+      if (summariesAvailable) return [];
+      throw new PublicSnapshotUnavailableError(collection);
+    }
+    assert.equal(collection, "work");
+    return full;
+  });
+  assert.deepEqual(await publishedWorkSummaries(), decodePublishedWorkSummaries([raw]));
+  assert.deepEqual(reads, ["work-summaries", "work"]);
+  full = [];
+  assert.deepEqual(await publishedWorkSummaries(), []);
+  summariesAvailable = true;
+  reads.length = 0;
+  assert.deepEqual(await publishedWorkSummaries(), []);
+  assert.deepEqual(reads, ["work-summaries"]);
 });
 
 test("published file loading distinguishes withdrawn files from unavailable or mismatched snapshots", async t => {

@@ -1,4 +1,5 @@
-import { pagePublicationCards } from "./lib/publication-cards.js";
+import { pagePublicationCards, readPublicationCards } from "./lib/publication-cards.js";
+export { readPublicationCards };
 import { buildFileHeaders } from "@workspace/api-zod/build-file-cache";
 import { displaysPublicationCards, loadRenderedRoutes } from "@workspace/api-zod/rendered-routes";
 import { migratedPublicPageRedirect, isRetiredPublicPath, retiredPageHtml, RETIRED_RESPONSE_HEADERS } from "@workspace/api-zod";
@@ -154,13 +155,13 @@ function escapeHtml(s: string): string {
 }
 
 async function fetchDiscoveryPosts(): Promise<ApiPost[]> {
-  const res = await fetch(`${apiOrigin}/api/blog/posts/discovery`);
+  const res = await fetch(`${apiOrigin}/api/blog/posts/discovery`, { signal: AbortSignal.timeout(5_000) });
   if (!res.ok) throw new Error("Blog discovery unavailable");
   return ((await res.json()) as ApiPost[]).map(repairPublicBlogPost).map(toDiscoveryPost);
 }
 
 async function fetchDiscoveryWork(): Promise<WorkSamplePublic[]> {
-  const res = await fetch(`${apiOrigin}/api/work`);
+  const res = await fetch(`${apiOrigin}/api/work`, { signal: AbortSignal.timeout(5_000) });
   if (!res.ok) throw new Error("Work discovery unavailable");
   return ((await res.json()) as WorkSamplePublic[]).map(repairPublicWorkSample);
 }
@@ -540,6 +541,30 @@ export function renderDiscoveryPage(route: string, posts: ApiPost[], samples: Wo
   return ssrRender(route, cards.posts, cards.samples);
 }
 
+// Both production entry points must agree on when a crawler can index the complete page.
+export async function sendPublicationPage(
+  res: Response, route: string,
+  cards: { posts: ApiPost[] | null; samples: WorkSamplePublic[] | null },
+  detail: { post?: ApiPost; work?: WorkSamplePublic } = {},
+) {
+  if (!cards.posts || !cards.samples) {
+    if (["/blog", "/blog/ar", "/our-work", "/ar/our-work", "/legal-library", "/ar/legal-library"].includes(route)) {
+      return sendContentUnavailable(res, route.includes("/ar"));
+    }
+    // Keep the verified primary content and links readable during a sustained outage.
+    res.status(503).set("Retry-After", "60");
+  }
+  const { post, work } = detail;
+  const posts = cards.posts ?? [];
+  const samples = cards.samples ?? [];
+  const html = await renderDiscoveryPage(
+    route,
+    post ? [post, ...posts.filter(card => card.slug !== post.slug)] : posts,
+    work ? [work, ...samples.filter(card => card.slug !== work.slug)] : samples,
+  );
+  return res.type("html").set("Cache-Control", PUBLIC_CACHE_POLICY.dynamicHtml).send(html);
+}
+
 const routeIndex = existsSync(resolve(__dirname, "audit-route-inventory.json")) ? loadRenderedRoutes(__dirname) : undefined;
 const app = express();
 
@@ -661,17 +686,8 @@ app.get("/{*path}", async (req, res, next) => {
   const path = req.path;
   const collection = ["/blog", "/blog/ar", "/our-work", "/ar/our-work"].includes(path);
   if (!collection && !(routeIndex?.canonical.has(path) && displaysPublicationCards(path))) return next();
-  let inventory;
-  try {
-    inventory = await fetchDiscoveryInventory();
-  } catch (error) {
-    console.error(`Discovery unavailable for ${path}:`, error);
-    if (collection || path.endsWith("/legal-library")) return sendContentUnavailable(res, path.includes("/ar"));
-    // Optional cards can be omitted while the current service and contact information stays available.
-    inventory = { posts: [], samples: [] };
-  }
-  const html = await renderDiscoveryPage(path, inventory.posts, inventory.samples);
-  return res.type("html").set("Cache-Control", "no-store").send(html);
+  const cards = await readPublicationCards(fetchDiscoveryPosts, fetchDiscoveryWork);
+  return sendPublicationPage(res, path, cards);
 });
 
 // Exact retired routes take precedence over generic regional slug redirects.
@@ -765,13 +781,10 @@ async function serveBlogPost(
   requestedLanguage?: BlogLanguage,
 ) {
   const slug = String(req.params["slug"] ?? "");
-  const route = requestedLanguage
-    ? `/blog/${requestedLanguage}/${slug}`
-    : `/blog/${slug}`;
   // Read the current CMS record even when a build-time snapshot exists.
   const [result, discovery] = await Promise.all([
     fetchBlogPost(slug),
-    fetchDiscoveryInventory().catch(() => null),
+    readPublicationCards(fetchDiscoveryPosts, fetchDiscoveryWork),
   ]);
 
   if (result.status === "notfound") {
@@ -794,20 +807,7 @@ async function serveBlogPost(
         .send(spaShell("Article Not Found | CounselO Legal", "noindex, nofollow"));
     }
     try {
-      const posts = [
-        result.post,
-        ...(discovery?.posts ?? []).filter(
-          (candidate) => candidate.slug !== result.post.slug,
-        ),
-      ];
-      const html = await ssrRender(
-        decision.route,
-        posts,
-        discovery?.samples ?? [],
-      );
-      res.setHeader("Content-Type", "text/html; charset=utf-8");
-      res.setHeader("Cache-Control", "no-store");
-      return res.send(html);
+      return await sendPublicationPage(res, decision.route, discovery, { post: result.post });
     } catch (err) {
       console.error(`Failed to build blog HTML for /blog/${slug}:`, err);
     }
@@ -828,7 +828,7 @@ app.get("/ar/our-work/:slug", async (req: Request, res: Response) => {
 
   const [result, discovery] = await Promise.all([
     fetchWorkSample(slug),
-    fetchDiscoveryInventory().catch(() => null),
+    readPublicationCards(fetchDiscoveryPosts, fetchDiscoveryWork),
   ]);
 
   if (result.status === "notfound") {
@@ -843,21 +843,7 @@ app.get("/ar/our-work/:slug", async (req: Request, res: Response) => {
       return res.redirect(301, decision.to);
     }
     try {
-      const currentSample = result.sample as WorkSamplePublic;
-      const samples = [
-        currentSample,
-        ...(discovery?.samples ?? []).filter(
-          (candidate) => candidate.slug !== currentSample.slug,
-        ),
-      ];
-      const html = await ssrRender(
-        `/ar/our-work/${slug}`,
-        discovery?.posts ?? [],
-        samples,
-      );
-      res.setHeader("Content-Type", "text/html; charset=utf-8");
-      res.setHeader("Cache-Control", "no-store");
-      return res.send(html);
+      return await sendPublicationPage(res, `/ar/our-work/${slug}`, discovery, { work: result.sample as WorkSamplePublic });
     } catch (err) {
       console.error(`Failed to build Arabic work HTML for /ar/our-work/${slug}:`, err);
     }
@@ -872,7 +858,7 @@ app.get("/our-work/:slug", async (req: Request, res: Response) => {
 
   const [result, discovery] = await Promise.all([
     fetchWorkSample(slug),
-    fetchDiscoveryInventory().catch(() => null),
+    readPublicationCards(fetchDiscoveryPosts, fetchDiscoveryWork),
   ]);
 
   if (result.status === "notfound") {
@@ -887,21 +873,7 @@ app.get("/our-work/:slug", async (req: Request, res: Response) => {
       return res.redirect(301, decision.to);
     }
     try {
-      const currentSample = result.sample as WorkSamplePublic;
-      const samples = [
-        currentSample,
-        ...(discovery?.samples ?? []).filter(
-          (candidate) => candidate.slug !== currentSample.slug,
-        ),
-      ];
-      const html = await ssrRender(
-        `/our-work/${slug}`,
-        discovery?.posts ?? [],
-        samples,
-      );
-      res.setHeader("Content-Type", "text/html; charset=utf-8");
-      res.setHeader("Cache-Control", "no-store");
-      return res.send(html);
+      return await sendPublicationPage(res, `/our-work/${slug}`, discovery, { work: result.sample as WorkSamplePublic });
     } catch (err) {
       console.error(`Failed to build English work HTML for /our-work/${slug}:`, err);
     }

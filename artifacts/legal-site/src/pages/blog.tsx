@@ -2,7 +2,7 @@ import { SiteBreadcrumbs } from "@/components/seo/site-breadcrumbs";
 import { breadcrumbSchema, publicationTrail } from "@workspace/api-zod/browser";
 import { COUNSELO_CONTACT_PATHS } from "@workspace/api-zod/browser";
 import { useState } from "react";
-import { readingSearchKey } from "@/lib/article-reading";
+import { formatArticleDate, readingSearchKey } from "@/lib/article-reading";
 import { Link } from "wouter";
 import * as m from "framer-motion/m";
 import { Clock, ArrowRight, BookOpen } from "lucide-react";
@@ -43,16 +43,6 @@ declare global {
   interface Window {
     __SSR_POSTS__?: ApiPost[];
   }
-}
-
-function formatDate(dateStr: string, lang: string) {
-  const date = new Date(dateStr);
-  if (isNaN(date.getTime())) return dateStr;
-  return date.toLocaleDateString(lang === "ar" ? "ar-AE" : "en-GB", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
 }
 
 export default function Blog() {
@@ -247,7 +237,7 @@ export default function Blog() {
                     <h2 dir={useAr ? "rtl" : "ltr"} className="mb-4 font-serif text-xl font-semibold leading-snug text-[#0d4a31] transition-colors group-hover:text-[#aa7e28]">{title}</h2>
                     <p dir={useAr ? "rtl" : "ltr"} className="mb-3 line-clamp-2 text-sm leading-relaxed text-muted-foreground">{excerpt}</p>
                     <div className="mt-auto flex items-center justify-between border-t border-[#0d4a31]/12 pt-5 text-xs text-muted-foreground">
-                      <span>{formatDate(post.date, lang)}</span>
+                      <time dateTime={post.date}>{formatArticleDate(post.date, lang)}</time>
                       <span className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" />{post.readTime} {ui.minRead}</span>
                     </div>
                     <Link href={articlePath(post)} className="mt-3 inline-flex min-h-11 items-center justify-between text-sm font-semibold text-primary">

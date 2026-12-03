@@ -631,23 +631,10 @@ export function registerOgPageRoutes(app: Express): void {
     post?: ReturnType<typeof serializePublicBlogPost>;
     work?: ReturnType<typeof publicWorkBootstrap>;
   }) {
-    const { renderDiscoveryPage } = await import(path.join(dist, "ssr-server.mjs"));
-    let cards;
-    try {
-      cards = await Promise.all([publishedBlogCards(), publishedWorkCards()] as const);
-    } catch (err) {
-      if (["/blog", "/blog/ar", "/our-work", "/ar/our-work", "/legal-library", "/ar/legal-library"].includes(route)) throw err;
-      logger.warn({ err, path: route }, "Publication cards temporarily unavailable");
-      res.locals.skipPublicResponseCache = true;
-      cards = [[], []] as const;
-    }
-    const post = detail?.post;
-    const work = detail?.work;
-    const posts = post ? [post, ...cards[0].filter(card => card.slug !== post.slug)] : cards[0];
-    const samples = work ? [work, ...cards[1].filter(card => card.slug !== work.slug)] : cards[1];
+    const { readPublicationCards, sendPublicationPage } = await import(path.join(dist, "ssr-server.mjs"));
+    const cards = await readPublicationCards(publishedBlogCards, publishedWorkCards);
     // Match the standalone HTTP renderer's public JSON representation of database timestamps.
-    const html = await renderDiscoveryPage(route, JSON.parse(JSON.stringify(posts)), JSON.parse(JSON.stringify(samples)));
-    res.type("html").set("Cache-Control", PUBLIC_CACHE_POLICY.dynamicHtml).send(html);
+    return sendPublicationPage(res, route, JSON.parse(JSON.stringify(cards)), detail && JSON.parse(JSON.stringify(detail)));
   }
   app.get("/{*path}", async (req, res, next) => {
     const target = routes?.alias(req.path);

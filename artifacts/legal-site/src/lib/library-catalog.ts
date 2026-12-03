@@ -1,5 +1,5 @@
 import { ARTICLE_CONTEXT, articleContextRegion, blogPath, SERVICE_REGISTRY } from "@workspace/api-zod/browser";
-import { readingSearchKey } from "./article-reading";
+import { parseEditorialDate, readingSearchKey } from "./article-reading";
 import { REGIONAL_SERVICE_CLUSTERS } from "./regional-service-catalog";
 import { workSamplePath, type WorkSamplePublic } from "./work-samples";
 import { workJurisdictionRegion } from "./work-jurisdiction";
@@ -73,7 +73,7 @@ export function createLibraryCatalog(posts: LibraryPost[], samples: WorkSamplePu
 
 export function filterLibraryCatalog(resources: LibraryResource[], filters: LibraryFilters, lang: "en" | "ar") {
   const tokens = readingSearchKey(filters.query).split(/\s+/).filter(Boolean);
-  const dateValue = (date: string) => Number.isFinite(Date.parse(date)) ? Date.parse(date) : 0;
+  const dateValue = (date: string) => parseEditorialDate(date)?.getTime() ?? 0;
   return resources.filter(item => (filters.kind === "all" || item.kind === filters.kind)
     && (filters.region === "all" || item.region === filters.region)
     && (filters.topic === "all" || item.topics.includes(filters.topic))
@@ -89,6 +89,6 @@ export function libraryTopicOptions(resources: LibraryResource[], lang: "en" | "
 }
 
 export function libraryDate(date: string, lang: "en" | "ar") {
-  const parsed = new Date(date);
-  return Number.isFinite(parsed.getTime()) ? new Intl.DateTimeFormat(lang === "ar" ? "ar" : "en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(parsed) : "";
+  const parsed = parseEditorialDate(date);
+  return parsed ? new Intl.DateTimeFormat(lang === "ar" ? "ar" : "en-GB", { day: "numeric", month: "short", year: "numeric", calendar: "gregory", timeZone: "UTC" }).format(parsed) : "";
 }

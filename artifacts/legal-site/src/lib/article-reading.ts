@@ -1,3 +1,25 @@
+const articleDateOptions = {
+  calendar: "gregory", timeZone: "UTC", year: "numeric", month: "long", day: "numeric",
+} as const;
+const articleDateFormats = {
+  ar: new Intl.DateTimeFormat("ar-SA", articleDateOptions),
+  en: new Intl.DateTimeFormat("en-GB", articleDateOptions),
+};
+
+/** The CMS uses UTC for calendar dates and for older timestamps without an offset. */
+export function parseEditorialDate(value: string): Date | undefined {
+  const iso = /^(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)(Z|[+-]\d{2}:?\d{2})?)?$/i.exec(value);
+  if (!iso) return undefined;
+  const [, day, time = "00:00:00", offset = "Z"] = iso;
+  const date = new Date(`${day}T${time}${offset}`);
+  return Number.isFinite(date.getTime()) ? date : undefined;
+}
+
+export function formatArticleDate(value: string, language: "ar" | "en"): string {
+  const date = parseEditorialDate(value);
+  return date ? articleDateFormats[language].format(date) : value;
+}
+
 /** Remove presentation-only repetition, leaving authored analysis and citations intact.
  * This is not an HTML sanitizer; published HTML follows the existing CMS boundary.
  * Identical on server and client, with no DOM dependency.
