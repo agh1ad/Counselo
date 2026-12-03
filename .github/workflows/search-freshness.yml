@@ -25,6 +25,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - run: npm install --global pnpm@11.25.0
+      - name: Install the HTML parser from the workspace lockfile
+        run: pnpm --filter workspace install --frozen-lockfile --ignore-scripts
       - name: Test publication change detection
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         run: node --test artifacts/legal-site/src/lib/indexnow-freshness.test.ts

@@ -19,6 +19,7 @@ import { pagePublicationCards } from "../lib/publication-cards.js";
 
 import { displaysPublicationCards } from "@workspace/api-zod/rendered-routes";
 import { semanticPageFingerprint } from "./search-fingerprint.js";
+import { indexNowPage } from "./indexnow-page.js";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -272,7 +273,7 @@ function writeRoute(
   }
 
   writeFileSync(outputPath, routeHtml, "utf-8");
-  return semanticPageFingerprint(routeHtml);
+  return routeHtml;
 }
 
 function safeJson(value: unknown): string {
@@ -348,7 +349,7 @@ async function prerender(): Promise<void> {
   const staticHashes: Record<string, string> = {};
   for (const route of ROUTES) {
     if (displaysPublicationCards(route) || /^\/(?:blog(?:\/|$)|(?:ar\/)?our-work(?:\/|$))/.test(route)) continue;
-    staticHashes[route] = writeRoute(route, template, render, [], []);
+    staticHashes[route] = semanticPageFingerprint(writeRoute(route, template, render, [], []));
   }
   const staticDates = await loadStaticPageDates(staticHashes);
   globalThis.__COUNSELO_STATIC_DATES__ = staticDates;
@@ -383,12 +384,15 @@ async function prerender(): Promise<void> {
   console.log(`\n🚀 Prerendering ${allRoutes.length} routes…\n`);
 
   const pages: Record<string, string> = {};
+  const indexNowPages: Record<string, string> = {};
   let succeeded = 0;
   const failed: string[] = [];
 
   for (const route of allRoutes) {
     try {
-      pages[route] = writeRoute(route, template, render, blogPosts, workSamples);
+      const html = writeRoute(route, template, render, blogPosts, workSamples);
+      pages[route] = semanticPageFingerprint(html);
+      indexNowPages[route] = indexNowPage(html).digest;
       console.log(`  ✓ ${route}`);
       succeeded++;
     } catch (err) {
@@ -426,7 +430,11 @@ async function prerender(): Promise<void> {
     const digest = editionsBySlug.get(sample.slug);
     if (pdf && digest) pages[pdf] = digest;
   }
-  writeFileSync(resolve(publicDir, "search-freshness.json"), JSON.stringify({ version: 1, pages, redirects, staticDates, discovery: allRoutes.filter(displaysPublicationCards) }));
+  writeFileSync(resolve(publicDir, "search-freshness.json"), JSON.stringify({
+    version: 1, pages, redirects, staticDates, discovery: allRoutes.filter(displaysPublicationCards),
+    // A new build can change the live CMS renderer independently of the prerendered pages.
+    indexNow: { version: 2, build: new Date().toISOString(), pages: indexNowPages },
+  }));
 
   // Write redirect-only HTML files for old region-prefixed blog URLs.
   console.log(

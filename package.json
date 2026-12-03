@@ -11,6 +11,7 @@
   },
   "private": true,
   "devDependencies": {
+    "htmlparser2": "10.1.0",
     "prettier": "^3.8.4",
     "typescript": "~5.9.3"
   }

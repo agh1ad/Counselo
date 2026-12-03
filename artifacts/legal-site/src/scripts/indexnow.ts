@@ -3,14 +3,22 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, renameSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { semanticPageFingerprint } from "./search-fingerprint.ts";
+import { indexNowPage, stableJson } from "./indexnow-page.ts";
 
 const ORIGIN = "https://counselo-legal.com";
 const KEY = "611ed21ca6ffe639fa0e476e8ea1aedb9df6601ed775825f6aa2d75da664ab5a";
 const CHILDREN = ["core", "sa-services", "syr-services", "uae-services", "blog", "work"];
 const PAGE_HASH = /^[a-f0-9]{64}$/;
-type Release = { version: number; pages: Record<string, string>; redirects: Record<string, string>; discovery: string[] };
-type Signal = { checksum: string; lastmod: string; destination?: string; expectedStaticHash?: string; pageHash?: string };
-type Receipt = { checksum: string; digest: string; lastmod: string; pageHash?: string };
+type Release = {
+  version: number; pages: Record<string, string>; redirects: Record<string, string>; discovery: string[];
+  indexNow?: { version: number; build: string; pages: Record<string, string> };
+};
+type Signal = {
+  checksum: string; lastmod: string; destination?: string; expectedStaticHash?: string; pageHash?: string;
+  html?: boolean; enhancedRelease?: boolean; expectedIndexNowHash?: string;
+};
+type Observation = { digest: string; indexNowDigest?: string };
+type Receipt = Observation & { checksum: string; lastmod: string; pageHash?: string };
 export type State = Record<string, Receipt>;
 const hash = (value: string | Buffer) => createHash("sha256").update(value).digest("hex");
 
@@ -63,9 +71,23 @@ export async function productionSignals(read = documentText): Promise<Record<str
   const release: Release = JSON.parse(await read("/search-freshness.json"));
   if (release.version !== 1 || !PAGE_HASH.test(release.pages["/"]) || !PAGE_HASH.test(release.pages["/ar"]) ||
       !Array.isArray(release.discovery) || !release.redirects) throw new Error("Incomplete public release manifest");
+  const enhanced = release.indexNow;
+  if (enhanced !== undefined && (enhanced?.version !== 2 || !enhanced.build || !enhanced.pages ||
+      Object.keys(release.pages).some(path => !path.startsWith("/documents/") && !PAGE_HASH.test(enhanced.pages[path] ?? "")))) {
+    throw new Error("Incomplete IndexNow fingerprints in the public release manifest");
+  }
   const maps = await Promise.all(children.map(async path => ({ path, entries: sitemapEntries(await read(path)) })));
-  const publications = hash(JSON.stringify(maps.filter(m => /^\/sitemap-(?:blog|work)\.xml$/.test(m.path))
-    .flatMap(m => [...m.entries]).sort(([a], [b]) => a.localeCompare(b))));
+  const publicationDates = maps.filter(m => /^\/sitemap-(?:blog|work)\.xml$/.test(m.path))
+    .flatMap(m => [...m.entries]).sort(([a], [b]) => a.localeCompare(b));
+  // A related record or a same-timestamp CMS edit can change another page's HTML.
+  const publicRecords = enhanced ? await Promise.all(["/api/blog/posts", "/api/work"].map(async path => {
+    const records: unknown = JSON.parse(await read(path));
+    if (!Array.isArray(records) || records.some(record => !record || typeof record.slug !== "string")) {
+      throw new Error("Invalid public inventory: " + path);
+    }
+    return hash(stableJson(records));
+  })) : [];
+  const publications = hash(JSON.stringify(enhanced ? [enhanced.build, publicationDates, publicRecords] : publicationDates));
   const result: Record<string, Signal> = {};
   const discovery = new Set(release.discovery);
   const work = maps.find(map => map.path === "/sitemap-work.xml")!.entries;
@@ -73,15 +95,20 @@ export async function productionSignals(read = documentText): Promise<Record<str
     if (result[path]) throw new Error("URL appears in multiple sitemaps: " + path);
     const pageHash = release.pages[path];
     const cms = /^\/(?:blog(?:\/|$)|(?:ar\/)?our-work(?:\/|$)|documents\/)/.test(path);
+    const html = !path.startsWith("/documents/");
+    const dynamic = discovery.has(path) || (cms && html);
     if (!cms && !PAGE_HASH.test(pageHash ?? "")) throw new Error("Missing release fingerprint: " + path);
-    const signals = [pageHash ?? "", lastmod, discovery.has(path) ? publications : ""];
+    const signals = [pageHash ?? "", lastmod, (enhanced ? dynamic : discovery.has(path)) ? publications : ""];
+    if (enhanced && html) signals.push(enhanced.pages[path] ?? "");
     // The public PDF URL uses the work slug regardless of its uploaded filename.
     // An edit prompts a byte check without claiming an unverified PDF modification date.
     const pdfSlug = /^\/documents\/([a-z0-9-]+)\.pdf$/.exec(path)?.[1];
     if (pdfSlug) signals.push(work.get("/our-work/" + pdfSlug) ?? "", work.get("/ar/our-work/" + pdfSlug) ?? "");
     result[path] = {
       checksum: hash(JSON.stringify(signals)),
-      lastmod, pageHash: cms ? undefined : pageHash, expectedStaticHash: !cms && !discovery.has(path) ? pageHash : undefined,
+      lastmod, html, enhancedRelease: !!enhanced, pageHash: cms ? undefined : pageHash,
+      expectedStaticHash: html && !dynamic ? pageHash : undefined,
+      expectedIndexNowHash: html && !dynamic ? enhanced?.pages[path] : undefined,
     };
   }
   if (!result["/"] || !result["/ar"]) throw new Error("Both homepages must be in the public sitemap");
@@ -95,7 +122,7 @@ export async function productionSignals(read = documentText): Promise<Record<str
 }
 
 /** Verify each candidate against an ordinary public GET, including crawl directives and its canonical. */
-export async function observedDigest(path: string, response: Response, signal?: Signal): Promise<string> {
+export async function observedDigest(path: string, response: Response, signal?: Signal): Promise<Observation> {
   if ([301, 308].includes(response.status)) {
     if (signal && !signal.destination) throw new Error("Sitemap URL redirected: " + path);
     const location = response.headers.get("location");
@@ -103,36 +130,37 @@ export async function observedDigest(path: string, response: Response, signal?: 
     const target = new URL(location, ORIGIN + path);
     const destination = sameSitePath(target.origin + target.pathname) + target.hash;
     if (target.search || (signal?.destination && destination !== signal.destination)) throw new Error("Wrong redirect destination: " + path);
-    return "redirect:" + destination;
+    return { digest: "redirect:" + destination };
   }
-  if (!signal && [404, 410].includes(response.status)) return "removed";
+  if (!signal && [404, 410].includes(response.status)) return { digest: "removed" };
   if (response.status !== 200 || !signal || signal.destination) throw new Error("Unexpected HTTP " + response.status + " on " + path);
   if (/\b(?:none|noindex)\b/i.test(response.headers.get("x-robots-tag") ?? "")) throw new Error("Noindex on " + path);
   if (path.startsWith("/documents/")) {
     const bytes = Buffer.from(await response.arrayBuffer());
     if (!response.headers.get("content-type")?.startsWith("application/pdf") || bytes.subarray(0, 5).toString() !== "%PDF-" ||
         !response.headers.get("link")?.includes("<" + ORIGIN + path + ">")) throw new Error("Invalid public PDF: " + path);
-    return hash(bytes);
+    return { digest: hash(bytes) };
   }
   const html = await response.text();
-  const canonical = [...html.matchAll(/<link\b[^>]*>/gi)].map(([tag]) => tag)
-    .find(tag => /\brel="canonical"/i.test(tag))?.match(/\bhref="([^"]+)"/i)?.[1];
-  if (!canonical || sameSitePath(canonical) !== path || !canonical.startsWith(ORIGIN) ||
-      /<meta\b(?=[^>]*\bname="(?:robots|googlebot|bingbot)")(?=[^>]*\bcontent="[^"]*\b(noindex|none)\b)[^>]*>/i.test(html)) {
+  const page = indexNowPage(html);
+  const canonical = page.canonicals[0];
+  if (page.canonicals.length !== 1 || !canonical?.startsWith(ORIGIN) || sameSitePath(canonical) !== path || page.robotsBlocked) {
     throw new Error("Incorrect canonical or robots directive: " + path);
   }
   const digest = semanticPageFingerprint(html);
-  if (signal.expectedStaticHash && digest !== signal.expectedStaticHash) throw new Error("HTML differs from the deployed manifest: " + path);
-  return digest;
+  if ((signal.expectedStaticHash && digest !== signal.expectedStaticHash) ||
+      (signal.expectedIndexNowHash && page.digest !== signal.expectedIndexNowHash)) throw new Error("HTML differs from the deployed manifest: " + path);
+  return { digest, indexNowDigest: page.digest };
 }
 
 export async function reconcile(
   state: State, signals: Record<string, Signal>, force: boolean,
-  inspect: (path: string, signal?: Signal) => Promise<string>,
+  inspect: (path: string, signal?: Signal) => Promise<Observation>,
   submit: (paths: string[]) => Promise<void>,
 ) {
   const candidates = [...new Set([...Object.keys(signals), ...Object.keys(state)])]
-    .filter(path => force || !signals[path] || signals[path].checksum !== state[path]?.checksum);
+    .filter(path => force || !signals[path] || signals[path].checksum !== state[path]?.checksum ||
+      (signals[path].html && !state[path]?.indexNowDigest));
   const failures: string[] = [], staleDates: string[] = [];
   const pending: { path: string; receipt?: Receipt }[] = [];
   let next = 0;
@@ -142,15 +170,20 @@ export async function reconcile(
       const path = candidates[next++];
       try {
         const signal = signals[path];
-        const digest = await inspect(path, signal);
+        const observation = await inspect(path, signal);
         const before = state[path];
-        const receipt = signal ? { checksum: signal.checksum, digest, lastmod: signal.lastmod, pageHash: signal.pageHash } : undefined;
-        if (before?.digest === digest) {
+        const receipt = signal ? { checksum: signal.checksum, ...observation, lastmod: signal.lastmod, pageHash: signal.pageHash } : undefined;
+        // Seed richer observations on the old live release. If the new release arrives
+        // first, an unobserved HTML change cannot safely be acknowledged without a submission.
+        const unchanged = observation.indexNowDigest && before?.indexNowDigest
+          ? before.indexNowDigest === observation.indexNowDigest
+          : before?.digest === observation.digest && !(observation.indexNowDigest && signal?.enhancedRelease);
+        if (unchanged && (!observation.indexNowDigest || before?.lastmod === signal?.lastmod)) {
           if (receipt) state[path] = receipt;
           else delete state[path];
         }
         else {
-          if (before && receipt && receipt.lastmod && receipt.lastmod === before.lastmod &&
+          if (before && receipt && before.digest !== observation.digest && receipt.lastmod && receipt.lastmod === before.lastmod &&
               receipt.lastmod !== started && (signal.expectedStaticHash || (before.pageHash && before.pageHash !== receipt.pageHash))) staleDates.push(path);
           pending.push({ path, receipt });
         }

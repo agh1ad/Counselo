@@ -4,6 +4,12 @@ Each site build writes a public `/search-freshness.json` manifest of rendered pa
 
 The workflow uses the site’s existing public IndexNow key. It compares both Arabic and English URLs with the last acknowledged observation, including URLs that leave the sitemap. A withdrawn URL must serve a permanent redirect, 404 or 410. Before the owner publishes the first release, an HTTP 404 on the new manifest records a waiting state. Once observed, the manifest is required on every run. An unexpected 200 on a withdrawn page, temporary outage, canonical mismatch or indexing restriction fails the check. The next run retries pending changes. The existing Google Search Console integration can submit the live sitemaps after CMS edits when the production service account is configured.
 
+Each language URL has its own IndexNow fingerprint. It covers the rendered text, machine-readable dates, page and social metadata, canonical and language alternates, complete JSON-LD, and link destinations, labels and relationships. A change to an HTML page’s sitemap modification date also triggers a verified notification. CSS classes, preload assets, hydration scripts and JSON object key order can change without triggering a submission.
+
+The workflow also checks the public article and work inventories. A revised record can change the links on a different article, collection or service page even when that page keeps its own timestamp. An inventory change or a new build prompts a comparison of those pages with their acknowledged HTML. Only affected URLs enter the submission batch.
+
+When upgrading an existing checkpoint, the workflow first reads the currently published pages and records the richer fingerprints alongside the previous observations. If publication overtakes that pass, it submits each remaining unverified HTML URL after checking its live response. A rejected batch keeps its previous checkpoint for the next run. Static sitemap dates continue to use the existing editorial history.
+
 ## Operations
 
 - The **Published search freshness** workflow serializes runs. Its `search-freshness-state` branch contains the acknowledged public URL digests. The workflow establishes branch access before sending. If the checkpoint push fails after IndexNow accepts a batch, restore the run’s acknowledged checkpoint artifact to that branch before rerunning. The repository’s `scripts/indexnow-production-baseline.json` seeds the first run with observed production responses from December 3, 2026.
