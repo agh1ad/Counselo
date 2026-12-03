@@ -1,6 +1,8 @@
 /** Reconcile the deployed site with the last acknowledged production observation. */
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, renameSync } from "node:fs";
+import { dirname } from "node:path";
+import { loadGoogleFeed, pruneGoogleFeed, recordGoogleChange, saveGoogleFeed, type GoogleFeed } from "./google-change-feed.ts";
 import { pathToFileURL } from "node:url";
 import { semanticPageFingerprint } from "./search-fingerprint.ts";
 import { indexNowPage, stableJson } from "./indexnow-page.ts";
@@ -17,7 +19,7 @@ type Signal = {
   checksum: string; lastmod: string; destination?: string; expectedStaticHash?: string; pageHash?: string;
   html?: boolean; enhancedRelease?: boolean; expectedIndexNowHash?: string;
 };
-type Observation = { digest: string; indexNowDigest?: string };
+type Observation = { digest: string; indexNowDigest?: string; title?: string };
 type Receipt = Observation & { checksum: string; lastmod: string; pageHash?: string };
 export type State = Record<string, Receipt>;
 const hash = (value: string | Buffer) => createHash("sha256").update(value).digest("hex");
@@ -150,21 +152,23 @@ export async function observedDigest(path: string, response: Response, signal?: 
   const digest = semanticPageFingerprint(html);
   if ((signal.expectedStaticHash && digest !== signal.expectedStaticHash) ||
       (signal.expectedIndexNowHash && page.digest !== signal.expectedIndexNowHash)) throw new Error("HTML differs from the deployed manifest: " + path);
-  return { digest, indexNowDigest: page.digest };
+  return { digest, indexNowDigest: page.digest, title: page.title };
 }
 
 export async function reconcile(
   state: State, signals: Record<string, Signal>, force: boolean,
   inspect: (path: string, signal?: Signal) => Promise<Observation>,
   submit: (paths: string[]) => Promise<void>,
+  googleFeed?: GoogleFeed, now = new Date().toISOString(),
 ) {
-  const candidates = [...new Set([...Object.keys(signals), ...Object.keys(state)])]
-    .filter(path => force || !signals[path] || signals[path].checksum !== state[path]?.checksum ||
+  const recheck = new Set(googleFeed?.recheck);
+  const candidates = [...new Set([...Object.keys(signals), ...Object.keys(state), ...recheck])]
+    .filter(path => force || recheck.has(path) || !signals[path] || signals[path].checksum !== state[path]?.checksum ||
       (signals[path].html && !state[path]?.indexNowDigest));
   const failures: string[] = [], staleDates: string[] = [];
   const pending: { path: string; receipt?: Receipt }[] = [];
   let next = 0;
-  const started = new Date().toISOString().slice(0, 10);
+  const started = now.slice(0, 10);
   await Promise.all(Array.from({ length: Math.min(candidates.length, 6) }, async () => {
     while (next < candidates.length) {
       const path = candidates[next++];
@@ -172,13 +176,22 @@ export async function reconcile(
         const signal = signals[path];
         const observation = await inspect(path, signal);
         const before = state[path];
-        const receipt = signal ? { checksum: signal.checksum, ...observation, lastmod: signal.lastmod, pageHash: signal.pageHash } : undefined;
+        const receipt = signal ? { checksum: signal.checksum, digest: observation.digest, indexNowDigest: observation.indexNowDigest, lastmod: signal.lastmod, pageHash: signal.pageHash } : undefined;
         // Seed richer observations on the old live release. If the new release arrives
         // first, an unobserved HTML change cannot safely be acknowledged without a submission.
         const unchanged = observation.indexNowDigest && before?.indexNowDigest
           ? before.indexNowDigest === observation.indexNowDigest
           : before?.digest === observation.digest && !(observation.indexNowDigest && signal?.enhancedRelease);
-        if (unchanged && (!observation.indexNowDigest || before?.lastmod === signal?.lastmod)) {
+        const changed = !unchanged || (!!observation.indexNowDigest && before?.lastmod !== signal?.lastmod);
+        if (googleFeed) {
+          const canonical = signal && !signal.destination ? {
+            digest: observation.indexNowDigest ?? observation.digest, title: observation.title, lastmod: signal.lastmod,
+          } : undefined;
+          recordGoogleChange(googleFeed, path, canonical, changed || recheck.has(path), before?.lastmod, now);
+          if (changed) recheck.add(path);
+          else recheck.delete(path);
+        }
+        if (!changed) {
           if (receipt) state[path] = receipt;
           else delete state[path];
         }
@@ -190,14 +203,23 @@ export async function reconcile(
       } catch (error) { failures.push(String(error)); }
     }
   }));
+  const checkpointGoogleRetries = () => {
+    if (!googleFeed) return;
+    if (recheck.size) googleFeed.recheck = [...recheck].sort();
+    else delete googleFeed.recheck;
+  };
+  checkpointGoogleRetries();
+  if (googleFeed) pruneGoogleFeed(googleFeed, now);
   // One request may contain up to 10,000 URLs. Advance the durable cursor only after an accepted batch.
   for (let i = 0; i < pending.length; i += 10_000) {
     const batch = pending.slice(i, i + 10_000);
     await submit(batch.map(item => item.path));
     for (const { path, receipt } of batch) {
+      recheck.delete(path);
       if (receipt) state[path] = receipt;
       else delete state[path];
     }
+    checkpointGoogleRetries();
   }
   return { checked: candidates.length, changed: pending.length, failures, staleDates };
 }
@@ -234,6 +256,7 @@ async function run() {
   if (!file) throw new Error("Pass the path to the last acknowledged production state");
   const checkpoint: { releaseSeen: boolean; pages: State } = JSON.parse(readFileSync(file, "utf8"));
   const state = checkpoint.pages;
+  const googleFeed = loadGoogleFeed(dirname(file));
   if (typeof checkpoint.releaseSeen !== "boolean" || !state?.["/"] || !state["/ar"]) throw new Error("Incomplete production checkpoint");
   const signals = await publishedRelease(checkpoint.releaseSeen);
   if (!signals) return;
@@ -241,7 +264,7 @@ async function run() {
   try {
     const report = await reconcile(state, signals, process.argv.includes("--all"),
       async (path, signal) => observedDigest(path, await get(path), signal),
-      send ? submit : async paths => console.log("Dry run: would submit %d changed URLs", paths.length));
+      send ? submit : async paths => console.log("Dry run: would submit %d changed URLs", paths.length), googleFeed);
     console.log(JSON.stringify(report, null, 2));
     if (report.failures.length || report.staleDates.length) process.exitCode = 1;
   } finally {
@@ -250,6 +273,7 @@ async function run() {
         pages: Object.fromEntries(Object.entries(state).sort(([a], [b]) => a.localeCompare(b))),
       }) + "\n");
       renameSync(file + ".tmp", file);
+      saveGoogleFeed(dirname(file), googleFeed);
     }
   }
 }

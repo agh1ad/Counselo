@@ -36,7 +36,8 @@ export function indexNowPage(html: string) {
   const main = elements.find(node => node.name === "main");
   if (!main || !DomUtils.existsOne(node => node.name === "h1", main.children)) throw new Error("No rendered main content with a heading");
   const root = elements.find(node => node.name === "html");
-  const title = elements.find(node => node.name === "title");
+  const titleElement = elements.find(node => node.name === "title");
+  const title = titleElement && whitespace(readerText(titleElement));
   const metadata: string[] = [], schemas: string[] = [], canonicals: string[] = [];
   const dates: string[][] = [], links: string[][] = [], images: string[] = [];
   let robotsBlocked = false;
@@ -67,8 +68,8 @@ export function indexNowPage(html: string) {
     }
   }
   const digest = createHash("sha256").update(JSON.stringify([
-    root?.attribs.lang, root?.attribs.dir, title && whitespace(readerText(title)), metadata.sort(),
+    root?.attribs.lang, root?.attribs.dir, title, metadata.sort(),
     schemas.sort(), dates, links, images, whitespace(readerText(main)),
   ])).digest("hex");
-  return { digest, canonicals, robotsBlocked };
+  return { digest, canonicals, robotsBlocked, title };
 }

@@ -611,6 +611,18 @@ app.use((_req, res, next) => {
 // process is the production entry point.
 app.use("/documents", publicDocumentProxy(apiOrigin));
 
+app.get("/search-updates.xml", async (_req, res) => {
+  try {
+    const upstream = await fetch(apiOrigin + "/api/search-updates.xml", { redirect: "error", signal: AbortSignal.timeout(12_000) });
+    if (!upstream.ok || !upstream.headers.get("content-type")?.includes("application/rss+xml")) throw new Error("Feed unavailable");
+    const link = upstream.headers.get("link");
+    if (link) res.setHeader("Link", link);
+    res.type("application/rss+xml").set("Cache-Control", "public, no-cache, must-revalidate").send(await upstream.text());
+  } catch {
+    res.status(503).set("Cache-Control", "no-store").set("Retry-After", "60").type("text/plain").send("Feed temporarily unavailable");
+  }
+});
+
 // The index and regional children are immutable within a release. The CMS
 // children must be rebuilt from the matching live collection on each request.
 app.get(["/sitemap-blog.xml", "/sitemap-work.xml"], async (req, res) => {

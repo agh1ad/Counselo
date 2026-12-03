@@ -1,6 +1,6 @@
 # Publishing and search freshness
 
-Each site build writes a public `/search-freshness.json` manifest of rendered page fingerprints and redirect destinations. The IndexNow workflow reads this manifest and the six **production** child sitemaps after a push to main and twice per hour. A Sunday reconciliation checks all URLs even if their change signals stayed the same. The production HTML, PDF or redirect must pass verification before its URL can be sent. An accepted notification records HTTP 200 or 202 in the Actions log.
+Each site build writes a public `/search-freshness.json` manifest of rendered page fingerprints and redirect destinations. The IndexNow workflow reads this manifest and the six **production** child sitemaps after a push to main and on a five-minute GitHub Actions schedule. A Sunday reconciliation checks all URLs even if their change signals stayed the same. The production HTML, PDF or redirect must pass verification before its URL can be sent. An accepted notification records HTTP 200 or 202 in the Actions log.
 
 The workflow uses the site’s existing public IndexNow key. It compares both Arabic and English URLs with the last acknowledged observation, including URLs that leave the sitemap. A withdrawn URL must serve a permanent redirect, 404 or 410. Before the owner publishes the first release, an HTTP 404 on the new manifest records a waiting state. Once observed, the manifest is required on every run. An unexpected 200 on a withdrawn page, temporary outage, canonical mismatch or indexing restriction fails the check. The next run retries pending changes. The existing Google Search Console integration can submit the live sitemaps after CMS edits when the production service account is configured.
 
@@ -9,6 +9,16 @@ Each language URL has its own IndexNow fingerprint. It covers the rendered text,
 The workflow also checks the public article and work inventories. A revised record can change the links on a different article, collection or service page even when that page keeps its own timestamp. An inventory change or a new build prompts a comparison of those pages with their acknowledged HTML. Only affected URLs enter the submission batch.
 
 When upgrading an existing checkpoint, the workflow first reads the currently published pages and records the richer fingerprints alongside the previous observations. If publication overtakes that pass, it submits each remaining unverified HTML URL after checking its live response. A rejected batch keeps its previous checkpoint for the next run. Static sitemap dates continue to use the existing editorial history.
+
+## Google recrawl notifications
+
+Publishing an article, work sample or translation schedules the existing Search Console sitemaps and the bilingual editorial RSS feed. Once the public RSS advertises its WebSub hub, the publication hook broadcasts the current feed to Google’s hub. Edits arriving during delivery get another pass. Failed deliveries retry with backoff.
+
+The production check also maintains `/search-updates.xml`, a second RSS sitemap for changes to any verified canonical HTML page or PDF. It includes title, metadata, structured data, dates and related-link edits even when an article’s visible text stays the same. Redirected and withdrawn URLs leave this feed. A page date appears only when its authoritative modification date advances or a new page supplies one. The feed’s build date records when its contents changed. It retains a rolling 90 days on updates and retains the last batch across quiet periods.
+
+The `search-freshness-state` branch holds the verified feed and its independent Google WebSub receipt. The website serves the feed at the canonical domain and advertises it in `robots.txt`. Serving a new revision triggers a check against the Search Console sitemap receipt. The workflow compares the public RSS byte for byte before notifying Google’s hub. If Google’s hub or IndexNow is unavailable, the successful channel keeps its own progress. GitHub controls when scheduled workflows start.
+
+For a few urgent pages, use **URL Inspection → Request indexing** in the verified Search Console property. For specific removed sensitive wording, **Removals → Clear snippet in search** can temporarily clear the description while leaving the URL listed. Google sets crawl timing and generates the description for each query. [Google recrawl guidance](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl) · [Google RSS and WebSub guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) · [Search Console removals](https://support.google.com/webmasters/answer/9689846?hl=en)
 
 ## Operations
 

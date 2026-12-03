@@ -7,6 +7,8 @@ import {
   buildDynamicSitemap,
   PUBLIC_CACHE_POLICY,
 } from "@workspace/api-zod";
+import { publishedGoogleFeed, GOOGLE_UPDATES_URL, GOOGLE_FEED_HUB } from "./lib/google-updates-feed.js";
+import { notifyGoogleFeedServed } from "./lib/google-indexing.js";
 import { logger } from "./lib/logger.js";
 import { repairPublicBlogPost } from "./lib/public-blog-repairs.js";
 import { repairPublicWorkSample } from "./lib/public-work-repairs.js";
@@ -43,6 +45,21 @@ async function publishedWork() {
  * collections, avoiding repeated database reads across crawler URLs.
  */
 export function registerDiscoveryRoutes(app: Express): void {
+  const readGoogleFeed = publishedGoogleFeed();
+  app.get(["/search-updates.xml", "/api/search-updates.xml"], async (req, res) => {
+    try {
+      const { xml, updated } = await readGoogleFeed();
+      res.type("application/rss+xml").set("Cache-Control", "public, no-cache, must-revalidate")
+        .set("Link", `<${GOOGLE_UPDATES_URL}>; rel="self", <${GOOGLE_FEED_HUB}>; rel="hub"`).send(xml);
+      if (updated && process.env.NODE_ENV === "production" && req.hostname === "counselo-legal.com") {
+        notifyGoogleFeedServed(updated);
+      }
+    } catch (err) {
+      logger.warn({ err }, "Verified Google updates feed temporarily unavailable");
+      res.status(503).set("Cache-Control", "no-store").set("Retry-After", "60").type("text/plain").send("Feed temporarily unavailable");
+    }
+  });
+
   app.get("/sitemap-blog.xml", async (_req, res) => {
     try {
       const posts = await publishedBlogs();

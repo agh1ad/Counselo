@@ -242,6 +242,8 @@ test("dynamic discovery emits both language canonicals and preserves both blog h
   assert.equal(fresh.split(`<lastmod>${updatedAt}</lastmod>`).length - 1, 2);
   assert.equal(buildDynamicSitemap(datedSitemap, [post], []).replace(/>\s*</g, "><"), datedSitemap.replace(/>\s*</g, "><"));
   const feed = buildDiscoveryFeed([post], []);
+  assert.match(feed, /rel="self" href="https:\/\/counselo-legal\.com\/feed\.xml"/);
+  assert.match(feed, /rel="hub" href="https:\/\/pubsubhubbub\.appspot\.com\/"/);
   assert.match(feed, /\/blog\/en\/contract-guide/);
   assert.match(feed, /\/blog\/ar\/contract-guide/);
 });

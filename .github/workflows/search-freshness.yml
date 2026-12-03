@@ -2,7 +2,7 @@ name: Published search freshness
 
 on:
   schedule:
-    - cron: '13,43 * * * *'
+    - cron: '3-58/5 * * * *'
     - cron: '23 4 * * 0'
   push:
     branches: [main]
@@ -30,7 +30,7 @@ jobs:
         run: pnpm --filter workspace install --frozen-lockfile --ignore-scripts
       - name: Test publication change detection
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-        run: node --test artifacts/legal-site/src/lib/indexnow-freshness.test.ts
+        run: node --test artifacts/legal-site/src/lib/{indexnow-freshness,google-change-feed}.test.ts
       - name: Load acknowledged production state
         shell: bash
         run: |
@@ -67,13 +67,29 @@ jobs:
           cd "$RUNNER_TEMP/indexnow-checkpoint"
           test -f observed.json
           git add -- observed.json
+          if test -f google-updates.xml; then git add -- google-updates.json google-updates.xml; fi
           if ! git diff --cached --quiet; then
             git commit -m "Record verified production URL changes"
             git push origin HEAD:refs/heads/search-freshness-state
+          fi
+      - name: Broadcast the verified production feed to Google
+        if: ${{ !cancelled() && steps.checkpoint.outcome == 'success' }}
+        run: |
+          state="$RUNNER_TEMP/indexnow-checkpoint"
+          if ! test -f "$state/google-updates.xml"; then exit 0; fi
+          node artifacts/legal-site/src/scripts/google-change-feed.ts "$state"
+          if test -f "$state/google-websub-receipt.txt"; then
+            git -C "$state" add -- google-websub-receipt.txt
+            if ! git -C "$state" diff --cached --quiet; then
+              git -C "$state" commit -m "Record accepted Google WebSub broadcast"
+              git -C "$state" push origin HEAD:refs/heads/search-freshness-state
+            fi
           fi
       - name: Preserve accepted checkpoint if the state branch write failed
         if: ${{ failure() && steps.checkpoint.outcome == 'failure' }}
         uses: actions/upload-artifact@v4
         with:
           name: acknowledged-indexnow-checkpoint
-          path: ${{ runner.temp }}/indexnow-checkpoint/observed.json
+          path: |
+            ${{ runner.temp }}/indexnow-checkpoint/observed.json
+            ${{ runner.temp }}/indexnow-checkpoint/google-updates.*

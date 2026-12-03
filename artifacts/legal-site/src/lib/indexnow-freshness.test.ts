@@ -29,7 +29,7 @@ test("only same-host page locations in a child sitemap are accepted", () => {
 
 test("checks published canonical, redirects and withdrawal, and retries inconsistent production", async () => {
   const signal = { checksum: "release", lastmod: "2026-12-03", expectedStaticHash: semanticPageFingerprint(page) };
-  assert.deepEqual(await observedDigest("/", new Response(page), signal), { digest: signal.expectedStaticHash, indexNowDigest: indexNowPage(page).digest });
+  assert.deepEqual(await observedDigest("/", new Response(page), signal), { digest: signal.expectedStaticHash, indexNowDigest: indexNowPage(page).digest, title: indexNowPage(page).title });
   await assert.rejects(observedDigest("/ar", new Response(page), signal));
   const withoutDateCheck = { checksum: "release", lastmod: "" };
   const homepage = page.replace(origin + '/"', origin + '"');
