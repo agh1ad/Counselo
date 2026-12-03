@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from "node:async_hooks";
 import { randomUUID } from "node:crypto";
 import { Client } from "@replit/object-storage";
 import { Storage } from "@google-cloud/storage";
@@ -8,7 +9,7 @@ import { logger } from "./logger.js";
 export const PUBLICATION_CONTROL_PREFIX = "counselo/publication-control/v1/";
 export const PUBLICATION_EPOCH_OBJECT = `${PUBLICATION_CONTROL_PREFIX}epoch.json`;
 export const PUBLICATION_PENDING_PREFIX = `${PUBLICATION_CONTROL_PREFIX}pending/`;
-const CONTROL_TTL_MS = 15_000;
+
 
 export type PublicationStorage = Pick<Client, "uploadFromText" | "list" | "delete"> & {
   epochGeneration(): Promise<string>;
@@ -71,43 +72,46 @@ const generationStorage = new Storage({
 
 /** Separate instances in tests model separate Autoscale processes. */
 export class PublicationCoordinator {
-  private cached?: { state: PublicationState; expiresAt: number };
-  private reading?: Promise<PublicationState>;
+  // A request may read the response cache, an inventory and a document.
+  // These must agree on one observed publication. A later request always
+  // checks the shared publication fence, including on a warm Autoscale peer.
+  private readonly request = new AsyncLocalStorage<{ generation: number; reading?: Promise<PublicationState> }>();
   private generation = 0;
 
   constructor(private readonly storage: () => PublicationStorage = createPublicationStorage) {}
 
-  clear(): void {
-    this.generation++;
-    this.cached = undefined;
-    this.reading = undefined;
+  forRequest<T>(run: () => T): T {
+    return this.request.run({ generation: this.generation }, run);
   }
 
-  async state(): Promise<PublicationState> {
-    if (this.cached && this.cached.expiresAt > Date.now()) return this.cached.state;
-    if (this.reading) return this.reading;
-    const startedAt = Date.now();
-    const generation = this.generation;
-    let timeout: ReturnType<typeof setTimeout>;
-    const deadline = new Promise<never>((_resolve, reject) => {
-      timeout = setTimeout(() => reject(new Error("Publication control read timed out")), 2_000);
-      timeout.unref();
-    });
-    const reading = Promise.race([this.readState(), deadline]).catch((err) => {
-      logger.warn({ err }, "Publication cache control unavailable; reading from database");
-      return BYPASS;
-    }).then((state) => {
-      if (this.generation === generation) {
-        // The original read time bounds staleness even on a slow storage call.
-        this.cached = { state, expiresAt: startedAt + CONTROL_TTL_MS };
-      }
-      return state;
-    }).finally(() => {
-      clearTimeout(timeout);
-      if (this.reading === reading) this.reading = undefined;
-    });
-    this.reading = reading;
+  clear(): void {
+    this.generation++;
+  }
+
+  state(): Promise<PublicationState> {
+    const scope = this.request.getStore();
+    if (scope?.generation === this.generation && scope.reading) return scope.reading;
+    const reading = this.readWithDeadline();
+    if (scope) {
+      scope.generation = this.generation;
+      scope.reading = reading;
+    }
     return reading;
+  }
+
+  private async readWithDeadline(): Promise<PublicationState> {
+    let timeout: ReturnType<typeof setTimeout> | undefined;
+    try {
+      return await Promise.race([this.readState(), new Promise<never>((_resolve, reject) => {
+        timeout = setTimeout(() => reject(new Error("Publication control read timed out")), 2_000);
+        timeout.unref();
+      })]);
+    } catch (err) {
+      logger.warn({ err }, "Publication cache control unavailable; bypassing cached responses");
+      return BYPASS;
+    } finally {
+      clearTimeout(timeout);
+    }
   }
 
   private async readState(): Promise<PublicationState> {

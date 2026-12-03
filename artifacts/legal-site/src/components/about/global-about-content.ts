@@ -1,6 +1,5 @@
 import { COUNSELO_FIRM_TEAM } from "@workspace/api-zod/browser";
 import { aboutContent, saudiFirstDiscussion } from "./about-content";
-export { BRAND_PROFILE_UPDATED as ABOUT_UPDATED } from "@/lib/site-content-dates";
 
 export {
   SAUDI_PARTNER_LICENCE,

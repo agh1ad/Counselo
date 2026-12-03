@@ -1,3 +1,7 @@
+import { buildFileHeaders } from "@workspace/api-zod/build-file-cache";
+import { displaysPublicationCards, loadRenderedRoutes } from "@workspace/api-zod/rendered-routes";
+import { publishedBlogCards, serializePublicBlogPost } from "./routes/blog.js";
+import { publishedWorkCards } from "./routes/work.js";
 import { breadcrumbSchema, publicationTrail, breadcrumbNavHtml, CMS_LAYOUT_BODY, CMS_LAYOUT_SLUG, COUNSELO_CONTACT_PATHS, regionalContactPath } from "@workspace/api-zod";
 import { workAttachmentPath, publicWorkDocumentTextPath, selectPublicTestimonials } from "@workspace/api-zod";
 import express, { type Express, type Request, type Response } from "express";
@@ -74,6 +78,7 @@ function findLegalDist(): string {
   return path.resolve(process.cwd(), "../../artifacts/legal-site/dist/public");
 }
 const LEGAL_DIST = findLegalDist();
+const fileHeaders = buildFileHeaders(LEGAL_DIST);
 const LEGAL_TEMPLATE = path.resolve(LEGAL_DIST, "../ssr-template.html");
 const DEFAULT_OG_IMAGE = BLOG_SOCIAL_IMAGE.url;
 
@@ -307,7 +312,7 @@ export function buildDynamicBlogHtml(
   const serviceLink = service && articleRegion ? `<li><a href="/${articleRegion}${isArabicPost ? "/ar" : ""}/services/${esc(service.slug)}">${esc(isArabicPost ? service.titleAr : service.titleEn)}</a></li>` : "";
   relatedArticles.push(...relatedCases, ...(serviceLink ? [serviceLink] : []));
   const relatedSection = relatedArticles.length ? `<nav aria-label="${isArabicPost ? "قراءات مرتبطة" : "Related reading"}"><h2>${isArabicPost ? "قراءات مرتبطة" : "Related reading"}</h2><ul>${relatedArticles.join("")}</ul></nav>` : "";
-  const bodyWithArticle = body.replace("</article>", `<div id="article-content">${renderPublicBlogBody(post, requestedLanguage)}</div>${relatedSection}</article>`);
+  const bodyWithArticle = body.replace("</article>", () => `<div id="article-content">${renderPublicBlogBody(post, requestedLanguage)}</div>${relatedSection}</article>`);
   return liveCmsPage(shell, requestedLanguage, head, bodyWithArticle, `/blog/${requestedLanguage}`, post.slug);
 }
 
@@ -620,6 +625,36 @@ function proxyToVite(req: Request, res: Response): void {
 }
 
 export function registerOgPageRoutes(app: Express): void {
+  const dist = path.dirname(LEGAL_DIST);
+  const routes = fs.existsSync(path.join(dist, "audit-route-inventory.json")) ? loadRenderedRoutes(dist) : undefined;
+  async function renderPublishedPage(route: string, res: Response, detail?: {
+    post?: ReturnType<typeof serializePublicBlogPost>;
+    work?: ReturnType<typeof publicWorkBootstrap>;
+  }) {
+    const { renderDiscoveryPage } = await import(path.join(dist, "ssr-server.mjs"));
+    let cards;
+    try {
+      cards = await Promise.all([publishedBlogCards(), publishedWorkCards()] as const);
+    } catch (err) {
+      if (["/blog", "/blog/ar", "/our-work", "/ar/our-work", "/legal-library", "/ar/legal-library"].includes(route)) throw err;
+      logger.warn({ err, path: route }, "Publication cards temporarily unavailable");
+      res.locals.skipPublicResponseCache = true;
+      cards = [[], []] as const;
+    }
+    const post = detail?.post;
+    const work = detail?.work;
+    const posts = post ? [post, ...cards[0].filter(card => card.slug !== post.slug)] : cards[0];
+    const samples = work ? [work, ...cards[1].filter(card => card.slug !== work.slug)] : cards[1];
+    // Match the standalone HTTP renderer's public JSON representation of database timestamps.
+    const html = await renderDiscoveryPage(route, JSON.parse(JSON.stringify(posts)), JSON.parse(JSON.stringify(samples)));
+    res.type("html").set("Cache-Control", PUBLIC_CACHE_POLICY.dynamicHtml).send(html);
+  }
+  app.get("/{*path}", async (req, res, next) => {
+    const target = routes?.alias(req.path);
+    if (target) return res.set("Cache-Control", PUBLIC_CACHE_POLICY.redirect).redirect(301, target + req.originalUrl.slice(req.path.length));
+    if (IS_DEV || !routes?.canonical.has(req.path) || !displaysPublicationCards(req.path)) return next();
+    return renderPublishedPage(req.path, res);
+  });
   for (const [source, destination] of Object.entries({ ...LEGACY_BLOG_REDIRECTS, ...LEGACY_SEARCH_REDIRECTS })) app.get(source, (_req, res) => {
     res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.redirect);
     return res.redirect(301, destination);
@@ -692,14 +727,9 @@ export function registerOgPageRoutes(app: Express): void {
   app.use(
     express.static(LEGAL_DIST, {
       index: false,
-      maxAge: "1y",
-      immutable: true,
+      lastModified: false,
       setHeaders(res, filePath) {
-        if (filePath.endsWith("robots.txt") || filePath.endsWith("llms.txt")) {
-          res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.crawlControl);
-        } else if (filePath.endsWith(".html")) {
-          res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.prerenderedHtml);
-        }
+        for (const [key, value] of Object.entries(fileHeaders(filePath))) res.setHeader(key, value);
       },
     }),
   );
@@ -772,15 +802,18 @@ export function registerOgPageRoutes(app: Express): void {
       return;
     }
     if (!sample.titleAr && sample.titleEn) {
+      res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.redirect);
       res.redirect(301, `/our-work/${encodeURIComponent(sample.slug)}`);
       return;
     }
     res.type("html");
     res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.dynamicHtml);
+    if (!IS_DEV) return renderPublishedPage(req.path, res, { work: publicWorkBootstrap(sample) });
     res.send(buildDynamicWorkHtml(sample, "ar"));
   });
 
   app.get("/ar/our-work", async (_req, res) => {
+    if (!IS_DEV) return renderPublishedPage("/ar/our-work", res);
      const samples = await publishedWorkSummaries();
     res.type("html");
     res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.dynamicHtml);
@@ -795,15 +828,18 @@ export function registerOgPageRoutes(app: Express): void {
       return;
     }
     if (!sample.titleEn && sample.titleAr) {
+      res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.redirect);
       res.redirect(301, `/ar/our-work/${encodeURIComponent(sample.slug)}`);
       return;
     }
     res.type("html");
     res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.dynamicHtml);
+    if (!IS_DEV) return renderPublishedPage(req.path, res, { work: publicWorkBootstrap(sample) });
     res.send(buildDynamicWorkHtml(sample, "en"));
   });
 
   app.get("/our-work", async (_req, res) => {
+    if (!IS_DEV) return renderPublishedPage("/our-work", res);
      const samples = await publishedWorkSummaries();
     res.type("html");
     res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.dynamicHtml);
@@ -811,6 +847,7 @@ export function registerOgPageRoutes(app: Express): void {
   });
 
   app.get("/blog/ar", async (_req, res) => {
+    if (!IS_DEV) return renderPublishedPage("/blog/ar", res);
     const posts = await publishedBlogs();
     res.type("html");
     res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.dynamicHtml);
@@ -833,6 +870,7 @@ export function registerOgPageRoutes(app: Express): void {
     res.type("html");
     res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.dynamicHtml);
     res.setHeader("X-CounselO-Page-Source", "live-blog-database");
+    if (!IS_DEV) return renderPublishedPage(req.path, res, { post: serializePublicBlogPost(repairedPost) });
     res.send(buildDynamicBlogHtml(repairedPost, language));
   });
 
@@ -853,6 +891,7 @@ export function registerOgPageRoutes(app: Express): void {
   });
 
   app.get("/blog", async (_req, res) => {
+    if (!IS_DEV) return renderPublishedPage("/blog", res);
     const posts = await publishedBlogs();
     res.type("html");
     res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.dynamicHtml);
@@ -883,9 +922,8 @@ export function registerOgPageRoutes(app: Express): void {
 
     // ── 1. Prerendered file ──────────────────────────────────────────────────
     const prerenderedFile = findPrerenderedFile(reqPath);
-    if (prerenderedFile) {
-      res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.prerenderedHtml);
-      res.sendFile(prerenderedFile);
+    if (routes?.canonical.has(reqPath) && prerenderedFile) {
+      res.sendFile(path.relative(LEGAL_DIST, prerenderedFile), { root: LEGAL_DIST, lastModified: false, headers: fileHeaders(prerenderedFile) });
       return;
     }
 
@@ -896,14 +934,13 @@ export function registerOgPageRoutes(app: Express): void {
   app.get("/{*path}", (req, res) => {
     const reqPath = req.path;
     if (reqPath === "/") {
-    res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.prerenderedHtml);
-      res.sendFile(path.join(LEGAL_DIST, "index.html"));
+      const home = path.join(LEGAL_DIST, "index.html");
+      res.sendFile("index.html", { root: LEGAL_DIST, lastModified: false, headers: fileHeaders(home) });
       return;
     }
     const prerenderedFile = findPrerenderedFile(reqPath);
-    if (prerenderedFile) {
-      res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.prerenderedHtml);
-      res.sendFile(prerenderedFile);
+    if (routes?.canonical.has(reqPath) && prerenderedFile) {
+      res.sendFile(path.relative(LEGAL_DIST, prerenderedFile), { root: LEGAL_DIST, lastModified: false, headers: fileHeaders(prerenderedFile) });
       return;
     }
     sendNotFound(res);

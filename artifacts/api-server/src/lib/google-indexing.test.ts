@@ -1,30 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { blogPostUrls, googleSitemapUrls, workSampleUrls } from "./google-indexing.js";
-
-test("submits both blog language canonicals and both collection pages", () => {
-  const urls = blogPostUrls("contract-guide");
-  assert.ok(urls.includes("https://counselo-legal.com/blog/en/contract-guide"));
-  assert.ok(urls.includes("https://counselo-legal.com/blog/ar/contract-guide"));
-  assert.ok(urls.includes("https://counselo-legal.com/blog"));
-  assert.ok(urls.includes("https://counselo-legal.com/blog/ar"));
-  assert.ok(urls.includes("https://counselo-legal.com/legal-library"));
-  assert.ok(urls.includes("https://counselo-legal.com/ar/legal-library"));
-  for (const country of ["sa", "syr", "uae"]) for (const lang of ["", "/ar"]) {
-    const retired = `https://counselo-legal.com/${country}${lang}`;
-    assert.ok(urls.includes(retired + "/services"));
-    assert.ok(!urls.includes(retired));
-  }
-  assert.ok(!urls.includes("https://counselo-legal.com/blog/contract-guide"));
-});
-
-test("submits work samples with their collection and Legal Library pages", () => {
-  const urls = workSampleUrls("redacted-contract");
-  assert.ok(urls.includes("https://counselo-legal.com/our-work/redacted-contract"));
-  assert.ok(urls.includes("https://counselo-legal.com/ar/our-work/redacted-contract"));
-  assert.ok(urls.includes("https://counselo-legal.com/legal-library"));
-  assert.ok(urls.includes("https://counselo-legal.com/ar/legal-library"));
-});
+import { googleSitemapUrls } from "./google-indexing.js";
 
 test("supports the Google Search Console sitemap submission path", async () => {
   const source = await import("node:fs/promises").then((fs) =>

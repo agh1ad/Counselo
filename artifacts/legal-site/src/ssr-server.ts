@@ -1,20 +1,15 @@
+import { pagePublicationCards } from "./lib/publication-cards.js";
+import { buildFileHeaders } from "@workspace/api-zod/build-file-cache";
+import { displaysPublicationCards, loadRenderedRoutes } from "@workspace/api-zod/rendered-routes";
 import { migratedPublicPageRedirect, isRetiredPublicPath, retiredPageHtml, RETIRED_RESPONSE_HEADERS } from "@workspace/api-zod";
 import { routeToFlatFilename, type LegalUpdate, type LegalUpdatesData, legalUpdatesData } from "@workspace/api-zod";
 /**
  * Production SSR server for the legal-site artifact.
  *
- * Replaces the plain static file server so that bilingual blog post pages
- * are always rendered to full HTML on the first byte — even for posts
- * published after the last deployment, with no redeployment required.
- *
- * Routing priority (checked in order):
- *   1. Static assets (JS, CSS, images, fonts, …) from dist/public/
- *   2. Root "/" → index.html (prerendered homepage)
- *   3. "/blog/en/:slug" or "/blog/ar/:slug" → matching prerendered HTML,
- *                      otherwise SSR render on-demand via entry-server.js
- *   4. Any other path → flat prerendered file __pages/<path-as-filename>.html
- *                       if it exists (e.g. /sa/services → sa-services.html)
- *   5. Catch-all → a real HTTP 404 with noindex metadata
+ * Articles, work samples and the pages that list them render the current
+ * published CMS data on request. Public redirects resolve to the canonical
+ * URL before static assets are served. Remaining known pages are served
+ * from the release's prerendered files, and unknown routes return HTTP 404.
  */
 
 import express, {
@@ -47,6 +42,7 @@ import {
   articleModifiedAt,
   workModifiedAt,
   buildDiscoveryFeed,
+  PUBLIC_CACHE_POLICY,
   buildDynamicSitemap,
   LEGACY_REDIRECTS,
   LEGACY_BLOG_REDIRECTS,
@@ -57,7 +53,7 @@ import {
   buildBlogSocialMetaTags,
   COUNSELO_BRAND,
   COUNSELO_ENTITY_IDS,
-  getServiceDefinition,
+
   type BlogLanguage,
 } from "@workspace/api-zod";
 import { limitSeoTitle, normalizeSeoDescription } from "./lib/seo-title.js";
@@ -73,6 +69,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 //   server/
 //     entry-server.js ← SSR bundle (used for on-demand rendering)
 const publicDir = resolve(__dirname, "public");
+const fileHeaders = buildFileHeaders(publicDir);
 const pagesDir = resolve(publicDir, "__pages");
 const indexHtml = resolve(publicDir, "index.html");
 const shellHtml = resolve(__dirname, "ssr-template.html");
@@ -115,6 +112,7 @@ interface ApiPost {
   published: boolean;
   updatedAt?: string;
   bilingual?: boolean;
+  relatedServiceSlugs?: string[];
 }
 
 interface ApiWorkSample {
@@ -155,16 +153,21 @@ function escapeHtml(s: string): string {
     .replace(/"/g, "&quot;");
 }
 
+async function fetchDiscoveryPosts(): Promise<ApiPost[]> {
+  const res = await fetch(`${apiOrigin}/api/blog/posts/discovery`);
+  if (!res.ok) throw new Error("Blog discovery unavailable");
+  return ((await res.json()) as ApiPost[]).map(repairPublicBlogPost).map(toDiscoveryPost);
+}
+
+async function fetchDiscoveryWork(): Promise<WorkSamplePublic[]> {
+  const res = await fetch(`${apiOrigin}/api/work`);
+  if (!res.ok) throw new Error("Work discovery unavailable");
+  return ((await res.json()) as WorkSamplePublic[]).map(repairPublicWorkSample);
+}
+
 async function fetchDiscoveryInventory(): Promise<{ posts: ApiPost[]; samples: WorkSamplePublic[] }> {
-  const [postsRes, workRes] = await Promise.all([
-    fetch(`${apiOrigin}/api/blog/posts/discovery`),
-    fetch(`${apiOrigin}/api/work`),
-  ]);
-  if (!postsRes.ok || !workRes.ok) throw new Error("Discovery API unavailable");
-  return {
-    posts: ((await postsRes.json()) as ApiPost[]).map(repairPublicBlogPost).map(toDiscoveryPost),
-    samples: ((await workRes.json()) as WorkSamplePublic[]).map(repairPublicWorkSample),
-  };
+  const [posts, samples] = await Promise.all([fetchDiscoveryPosts(), fetchDiscoveryWork()]);
+  return { posts, samples };
 }
 
 function toDiscoveryPost(post: ApiPost): ApiPost {
@@ -178,10 +181,6 @@ function toDiscoveryPost(post: ApiPost): ApiPost {
     ...discoveryPost
   } = post;
   return discoveryPost;
-}
-
-function dynamicSitemap(baseXml: string, posts: ApiPost[], samples: WorkSamplePublic[]): string {
-  return buildDynamicSitemap(baseXml, posts, samples);
 }
 
 function discoveryFeed(posts: ApiPost[], samples: WorkSamplePublic[]): string {
@@ -524,10 +523,10 @@ async function ssrRender(
 
   return appendHydrationData(template
     .replace('<html lang="en">', htmlTag(url))
-    .replace("<!--app-head-->", unescapeHeadEntities(addDataRh(head)))
+    .replace("<!--app-head-->", () => unescapeHeadEntities(addDataRh(head)))
     .replace(
       /<div id="root"><\/div>/,
-      `<div id="root" data-ssr="true" data-ssr-url="${url}">${body}</div>`,
+      () => `<div id="root" data-ssr="true" data-ssr-url="${url}">${body}</div>`,
     ), discoveryData);
 }
 
@@ -535,6 +534,13 @@ async function ssrRender(
 // Server
 // ---------------------------------------------------------------------------
 
+// Shared by the standalone renderer and the Replit API entry point.
+export function renderDiscoveryPage(route: string, posts: ApiPost[], samples: WorkSamplePublic[]) {
+  const cards = pagePublicationCards(route, posts, samples);
+  return ssrRender(route, cards.posts, cards.samples);
+}
+
+const routeIndex = existsSync(resolve(__dirname, "audit-route-inventory.json")) ? loadRenderedRoutes(__dirname) : undefined;
 const app = express();
 
 app.disable("x-powered-by");
@@ -549,14 +555,20 @@ app.use((req, res, next) => {
     req.get("x-forwarded-host"),
     migrated ?? req.originalUrl,
   );
-  if (migrated) return res.set("Cache-Control", "public, max-age=86400").redirect(301, destination ?? migrated);
-  if (destination) return res.redirect(308, destination);
+  if (migrated) return res.set("Cache-Control", PUBLIC_CACHE_POLICY.redirect).redirect(301, destination ?? migrated);
+  if (destination) return res.set("Cache-Control", PUBLIC_CACHE_POLICY.redirect).redirect(308, destination);
+  next();
+});
+app.use((req, res, next) => {
+  if (!["GET", "HEAD"].includes(req.method)) return next();
+  const target = routeIndex?.alias(req.path);
+  if (target) return res.set("Cache-Control", PUBLIC_CACHE_POLICY.redirect).redirect(301, target + req.originalUrl.slice(req.path.length));
   next();
 });
 app.use(compression());
 app.use((req, res, next) => {
   const destination = LEGAL_PROBLEM_REDIRECTS[req.path.replace(/\/+$/, "")];
-  if (destination) return res.redirect(301, destination);
+  if (destination) return res.set("Cache-Control", PUBLIC_CACHE_POLICY.redirect).redirect(301, destination);
   next();
 });
 app.use((_req, res, next) => {
@@ -574,14 +586,18 @@ app.use((_req, res, next) => {
 // process is the production entry point.
 app.use("/documents", publicDocumentProxy(apiOrigin));
 
-app.get("/sitemap.xml", async (_req, res) => {
-  const baseXml = readFileSync(resolve(publicDir, "sitemap.xml"), "utf-8");
+// The index and regional children are immutable within a release. The CMS
+// children must be rebuilt from the matching live collection on each request.
+app.get(["/sitemap-blog.xml", "/sitemap-work.xml"], async (req, res) => {
+  res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.dynamicHtml);
   try {
-    const { posts, samples } = await fetchDiscoveryInventory();
-    res.type("application/xml").setHeader("Cache-Control", "public, max-age=300, must-revalidate");
-    res.send(dynamicSitemap(baseXml, posts, samples));
+    const file = req.path === "/sitemap-blog.xml" ? "sitemap-blog.xml" : "sitemap-work.xml";
+    const base = readFileSync(resolve(publicDir, file), "utf-8");
+    const xml = file === "sitemap-blog.xml"
+      ? buildDynamicSitemap(base, await fetchDiscoveryPosts(), [])
+      : buildDynamicSitemap(base, [], await fetchDiscoveryWork());
+    res.type("application/xml").send(xml);
   } catch {
-    res.setHeader("Cache-Control", "no-store");
     res.setHeader("Retry-After", "60");
     res.status(503).type("text/plain").send("Sitemap temporarily unavailable");
   }
@@ -590,7 +606,7 @@ app.get("/sitemap.xml", async (_req, res) => {
 app.get("/feed.xml", async (_req, res) => {
   try {
     const { posts, samples } = await fetchDiscoveryInventory();
-    res.type("application/rss+xml").setHeader("Cache-Control", "public, max-age=300, must-revalidate");
+    res.type("application/rss+xml").setHeader("Cache-Control", PUBLIC_CACHE_POLICY.dynamicHtml);
     res.send(discoveryFeed(posts, samples));
   } catch {
     res.setHeader("Cache-Control", "no-store");
@@ -604,24 +620,9 @@ app.get("/feed.xml", async (_req, res) => {
 app.use(
   express.static(publicDir, {
     index: false,
-    maxAge: "1y",
-    immutable: true,
-    // Short-lived cache for HTML files (they change on each deploy)
+    lastModified: false,
     setHeaders(res: Response, filePath: string) {
-      if (filePath.endsWith(".html")) {
-        res.setHeader("Cache-Control", "public, max-age=0, must-revalidate");
-      } else if (
-        filePath.endsWith("robots.txt") ||
-        /(?:sitemap[^/]*\.xml|feed\.xml|llms\.txt)$/i.test(filePath)
-      ) {
-        // Discovery files change independently of fingerprinted build assets.
-        // Caching them for a year can leave crawlers with stale directives or
-        // an obsolete URL inventory long after a deployment.
-        res.setHeader(
-          "Cache-Control",
-          "public, max-age=3600, must-revalidate",
-        );
-      }
+      for (const [key, value] of Object.entries(fileHeaders(filePath))) res.setHeader(key, value);
     },
   }),
 );
@@ -656,57 +657,32 @@ app.get("/counselo-admin", (_req: Request, res: Response) => {
     .send(spaShell("CounselO Legal Admin", "noindex, nofollow, noarchive"));
 });
 
-// Keep the homepage and related service pages fresh so every newly published
-// article/work sample immediately gains crawlable links from two established
-// URL surfaces without waiting for a redeploy.
-app.get(
-  [
-    "/blog",
-    "/blog/ar",
-    "/legal-library",
-    "/ar/legal-library",
-    "/our-work",
-    "/ar/our-work",
-    "/sa/services/:id",
-    "/sa/ar/services/:id",
-    "/syr/services/:id",
-    "/syr/ar/services/:id",
-  ],
-  async (req: Request, res: Response, next: NextFunction) => {
-    // React's service page can render its empty state for an arbitrary slug.
-    // Reject nonexistent or wrong-region services before CMS reads and SSR so
-    // that this otherwise valid route shape cannot become an indexable soft 404.
-    const serviceId = req.params["id"];
-    if (typeof serviceId === "string") {
-      const region = req.path.startsWith("/syr/") ? "syr" : "sa";
-      if (!getServiceDefinition(serviceId, region)) return next();
-    }
-    // Urgent intake has no CMS-dependent content. Serve its complete prerendered
-    // page immediately, even when the article or work-sample API is unavailable.
-    if (req.params["id"] === "urgent-legal-assistance") return next();
-    try {
-      const { posts, samples } = await fetchDiscoveryInventory();
-      const html = await ssrRender(req.path, posts, samples);
-      res.setHeader("Content-Type", "text/html; charset=utf-8");
-      res.setHeader("Cache-Control", "no-store");
-      return res.send(html);
-    } catch (error) {
-      console.error(`Fresh discovery SSR failed for ${req.path}:`, error);
-      return sendContentUnavailable(res, req.path.includes("/ar"));
-    }
-  },
-);
+app.get("/{*path}", async (req, res, next) => {
+  const path = req.path;
+  const collection = ["/blog", "/blog/ar", "/our-work", "/ar/our-work"].includes(path);
+  if (!collection && !(routeIndex?.canonical.has(path) && displaysPublicationCards(path))) return next();
+  let inventory;
+  try {
+    inventory = await fetchDiscoveryInventory();
+  } catch (error) {
+    console.error(`Discovery unavailable for ${path}:`, error);
+    if (collection || path.endsWith("/legal-library")) return sendContentUnavailable(res, path.includes("/ar"));
+    // Optional cards can be omitted while the current service and contact information stays available.
+    inventory = { posts: [], samples: [] };
+  }
+  const html = await renderDiscoveryPage(path, inventory.posts, inventory.samples);
+  return res.type("html").set("Cache-Control", "no-store").send(html);
+});
 
 // Exact retired routes take precedence over generic regional slug redirects.
 for (const [source, destination] of Object.entries({ ...LEGACY_BLOG_REDIRECTS, ...LEGACY_SEARCH_REDIRECTS })) app.get(source, (_req, res) => {
-  res.setHeader("Cache-Control", "public, max-age=86400");
+  res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.redirect);
   return res.redirect(301, destination);
 });
 
-// 2. Root "/" — serve the prerendered homepage
+// Fallback when the build has no route inventory for the homepage.
 app.get("/", (_req: Request, res: Response) => {
-  res.setHeader("Cache-Control", "public, max-age=0, must-revalidate");
-  res.sendFile(indexHtml);
+  res.sendFile("index.html", { root: publicDir, lastModified: false, headers: fileHeaders(indexHtml) });
 });
 
 // Region-prefixed blog URLs are legacy URLs. The blog now has one canonical
@@ -716,7 +692,7 @@ app.get("/", (_req: Request, res: Response) => {
 app.get(
   ["/sa/blog", "/syr/blog", "/uae/blog"],
   (_req: Request, res: Response) => {
-    res.setHeader("Cache-Control", "public, max-age=86400");
+    res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.redirect);
     return res.redirect(301, "/blog");
   },
 );
@@ -724,7 +700,7 @@ app.get(
 app.get(
   ["/sa/ar/blog", "/syr/ar/blog", "/uae/ar/blog", "/ar/blog"],
   (_req: Request, res: Response) => {
-    res.setHeader("Cache-Control", "public, max-age=86400");
+    res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.redirect);
     return res.redirect(301, "/blog/ar");
   },
 );
@@ -733,25 +709,25 @@ app.get(
   ["/sa/blog/:slug", "/syr/blog/:slug", "/uae/blog/:slug"],
   (req: Request, res: Response) => {
     const slug = encodeURIComponent(String(req.params["slug"] ?? ""));
-    res.setHeader("Cache-Control", "public, max-age=86400");
+    res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.redirect);
     return res.redirect(301, `/blog/en/${slug}`);
   },
 );
 
 app.get([...LEGACY_REDIRECTS.regionalWork], (_req: Request, res: Response) => {
-  res.setHeader("Cache-Control", "public, max-age=86400");
+  res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.redirect);
   return res.redirect(301, "/our-work");
 });
 
 app.get([...LEGACY_REDIRECTS.regionalArabicWork], (_req: Request, res: Response) => {
-  res.setHeader("Cache-Control", "public, max-age=86400");
+  res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.redirect);
   return res.redirect(301, "/ar/our-work");
 });
 
 app.get(
   ["/sa/our-work/:slug", "/syr/our-work/:slug", "/uae/our-work/:slug"],
   (req: Request, res: Response) => {
-    res.setHeader("Cache-Control", "public, max-age=86400");
+    res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.redirect);
     return res.redirect(301, `/our-work/${encodeURIComponent(String(req.params["slug"] ?? ""))}`);
   },
 );
@@ -759,7 +735,7 @@ app.get(
 app.get(
   ["/sa/ar/our-work/:slug", "/syr/ar/our-work/:slug", "/uae/ar/our-work/:slug"],
   (req: Request, res: Response) => {
-    res.setHeader("Cache-Control", "public, max-age=86400");
+    res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.redirect);
     return res.redirect(301, `/ar/our-work/${encodeURIComponent(String(req.params["slug"] ?? ""))}`);
   },
 );
@@ -773,7 +749,7 @@ app.get(
   ],
   (req: Request, res: Response) => {
     const slug = encodeURIComponent(String(req.params["slug"] ?? ""));
-    res.setHeader("Cache-Control", "public, max-age=86400");
+    res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.redirect);
     return res.redirect(301, `/blog/ar/${slug}`);
   },
 );
@@ -808,7 +784,7 @@ async function serveBlogPost(
   if (result.status === "found") {
     const decision = resolveBlogRoute(result.post, requestedLanguage);
     if (decision.action === "redirect") {
-      res.setHeader("Cache-Control", "public, max-age=86400");
+      res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.redirect);
       return res.redirect(decision.status, decision.to);
     }
     if (decision.action === "notfound") {
@@ -863,7 +839,7 @@ app.get("/ar/our-work/:slug", async (req: Request, res: Response) => {
   if (result.status === "found") {
     const decision = resolveWorkLanguage(result.sample, "ar");
     if (decision.action === "redirect") {
-      res.setHeader("Cache-Control", "public, max-age=86400");
+      res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.redirect);
       return res.redirect(301, decision.to);
     }
     try {
@@ -907,7 +883,7 @@ app.get("/our-work/:slug", async (req: Request, res: Response) => {
   if (result.status === "found") {
     const decision = resolveWorkLanguage(result.sample, "en");
     if (decision.action === "redirect") {
-      res.setHeader("Cache-Control", "public, max-age=86400");
+      res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.redirect);
       return res.redirect(301, decision.to);
     }
     try {
@@ -942,9 +918,8 @@ app.use((req: Request, res: Response, _next: NextFunction) => {
   if (urlPath !== "/") {
     const flatFile = `${urlPath.slice(1).replace(/\//g, "-")}.html`;
     const prerendered = resolve(pagesDir, flatFile);
-    if (existsSync(prerendered)) {
-      res.setHeader("Cache-Control", "public, max-age=0, must-revalidate");
-      return res.sendFile(prerendered);
+    if (routeIndex?.canonical.has(urlPath) && existsSync(prerendered)) {
+      return res.sendFile(flatFile, { root: pagesDir, lastModified: false, headers: fileHeaders(prerendered) });
     }
   }
 

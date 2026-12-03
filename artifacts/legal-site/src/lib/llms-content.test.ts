@@ -39,3 +39,15 @@ test("llms.txt documents all jurisdictions, scope, editorial links, and contact 
   }
   assert.match(content, /Last updated: \d{4}-\d{2}-\d{2}/);
 });
+
+test("AI discovery describes the Saudi discussion, written advice and urgent fee scope in both languages", () => {
+  const content = readFileSync(llmsPath, "utf8");
+  assert.match(content, /For Saudi matters, the initial discussion is free/);
+  assert.match(content, /المسائل السعودية، المناقشة الأولى مجانية/);
+  assert.match(content, /Standard written consultation fees.*SAR.*AED.*USD/);
+  assert.match(content, /رسوم الاستشارة المكتوبة.*الريال السعودي.*الدرهم الإماراتي.*الدولار الأمريكي/);
+  assert.match(content, /quotes urgent document drafting or review according to the scope and deadline/);
+  assert.match(content, /أتعاب صياغة المستندات أو مراجعتها على وجه الاستعجال بحسب نطاق العمل والمهلة/);
+  assert.match(content, /reviewer and substantive review date.*when the review is confirmed/);
+  assert.ok(content.includes("https://counselo-legal.com/blog/ar)"));
+});

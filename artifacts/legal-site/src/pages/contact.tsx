@@ -6,7 +6,6 @@ import { Clock, Mail, Phone, MessageCircle } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { aboutRegions } from "@/components/about/about-content";
 import { breadcrumbSchema, siteHomeCrumb, COUNSELO_CONTACT_PATHS, COUNSELO_ENTITY_IDS, COUNSELO_ORGANIZATION, ENTITY_BASE_URL, type Region, CONSULTATION_SCOPE } from "@workspace/api-zod/browser";
-import { latestPageUpdate } from "@/lib/site-content-dates";
 import { SiteBreadcrumbs } from "@/components/seo/site-breadcrumbs";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { getDirectContactDetails } from "@/lib/contact-direct-links";
@@ -65,7 +64,6 @@ export default function Contact() {
             breadcrumb: { "@id": pageUrl + "#breadcrumb" },
             "spatialCoverage": ["Saudi Arabia", "Syria", "United Arab Emirates"].map(name => ({ "@type": "Country", name })),
             "inLanguage": language,
-            "dateModified": latestPageUpdate(pagePath, "2026-12-03"),
             "name": isRTL ? "تواصل مع كاونسلو" : "Contact CounselO Legal",
             "description": description,
             "url": pageUrl,

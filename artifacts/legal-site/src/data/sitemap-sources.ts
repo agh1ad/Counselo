@@ -1,7 +1,6 @@
 import { ABDULLAH_PROFILE_PATHS, BAGHDADI_LAW_PROFILE_PATHS, COUNSELO_ABOUT_PATHS, COUNSELO_CONTACT_PATHS, COUNSELO_PRIVACY_TERMS_PATHS, OMAR_ABDULLAH_PROFILE_PATHS, UAE_SYRIA_CONSULTATION_PATHS } from "@workspace/api-zod";
 
 export const BASE_URL = "https://counselo-legal.com";
-export const TODAY = new Date().toISOString().slice(0, 10);
 
 type CorePage = {
   path: string;

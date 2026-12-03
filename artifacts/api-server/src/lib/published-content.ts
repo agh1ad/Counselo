@@ -203,12 +203,12 @@ export async function primePublishedContentDataSnapshots(): Promise<void> {
 }
 
 export async function primePublishedWorkFileSnapshots(): Promise<void> {
-  const files = await db.select(publicWorkFileColumns)
-    .from(workSamplesTable)
-    .where(and(
-      eq(workSamplesTable.published, true),
-    ));
-  await publicWorkFileCache.prime(files.filter((file) => Boolean(file.fileData && file.fileSize > 0)) as PublicWorkFile[]);
+  await publicWorkFileCache.prime(async () => {
+    const files = await db.select(publicWorkFileColumns)
+      .from(workSamplesTable)
+      .where(eq(workSamplesTable.published, true));
+    return files.filter((file) => Boolean(file.fileData && file.fileSize > 0)) as PublicWorkFile[];
+  });
 }
 
 export async function primePublishedContentSnapshots(): Promise<void> {

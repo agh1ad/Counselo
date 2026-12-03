@@ -170,7 +170,7 @@ export function LatestContentCarousels({
     if (variant === "home") return latestHomeRecords(posts, isArabic);
     const regionalPosts = posts
       .filter((post) => post.published !== false)
-      .filter((post) => region === "sa" && serviceSlug ? articleContextRegion(post) === "sa" : matchesRegion(
+      .filter((post) => region === "uae" || (region === "sa" && serviceSlug) ? articleContextRegion(post) === region : matchesRegion(
         `${post.slug} ${post.titleEn} ${post.titleAr} ${post.excerptEn} ${post.excerptAr}`,
         region,
       ));

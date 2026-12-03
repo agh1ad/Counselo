@@ -1,43 +1,43 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { semanticPageFingerprint } from "../scripts/search-fingerprint";
+import { applyStaticSitemapDates, resolveStaticDates } from "../scripts/static-page-dates";
 import { latestPageUpdate } from "./site-content-dates";
 
-test("revised bilingual page families share a stable sitemap revision date", () => {
-  for (const region of ["sa", "syr", "uae"]) for (const lang of ["", "/ar"]) {
-    for (const page of ["", "/about", "/contact", "/services", "/services/employment-law", "/services/employment-law/unpaid-wages"]) {
-      const revised = page === "/about" || (region !== "sa" && page === "/contact");
-      const saudiRevision = region === "sa";
-      const expected = page === "/services" ? "2026-12-03" : saudiRevision ? "2026-12-02" : revised ? "2026-11-26" : page === "" || page === "/about" ? "2026-11-24" : "2026-11-18";
-      assert.equal(latestPageUpdate(`/${region}${lang}${page}`, "2026-09-07"), expected);
-    }
-  }
-  for (const route of ["/sa/services/contracts/contract-drafting-and-review", "/sa/ar/services/contracts/contract-drafting-and-review"]) {
-    assert.equal(latestPageUpdate(route), "2026-12-02");
-  }
-  for (const route of ["", "/", "/ar", "/about", "/ar/about", "/contact", "/ar/contact"]) assert.equal(latestPageUpdate(route), "2026-12-03");
-  for (const route of ["/syr/about/baghdadi-law", "/syr/ar/about/baghdadi-law", "/syr/about/omar-al-abdullah", "/syr/ar/about/omar-al-abdullah", "/uae-syria-legal-consultation", "/ar/uae-syria-legal-consultation"]) assert.equal(latestPageUpdate(route), "2026-11-26");
-  for (const route of ["/our-work", "/ar/our-work"]) assert.equal(latestPageUpdate(route), "2026-11-18");
-  for (const route of ["/blog", "/blog/ar"]) assert.equal(latestPageUpdate(route), "2026-11-13");
-  for (const prefix of ["", "/ar", "/sa/services", "/sa/ar/services", "/syr/services", "/syr/ar/services", "/uae/services", "/uae/ar/services"]) {
-    assert.equal(latestPageUpdate(`${prefix}/urgent-legal-assistance`), prefix.startsWith("/sa/") ? "2026-12-02" : "2026-11-18");
-  }
-  for (const route of ["/legal-library", "/ar/legal-library"]) assert.equal(latestPageUpdate(route), "2026-11-03");
+test("a rebuild preserves each static page's verified date and an edit affects only its own language", t => {
+  t.mock.method(Date, "now", () => Date.parse("2026-12-04T00:00:00Z"));
+  const fingerprint = (text: string) => semanticPageFingerprint(`<html><head><title>Profile</title></head><body><main><h1>${text}</h1></main></body></html>`);
+  const hashes = { "/contact": fingerprint("Contact"), "/ar/contact": fingerprint("تواصل") };
+  const edited = { ...hashes, "/ar/contact": fingerprint("تواصل معنا") };
+  const prior = { version: 1 as const, pages: hashes, staticDates: { "/contact": "2026-11-02", "/ar/contact": "2026-11-03" } };
+  assert.deepEqual(resolveStaticDates(hashes, prior, "2026-12-03"), prior.staticDates);
+  assert.deepEqual(resolveStaticDates(edited, prior), { "/contact": "2026-11-02" });
+  const dates = resolveStaticDates(edited, prior, "2026-12-03T11:22:00Z");
+  assert.deepEqual(dates, { "/contact": "2026-11-02", "/ar/contact": "2026-12-03T11:22:00Z" });
+  assert.deepEqual(resolveStaticDates(edited, { version: 1, pages: edited, staticDates: dates }), dates);
+  assert.deepEqual(resolveStaticDates(edited, undefined, "2026-12-03"), {});
+  assert.throws(() => resolveStaticDates(edited, prior, "2026-01-01"));
+  assert.throws(() => resolveStaticDates(edited, prior, "2999-01-01"));
 });
 
-test("sitemap revisions cover revised policies and preserve CMS dates and never downgrade a later edit", () => {
-  for (const route of ["/blog/en/sample", "/ar/our-work/sample"]) {
-    assert.equal(latestPageUpdate(route, "2026-09-07"), "2026-09-07");
-  }
-  for (const route of ["/privacy-and-terms", "/ar/privacy-and-terms"]) assert.equal(latestPageUpdate(route), "2026-12-03");
-  assert.equal(latestPageUpdate("https://counselo-legal.com/uae/contact", "2026-11-27"), "2026-11-27");
-});
-
-test("the Saudi revision dates document substantive edits to each language version", () => {
-  for (const prefix of ["/sa", "/sa/ar"]) {
-    for (const page of ["/about/abdullah-al-anzi", "/services/enforcement/commercial-debt-recovery", "/services/enforcement/foreign-judgment-enforcement"]) {
-      assert.equal(latestPageUpdate(prefix + page), "2026-12-02");
+test("WebPage metadata and static sitemaps use the same date policy, independently of CMS details", () => {
+  const dates = { "/ar/contact": "2026-12-03" };
+  const previous = globalThis.__COUNSELO_STATIC_DATES__;
+  globalThis.__COUNSELO_STATIC_DATES__ = dates;
+  try {
+    for (const path of ["/", "/legal-library", "/ar/our-work", "/sa/services", "/sa/ar/services/family-law"]) {
+      assert.equal(latestPageUpdate(path, "2026-11-03"), undefined);
     }
-    assert.equal(latestPageUpdate(prefix + "/services/medical-malpractice", "2026-12-04"), "2026-12-04");
-    assert.equal(latestPageUpdate(prefix + "/about"), "2026-12-02");
+    assert.equal(latestPageUpdate("https://counselo-legal.com/ar/contact", "2026-09-07"), dates["/ar/contact"]);
+    for (const path of ["/blog/en/a-post", "/ar/our-work/a-case"]) {
+      assert.equal(latestPageUpdate(path, "2026-12-02T14:20:00Z"), "2026-12-02T14:20:00Z");
+    }
+    const xml = "<urlset><url><loc>https://counselo-legal.com/ar/contact</loc></url><url><loc>https://counselo-legal.com/about</loc><lastmod>2026-09-07</lastmod></url></urlset>";
+    const revised = applyStaticSitemapDates(xml, dates);
+    assert.equal((revised.match(/<lastmod>/g) ?? []).length, 1);
+    assert.match(revised, /ar\/contact<\/loc>\s*<lastmod>2026-12-03<\/lastmod>/);
+    assert.equal(applyStaticSitemapDates(revised, dates), revised);
+  } finally {
+    globalThis.__COUNSELO_STATIC_DATES__ = previous;
   }
 });

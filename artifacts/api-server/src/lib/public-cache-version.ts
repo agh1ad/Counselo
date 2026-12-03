@@ -23,6 +23,7 @@ export function readPublicCacheDeploymentVersion(options: {
     const frontendDist = legalDistFromCwd(options.cwd);
     const inputs = [
       ["api-bundle", apiBundle],
+      ["search-release", path.join(frontendDist, "search-freshness.json")],
       ["frontend-index", path.join(frontendDist, "index.html")],
       ["frontend-shell", path.resolve(frontendDist, "../ssr-template.html")],
     ] as const;

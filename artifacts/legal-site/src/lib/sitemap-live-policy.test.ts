@@ -56,9 +56,11 @@ test("parses canonical, indexability, dateModified, and reciprocal targets", () 
     <html><head>
       <link rel="canonical" href="https://counselo-legal.com/uae" />
       <link rel="alternate" hreflang="en-AE" href="https://counselo-legal.com/uae" />
-      <script type="application/ld+json">{"dateModified":"2026-08-08T00:00:00.000Z"}</script>
+      <script type="application/ld+json">{"@type":"MediaObject","dateModified":"2026-07-01"}</script>
+      <script type="application/ld+json">{"@type":"WebPage","url":"https://counselo-legal.com/uae","dateModified":"2026-08-08T00:00:00.000Z"}</script>
     </head></html>
   `);
+  assert.equal(parsePageAudit(200, false, "<html></html>").canonical, "");
   assert.equal(page.status, 200);
   assert.equal(page.redirected, false);
   assert.equal(page.canonical, "https://counselo-legal.com/uae");

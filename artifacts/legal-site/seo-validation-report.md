@@ -1,14 +1,14 @@
 # CounselO Legal SEO Validation Report
 
-_Generated: 2026-12-03 00:09:15 UTC_
+_Generated: 2026-12-03 12:50:29 UTC_
 
 ## Summary
 
 | Metric | Value |
 |--------|-------|
-| Pages validated | 1512 |
+| Pages validated | 1514 |
 | Redirect pages  | 327 |
-| ✅ Clean pages  | 1512 |
+| ✅ Clean pages  | 1514 |
 | ⚠️  Warn-only pages | 0 |
 | ❌ Error pages  | 0 |
 | Total errors    | 0 |
@@ -17,7 +17,7 @@ _Generated: 2026-12-03 00:09:15 UTC_
 
 > ✅ **No errors found.** All pages pass critical SEO checks.
 
-## ✅ Clean Pages (1512)
+## ✅ Clean Pages (1514)
 
 - `/` — schemas: WebSite, ImageObject, Organization, Country, ContactPoint, OfferCatalog, Offer, Service, LegalService, Person, EducationalOrganization, AboutPage, WebPage
 - `/about` — schemas: Organization, ImageObject, Country, ContactPoint, OfferCatalog, Offer, Service, WebSite, Person, EducationalOrganization, AboutPage, LegalService, BreadcrumbList, ListItem, FAQPage, Question, Answer
@@ -144,6 +144,7 @@ _Generated: 2026-12-03 00:09:15 UTC_
 - `/blog/ar/mta-ythwl-twqya-alaaml-ala-mhdr-almrajah-ala-aqrar-balmswwlyh` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
 - `/blog/ar/Penalty-clause-in-saudi` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
 - `/blog/ar/performance-of-contracts-in-good-faith-under-syrian-law` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/ar/saudi-cassation-judicial-costs-payment-deadline` — schemas: Article, WebPage, Organization, ImageObject, Thing, BreadcrumbList, ListItem
 - `/blog/ar/saudi-franchise-online-orders-territorial-exclusivity` — schemas: Article, WebPage, Organization, ImageObject, Thing, BreadcrumbList, ListItem
 - `/blog/ar/saudi-labor-law-faq-private-sector` — schemas: Article, WebPage, Organization, ImageObject, Thing, BreadcrumbList, ListItem
 - `/blog/ar/saudi-medical-malpractice-insurance-defense-costs` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
@@ -202,6 +203,7 @@ _Generated: 2026-12-03 00:09:15 UTC_
 - `/blog/en/mta-ythwl-twqya-alaaml-ala-mhdr-almrajah-ala-aqrar-balmswwlyh` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
 - `/blog/en/Penalty-clause-in-saudi` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
 - `/blog/en/performance-of-contracts-in-good-faith-under-syrian-law` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
+- `/blog/en/saudi-cassation-judicial-costs-payment-deadline` — schemas: Article, WebPage, Organization, ImageObject, Thing, BreadcrumbList, ListItem
 - `/blog/en/saudi-franchise-online-orders-territorial-exclusivity` — schemas: Article, WebPage, Organization, ImageObject, Thing, BreadcrumbList, ListItem
 - `/blog/en/saudi-labor-law-faq-private-sector` — schemas: Article, WebPage, Organization, ImageObject, Thing, BreadcrumbList, ListItem
 - `/blog/en/saudi-medical-malpractice-insurance-defense-costs` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem

@@ -70,6 +70,7 @@ function fixture(t: TestContext) {
 
 async function httpApp(t: TestContext, coordinator: PublicationCoordinator, handler: express.RequestHandler, version: string) {
   const app = express();
+  app.use((_req, _res, next) => coordinator.forRequest(next));
   app.use(cachePublicResponses("page", path => path.startsWith("/public"), version, coordinator));
   app.all("/{*path}", handler);
   const server: Server = app.listen(0, "127.0.0.1");
@@ -99,22 +100,24 @@ test("publication cache survives five-minute expiry and a process restart withou
   assert.equal(databaseReads, 2, "a bounded daily repair read remains");
 });
 
-test("edits and withdrawal invalidate another instance within the existing 15-second process bound", async t => {
+test("the next request on a warm peer sees an edit, withdrawal or republication", async t => {
   const f = fixture(t), writer = f.coordinator(), reader = f.coordinator();
   let body = "original", published = true, reads = 0;
   await writer.mutate(async () => {});
   const request = await httpApp(t, reader, (_req, res) => { reads++; res.status(published ? 200 : 404).send(published ? body : "Not found"); }, "withdrawal");
-  await request();
+  const before = await request();
+  const validator = before.headers.get("etag");
+  assert.ok(validator);
   await writer.mutate(async () => { body = "edited"; });
-  f.advance(15_001);
-  assert.equal(await (await request()).text(), "edited");
+  const after = await request("/public", { headers: { "If-None-Match": validator } });
+  assert.equal(after.status, 200);
+  assert.equal(await after.text(), "edited");
+  assert.notEqual(after.headers.get("etag"), validator);
   await writer.mutate(async () => { published = false; });
-  f.advance(15_001);
   const withdrawn = await request();
   assert.equal(withdrawn.status, 404);
   assert.equal(await withdrawn.text(), "Not found");
   await writer.mutate(async () => { published = true; body = "republished"; });
-  f.advance(15_001);
   assert.equal(await (await request()).text(), "republished", "a cached 404 cannot hide new publication");
   assert.equal(reads, 4);
 });
@@ -227,7 +230,7 @@ test("cold bursts coalesce reads, preserve redirects and exclude authenticated, 
   assert.equal(reads, 1);
   const lists = f.stats.lists;
   await request();
-  assert.equal(f.stats.lists, lists, "warm traffic avoids repeat control reads");
+  assert.equal(f.stats.lists, lists + 1, "each new request verifies that its cached response is still current");
   for (const opts of [{ headers: { authorization: "Bearer test" } }, { method: "POST" }]) {
     const response = await request("/public", opts);
     assert.equal(response.headers.get("x-counselo-response-cache"), null);
@@ -239,6 +242,35 @@ test("cold bursts coalesce reads, preserve redirects and exclude authenticated, 
   const redirect = await request("/public/redirect", { redirect: "manual" });
   assert.equal(redirect.status, 301); assert.equal(redirect.headers.get("location"), "/public/destination");
   assert.equal(redirect.headers.get("x-counselo-response-cache"), "PROCESS");
+});
+
+test("all reads within one HTTP request share a fence check and the next request rechecks", async t => {
+  const f = fixture(t), coordinator = f.coordinator();
+  await coordinator.mutate(async () => {});
+  await coordinator.forRequest(async () => {
+    const [a, b] = await Promise.all([coordinator.state(), coordinator.state()]);
+    assert.deepEqual(a, b);
+    await coordinator.state();
+    assert.equal(f.stats.lists, 1);
+  });
+  const writer = f.coordinator();
+  await writer.begin();
+  assert.equal((await coordinator.forRequest(() => coordinator.state())).cacheable, false);
+  assert.equal(f.stats.lists, 2);
+});
+
+test("a transient publication inventory outage does not persist partial HTML", async t => {
+  const f = fixture(t), writer = f.coordinator();
+  await writer.mutate(async () => {});
+  let ready = false;
+  const request = await httpApp(t, f.coordinator(), (_req, res) => {
+    res.locals.skipPublicResponseCache = !ready;
+    res.send(ready ? "current publication cards" : "core content");
+  }, "partial-inventory");
+  assert.equal(await (await request()).text(), "core content");
+  ready = true;
+  assert.equal(await (await request()).text(), "current publication cards");
+  assert.equal((await request()).headers.get("x-counselo-response-cache"), "PROCESS");
 });
 
 test("tracking parameters share a cache entry while file disposition and unknown parameters remain distinct", () => {
@@ -525,6 +557,30 @@ test("a delayed persistent read cannot repopulate the process cache after local 
 });
 
 
+test("an older in-flight document publication cannot overwrite newer file bytes", async t => {
+  const f = fixture(t), writer = f.coordinator();
+  await writer.mutate(async () => {});
+  const files = new PublicWorkFileCache(() => new Client(), f.coordinator(), true);
+  const oldFile: PublicWorkFile = {
+    slug: "concurrent-editions", published: true, confidentialityConfirmed: true,
+    updatedAt: null, fileName: "edition.pdf", fileMimeType: "application/pdf",
+    fileSize: 3, fileData: Buffer.from("old").toString("base64"), documentLanguage: "en",
+  };
+  let started!: () => void, release!: () => void;
+  const began = new Promise<void>(resolve => { started = resolve; });
+  const waiting = new Promise<void>(resolve => { release = resolve; });
+  const first = files.prime(async () => { started(); await waiting; return [oldFile]; });
+  await began;
+  await writer.mutate(async () => {});
+  const newFile = { ...oldFile, fileData: Buffer.from("new").toString("base64") };
+  await files.prime(async () => [newFile]);
+  release();
+  await first;
+  const restarted = new PublicWorkFileCache(() => new Client(), f.coordinator(), true);
+  const current = await restarted.read(oldFile.slug, async () => { throw new Error("Unexpected database read"); });
+  assert.equal(current?.fileData, newFile.fileData);
+});
+
 test("publication-backed canonical PDFs retain headers, avoid database reads and withdraw old bytes", async t => {
   const f = fixture(t), writer = f.coordinator(), reader = f.coordinator();
   await writer.mutate(async () => {});
@@ -537,7 +593,7 @@ test("publication-backed canonical PDFs retain headers, avoid database reads and
     documentLanguage: "ar",
   };
   const files = new PublicWorkFileCache(() => new Client(), reader, true);
-  await files.prime([file]);
+  await files.prime(async () => [file]);
   let databaseReads = 0;
   const load = async (slug: string) => {
     if (!visible || slug !== file.slug) return undefined;
@@ -598,7 +654,7 @@ test("publication-backed canonical PDFs retain headers, avoid database reads and
   f.advance(15_001);
   bytes = Buffer.from("%PDF-1.7\nReplacement public PDF fixture\n%%EOF");
   file = { ...file, fileData: bytes.toString("base64"), fileSize: bytes.length, updatedAt: "2026-11-14T00:00:00.000Z" };
-  await files.prime([file]);
+  await files.prime(async () => [file]);
   assert.deepEqual(Buffer.from(await (await request("/documents/published-pdf.pdf")).arrayBuffer()), bytes);
   const staleText = await request("/documents/published-pdf.txt");
   assert.equal(staleText.status, 404);

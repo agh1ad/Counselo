@@ -1,13 +1,15 @@
 import { migratedPublicPageRedirect, getAlternateLanguagePath, articleContextRegion, currentBrandRecord } from "@workspace/api-zod";
 import { repairSaudiServiceAssignment } from "./saudi-service-assignment.js";
 import { createHash } from "node:crypto";
-import { ARTICLE_CONTEXT, containsPublishingPlaceholder } from "@workspace/api-zod";
+import { ARTICLE_CONTEXT, containsPublishingPlaceholder, isRouteLikeSeoTitle } from "@workspace/api-zod";
 import { correctArticleSnippets } from "./article-snippet-corrections.js";
 import { correctArticleBody } from "./article-body-corrections.js";
 import { CLAIM_EVIDENCE_ARTICLE } from "./article-claim-evidence.js";
 
 type PublicBlogRecord = {
   slug: string;
+  titleEn?: string;
+  titleAr?: string;
   relatedServiceSlugs?: string[];
   bodyEn?: string | null;
   bodyAr?: string | null;
@@ -183,6 +185,9 @@ export { CONTRACT_INTERPRETATION_ENGLISH_BODY };
 
 // These English references were published with their Arabic destination.
 const englishReferenceLabels: Record<string, Record<string, string>> = {
+  "saudi-cassation-judicial-costs-payment-deadline": {
+    "/blog/ar/khta-shkly-wahd-qd-yghlq-bab-alastynaf-balkaml": "One procedural error may close the door to appeal entirely",
+  },
   "saudi-franchise-online-orders-territorial-exclusivity": {
     "/ar/our-work/dlyl-alamtyaz-altjary-fy-alsawdyh": "Saudi Franchise Guide",
   },
@@ -217,6 +222,10 @@ function updatedArticleLinks(html: string | null | undefined, englishSlug?: stri
 
 export function repairPublicBlogPost<T extends PublicBlogRecord>(post: T): T {
   const article = currentBrandRecord(repairBlogEditorialContent(post));
+  // Some legacy CMS rows store a URL in the SEO-title field. Expose the
+  // same localized heading that public HTML uses for those rows.
+  if (article.titleEn && isRouteLikeSeoTitle(article.seoTitleEn)) article.seoTitleEn = article.titleEn;
+  if (article.titleAr && isRouteLikeSeoTitle(article.seoTitleAr)) article.seoTitleAr = article.titleAr;
   if (!article.bodyEn && !article.bodyAr) return article;
   return { ...article, bodyEn: updatedArticleLinks(article.bodyEn, article.slug), bodyAr: updatedArticleLinks(article.bodyAr) };
 }

@@ -1,0 +1,70 @@
+{
+  "captured": "2026-12-03 before this change was deployed",
+  "primary_site": "https://counselo-legal.com",
+  "unique_response_urls": 1977,
+  "sitemap_urls": 1575,
+  "site_map_duplicate_urls": [],
+  "kinds": {
+    "discovery": 7,
+    "html": 1514,
+    "pdf": 61,
+    "legacy": 395
+  },
+  "statuses": {
+    "200": 1582,
+    "301": 367,
+    "404": 12,
+    "410": 16
+  },
+  "missing_candidate_urls": [],
+  "public_only_sitemap_urls": [],
+  "cms_html_titles_compared": 240,
+  "issues_by_url": {
+    "nonreciprocal_x_default": 118,
+    "schema_sitemap_date_disagreement": 4
+  },
+  "observations_by_url": {
+    "different_candidate_lastmod": 1437,
+    "localized_title_formatting": 97,
+    "public_api_route_like_title": 2
+  },
+  "issue_examples": {
+    "schema_sitemap_date_disagreement": [
+      "/ar/our-work",
+      "/blog",
+      "/blog/ar",
+      "/our-work"
+    ],
+    "nonreciprocal_x_default": [
+      "/sa/ar/services/administrative-law",
+      "/sa/ar/services/arbitration",
+      "/sa/ar/services/banking-finance",
+      "/sa/ar/services/business-law"
+    ]
+  },
+  "observation_examples": {
+    "different_candidate_lastmod": [
+      "/",
+      "/about",
+      "/ar",
+      "/ar/about"
+    ],
+    "localized_title_formatting": [
+      "/ar/our-work/msthqat-mqawl-tayyd-alhkm-fy-alastynaf",
+      "/blog/ar/Penalty-clause-in-saudi",
+      "/blog/ar/alfrq-byn-alfskh-waltawyd-fy-alaqwd-altjaryh",
+      "/blog/ar/alhdanh-amam-alqda-alsawdy"
+    ],
+    "public_api_route_like_title": [
+      "/blog/ar/consensual-formal-real-contracts-syrian-law",
+      "/blog/en/consensual-formal-real-contracts-syrian-law"
+    ]
+  },
+  "method": "Parsed captured direct HTTP responses, XML, PDFs and unhydrated HTML. Compared current public CMS titles, verified locale, canonical, H1, structured data, metadata and alternate targets. Brand candidates are phrase matches in individual fields and require context. The six child sitemaps from the final production build supply candidate_lastmod. Empty values on a sitemap URL indicate omission of this optional field. An unvisited redirect destination is reported separately from a broken redirect. Compared H1 with CMS records. Compared raw production titles and descriptions on all 240 article and work URLs with the compiled application render of the current complete public record and inventory. Public cards omit private editorial fields. Checked the retired Saudi member-profile founder-role paragraph against b501e2f1.",
+  "cms_fields_and_removed_paragraph": {
+    "matched_title": 240,
+    "matched_description": 240,
+    "public_api_route_like_title": 2,
+    "removed_founder_paragraph_absent": 2
+  }
+}

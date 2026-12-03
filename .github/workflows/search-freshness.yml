@@ -1,0 +1,76 @@
+name: Published search freshness
+
+on:
+  schedule:
+    - cron: '13,43 * * * *'
+    - cron: '23 4 * * 0'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: production-indexnow
+  cancel-in-progress: false
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Test publication change detection
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        run: node --test artifacts/legal-site/src/lib/indexnow-freshness.test.ts
+      - name: Load acknowledged production state
+        shell: bash
+        run: |
+          set -euo pipefail
+          state="$RUNNER_TEMP/indexnow-checkpoint"
+          git config user.name github-actions
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin refs/heads/search-freshness-state >/dev/null; then
+            git fetch --depth=1 origin refs/heads/search-freshness-state
+            git worktree add --detach "$state" FETCH_HEAD
+          else
+            result=$?
+            test "$result" = 2
+            git worktree add --detach --no-checkout "$state" HEAD
+            git -C "$state" switch --orphan search-freshness-state
+            cp scripts/indexnow-production-baseline.json "$state/observed.json"
+            git -C "$state" add -- observed.json
+            git -C "$state" commit -m "Initialize with observed production URL fingerprints"
+            git -C "$state" push origin HEAD:refs/heads/search-freshness-state
+          fi
+          git -C "$state" push --dry-run origin HEAD:refs/heads/search-freshness-state
+      - name: Check published changes and notify IndexNow
+        id: reconcile
+        env:
+          FULL_AUDIT: ${{ github.event.schedule == '23 4 * * 0' }}
+        run: |
+          args=()
+          if [[ "$FULL_AUDIT" == true ]]; then args+=(--all); fi
+          node artifacts/legal-site/src/scripts/indexnow.ts "$RUNNER_TEMP/indexnow-checkpoint/observed.json" --submit "${args[@]}"
+      - name: Persist successful observations and accepted batches
+        id: checkpoint
+        if: ${{ !cancelled() && steps.reconcile.outcome != 'skipped' }}
+        run: |
+          cd "$RUNNER_TEMP/indexnow-checkpoint"
+          test -f observed.json
+          git add -- observed.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Record verified production URL changes"
+            git push origin HEAD:refs/heads/search-freshness-state
+          fi
+      - name: Preserve accepted checkpoint if the state branch write failed
+        if: ${{ failure() && steps.checkpoint.outcome == 'failure' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: acknowledged-indexnow-checkpoint
+          path: ${{ runner.temp }}/indexnow-checkpoint/observed.json

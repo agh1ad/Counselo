@@ -16,6 +16,7 @@ import {
   containsPublishingPlaceholder,
   safeSeoTitle,
   PUBLIC_CACHE_POLICY,
+  staticFileCacheControl,
   routeToFlatFilename,
 } from "@workspace/api-zod";
 
@@ -96,7 +97,11 @@ test("shared canonical, hreflang, cache, and prerender policies are deterministi
   assert.deepEqual(buildHreflangLinks("/about"), buildHreflangLinks("/ar/about"));
   assert.ok(buildHreflangLinks("/uae/services/corporate-commercial").some((link) => link.startsWith("en-AE|")));
   assert.ok(buildHreflangLinks("/sa/services/real-estate").some((link) => link.startsWith("ar-SA|")));
-  assert.equal(PUBLIC_CACHE_POLICY.redirect, "public, max-age=86400");
+  for (const stableUrl of ["sitemap-core.xml", "sitemap-sa-services.xml", "robots.txt", "llms.txt", "search-freshness.json", "verification.txt", "og-image.png", "__pages/blog.html", "assets/index.js"]) {
+    assert.equal(staticFileCacheControl(stableUrl), "public, no-cache, must-revalidate", stableUrl);
+  }
+  assert.equal(staticFileCacheControl("assets/index-B5R_u3Tq.js"), "public, max-age=31536000, immutable");
+  assert.equal(PUBLIC_CACHE_POLICY.redirect, "public, no-cache, must-revalidate");
   assert.equal(PUBLIC_CACHE_POLICY.dynamicHtml, "no-store");
   assert.equal(PUBLIC_CACHE_POLICY.notFound, "no-store");
 });
@@ -137,6 +142,10 @@ test("regional service alternatives are reciprocal when UAE shares a route slug"
     assert.ok(!sa.some(value => value.includes("/uae/")));
     const uae = buildHreflangLinks(`/uae/services/${slug}`);
     assert.deepEqual(uae, buildHreflangLinks(`/uae/ar/services/${slug}`));
+    for (const links of [sa, uae]) {
+      const fallback = links.find(link => link.startsWith("x-default|"))!.split("|")[1];
+      assert.ok(links.some(link => link.startsWith("en-") && link.endsWith("|" + fallback)));
+    }
     assert.ok(!uae.some(value => value.includes("/sa/") || value.includes("/syr/")));
   }
 });
@@ -227,8 +236,10 @@ test("dynamic discovery emits both language canonicals and preserves both blog h
   const datedBase = base.replace("/blog</loc>", "/blog</loc><lastmod>2026-11-03</lastmod>");
   const datedSitemap = buildDynamicSitemap(datedBase, [post], []);
   const indexEntry = datedSitemap.match(/<url><loc>https:\/\/counselo-legal\.com\/blog<\/loc>[\s\S]*?<\/url>/)?.[0] ?? "";
-  assert.equal((indexEntry.match(/<lastmod>/g) ?? []).length, 1);
-  assert.match(indexEntry, /<lastmod>2026-11-03<\/lastmod>/);
+  assert.doesNotMatch(indexEntry, /<lastmod>/);
+  const updatedAt = "2026-12-03T09:07:12.124Z";
+  const fresh = buildDynamicSitemap(datedBase, [{ ...post, updatedAt }], []);
+  assert.equal(fresh.split(`<lastmod>${updatedAt}</lastmod>`).length - 1, 2);
   assert.equal(buildDynamicSitemap(datedSitemap, [post], []).replace(/>\s*</g, "><"), datedSitemap.replace(/>\s*</g, "><"));
   const feed = buildDiscoveryFeed([post], []);
   assert.match(feed, /\/blog\/en\/contract-guide/);
@@ -241,7 +252,7 @@ test("work discovery refreshes canonical PDFs and removes withdrawn files withou
   const entries = buildWorkDocumentSitemapEntries([...samples, sample]);
   assert.equal(entries.length, 1);
   assert.match(entries[0], /<loc>https:\/\/counselo-legal\.com\/documents\/published-work\.pdf<\/loc>/);
-  assert.match(entries[0], /<lastmod>2026-11-13<\/lastmod>/);
+  assert.doesNotMatch(entries[0], /<lastmod>/);
   assert.doesNotMatch(entries[0], /hreflang|xhtml:link/);
   const base = '<urlset><url><loc>https://counselo-legal.com/our-work</loc></url><url><loc>https://counselo-legal.com/documents/withdrawn-work.pdf</loc></url></urlset>';
   const xml = buildDynamicSitemap(base, [], samples);

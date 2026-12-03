@@ -188,8 +188,8 @@ test("public metadata and PDF sitemap describe revised bytes while preserving th
     assert.equal("fileData" in metadata, false);
     assert.equal(publicWorkDocumentTextPath(metadata), `/documents/${sample.slug}.txt`);
     assert.equal(publicWorkDocumentTextPath({ ...metadata, published: false }), undefined);
-    assert.match(buildWorkDocumentSitemapEntries([metadata])[0], /<lastmod>2026-11-18<\/lastmod>/);
-    assert.match(buildWorkDocumentSitemapEntries([sample])[0], /<lastmod>2026-07-29<\/lastmod>/);
+    assert.ok(buildWorkDocumentSitemapEntries([metadata])[0].includes(`<lastmod>${entry.editionPublishedAt}</lastmod>`));
+    assert.doesNotMatch(buildWorkDocumentSitemapEntries([sample])[0], /<lastmod>/);
   } finally { f.cleanup(); }
 });
 

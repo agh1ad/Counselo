@@ -1,3 +1,5 @@
+import { loadStaticPageDates, writeStaticSitemapDates } from "./static-page-dates.js";
+import { pagePublicationCards } from "../lib/publication-cards.js";
 /**
  * Static prerender script — runs as the final step of `pnpm run build`.
  *
@@ -15,6 +17,8 @@
  * Perplexity, ChatGPT, and other bots the real page content on first byte.
  */
 
+import { displaysPublicationCards } from "@workspace/api-zod/rendered-routes";
+import { semanticPageFingerprint } from "./search-fingerprint.js";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -24,6 +28,10 @@ import { compactWorkSamplesForDiscovery, type WorkSamplePublic } from "../lib/wo
 import { appendHydrationData } from "../lib/ssr-hydration.js";
 import { getLegalProblemPaths, LEGAL_PROBLEM_REDIRECTS } from "../lib/legal-problem-pages.js";
 import {
+  COUNTRY_PAGE_REDIRECTS,
+  POLICY_PAGE_REDIRECTS,
+  LEGACY_REDIRECTS,
+  publicWorkDocumentPath,
   LEGACY_BLOG_REDIRECTS,
   LEGACY_SEARCH_REDIRECTS,
   getPublicRouteInventory,
@@ -175,16 +183,10 @@ function writeRoute(
   render: (url: string, posts?: InitialBlogPost[], samples?: WorkSamplePublic[]) => RenderResult,
   blogPosts: InitialBlogPost[],
   workSamples: WorkSamplePublic[],
-): void {
-  const isUaeRoute = route === "/uae" || route.startsWith("/uae/");
-  // Until UAE-specific articles and work samples exist, do not bootstrap
-  // Saudi/Syrian discovery data into UAE pages. This keeps both the visible
-  // page and its crawlable HTML strictly jurisdiction-specific.
-  const serviceSlug = route.match(/^\/(?:sa|syr|uae)(?:\/ar)?\/services\/([^/]+)(?:\/[^/]+)?$/)?.[1];
-  const routeBlogPosts = isUaeRoute ? [] : serviceSlug
-    ? blogPosts.filter(post => post.relatedServiceSlugs?.includes(serviceSlug)) : blogPosts;
-  const routeWorkSamples = isUaeRoute ? [] : serviceSlug
-    ? workSamples.filter(sample => sample.relatedServiceSlugs?.includes(serviceSlug)) : workSamples;
+): string {
+  const usesPublications = displaysPublicationCards(route) || /^(?:\/ar)?\/our-work(?:\/|$)|^\/blog(?:\/|$)/.test(route);
+  const { posts: routeBlogPosts, samples: routeWorkSamples } = usesPublications
+    ? pagePublicationCards(route, blogPosts, workSamples) : { posts: [], samples: [] };
   const { head, body } = render(route, routeBlogPosts, routeWorkSamples);
 
   // Discovery surfaces only need card metadata and link assignments. Avoid
@@ -229,7 +231,7 @@ function writeRoute(
     // and meta content so SEO crawlers see the intended character.
     .replace(
       "<!--app-head-->",
-      unescapeHeadEntities(addDataRh(head)),
+      () => unescapeHeadEntities(addDataRh(head)),
     )
     // Inject server-rendered app HTML into the root div.
     // data-ssr signals entry-client.tsx to use hydrateRoot instead of createRoot.
@@ -240,7 +242,7 @@ function writeRoute(
     // rendering the correct page fresh rather than fighting the wrong SSR HTML.
     .replace(
       /<div id="root"><\/div>/,
-      `<div id="root" data-ssr="true" data-ssr-url="${route}">${body}</div>`,
+      () => `<div id="root" data-ssr="true" data-ssr-url="${route}">${body}</div>`,
     ), initialData);
 
   // Root route keeps the standard index.html (needed by the static server as
@@ -270,6 +272,7 @@ function writeRoute(
   }
 
   writeFileSync(outputPath, routeHtml, "utf-8");
+  return semanticPageFingerprint(routeHtml);
 }
 
 function safeJson(value: unknown): string {
@@ -331,7 +334,7 @@ async function prerender(): Promise<void> {
   writeFileSync(resolve(distDir, "server/cms-layouts.json"), JSON.stringify(renderCmsLayouts()));
 
   console.log("📄 Reading HTML template…");
-  const template = readFileSync(resolve(publicDir, "index.html"), "utf-8");
+  let template = readFileSync(resolve(publicDir, "index.html"), "utf-8");
 
   if (!template.includes("<!--app-head-->")) {
     throw new Error(
@@ -342,7 +345,17 @@ async function prerender(): Promise<void> {
 
   // The root prerender overwrites dist/public/index.html. Keep the untouched
   // shell outside the public directory for dynamic blog, admin, and 404 HTML.
+  const staticHashes: Record<string, string> = {};
+  for (const route of ROUTES) {
+    if (displaysPublicationCards(route) || /^\/(?:blog(?:\/|$)|(?:ar\/)?our-work(?:\/|$))/.test(route)) continue;
+    staticHashes[route] = writeRoute(route, template, render, [], []);
+  }
+  const staticDates = await loadStaticPageDates(staticHashes);
+  globalThis.__COUNSELO_STATIC_DATES__ = staticDates;
+  const clientDates = `<script>window.__COUNSELO_STATIC_DATES__=${safeJson(staticDates)};</script>`;
+  template = template.replace("</head>", () => clientDates + "</head>");
   writeFileSync(resolve(distDir, "ssr-template.html"), template, "utf-8");
+  writeStaticSitemapDates(resolve(__dirname, "../../public"), publicDir, staticDates);
 
   // Fetch both discovery inventories in parallel so prerendered HTML and
   // client hydration receive exactly the same real published records.
@@ -369,12 +382,13 @@ async function prerender(): Promise<void> {
   const allRoutes = ROUTES;
   console.log(`\n🚀 Prerendering ${allRoutes.length} routes…\n`);
 
+  const pages: Record<string, string> = {};
   let succeeded = 0;
   const failed: string[] = [];
 
   for (const route of allRoutes) {
     try {
-      writeRoute(route, template, render, blogPosts, workSamples);
+      pages[route] = writeRoute(route, template, render, blogPosts, workSamples);
       console.log(`  ✓ ${route}`);
       succeeded++;
     } catch (err) {
@@ -392,7 +406,27 @@ async function prerender(): Promise<void> {
     );
     process.exit(1);
   }
-  writeFileSync(resolve(distDir, "audit-route-inventory.json"), JSON.stringify({ generatedAt: new Date().toISOString(), routes: allRoutes, blogRecords: blogPosts.length, workRecords: workSamples.length }, null, 2));
+  writeFileSync(resolve(distDir, "audit-route-inventory.json"), JSON.stringify({ generatedAt: new Date().toISOString(), routes: allRoutes, redirects: REDIRECT_ROUTES, blogRecords: blogPosts.length, workRecords: workSamples.length }, null, 2));
+
+  const redirects = {
+    ...REDIRECT_ROUTES, ...COUNTRY_PAGE_REDIRECTS, ...POLICY_PAGE_REDIRECTS,
+    ...Object.fromEntries([
+      ...LEGACY_REDIRECTS.regionalBlog.map(p => [p, "/blog"]),
+      ...LEGACY_REDIRECTS.regionalArabicBlog.map(p => [p, "/blog/ar"]),
+      ...LEGACY_REDIRECTS.regionalWork.map(p => [p, "/our-work"]),
+      ...LEGACY_REDIRECTS.regionalArabicWork.map(p => [p, "/ar/our-work"]),
+    ]),
+  };
+  const editions: { documents: Array<{ slug: string; pdfSHA256: string }> } = JSON.parse(
+    readFileSync(resolve(__dirname, "../../../api-server/assets/work-document-revisions/manifest.json"), "utf8"),
+  );
+  const editionsBySlug = new Map(editions.documents.map(item => [item.slug, item.pdfSHA256]));
+  for (const sample of workSamples) {
+    const pdf = publicWorkDocumentPath(sample);
+    const digest = editionsBySlug.get(sample.slug);
+    if (pdf && digest) pages[pdf] = digest;
+  }
+  writeFileSync(resolve(publicDir, "search-freshness.json"), JSON.stringify({ version: 1, pages, redirects, staticDates, discovery: allRoutes.filter(displaysPublicationCards) }));
 
   // Write redirect-only HTML files for old region-prefixed blog URLs.
   console.log(

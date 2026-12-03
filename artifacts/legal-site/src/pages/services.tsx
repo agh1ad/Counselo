@@ -29,7 +29,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { COUNSELO_ENTITY_IDS, getConsultationPrice, CONSULTATION_SCOPE, CONSULTATION_PRICES_UPDATED_AT } from "@workspace/api-zod/browser";
+import { COUNSELO_ENTITY_IDS, getConsultationPrice, CONSULTATION_SCOPE } from "@workspace/api-zod/browser";
 import { consultationPriceLabel } from "@/components/legal/consultation-price";
 import { useRegion } from "@/contexts/RegionContext";
 import { SiteBreadcrumbs } from "@/components/seo/site-breadcrumbs";
@@ -98,7 +98,6 @@ export default function Services() {
       "name": seoTitle,
       "inLanguage": isRTL ? "ar" : "en",
       "url": `${baseUrl}/services`,
-      "dateModified": CONSULTATION_PRICES_UPDATED_AT,
       "about": { "@id": `https://counselo-legal.com/#${region}-service-directory` },
     },
     {

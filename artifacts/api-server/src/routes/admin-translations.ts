@@ -21,7 +21,7 @@ import {
   translateWorkForPublishing,
 } from "../lib/content-translation.js";
 import { WorkInputError } from "../lib/work-input.js";
-import { notifyPublished, notifyWorkPublished } from "../lib/google-indexing.js";
+import { notifySitemapUpdated } from "../lib/google-indexing.js";
 import { withPublicContentMutation } from "../lib/publication-cache.js";
 import { invalidatePublicResponseCache } from "../lib/public-response-cache.js";
 
@@ -217,7 +217,7 @@ router.post("/admin/translations/backfill", requireAdmin, async (req, res) => {
         return;
       }
       await invalidatePublicResponseCache();
-      notifyPublished(updated.slug);
+      notifySitemapUpdated();
       res.json({ kind, id, slug: updated.slug, updated: true, remainingGaps: [] });
       return;
     }
@@ -290,7 +290,7 @@ router.post("/admin/translations/backfill", requireAdmin, async (req, res) => {
       return;
     }
     await invalidatePublicResponseCache();
-    notifyWorkPublished(updated.slug);
+    notifySitemapUpdated();
     res.json({ kind, id, slug: updated.slug, updated: true, remainingGaps: [] });
   } catch (error) {
     if (repairError(res, error)) return;

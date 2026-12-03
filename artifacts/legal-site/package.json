@@ -21,6 +21,7 @@
     "seo:query-targets": "tsx src/scripts/build-keyword-targets.ts",
     "seo:ledger": "tsx src/scripts/build-page-seo-ledger.ts",
     "seo:editorial-gaps": "tsx src/scripts/build-editorial-gap-ledger.ts",
+    "seo:verify-freshness": "tsx src/scripts/verify-publication-freshness.ts",
     "seo:verify-outage": "tsx src/scripts/verify-content-outage.ts",
     "click:score": "tsx src/scripts/click-readiness-score.ts",
     "test": "tsx --test src/ssr-server.test.ts src/lib/*.test.ts",

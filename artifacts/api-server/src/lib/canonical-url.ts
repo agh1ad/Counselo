@@ -1,4 +1,4 @@
-import { migratedPublicPageRedirect } from "@workspace/api-zod";
+import { migratedPublicPageRedirect, PUBLIC_CACHE_POLICY } from "@workspace/api-zod";
 import type { NextFunction, Request, Response } from "express";
 
 export const CANONICAL_HOST = "counselo-legal.com";
@@ -50,6 +50,6 @@ export function enforceCanonicalUrl(
     return;
   }
 
-  res.setHeader("Cache-Control", "public, max-age=86400");
+  res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.redirect);
   res.redirect(301, destination);
 }

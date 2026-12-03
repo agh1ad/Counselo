@@ -301,8 +301,8 @@ export function cachePublicResponses(
     }
 
     // Never reuse an older process response when publication state is unknown.
-    // The control check is shared for at most 15 seconds, rather than waking
-    // PostgreSQL to refresh every URL every five minutes.
+    // Validate against the shared publication fence for this request. Response
+    // bodies and published records stay cached within the verified revision.
     let namespace = deploymentVersion;
     let maxAge = PERSISTENT_CACHE_MAX_AGE_MS;
     if (publicationCacheEnabled()) {
@@ -318,7 +318,7 @@ export function cachePublicResponses(
     if (requestGeneration !== processGeneration || invalidating) { next(); return; }
 
     // Revision validation already precedes every process lookup. Keep warm
-    // responses for the revision lifetime instead of re-downloading every 15s.
+    // responses for the revision lifetime.
     const processTtl = publicationCacheEnabled() ? maxAge : PROCESS_CACHE_TTL_MS;
     const cacheMethod = req.method === "HEAD" ? "GET" : req.method;
     const cacheKey = `${keyPrefix}:${cacheMethod}:${normalizedUrl}`;
@@ -376,7 +376,7 @@ export function cachePublicResponses(
     const remember = (body: unknown) => {
       const cacheableStatus = res.statusCode === 200 || res.statusCode === 404 || res.statusCode === 301;
       if (
-        cacheableStatus && requestGeneration === processGeneration && !invalidating &&
+        cacheableStatus && res.locals.skipPublicResponseCache !== true && requestGeneration === processGeneration && !invalidating &&
         !res.getHeader("Set-Cookie") &&
         !/\bprivate\b/i.test(String(res.getHeader("Cache-Control") ?? "")) &&
         !/(?:^|,)\s*(?:cookie|authorization|\*)\s*(?:,|$)/i.test(String(res.getHeader("Vary") ?? "")) &&

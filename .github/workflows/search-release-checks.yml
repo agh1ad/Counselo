@@ -1,0 +1,28 @@
+name: Search release checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --global pnpm@11.25.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run typecheck
+      - run: pnpm test
+      - run: pnpm --filter @workspace/legal-site build
+      - run: pnpm --filter @workspace/api-server build
+      - run: pnpm --filter @workspace/legal-site seo:validate
+      - run: pnpm --filter @workspace/legal-site seo:verify-freshness
+      - run: pnpm --filter @workspace/legal-site seo:verify-outage

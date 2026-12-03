@@ -46,7 +46,7 @@ export default function LegalLibrary() {
   const schemas = [{
     "@context": "https://schema.org", "@type": "CollectionPage", "@id": `https://counselo-legal.com${libraryPath}#webpage`,
     name: c.title, description: c.description, url: `https://counselo-legal.com${libraryPath}`, inLanguage: lang,
-    dateModified: "2026-11-03", isPartOf: { "@id": COUNSELO_ENTITY_IDS.website }, about: { "@id": COUNSELO_ENTITY_IDS.organization },
+    isPartOf: { "@id": COUNSELO_ENTITY_IDS.website }, about: { "@id": COUNSELO_ENTITY_IDS.organization },
     breadcrumb: { "@id": `https://counselo-legal.com${libraryPath}#breadcrumb` },
     hasPart: { "@id": `https://counselo-legal.com${ar ? "/blog/ar" : "/blog"}#collection` },
     relatedLink: `https://counselo-legal.com${ar ? "/ar" : ""}/our-work`,

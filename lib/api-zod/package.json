@@ -5,6 +5,8 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./build-file-cache": "./src/build-file-cache.ts",
+    "./rendered-routes": "./src/rendered-routes.ts",
     "./browser": "./src/browser.ts",
     "./legacy-public-work-snapshot": "./src/legacy-public-work-snapshot.ts",
     "./testimonial-governance": "./src/testimonial-governance.ts"

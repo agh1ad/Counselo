@@ -96,7 +96,7 @@ test("dynamic article index and detail share the visible Legal Library hierarchy
     assert.ok(articleHtml.includes(`<a href="${new URL(index).pathname}">`));
     // React retires the complete previous page head on in-app navigation.
     for (const html of [indexHtml, articleHtml]) {
-      const tags = html.match(/<(?:meta (?:name|property)="[^"]+"|link rel="(?:canonical|alternate)"|script type="application\/ld\+json"|title)[^>]*>/g) ?? [];
+      const tags: string[] = html.match(/<(?:meta (?:name|property)="[^"]+"|link rel="(?:canonical|alternate)"|script type="application\/ld\+json"|title)[^>]*>/g) ?? [];
       assert.ok(tags.length > 10);
       assert.ok(tags.every(tag => tag.includes('data-rh="true"')));
       assert.doesNotMatch(html, /<script[^>]*data-rh[^>]*>window\.__SSR_/);

@@ -283,6 +283,7 @@ function PostEditor({ initial, token, onSave, onBack }: {
   const [toast, setToast] = useState<{ msg: string; type: "success" | "error" } | null>(null);
   const [savedReviewDate, setSavedReviewDate] = useState(() => confirmedArticleReviewDate(initial, ARTICLE_CONTEXT[initial.slug]?.editorialUpdatedAt) ?? "");
   const [reviewDate, setReviewDate] = useState(savedReviewDate);
+  const [reviewRevision, setReviewRevision] = useState(initial.updatedAt);
   const contentEdited = form.titleEn !== initial.titleEn || form.titleAr !== initial.titleAr
     || form.bodyEn !== initial.bodyEn || form.bodyAr !== initial.bodyAr
     || form.contentType !== initial.contentType || form.slug !== initial.slug;
@@ -294,12 +295,14 @@ function PostEditor({ initial, token, onSave, onBack }: {
       const response = await fetch(`${API}/admin/blog/posts/${initial.id}/legal-review`, {
         method: "PUT",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ legalReviewedAt: date, expectedUpdatedAt: initial.updatedAt }),
+        body: JSON.stringify({ legalReviewedAt: date, expectedUpdatedAt: reviewRevision }),
       });
       if (!response.ok) {
         const { error } = await response.json() as { error?: string };
         throw new Error(error ?? "Could not save the legal review.");
       }
+      const saved = await response.json() as { updatedAt: string };
+      setReviewRevision(saved.updatedAt);
       setSavedReviewDate(date);
       setReviewDate(date);
       setToast({ msg: date ? "Legal review recorded." : "Legal review removed.", type: "success" });

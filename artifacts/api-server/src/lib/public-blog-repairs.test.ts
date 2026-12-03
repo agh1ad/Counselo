@@ -124,6 +124,7 @@ test("CMS policy links reach the matching section and language directly", () => 
 
 test("published English references use the corresponding English editions without changing intentional language links", () => {
   const cases = [
+    ["saudi-cassation-judicial-costs-payment-deadline", "/blog/ar/khta-shkly-wahd-qd-yghlq-bab-alastynaf-balkaml", "One procedural error may close the door to appeal entirely", "/blog/en/khta-shkly-wahd-qd-yghlq-bab-alastynaf-balkaml"],
     ["saudi-franchise-online-orders-territorial-exclusivity", "/ar/our-work/dlyl-alamtyaz-altjary-fy-alsawdyh", "Saudi Franchise Guide", "/our-work/dlyl-alamtyaz-altjary-fy-alsawdyh"],
     ["saudi-medical-malpractice-insurance-defense-costs", "/sa/ar/services/medical-malpractice/medical-negligence-claims", "request a written consultation from CounselO Legal", "/sa/services/medical-malpractice/medical-negligence-claims"],
     ["hl-shml-thdyth-rswm-alarady-albyda-ardk-fy-alryad-thlath-khtwat-qbl-3-dysmbr", "/ar/our-work/nzaa-aqary-hyn-ykwn-dbt-ntaq-alaltzam-aqwa-mn-alinkar", "study of a real estate dispute concerning part of a parent property", "/our-work/nzaa-aqary-hyn-ykwn-dbt-ntaq-alaltzam-aqwa-mn-alinkar"],
@@ -141,4 +142,14 @@ test("published English references use the corresponding English editions withou
     assert.equal(repaired.bodyAr, link(canonicalAr, "النسخة العربية"));
     assert.deepEqual(repairPublicBlogPost(repaired), repaired);
   }
+});
+
+test("legacy URL-shaped CMS titles use the article heading in public discovery and HTML", () => {
+  const row = { slug: "contracts", titleEn: "Syrian contracts", titleAr: "العقود السورية",
+    seoTitleEn: "/blog/contracts", seoTitleAr: "/blog/العقود", };
+  const publicRecord = repairPublicBlogPost(row);
+  assert.equal(publicRecord.seoTitleEn, row.titleEn);
+  assert.equal(publicRecord.seoTitleAr, row.titleAr);
+  assert.equal(row.seoTitleAr, "/blog/العقود");
+  assert.equal(repairPublicBlogPost({ ...row, seoTitleEn: "A specific editorial title" }).seoTitleEn, "A specific editorial title");
 });

@@ -1,0 +1,21 @@
+# Publishing and search freshness
+
+Each site build writes a public `/search-freshness.json` manifest of rendered page fingerprints and redirect destinations. The IndexNow workflow reads this manifest and the six **production** child sitemaps after a push to main and twice per hour. A Sunday reconciliation checks all URLs even if their change signals stayed the same. The production HTML, PDF or redirect must pass verification before its URL can be sent. An accepted notification records HTTP 200 or 202 in the Actions log.
+
+The workflow uses the site’s existing public IndexNow key. It compares both Arabic and English URLs with the last acknowledged observation, including URLs that leave the sitemap. A withdrawn URL must serve a permanent redirect, 404 or 410. Before the owner publishes the first release, an HTTP 404 on the new manifest records a waiting state. Once observed, the manifest is required on every run. An unexpected 200 on a withdrawn page, temporary outage, canonical mismatch or indexing restriction fails the check. The next run retries pending changes. The existing Google Search Console integration can submit the live sitemaps after CMS edits when the production service account is configured.
+
+## Operations
+
+- The **Published search freshness** workflow serializes runs. Its `search-freshness-state` branch contains the acknowledged public URL digests. The workflow establishes branch access before sending. If the checkpoint push fails after IndexNow accepts a batch, restore the run’s acknowledged checkpoint artifact to that branch before rerunning. The repository’s `scripts/indexnow-production-baseline.json` seeds the first run with observed production responses from December 3, 2026.
+- Open the Actions run for the checked and submitted counts, HTTP receipt and failed URLs. To repeat the reconciliation after a deployment, run the workflow manually or use `pnpm --filter @workspace/scripts run indexnow` with an authenticated GitHub CLI. Running a local build generates files without submitting URLs.
+- A changed static page retaining an older sitemap date is flagged after the notification is acknowledged. Review the affected URL’s editorial history before setting a replacement date. Google, Bing and AI search providers select their own crawl times and displayed excerpts.
+
+The build compares each fully static page’s rendered content with the prior published release. An unchanged fingerprint retains its verified date. For a release with a known substantive edit, set `STATIC_CONTENT_REVISED_AT` to its actual ISO date or timestamp. Only changed or new fingerprints can take that value. Without dated evidence the build leaves the optional date out. The 20-route initial baseline records the December 3 breadcrumb and profile revisions. Pages with live publication cards also omit the optional date because a withdrawal can change those pages independently of a deployment.
+
+## December 3 production audit
+
+The pre-release crawl covered 1,514 HTML pages, 61 PDFs, 395 legacy URLs and seven sitemap files. All 240 Arabic and English article and work-sample pages had the current CMS heading, title and description. The crawl found 118 regional practice pages with a nonreciprocal language fallback and four collection pages whose structured modification dates disagreed with their sitemaps.
+
+The public blog build file and a slash/hyphen variant of the Saudi family-law page also returned HTTP 200. The release directs those aliases to their established public URLs. The release checks exercise edits and withdrawals on the compiled server in both languages.
+
+[URL-level production observations (compressed CSV)](search-freshness-audit/2026-12-03-urls.csv.gz) · [Audit totals and method](search-freshness-audit/2026-12-03-summary.json)

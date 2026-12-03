@@ -1,10 +1,11 @@
+import { editorialRevision, saveEditorialRevision } from "../lib/editorial-revision.js";
 import { Router } from "express";
 import { db, workSamplesTable } from "@workspace/db";
-import { desc, eq, getTableColumns } from "drizzle-orm";
+import { and, desc, eq, getTableColumns, sql } from "drizzle-orm";
 import { requireAdmin } from "../middlewares/auth.js";
 import { parsePositiveId } from "../lib/blog-input.js";
 import { WorkInputError, parseWorkSampleInput } from "../lib/work-input.js";
-import { notifyWorkPublished, notifyWorkRemoved } from "../lib/google-indexing.js";
+import { notifySitemapUpdated } from "../lib/google-indexing.js";
 import { assignInternalLinks } from "../lib/internal-link-assignment.js";
 import { selectPublicTestimonials, workJurisdictionRegion } from "@workspace/api-zod";
 import {
@@ -46,13 +47,17 @@ function publicTestimonials(sample: { testimonials?: unknown[]; testimonialGover
   return selectPublicTestimonials(sample.testimonials);
 }
 
-router.get("/work", async (_req, res) => {
+export async function publishedWorkCards() {
   const samples = await publishedWorkSummaries();
-  res.json(samples.map(sample => publicWorkDocumentMetadata(sample)).map(repairPublicWorkSample).map((sample) => ({
+  return samples.map(sample => publicWorkDocumentMetadata(sample)).map(repairPublicWorkSample).map((sample) => ({
     ...sample,
     testimonials: publicTestimonials(sample),
     hasFile: sample.fileSize > 0,
-  })));
+  }));
+}
+
+router.get("/work", async (_req, res) => {
+  res.json(await publishedWorkCards());
 });
 
 router.get("/work/:slug/file", createWorkAttachmentHandler(publishedWorkFileBySlug));
@@ -153,7 +158,7 @@ router.post("/admin/work", requireAdmin, async (req, res) => {
       .returning(adminColumns), () => res.setHeader("X-CounselO-Cache-Status", "bypass"));
     if (sample.published) {
       await invalidatePublicResponseCache();
-      notifyWorkPublished(sample.slug);
+      notifySitemapUpdated();
     }
     res.status(201).json({ ...sample, hasFile: sample.fileSize > 0 });
   } catch (error) {
@@ -177,7 +182,10 @@ router.put("/admin/work/:id", requireAdmin, async (req, res) => {
     res.status(400).json({ error: (error as Error).message });
     return;
   }
-  const [before] = await db.select().from(workSamplesTable).where(eq(workSamplesTable.id, id));
+  // Private edits preserve the public timestamp. PostgreSQL's row version also detects those concurrent saves.
+  const [stored] = await db.select({ sample: workSamplesTable, revision: sql<string>`xmin::text` })
+    .from(workSamplesTable).where(eq(workSamplesTable.id, id));
+  const before = stored?.sample;
   if (!before) {
     res.status(404).json({ error: "Not found" });
     return;
@@ -227,21 +235,21 @@ router.put("/admin/work/:id", requireAdmin, async (req, res) => {
         };
       }
     }
-    const [sample] = await withPublicContentMutation(() => db
-      .update(workSamplesTable)
-      .set({ ...values, ...linkValues, updatedAt: new Date() })
-      .where(eq(workSamplesTable.id, id))
-      .returning(adminColumns), () => res.setHeader("X-CounselO-Cache-Status", "bypass"));
+    const patch = { ...values, ...linkValues };
+    const revision = editorialRevision(before, patch);
+    const sameVersion = and(eq(workSamplesTable.id, id), sql`xmin::text = ${stored.revision}`);
+    const [sample] = await saveEditorialRevision(revision,
+      () => db.update(workSamplesTable).set({ ...patch, updatedAt: revision.updatedAt }).where(sameVersion).returning(adminColumns),
+      () => db.select(adminColumns).from(workSamplesTable).where(sameVersion),
+      () => res.setHeader("X-CounselO-Cache-Status", "bypass"),
+    );
     if (!sample) {
-      res.status(404).json({ error: "Not found" });
+      res.status(409).json({ error: "The work sample changed while it was being saved. Reload it and try again." });
       return;
     }
-    if (sample.published) {
+    if (revision.publicChanged) {
       await invalidatePublicResponseCache();
-      notifyWorkPublished(sample.slug);
-    } else if (before.published) {
-      await invalidatePublicResponseCache();
-      notifyWorkRemoved(sample.slug);
+      notifySitemapUpdated();
     }
     res.json({ ...sample, hasFile: sample.fileSize > 0 });
   } catch (error) {
@@ -275,7 +283,7 @@ router.delete("/admin/work/:id", requireAdmin, async (req, res) => {
   }
   if (deleted.published) {
     await invalidatePublicResponseCache();
-    notifyWorkRemoved(deleted.slug);
+    notifySitemapUpdated();
   }
   res.json({ deleted: true });
 });

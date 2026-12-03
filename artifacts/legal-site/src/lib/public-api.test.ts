@@ -51,3 +51,25 @@ test("work JSON normalization preserves verified document edition metadata", asy
     globalThis.fetch = originalFetch;
   }
 });
+
+test("concurrent reads share one fetch and a subsequent read revalidates the publication", async () => {
+  const originalFetch = globalThis.fetch;
+  let title = "Original";
+  let requests = 0;
+  globalThis.fetch = async (_url, options) => {
+    requests++;
+    assert.equal(options?.cache, "no-cache");
+    return Response.json({ title });
+  };
+  try {
+    const path = "/api/work/publication-revision";
+    const results = await Promise.all([fetchPublicJson(path), fetchPublicJson(path)]);
+    assert.equal(requests, 1);
+    assert.deepEqual(results, [{ title }, { title }]);
+    title = "Revised";
+    assert.deepEqual(await fetchPublicJson(path), { title });
+    assert.equal(requests, 2);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});

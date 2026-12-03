@@ -1,15 +1,8 @@
 import { currentBrandRecord, currentWorkTeamRecord } from "@workspace/api-zod/browser";
 
 const PRODUCTION_ORIGIN = "https://counselo-legal.com";
-const PUBLIC_JSON_REUSE_MS = 15_000;
-const MAX_PUBLIC_JSON_CACHE_ENTRIES = 100;
-
-type PublicJsonCacheEntry = {
-  expiresAt: number;
-  promise: Promise<unknown>;
-};
-
-const publicJsonCache = new Map<string, PublicJsonCacheEntry>();
+const MAX_PENDING_PUBLIC_REQUESTS = 100;
+const pendingRequests = new Map<string, Promise<unknown>>();
 
 export class PublicContentError extends Error {
   constructor(public readonly status: number) {
@@ -20,14 +13,6 @@ export class PublicContentError extends Error {
 
 export function isMissingPublicContent(error: unknown): boolean {
   return error instanceof PublicContentError && (error.status === 404 || error.status === 410);
-}
-
-function trimPublicJsonCache(): void {
-  while (publicJsonCache.size > MAX_PUBLIC_JSON_CACHE_ENTRIES) {
-    const oldestKey = publicJsonCache.keys().next().value as string | undefined;
-    if (!oldestKey) return;
-    publicJsonCache.delete(oldestKey);
-  }
 }
 
 /**
@@ -43,23 +28,14 @@ export function publicApiUrl(path: string, development = import.meta.env?.DEV ??
 }
 
 export async function fetchPublicJson<T>(path: string): Promise<T> {
-  const now = Date.now();
-  const cached = publicJsonCache.get(path);
-  if (cached && cached.expiresAt > now) {
-    return cached.promise as Promise<T>;
-  }
-  if (cached) publicJsonCache.delete(path);
+  const pending = pendingRequests.get(path);
+  if (pending) return pending as Promise<T>;
 
-  // Multiple public components can request the same blog/work inventory on
-  // mount, focus, or interval refresh. Share both concurrent requests and the
-  // same 15-second freshness window already enforced by the server so those
-  // components do not generate duplicate origin traffic.
+  // Share concurrent component reads. Every subsequent request revalidates
+  // the HTTP representation, including objects cached before this release.
   const promise = (async () => {
     const response = await fetch(publicApiUrl(path), {
-      // Let the response Cache-Control policy decide reuse. Public API responses
-      // keep max-age=0 for browsers, so freshness/revalidation behavior is
-      // preserved while shared caches can honor s-maxage.
-      cache: "default",
+      cache: "no-cache",
       headers: { Accept: "application/json" },
     });
     const contentType = response.headers.get("content-type") ?? "";
@@ -82,18 +58,10 @@ export async function fetchPublicJson<T>(path: string): Promise<T> {
     return data as T;
   })();
 
-  publicJsonCache.set(path, {
-    expiresAt: now + PUBLIC_JSON_REUSE_MS,
-    promise,
-  });
-  trimPublicJsonCache();
-
+  if (pendingRequests.size < MAX_PENDING_PUBLIC_REQUESTS) pendingRequests.set(path, promise);
   try {
     return await promise;
-  } catch (error) {
-    if (publicJsonCache.get(path)?.promise === promise) {
-      publicJsonCache.delete(path);
-    }
-    throw error;
+  } finally {
+    if (pendingRequests.get(path) === promise) pendingRequests.delete(path);
   }
 }

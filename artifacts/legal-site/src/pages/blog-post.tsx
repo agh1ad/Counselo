@@ -238,11 +238,9 @@ export default function BlogPost() {
 
   const title = useAr ? post.titleAr : post.titleEn;
   const excerpt = useAr ? post.excerptAr : post.excerptEn;
-  const seoTitle = post.slug === "contractual-liability-in-commercial-transactions" && useAr
-    ? "المسؤولية العقدية في المعاملات التجارية: دليل عملي"
-    : useAr
-      ? safeSeoTitle(post.seoTitleAr, post.titleAr)
-      : safeSeoTitle(post.seoTitleEn, post.titleEn);
+  const seoTitle = useAr
+    ? safeSeoTitle(post.seoTitleAr, post.titleAr)
+    : safeSeoTitle(post.seoTitleEn, post.titleEn);
   const rawSeoDesc = useAr ? (post.seoDescriptionAr || post.excerptAr) : (post.seoDescriptionEn || post.excerptEn);
   const seoDesc = normalizeDescription(rawSeoDesc, excerpt);
   const category = useAr ? post.categoryAr : post.categoryEn;

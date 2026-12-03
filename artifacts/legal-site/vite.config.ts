@@ -1,6 +1,6 @@
 import { defineConfig, type Plugin } from "vite";
 import { isRetiredPublicPath, retiredPageHtml, RETIRED_RESPONSE_HEADERS } from "../../lib/api-zod/src/retired-public-routes";
-import { migratedPublicPageRedirect } from "../../lib/api-zod/src/public-site-policy";
+import { migratedPublicPageRedirect, PUBLIC_CACHE_POLICY } from "../../lib/api-zod/src/public-site-policy";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
@@ -45,7 +45,7 @@ function migratedAndRetiredPagesPlugin(): Plugin {
   const middleware = (req: { url?: string; method?: string }, res: import("node:http").ServerResponse, next: () => void) => {
     const migrated = req.method === "GET" || req.method === "HEAD" ? migratedPublicPageRedirect(req.url ?? "/") : undefined;
     if (migrated) {
-      res.writeHead(301, { Location: migrated, "Cache-Control": "public, max-age=86400" });
+      res.writeHead(301, { Location: migrated, "Cache-Control": PUBLIC_CACHE_POLICY.redirect });
       res.end();
       return;
     }

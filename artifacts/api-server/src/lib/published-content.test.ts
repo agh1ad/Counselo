@@ -118,7 +118,7 @@ test("reviewed editions survive publication snapshot serialization and restart w
     assert.equal("sourceFileSHA256" in publicRecord, false);
   }
   await assert.rejects(files().read(source.slug, noDatabase, { allowDatabaseFallback: false }), { name: "PublicWorkFileUnavailableError" });
-  await files().prime([file]);
+  await files().prime(async () => [file]);
   const restartedData = data(), restartedFiles = files();
   t.mock.method(publicationDataCache, "read", restartedData.read.bind(restartedData));
   t.mock.method(publicWorkFileCache, "read", restartedFiles.read.bind(restartedFiles));

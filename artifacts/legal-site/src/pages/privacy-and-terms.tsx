@@ -25,7 +25,7 @@ export default function PrivacyAndTerms() {
       preferPageMetadata contentLanguage={lang} sharedLanguageAlternates={COUNSELO_PRIVACY_TERMS_PATHS} schema={[
         {
           "@context": "https://schema.org", "@type": "WebPage", "@id": url + "#webpage", url, name: title, description,
-          inLanguage: lang, dateModified: "2026-12-03", isPartOf: { "@id": COUNSELO_ENTITY_IDS.website },
+          inLanguage: lang, isPartOf: { "@id": COUNSELO_ENTITY_IDS.website },
           publisher: { "@id": COUNSELO_ENTITY_IDS.organization },
           breadcrumb: { "@id": url + "#breadcrumb" },
           hasPart: [{ "@type": "WebPageElement", "@id": url + "#privacy", name: privacy.heading }, { "@type": "WebPageElement", "@id": url + "#terms", name: terms.heading }],

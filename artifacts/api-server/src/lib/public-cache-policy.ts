@@ -1,5 +1,7 @@
+import { displaysPublicationCards } from "@workspace/api-zod/rendered-routes";
+
 const LEGAL_UPDATE_PAGE_PATH =
-  /^\/(?:ar\/)?legal-updates(?:\/.*)?$|^\/(?:sa|uae|syr)(?:\/ar)?\/legal-updates(?:\/.*)?$|^\/(?:sa|uae|syr)(?:\/ar)?(?:\/services\/[^/]+(?:\/[^/]+)?)?$/;
+  /^\/(?:ar\/)?legal-updates(?:\/.*)?$|^\/(?:sa|uae|syr)(?:\/ar)?\/legal-updates(?:\/.*)?$|^\/(?:sa|uae|syr)(?:\/ar)?$/;
 
 export function isDiscoveryPath(path: string): boolean {
   return (
@@ -10,12 +12,6 @@ export function isDiscoveryPath(path: string): boolean {
     path === "/legal-updates-sitemap" ||
     /^\/sitemap-legal-updates(?:-[1-9]\d*)?\.xml$/.test(path)
   );
-}
-
-export function publicCacheControl(path: string): string {
-  return isDiscoveryPath(path)
-    ? "public, max-age=0, s-maxage=300, stale-while-revalidate=600, must-revalidate"
-    : "public, max-age=0, s-maxage=15, stale-while-revalidate=30, must-revalidate";
 }
 
 export function isDatabaseBackedPublicApiPath(path: string): boolean {
@@ -46,6 +42,7 @@ export function isCacheablePublicPagePath(path: string): boolean {
     path === "/ar/our-work" ||
     path.startsWith("/our-work/") ||
     path.startsWith("/ar/our-work/") ||
+    displaysPublicationCards(path) ||
     LEGAL_UPDATE_PAGE_PATH.test(path) ||
     isDiscoveryPath(path)
   );

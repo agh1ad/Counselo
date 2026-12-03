@@ -159,10 +159,10 @@ test("Arabic snippets remove repeated countries and never truncate into fragment
   assert.match(description, /بشأن حالتك\.$/);
 });
 
-test("prerendered public HTML has a short shared-cache window", () => {
+test("prerendered public HTML revalidates before reuse", () => {
   assert.equal(
     PUBLIC_CACHE_POLICY.prerenderedHtml,
-    "public, max-age=300, must-revalidate",
+    "public, no-cache, must-revalidate",
   );
 });
 

@@ -137,11 +137,14 @@ export class PublicWorkFileCache {
     return load();
   }
 
-  async prime(files: PublicWorkFile[]): Promise<void> {
+  async prime(loadFiles: () => Promise<PublicWorkFile[]>): Promise<void> {
     if (!this.enabled) return;
     const state = await this.coordinator.state();
     if (!state.cacheable) throw new PublicWorkFileUnavailableError();
     this.selectEpoch(state.epoch);
+    // Bind the entire inventory read to its revision. A slower publish cannot
+    // overwrite files from a newer publication that has already completed.
+    const files = await loadFiles();
     const store = this.storage();
     await Promise.all(files.map(async (file) => {
       const source = JSON.stringify({ version: 1, createdAt: Date.now(), file });

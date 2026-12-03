@@ -4,7 +4,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { SiteBreadcrumbs } from "@/components/seo/site-breadcrumbs";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { breadcrumbSchema, siteHomeCrumb, COUNSELO_ABOUT_PATHS, COUNSELO_PRIVACY_TERMS_PATHS, COUNSELO_ORGANIZATION, COUNSELO_WEBSITE, OMAR_AL_BAGHDADI, OMAR_PORTRAIT, COOPERATING_OFFICES, COUNSELO_ENTITY_IDS, ENTITY_BASE_URL } from "@workspace/api-zod/browser";
-import { ABOUT_UPDATED, globalAboutContent, aboutRegions } from "@/components/about/global-about-content";
+import { globalAboutContent, aboutRegions } from "@/components/about/global-about-content";
 import { GlobalTeamDirectory } from "@/components/about/global-team-directory";
 import { EngagementStandards } from "@/components/legal/engagement-standards";
 import { AboutFounder } from "@/components/about/about-founder";
@@ -37,7 +37,7 @@ export default function GlobalAbout() {
     {
       "@context": "https://schema.org", "@type": "AboutPage",
       "@id": `${url}#webpage`, url, name: c.label, description: c.description,
-      dateModified: ABOUT_UPDATED, inLanguage: language,
+      inLanguage: language,
       isPartOf: { "@id": COUNSELO_ENTITY_IDS.website },
       mainEntity: { "@id": COUNSELO_ENTITY_IDS.organization },
       mentions: offices.map(office => ({ "@id": office["@id"] })),

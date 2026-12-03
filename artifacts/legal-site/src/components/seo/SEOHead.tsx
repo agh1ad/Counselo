@@ -287,13 +287,13 @@ export function SEOHead({
   ];
   const absoluteUrl = (path: string) =>
     path.startsWith("http") ? path : `https://counselo-legal.com${path}`;
-  const directoryAlternates = !noRegionPrefix && basePath === "/services"
+  const serviceAlternates = !noRegionPrefix && /^\/services(?:\/[^/]+)?$/.test(basePath)
     ? buildHreflangLinks(prefixedPath).map(entry => {
         const [hrefLang, href] = entry.split("|");
         return { hrefLang, href };
       })
     : undefined;
-  const routeAlternates = regionalLanguageAlternates ?? directoryAlternates;
+  const routeAlternates = regionalLanguageAlternates ?? serviceAlternates;
   const hreflangAlternates = routeAlternates
     ? routeAlternates.map((alternate) => ({
         hrefLang: alternate.hrefLang,

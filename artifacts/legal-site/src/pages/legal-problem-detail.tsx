@@ -1,7 +1,6 @@
 import { breadcrumbSchema, jurisdictionCrumb, siteHomeCrumb, regionalContactPath } from "@workspace/api-zod/browser";
 import { ServiceExperience, ServiceContact } from "@/components/legal/service-experience";
 import { problemPageCopy } from "@/lib/experience-page-copy";
-import { SERVICE_EXPERIENCE_UPDATED_AT } from "@/lib/service-experience-content";
 import { problemContentDescription } from "@/lib/problem-content-quality";
 import { serviceSearchCopy } from "@/lib/search-intent-copy";
 import { saudiMatterSearch } from "@/lib/saudi-matter-search";
@@ -15,7 +14,7 @@ import { LatestContentCarousels } from "@/components/content/latest-content-caro
 import { LEGAL_PROBLEM_REDIRECTS, getLegalProblemLanguageAlternates, getLegalProblemPage, getTopicalLegalProblemPages, legalProblemPath } from "@/lib/legal-problem-pages";
 import { getRegionalLegalSources, type LegalSource } from "@/lib/regional-legal-sources";
 import { buildArabicProblemTitle, buildEnglishProblemTitle } from "@/lib/problem-snippet";
-import { COUNSELO_ENTITY_IDS, COUNSELO_ORGANIZATION, OMAR_AL_BAGHDADI, getConsultationPrice, CONSULTATION_PRICES_UPDATED_AT } from "@workspace/api-zod/browser";
+import { COUNSELO_ENTITY_IDS, COUNSELO_ORGANIZATION, OMAR_AL_BAGHDADI, getConsultationPrice } from "@workspace/api-zod/browser";
 import { getMatterAnswer } from "@/lib/matter-answer";
 import { matterSourceGuidance } from "@/lib/matter-source-guidance";
 import { SaudiDiscussionLink } from "@/components/legal/saudi-discussion-link";
@@ -107,7 +106,6 @@ export default function LegalProblemDetail() {
           "headline": topicTitle,
           "description": description,
           "url": `https://counselo-legal.com${regionPrefix}${canonical}`,
-          "dateModified": pageCopy.updatedAt ?? (consultationPrice ? CONSULTATION_PRICES_UPDATED_AT : SERVICE_EXPERIENCE_UPDATED_AT),
           "citation": sources.map(source => source.href),
           "author": { "@id": COUNSELO_ENTITY_IDS.omar },
           "publisher": { "@id": "https://counselo-legal.com/#organization" },

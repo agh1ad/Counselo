@@ -1,12 +1,11 @@
 import { breadcrumbSchema, jurisdictionCrumb, siteHomeCrumb, regionalContactPath } from "@workspace/api-zod/browser";
 import { ServiceExperience, ServiceContact } from "@/components/legal/service-experience";
 import { servicePageCopy } from "@/lib/experience-page-copy";
-import { SERVICE_EXPERIENCE_UPDATED_AT } from "@/lib/service-experience-content";
 import { SAUDI_FAMILY_COVERAGE_SOURCES } from "@/components/legal/saudi-family-service-content";
 import { serviceLegalOverview } from "@/lib/service-legal-overviews";
 import { serviceFrameworkSources } from "@/lib/service-framework-sources";
 import { serviceSearchCopy } from "@/lib/search-intent-copy";
-import { SAUDI_SERVICE_SEARCH_UPDATED_AT, saudiServiceSearch } from "@/lib/saudi-service-search";
+import { saudiServiceSearch } from "@/lib/saudi-service-search";
 import * as m from "framer-motion/m";
 import { useParams, Link } from "wouter";
 import { Button } from "@/components/ui/button";
@@ -21,7 +20,7 @@ import { LatestContentCarousels } from "@/components/content/latest-content-caro
 import { getRegionalLegalSources } from "@/lib/regional-legal-sources";
 import { sourceBackedSearchGuidance } from "@/lib/source-backed-search-guidance";
 import { getLegalProblemPages } from "@/lib/legal-problem-pages";
-import { COUNSELO_ENTITY_IDS, getConsultationPrice, CONSULTATION_PRICES_UPDATED_AT } from "@workspace/api-zod/browser";
+import { COUNSELO_ENTITY_IDS, getConsultationPrice } from "@workspace/api-zod/browser";
 import { SaudiDiscussionLink } from "@/components/legal/saudi-discussion-link";
 import { ConsultationPriceCard, consultationPriceLabel } from "@/components/legal/consultation-price";
 import { consultationSchema } from "@/lib/consultation-schema";
@@ -153,7 +152,6 @@ export default function ServiceDetail() {
       "name": seoTitle,
       "description": seoDesc,
       "inLanguage": inLanguage,
-      "dateModified": saudiSearch ? SAUDI_SERVICE_SEARCH_UPDATED_AT : consultationPrice ? CONSULTATION_PRICES_UPDATED_AT : SERVICE_EXPERIENCE_UPDATED_AT,
       "citation": [...new Set([...legalSources.map(source => source.href), ...(region === "sa" && id === "family-law" ? SAUDI_FAMILY_COVERAGE_SOURCES : [])])],
       "publisher": {
         "@id": COUNSELO_ENTITY_IDS.organization,

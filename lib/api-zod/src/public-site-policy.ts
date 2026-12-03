@@ -49,17 +49,27 @@ export const ABDULLAH_PROFILE_ALTERNATES = [
   { hrefLang: "x-default", href: ABDULLAH_PROFILE_PATHS.en },
 ];
 
+const REVALIDATE = "public, no-cache, must-revalidate";
+
 export const PUBLIC_CACHE_POLICY = {
+  revalidate: REVALIDATE,
   immutableAsset: "public, max-age=31536000, immutable",
-  crawlControl: "public, max-age=3600, must-revalidate",
-  prerenderedHtml: "public, max-age=300, must-revalidate",
+  crawlControl: REVALIDATE,
+  prerenderedHtml: REVALIDATE,
   // CMS-backed HTML, sitemaps, and feeds must never reuse a pre-publication
   // response. This also prevents an edge from retaining a transient 404 for a
   // newly published blog or work URL.
   dynamicHtml: "no-store",
-  redirect: "public, max-age=86400",
+  redirect: REVALIDATE,
   notFound: "no-store",
 } as const;
+
+/** Only bundler-generated, content-addressed URLs can be reused across releases. */
+export function staticFileCacheControl(relativeFilename: string): string {
+  return /^assets\/[^/]+-[\w-]{8,}\.[a-z0-9]+$/i.test(relativeFilename)
+    ? PUBLIC_CACHE_POLICY.immutableAsset
+    : PUBLIC_CACHE_POLICY.revalidate;
+}
 
 export const PUBLIC_REGION_PREFIXES = REGIONAL_SEO_REGISTRY.flatMap((entry) => [
   entry.pathPrefix,
@@ -334,15 +344,6 @@ function escapeXml(value: string): string {
     .replace(/'/g, "&apos;");
 }
 
-function dateOnly(value: string | Date | null | undefined): string | undefined {
-  if (!value) return undefined;
-  return value instanceof Date ? value.toISOString().slice(0, 10) : value.slice(0, 10);
-}
-
-function latestDate(values: Array<string | Date | null | undefined>): string | undefined {
-  return values.map(dateOnly).filter((value): value is string => Boolean(value)).sort().at(-1);
-}
-
 export function buildHreflangLinks(path: string): string[] {
   const profileAlternates = [ABDULLAH_PROFILE_ALTERNATES, OMAR_ABDULLAH_PROFILE_ALTERNATES, BAGHDADI_LAW_PROFILE_ALTERNATES]
     .find(alternates => alternates.some(({ href }) => href === path));
@@ -391,7 +392,7 @@ export function buildHreflangLinks(path: string): string[] {
     return [
       [profile.hreflang.en, `/uae${basePath}`],
       [profile.hreflang.ar, `/uae/ar${basePath}`],
-      ["x-default", "/"],
+      ["x-default", basePath.startsWith("/services/") ? `/uae${basePath}` : "/"],
     ].map(([language, target]) => `${language}|${canonicalPublicUrl(target)}`);
   }
   const basePath = path.replace(new RegExp(`^/(${REGION_PREFIX_PATTERN})(/ar)?`), "");
@@ -404,7 +405,7 @@ export function buildHreflangLinks(path: string): string[] {
       [entry.hreflang.en, `${entry.pathPrefix}${basePath}`],
       [entry.hreflang.ar, `${entry.pathPrefix}/ar${basePath}`],
     ]),
-    ["x-default", "/"],
+    ["x-default", serviceSlug && eligibleRegions.length ? `${eligibleRegions[0].pathPrefix}${basePath}` : "/"],
   ].map(([language, target]) => `${language}|${canonicalPublicUrl(target)}`);
 }
 
@@ -490,7 +491,8 @@ export function buildWorkDocumentSitemapEntries(
       fileMimeType: sample.fileMimeType ?? "",
     });
     if (!path) continue;
-    const modified = dateOnly(sample.documentEditionPublishedAt) ?? dateOnly(sample.updatedAt) ?? dateOnly(sample.date);
+    // Editing the case summary does not republish its attached file.
+    const modified = articleModifiedAt(sample.documentEditionPublishedAt);
     entries.set(path, `  <url>\n    <loc>${escapeXml(canonicalPublicUrl(path))}</loc>${modified ? `\n    <lastmod>${escapeXml(modified)}</lastmod>` : ""}\n  </url>`);
   }
   return [...entries.values()];
@@ -516,7 +518,7 @@ export function buildDynamicSitemap(
     post.bilingual === true || hasQualityBilingualBlogContent(post),
   );
   const entries = bilingualPosts.flatMap((post) => {
-    const modified = dateOnly(articleModifiedAt(ARTICLE_CONTEXT[post.slug]?.editorialUpdatedAt, post.updatedAt, post.date)) ?? post.date;
+    const modified = articleModifiedAt(ARTICLE_CONTEXT[post.slug]?.editorialUpdatedAt, post.updatedAt, post.date) ?? post.date;
     const links = blogLanguageAlternates(post.slug);
     return [
       sitemapEntry(canonicalPublicUrl(blogPath(post.slug, "en")), modified, links),
@@ -524,7 +526,7 @@ export function buildDynamicSitemap(
     ];
   });
   const workEntries = publishedSamples.flatMap((sample) => {
-    const modified = dateOnly(workModifiedAt(sample.slug, sample.updatedAt, sample.date)) ?? sample.date;
+    const modified = workModifiedAt(sample.slug, sample.updatedAt, sample.date) ?? sample.date;
     const enPath = `/our-work/${sample.slug}`;
     const arPath = `/ar/our-work/${sample.slug}`;
     if (!sample.titleEn) return [sitemapEntry(canonicalPublicUrl(arPath), modified, [["x-default", canonicalPublicUrl(arPath)] as [string, string]])];
@@ -532,28 +534,14 @@ export function buildDynamicSitemap(
     const links: Array<[string, string]> = [["en", canonicalPublicUrl(enPath)], ["ar", canonicalPublicUrl(arPath)], ["x-default", canonicalPublicUrl(enPath)]];
     return [sitemapEntry(canonicalPublicUrl(enPath), modified, links), sitemapEntry(canonicalPublicUrl(arPath), modified, links)];
   });
-  const addIndexLastmod = (url: string, date: string | undefined) => {
-    if (!date) return;
-    xml = xml.replace(/<url>[\s\S]*?<\/url>/g, entry => {
-      if (!entry.includes(`<loc>${url}</loc>`)) return entry;
-      const previous = [...entry.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(match => match[1]);
-      const modified = latestDate([...previous, date]);
-      return entry.replace(/\s*<lastmod>[^<]*<\/lastmod>/g, "")
-        .replace(/\s*<\/url>/, `\n    <lastmod>${modified}</lastmod>\n  </url>`);
-    });
-  };
-  const latestBlog = latestDate(bilingualPosts.map((post) => articleModifiedAt(ARTICLE_CONTEXT[post.slug]?.editorialUpdatedAt, post.updatedAt, post.date) ?? post.date));
-  addIndexLastmod(canonicalPublicUrl("/blog"), latestBlog);
-  addIndexLastmod(canonicalPublicUrl("/blog/ar"), latestBlog);
-  const latestWork = latestDate(publishedSamples.map((sample) => workModifiedAt(sample.slug, sample.updatedAt, sample.date) ?? sample.date));
-  const latestLibrary = latestDate([
-    ...bilingualPosts.map((post) => articleModifiedAt(ARTICLE_CONTEXT[post.slug]?.editorialUpdatedAt, post.updatedAt, post.date) ?? post.date),
-    ...publishedSamples.map((sample) => workModifiedAt(sample.slug, sample.updatedAt, sample.date) ?? sample.date),
-  ]);
-  addIndexLastmod(canonicalPublicUrl("/legal-library"), latestLibrary);
-  addIndexLastmod(canonicalPublicUrl("/ar/legal-library"), latestLibrary);
-  addIndexLastmod(canonicalPublicUrl("/our-work"), latestWork);
-  addIndexLastmod(canonicalPublicUrl("/ar/our-work"), latestWork);
+  // Older build artifacts could contain a hub date derived from a single row.
+  // A withdrawn or renamed row changes a listing without advancing that date.
+  xml = xml.replace(/<url>[\s\S]*?<\/url>/g, entry => {
+    const path = entry.match(/<loc>https:\/\/counselo-legal\.com([^<]*)<\/loc>/)?.[1];
+    return path && /^(?:\/blog(?:\/ar)?|(?:\/ar)?\/(?:our-work|legal-library))$/.test(path)
+      ? entry.replace(/\s*<lastmod>[^<]*<\/lastmod>/g, "")
+      : entry;
+  });
   const allEntries = [...entries, ...workEntries, ...buildWorkDocumentSitemapEntries(publishedSamples)];
   return xml.replace("</urlset>", `${allEntries.length ? `\n${allEntries.join("\n")}\n` : ""}</urlset>`);
 }

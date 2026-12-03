@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { Router, type RequestHandler } from "express";
 import {
-  publicWorkDocumentPath, publicWorkDocumentTextPath, type WorkDocumentMetadata,
+  PUBLIC_CACHE_POLICY, publicWorkDocumentPath, publicWorkDocumentTextPath, type WorkDocumentMetadata,
 } from "@workspace/api-zod";
 import { PUBLIC_WORK_DOCUMENT_TEXTS, type PublicWorkDocumentText } from "./public-work-document-texts.js";
 import { resolveWorkDocumentRevision, type WorkDocumentRevisionResolver } from "./work-document-revisions.js";
@@ -96,7 +96,7 @@ export function createWorkAttachmentHandler(
     res.removeHeader("X-Frame-Options");
     res.setHeader("Content-Security-Policy", "frame-ancestors 'self'");
     res.setHeader("Cross-Origin-Resource-Policy", "same-origin");
-    res.setHeader("Cache-Control", "public, max-age=3600, must-revalidate");
+    res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.revalidate);
     res.setHeader("Content-Type", sample.fileMimeType);
     res.setHeader("Content-Length", String(data.length));
     const disposition = req.query.download === "1" ? "attachment" : "inline";

@@ -1,12 +1,11 @@
+import { isDeepStrictEqual } from "node:util";
+import { editorialRevision, saveEditorialRevision } from "../lib/editorial-revision.js";
 import { Router } from "express";
 import { db, blogPostsTable } from "@workspace/db";
 import { and, desc, eq, sql } from "drizzle-orm";
 import { requireAdmin } from "../middlewares/auth.js";
 import { adminLoginHandler, adminLoginLimiter } from "../middlewares/admin-login.js";
-import {
-  notifyPublished,
-  notifyRemoved,
-} from "../lib/google-indexing.js";
+import { notifySitemapUpdated } from "../lib/google-indexing.js";
 import {
   BlogInputError,
   parseBlogLegalReviewDate,
@@ -57,7 +56,7 @@ function adminPageOffset(value: unknown): number {
   return Number.isSafeInteger(parsed) && parsed >= 0 ? parsed : 0;
 }
 
-function serializePublicBlogPost(post: typeof blogPostsTable.$inferSelect) {
+export function serializePublicBlogPost(post: typeof blogPostsTable.$inferSelect) {
   const reviewDate = confirmedArticleReviewDate(post, ARTICLE_CONTEXT[post.slug]?.editorialUpdatedAt);
   return sanitizeBlogPost({
     ...post,
@@ -76,11 +75,10 @@ router.get("/blog/posts", async (_req, res) => {
   );
 });
 
-router.get("/blog/posts/discovery", async (_req, res) => {
+export async function publishedBlogCards() {
   // Reuse the shared published snapshot; return only discovery fields below.
   const posts = await publishedBlogs();
-  res.json(
-    posts
+  return posts
       .map(repairPublicBlogPost)
       .filter(hasQualityBilingualBlogContent)
       .map((post) => ({
@@ -105,8 +103,11 @@ router.get("/blog/posts/discovery", async (_req, res) => {
         relatedWorkSlugs: post.relatedWorkSlugs,
         published: true,
         bilingual: true,
-      })),
-  );
+      }));
+}
+
+router.get("/blog/posts/discovery", async (_req, res) => {
+  res.json(await publishedBlogCards());
 });
 
 router.get("/blog/posts/:slug", async (req, res) => {
@@ -206,7 +207,7 @@ router.post("/admin/blog/posts", requireAdmin, async (req, res) => {
       .returning(), () => res.setHeader("X-CounselO-Cache-Status", "bypass"));
     if (post.published) {
       await invalidatePublicResponseCache();
-      notifyPublished(post.slug);
+      notifySitemapUpdated();
     }
     res.status(201).json(sanitizeBlogPost(post));
   } catch (error) {
@@ -230,28 +231,11 @@ router.put("/admin/blog/posts/:id", requireAdmin, async (req, res) => {
     res.status(400).json({ error: (error as Error).message });
     return;
   }
-  const [before] = await db
-    .select({
-      slug: blogPostsTable.slug,
-      published: blogPostsTable.published,
-      titleEn: blogPostsTable.titleEn,
-      titleAr: blogPostsTable.titleAr,
-      bodyEn: blogPostsTable.bodyEn,
-      bodyAr: blogPostsTable.bodyAr,
-      contentEn: blogPostsTable.contentEn,
-      contentAr: blogPostsTable.contentAr,
-      contentType: blogPostsTable.contentType,
-      primaryAuthorName: blogPostsTable.primaryAuthorName,
-      primaryAuthorNameAr: blogPostsTable.primaryAuthorNameAr,
-      primaryAuthorUrl: blogPostsTable.primaryAuthorUrl,
-      legalReviewerName: blogPostsTable.legalReviewerName,
-      legalReviewerNameAr: blogPostsTable.legalReviewerNameAr,
-      legalReviewerUrl: blogPostsTable.legalReviewerUrl,
-      lastSubstantiveReviewAt: blogPostsTable.lastSubstantiveReviewAt,
-      revision: sql<string>`${blogPostsTable.updatedAt}::text`,
-    })
+  const [stored] = await db
+    .select({ post: blogPostsTable, revision: sql<string>`${blogPostsTable.updatedAt}::text` })
     .from(blogPostsTable)
     .where(eq(blogPostsTable.id, id));
+  const before = stored?.post;
   if (!before) {
     res.status(404).json({ error: "Not found" });
     return;
@@ -303,8 +287,8 @@ router.put("/admin/blog/posts/:id", requireAdmin, async (req, res) => {
     const contentChanged = values.titleEn !== before.titleEn || values.titleAr !== before.titleAr
       || values.bodyEn !== before.bodyEn || values.bodyAr !== before.bodyAr
       || values.contentType !== before.contentType
-      || JSON.stringify(values.contentEn) !== JSON.stringify(before.contentEn)
-      || JSON.stringify(values.contentAr) !== JSON.stringify(before.contentAr);
+      || !isDeepStrictEqual(values.contentEn, before.contentEn)
+      || !isDeepStrictEqual(values.contentAr, before.contentAr);
     const authorFields = resolveBlogAuthorFields(req.body?.authorProfileId, values, before);
     const legalReview = contentChanged
       ? articleLegalReviewFields("")
@@ -314,28 +298,22 @@ router.put("/admin/blog/posts/:id", requireAdmin, async (req, res) => {
         legalReviewerUrl: before.legalReviewerUrl,
         lastSubstantiveReviewAt: before.lastSubstantiveReviewAt,
       };
-    const [post] = await withPublicContentMutation(() => db
-      .update(blogPostsTable)
-      .set({ ...values, ...linkValues, ...authorFields, ...legalReview, updatedAt: new Date() })
-      .where(and(
-        eq(blogPostsTable.id, id),
-        sql`${blogPostsTable.updatedAt}::text = ${before.revision}`,
-        eq(blogPostsTable.lastSubstantiveReviewAt, before.lastSubstantiveReviewAt),
-        eq(blogPostsTable.legalReviewerUrl, before.legalReviewerUrl),
-      ))
-      .returning(), () => res.setHeader("X-CounselO-Cache-Status", "bypass"));
+    const patch = { ...values, ...linkValues, ...authorFields, ...legalReview };
+    const revision = editorialRevision(before, patch);
+    const sameVersion = and(eq(blogPostsTable.id, id), sql`${blogPostsTable.updatedAt}::text = ${stored.revision}`,
+      eq(blogPostsTable.lastSubstantiveReviewAt, before.lastSubstantiveReviewAt), eq(blogPostsTable.legalReviewerUrl, before.legalReviewerUrl));
+    const [post] = await saveEditorialRevision(revision,
+      () => db.update(blogPostsTable).set({ ...patch, updatedAt: revision.updatedAt }).where(sameVersion).returning(),
+      () => db.select().from(blogPostsTable).where(sameVersion),
+      () => res.setHeader("X-CounselO-Cache-Status", "bypass"),
+    );
     if (!post) {
       res.status(409).json({ error: "The post changed while it was being saved. Reload it and try again." });
       return;
     }
-    if (post.published) {
+    if (revision.publicChanged) {
       await invalidatePublicResponseCache();
-      // Covers first publication and substantive updates; the live sitemap also
-      // exposes updatedAt immediately.
-      notifyPublished(post.slug);
-    } else if (before.published) {
-      await invalidatePublicResponseCache();
-      notifyRemoved(post.slug);
+      notifySitemapUpdated();
     }
     res.json(sanitizeBlogPost(post));
   } catch (error) {
@@ -375,16 +353,22 @@ router.put("/admin/blog/posts/:id/legal-review", requireAdmin, async (req, res) 
     if (reviewDate && correctionDate && reviewDate < correctionDate) {
       throw new BlogInputError("The review date must cover the current published version");
     }
-    const [post] = await withPublicContentMutation(() => db
-      .update(blogPostsTable)
-      .set(articleLegalReviewFields(reviewDate))
-      .where(and(eq(blogPostsTable.id, id), sql`${blogPostsTable.updatedAt}::text = ${before.revision}`))
-      .returning(), () => res.setHeader("X-CounselO-Cache-Status", "bypass"));
+    const reviewFields = articleLegalReviewFields(reviewDate);
+    const revision = editorialRevision(before.post, reviewFields);
+    const sameVersion = and(eq(blogPostsTable.id, id), sql`${blogPostsTable.updatedAt}::text = ${before.revision}`);
+    const [post] = await saveEditorialRevision(revision,
+      () => db.update(blogPostsTable).set({ ...reviewFields, updatedAt: revision.updatedAt }).where(sameVersion).returning(),
+      () => db.select().from(blogPostsTable).where(sameVersion),
+      () => res.setHeader("X-CounselO-Cache-Status", "bypass"),
+    );
     if (!post) {
       res.status(409).json({ error: "The article changed. Reload and review the saved version." });
       return;
     }
-    if (post.published) await invalidatePublicResponseCache();
+    if (revision.publicChanged) {
+      await invalidatePublicResponseCache();
+      notifySitemapUpdated();
+    }
     res.json(sanitizeBlogPost(post));
   } catch (error) {
     if (error instanceof BlogInputError) {
@@ -417,7 +401,7 @@ router.delete("/admin/blog/posts/:id", requireAdmin, async (req, res) => {
   }
   if (deleted.published) {
     await invalidatePublicResponseCache();
-    notifyRemoved(deleted.slug);
+    notifySitemapUpdated();
   }
   res.json({ deleted: true });
 });

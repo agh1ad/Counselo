@@ -14,14 +14,13 @@ import {
   redirectWww,
 } from "./middlewares/normalize.js";
 import { PUBLIC_CACHE_POLICY } from "@workspace/api-zod";
+import { publicationCoordinator } from "./lib/publication-cache.js";
 import { cachePublicResponses } from "./lib/public-response-cache.js";
 import { handleResendWebhook } from "./lib/resend-webhook.js";
 import {
   isCacheablePublicPagePath,
   isCacheablePublicDocumentPath,
   isDatabaseBackedPublicApiPath,
-  isDiscoveryPath,
-  publicCacheControl,
 } from "./lib/public-cache-policy.js";
 import { PublicSnapshotUnavailableError } from "./lib/publication-data-cache.js";
 import { PublicWorkFileUnavailableError } from "./lib/public-work-file-cache.js";
@@ -98,13 +97,18 @@ app.use(express.urlencoded({ extended: true, limit: "12mb" }));
 app.use(redirectWww);
 app.use(redirectTrailingSlash);
 
+app.use((req, _res, next) => {
+  if (req.method === "GET" || req.method === "HEAD") publicationCoordinator.forRequest(next);
+  else next();
+});
+
 app.use("/api", (req, res, next) => {
   res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive");
 
   if (req.headers.authorization) {
     res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.dynamicHtml);
   } else if (isDatabaseBackedPublicApiPath(req.path)) {
-    res.setHeader("Cache-Control", publicCacheControl(req.path));
+    res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.revalidate);
   } else {
     // Admin, contact, and other stateful API traffic must never be cached.
     res.setHeader("Cache-Control", PUBLIC_CACHE_POLICY.dynamicHtml);
