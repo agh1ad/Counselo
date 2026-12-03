@@ -49,12 +49,13 @@ test("Our Work hierarchy validates actual locale paths, positions and WebSite pa
   }
 });
 
-test("Legal Articles is a root collection with locale-correct article descendants", () => {
+test("Legal Articles belongs to the locale’s Legal Library and contains its published articles", () => {
   for (const ar of [false, true]) for (const detail of [false, true]) {
     const index = ar ? "/blog/ar" : "/blog";
     const route = detail ? `/blog/${ar ? "ar" : "en"}/article-record` : index;
-    const paths = [ar ? "/ar" : "/", index, ...(detail ? [route] : [])];
-    const schema = { "@context": "https://schema.org", "@type": detail ? "Article" : ["CollectionPage", "Blog"], "@id": base + route + (detail ? "#article" : "#collection"), url: base + route, isPartOf: { "@id": detail ? base + index + "#collection" : base + "/#website" } };
+    const library = ar ? "/ar/legal-library" : "/legal-library";
+    const paths = [ar ? "/ar" : "/", library, index, ...(detail ? [route] : [])];
+    const schema = { "@context": "https://schema.org", "@type": detail ? "Article" : ["CollectionPage", "Blog"], "@id": base + route + (detail ? "#article" : "#collection"), url: base + route, isPartOf: { "@id": detail ? base + index + "#collection" : base + library + "#webpage" } };
     const breadcrumb = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: paths.map((path, position) => ({ "@type": "ListItem", position: position + 1, item: base + path })) };
     assert.deepEqual(auditStructuredData(readJsonLd(script([schema, breadcrumb])), base + route, route), []);
     breadcrumb.itemListElement[0].item = base + "/sa";

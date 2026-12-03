@@ -1,4 +1,4 @@
-import { regionalContactPath } from "@workspace/api-zod/browser";
+import { breadcrumbSchema, jurisdictionCrumb, siteHomeCrumb, regionalContactPath } from "@workspace/api-zod/browser";
 import { ServiceExperience, ServiceContact } from "@/components/legal/service-experience";
 import { servicePageCopy } from "@/lib/experience-page-copy";
 import { serviceSearchCopy } from "@/lib/search-intent-copy";
@@ -7,6 +7,7 @@ import { Link, useLocation } from "wouter";
 import { ArrowRight, ArrowUpRight, Clock3, FileText, FilePenLine, MessageSquareText, Mail, MessageCircle, Globe2, ShieldCheck, ClipboardList, Copy, Check, Plus, BookOpen } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useRegion } from "@/contexts/RegionContext";
+import { SiteBreadcrumbs } from "@/components/seo/site-breadcrumbs";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { COUNSELO_ENTITY_IDS, buildHreflangLinks, getServicesForRegion } from "@workspace/api-zod/browser";
 import { urgentContactLinks, urgentCopy, saudiUrgentCopy, urgentJurisdictions, urgentPath } from "@/lib/urgent-legal-assistance";
@@ -24,6 +25,11 @@ export default function UrgentLegalAssistance() {
   const path = urgentPath(isRTL, regional ? region : undefined);
   const url = `https://counselo-legal.com${path}`;
   const title = saudiSearch?.heading ?? (regional ? `${c.title} ${isRTL ? "في" : "in"} ${jurisdiction[0]}` : c.title);
+  const trail = [
+    siteHomeCrumb(lang),
+    ...(regional ? [jurisdictionCrumb(region, lang)] : []),
+    { name: regionalSearch?.label ?? c.title, path },
+  ];
   const description = saudiSearch?.description ?? (isRTL
     ? `اطلب ${c.title}${regional ? ` في ${jurisdiction[0]}` : " لأي اختصاص"}: إعداد مذكرة قانونية أو لائحة دعوى وتدقيق عقد أو اتفاقية. أرسل المستندات والموعد عبر واتساب أو البريد.`
     : `Request urgent legal assistance${regional ? ` in ${jurisdiction[0]}` : " for any jurisdiction"}: legal memoranda, statements of claim and existing contract review. Send documents via WhatsApp or email.`);
@@ -33,12 +39,14 @@ export default function UrgentLegalAssistance() {
     return { hrefLang, href };
   });
   const schema = [
+    {
+      "@context": "https://schema.org", "@type": "WebPage", "@id": `${url}#webpage`,
+      name: title, description, url, inLanguage: lang,
+      isPartOf: { "@id": regional ? `https://counselo-legal.com${regionPrefix}/services#webpage` : COUNSELO_ENTITY_IDS.website },
+      breadcrumb: { "@id": `${url}#breadcrumb` }, mainEntity: { "@id": `${url}#service` },
+    },
     { "@context": "https://schema.org", "@type": "Service", "@id": `${url}#service`, name: title, description: `${c.intro} ${c.timing} ${c.availability}`, url, serviceType: c.title, provider: { "@id": COUNSELO_ENTITY_IDS.organization }, availableChannel: [{ "@type": "ServiceChannel", serviceUrl: contacts.whatsapp, availableLanguage: ["Arabic", "English"] }] },
-    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
-      { "@type": "ListItem", position: 1, name: isRTL ? "الرئيسية" : "Home", item: `https://counselo-legal.com${isRTL ? "/ar" : "/"}` },
-      ...(regional ? [{ "@type": "ListItem", position: 2, name: isRTL ? "الخدمات" : "Services", item: `https://counselo-legal.com${regionPrefix}/services` }] : []),
-      { "@type": "ListItem", position: regional ? 3 : 2, name: c.title, item: url },
-    ] },
+    breadcrumbSchema(trail),
   ];
   const actions = <div className="urgent-actions">
     <a href={contacts.whatsapp} target="_blank" rel="noopener noreferrer" data-cta="whatsapp" data-conversion-position="urgent-service" className="urgent-button"><MessageCircle aria-hidden="true" />{c.whatsapp}</a>
@@ -70,10 +78,7 @@ export default function UrgentLegalAssistance() {
       schema={schema} />
     <section className="urgent-hero">
       <div className="urgent-shell">
-        <nav className="urgent-breadcrumb" aria-label={isRTL ? "مسار الصفحة" : "Breadcrumb"}>
-          <Link href={regional ? `${regionPrefix}/services` : isRTL ? "/ar" : "/"}>{regional ? (isRTL ? "الخدمات القانونية" : "Legal services") : (isRTL ? "الرئيسية" : "Home")}</Link>
-          <span aria-hidden="true"> / </span><span>{c.title}</span>
-        </nav>
+        <SiteBreadcrumbs trail={trail} lang={lang} className="urgent-breadcrumb" />
         <div className="urgent-hero-grid">
           <div className="urgent-hero-copy">
             <p className="urgent-eyebrow"><Clock3 aria-hidden="true" />{c.eyebrow}</p>

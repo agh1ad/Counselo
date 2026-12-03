@@ -1,3 +1,5 @@
+import { SiteBreadcrumbs } from "@/components/seo/site-breadcrumbs";
+import { breadcrumbSchema, publicationTrail } from "@workspace/api-zod/browser";
 import { COUNSELO_CONTACT_PATHS } from "@workspace/api-zod/browser";
 import { useState } from "react";
 import { readingSearchKey } from "@/lib/article-reading";
@@ -99,6 +101,7 @@ export default function Blog() {
     },
   }[lang];
 
+  const trail = publicationTrail(lang, "articles");
   return (
     <div
       className="counselo-editorial-page legal-journal-page w-full bg-background min-h-screen"
@@ -134,7 +137,8 @@ export default function Blog() {
               ? "مقالات قانونية وأدلة عملية تغطي قوانين السعودية وسوريا والإمارات"
               : "A shared legal publication covering Saudi, Syrian and UAE law",
             url: `https://counselo-legal.com${isRTL ? "/blog/ar" : "/blog"}`,
-            isPartOf: { "@id": COUNSELO_ENTITY_IDS.website },
+            isPartOf: { "@id": `https://counselo-legal.com${isRTL ? "/ar" : ""}/legal-library#webpage` },
+            breadcrumb: { "@id": `https://counselo-legal.com${isRTL ? "/blog/ar" : "/blog"}#breadcrumb` },
             publisher: {
               "@type": "Organization",
               "@id": COUNSELO_ENTITY_IDS.organization,
@@ -157,24 +161,7 @@ export default function Blog() {
               url: `https://counselo-legal.com${articlePath(post)}`,
             })),
           },
-          {
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              {
-                "@type": "ListItem",
-                position: 1,
-                name: isRTL ? "الرئيسية" : "Home",
-                item: `https://counselo-legal.com${isRTL ? "/ar" : "/"}`,
-              },
-              {
-                "@type": "ListItem",
-                position: 2,
-                name: isRTL ? "المقالات القانونية" : "Legal Articles",
-                item: `https://counselo-legal.com${isRTL ? "/blog/ar" : "/blog"}`,
-              },
-            ],
-          },
+          breadcrumbSchema(trail),
           {
             "@context": "https://schema.org",
             "@type": "ItemList",
@@ -193,6 +180,7 @@ export default function Blog() {
       {/* Hero */}
       <section className="premium-page-hero py-20 px-4">
         <div className="max-w-4xl mx-auto text-center">
+          <SiteBreadcrumbs trail={trail} lang={lang} className="mb-5 text-white/80" />
           <m.div
             initial={false}
             animate={{ opacity: 1, y: 0 }}

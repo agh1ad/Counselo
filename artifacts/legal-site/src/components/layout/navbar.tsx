@@ -55,10 +55,9 @@ export function Navbar() {
   const primaryLinks = [
     { href: home, title: t.nav.home, Icon: House },
     { href: about, title: label.about, Icon: Users },
-    { href: work, title: label.work, Icon: BriefcaseBusiness },
-    { href: library, title: label.library, Icon: BookOpen },
-    { href: blog, title: label.articles, Icon: FileText },
     { href: contact, title: label.contact, Icon: Mail },
+    { href: library, title: label.library, Icon: BookOpen },
+    { href: work, title: label.work, Icon: BriefcaseBusiness },
   ];
   const services = open && !isSharedPath
     ? getServicesForRegion(region).filter(service => service.kind !== "priority-intake")
@@ -81,7 +80,7 @@ export function Navbar() {
           <img src={brandMark} width="38" height="38" alt="" />
           <span><strong>{COUNSELO_BRAND[lang]}</strong><small>{label.online}</small></span>
         </Link>
-        <a href={isSaudiPage ? serviceIndex : `${home}#services`} className="counselo-header__region"><Globe2 aria-hidden="true" />{isSaudiPage ? country[lang] : label.global}</a>
+        <a href={isSaudiPage ? serviceIndex : `${home}#services-by-country`} className="counselo-header__region"><Globe2 aria-hidden="true" />{isSaudiPage ? country[lang] : label.global}</a>
         <nav className="counselo-header__links" aria-label={label.primary}>
           <Link href={home} aria-current={location === home ? "page" : undefined}>{t.nav.home}</Link>
           <Link href={about} data-active={active(about)}>{label.about}</Link>
@@ -107,7 +106,14 @@ export function Navbar() {
           <div className="counselo-menu__body">
             <div className="counselo-menu__primary">
               <nav aria-label={label.primary}>
-                {primaryLinks.map(({ href, title, Icon }) => <Link key={href} href={href} onClick={close} data-active={active(href)} aria-current={location === href ? "page" : undefined}><Icon aria-hidden="true" /><span>{title}</span><ArrowRight className="counselo-nav-arrow" aria-hidden="true" /></Link>)}
+                <ul className="counselo-menu__primary-list">
+                  {primaryLinks.map(({ href, title, Icon }) => <li key={href}>
+                    <Link href={href} onClick={close} data-active={active(href)} aria-current={location === href ? "page" : undefined}><Icon aria-hidden="true" /><span>{title}</span><ArrowRight className="counselo-nav-arrow" aria-hidden="true" /></Link>
+                    {href === library && <ul className="counselo-menu__sublist"><li>
+                      <Link href={blog} onClick={close} data-active={active(blog)} aria-current={location === blog ? "page" : undefined}><FileText aria-hidden="true" /><span>{label.articles}</span><ArrowRight className="counselo-nav-arrow" aria-hidden="true" /></Link>
+                    </li></ul>}
+                  </li>)}
+                </ul>
               </nav>
               <Link className="counselo-menu__urgent" href={isSharedPath ? `${ar ? "/ar" : ""}/urgent-legal-assistance` : `${serviceIndex}/urgent-legal-assistance`} onClick={close}><Clock3 aria-hidden="true" />{label.urgent}</Link>
             </div>

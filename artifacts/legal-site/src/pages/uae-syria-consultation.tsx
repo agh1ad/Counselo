@@ -1,16 +1,15 @@
-import { regionalContactPath } from "@workspace/api-zod/browser";
 import { Link } from "wouter";
 import {
-  canonicalPublicUrl,
+  breadcrumbSchema, canonicalPublicUrl, regionalContactPath, siteHomeCrumb,
   COUNSELO_ENTITY_IDS,
   UAE_SYRIA_CONSULTATION_PATHS,
 } from "@workspace/api-zod/browser";
+import { SiteBreadcrumbs } from "@/components/seo/site-breadcrumbs";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const copy = {
   en: {
-    home: "Home",
     title: "UAE–Syria cross-border legal consultation",
     description: "Prepare for a legal consultation involving the UAE and Syria. Identify the documents, deadlines and questions in each country and contact the CounselO Legal team.",
     intro: "You may live in the UAE and need someone to act for you in Syria, or have a Syrian contract and a payment dispute in the UAE. Tell CounselO Legal what you need to do in each country so our team can agree with you where the work should begin.",
@@ -36,7 +35,6 @@ const copy = {
     scopeText: "Our team will identify which questions need advice in each country, what you will receive and who will handle any agreed local steps. The country directories show the published fees for individual consultations. We confirm the scope and fee for work involving both countries with you before it begins.",
   },
   ar: {
-    home: "الرئيسية",
     title: "استشارة قانونية بين الإمارات وسوريا",
     description: "استعد لاستشارة قانونية بشأن مسألة تربط بين الإمارات وسوريا. حدّد المستندات والمواعيد والأسئلة في كل بلد وتواصل مع فريق كاونسلو.",
     intro: "قد تقيم في الإمارات وتحتاج إلى من ينوب عنك في سوريا، أو يكون لديك عقد أُبرم في سوريا وخلاف على دفعة مستحقة في الإمارات. اذكر لفريق كاونسلو ما تريد إنجازه في كل بلد لنتفق معك على نقطة البداية.",
@@ -68,7 +66,7 @@ export default function UaeSyriaConsultation() {
   const c = copy[lang];
   const path = UAE_SYRIA_CONSULTATION_PATHS[lang];
   const url = canonicalPublicUrl(path);
-  const home = isRTL ? "/ar" : "/";
+  const trail = [siteHomeCrumb(lang), { name: c.title, path }];
   const suffix = isRTL ? "/ar" : "";
   const countries = [
     { region: "uae", name: c.uae, text: c.uaeText, guide: c.uaeGuide, link: "commercial-contracts/document-attestation-and-legalisation-problem", contact: c.uaeContact, fees: c.uaeFees },
@@ -84,19 +82,10 @@ export default function UaeSyriaConsultation() {
           "@context": "https://schema.org", "@type": "Service", name: c.title, url,
           description: c.description, provider: { "@id": COUNSELO_ENTITY_IDS.organization },
           areaServed: [{ "@type": "Country", name: "United Arab Emirates" }, { "@type": "Country", name: "Syria" }],
-        }, {
-          "@context": "https://schema.org", "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: c.home, item: canonicalPublicUrl(home) },
-            { "@type": "ListItem", position: 2, name: c.title, item: url },
-          ],
-        }]} />
+        }, breadcrumbSchema(trail)]} />
       <section className="premium-page-hero py-16 text-white lg:py-24">
         <div className="premium-content-shell">
-          <nav aria-label={isRTL ? "مسار الصفحة" : "Breadcrumb"} className="mb-7 text-sm text-white/85">
-            <Link href={home} className="underline underline-offset-4">{c.home}</Link>
-            <span aria-hidden="true"> / </span><span aria-current="page">{c.title}</span>
-          </nav>
+          <SiteBreadcrumbs trail={trail} lang={lang} className="mb-7 text-white/85" />
           <h1 className="max-w-4xl font-serif text-4xl font-bold leading-tight md:text-6xl">{c.title}</h1>
           <p className="mt-6 max-w-3xl text-lg leading-8 text-white/90">{c.intro}</p>
         </div>

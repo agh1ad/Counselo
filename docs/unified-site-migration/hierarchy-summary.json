@@ -1,0 +1,37 @@
+{
+  "canonical_html_pages": 1512,
+  "sitemap_html_pages": 1512,
+  "sitemap_documents": 61,
+  "cms_articles": 58,
+  "cms_work_records": 61,
+  "dynamic_work_snapshots": 122,
+  "families": {
+    "article": 116,
+    "article directory": 2,
+    "country directory": 6,
+    "global": 10,
+    "homepage": 2,
+    "legal library": 2,
+    "matter": 1120,
+    "office profile": 6,
+    "practice": 124,
+    "work": 122,
+    "work directory": 2
+  },
+  "homepage_has_part_page_ids_checked": 16,
+  "canonical_parent_child_edges": 1510,
+  "same_language_directed_edges": 46228,
+  "reachable_from_own_home": {
+    "en": 756,
+    "ar": 756
+  },
+  "home_click_depth": {
+    "0": 2,
+    "1": 170,
+    "2": 1340
+  },
+  "orphan_pages": 0,
+  "pages_with_issues": 0,
+  "issues": {},
+  "inventory_errors": []
+}

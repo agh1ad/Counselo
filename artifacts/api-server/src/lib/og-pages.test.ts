@@ -69,7 +69,7 @@ const futurePost = {
 
 const shell = "<!doctype html><html><head><!--app-head--></head><body><div id=\"root\"></div></body></html>";
 
-test("dynamic article index and detail reflect the global Articles hierarchy in both languages", () => {
+test("dynamic article index and detail share the visible Legal Library hierarchy in both languages", () => {
   const schemas = (html: string) => [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
   for (const language of ["en", "ar"] as const) {
     const home = `https://counselo-legal.com${language === "ar" ? "/ar" : "/"}`;
@@ -77,23 +77,36 @@ test("dynamic article index and detail reflect the global Articles hierarchy in 
     const indexHtml = buildDynamicBlogIndex([], language, shell);
     const heading = language === "ar" ? "مقالات قانونية وأدلة عملية" : "Legal articles and practical guides";
     const brand = language === "ar" ? "كاونسلو" : "CounselO Legal";
-    assert.ok(indexHtml.includes(`<title>${heading} | ${brand}</title>`));
+    assert.ok(indexHtml.includes(`<title data-rh="true">${heading} | ${brand}</title>`));
     assert.ok(indexHtml.includes(`<h1>${heading}</h1>`));
-    assert.ok(indexHtml.includes(`<meta property="og:image:alt" content="${heading} | ${brand}">`));
-    assert.ok(indexHtml.includes(`<meta name="twitter:image:alt" content="${heading} | ${brand}">`));
+    assert.ok(indexHtml.includes(`<meta property="og:image:alt" content="${heading} | ${brand}" data-rh="true">`));
+    assert.ok(indexHtml.includes(`<meta name="twitter:image:alt" content="${heading} | ${brand}" data-rh="true">`));
     const collectionGraph = schemas(indexHtml);
     const collection = collectionGraph.find(item => item["@type"]?.includes("CollectionPage"));
     assert.equal(collection.description, language === "ar"
       ? "منصة كاونسلو المشتركة لمقالات قانونية وأدلة عملية حول قوانين السعودية وسوريا والإمارات، مع تحديد الاختصاص القانوني لكل مقال بوضوح."
       : "CounselO Legal's shared publication for legal articles and guides covering Saudi, Syrian and UAE law, with each article's jurisdiction clearly identified.");
-    assert.equal(collection.isPartOf["@id"], "https://counselo-legal.com/#website");
-    assert.deepEqual(collectionGraph.find(item => item["@type"] === "BreadcrumbList").itemListElement.map((item: { item: string }) => item.item), [home, index]);
-    const articleGraph = schemas(buildDynamicBlogHtml(futurePost, language, shell));
+    const library = "https://counselo-legal.com" + (language === "ar" ? "/ar" : "") + "/legal-library";
+    assert.equal(collection.isPartOf["@id"], library + "#webpage");
+    assert.deepEqual(collectionGraph.find(item => item["@type"] === "BreadcrumbList").itemListElement.map((item: { item: string }) => item.item), [home, library, index]);
+    const articleHtml = buildDynamicBlogHtml(futurePost, language, shell);
+    const articleTitle = language === "ar" ? futurePost.titleAr : futurePost.titleEn;
+    assert.ok(articleHtml.includes(`<span aria-current="page">${articleTitle}</span>`));
+    assert.ok(articleHtml.includes(`<a href="${new URL(library).pathname}">`));
+    assert.ok(articleHtml.includes(`<a href="${new URL(index).pathname}">`));
+    // React retires the complete previous page head on in-app navigation.
+    for (const html of [indexHtml, articleHtml]) {
+      const tags = html.match(/<(?:meta (?:name|property)="[^"]+"|link rel="(?:canonical|alternate)"|script type="application\/ld\+json"|title)[^>]*>/g) ?? [];
+      assert.ok(tags.length > 10);
+      assert.ok(tags.every(tag => tag.includes('data-rh="true"')));
+      assert.doesNotMatch(html, /<script[^>]*data-rh[^>]*>window\.__SSR_/);
+    }
+    const articleGraph = schemas(articleHtml);
     const article = articleGraph.find(item => item["@type"] === "Article");
     assert.equal(article.author["@id"], article.publisher["@id"]);
     assert.equal(article.author.name, article.publisher.name);
     assert.equal(article.isPartOf["@id"], collection["@id"]);
-    assert.deepEqual(articleGraph.find(item => item["@type"] === "BreadcrumbList").itemListElement.map((item: { item: string }) => item.item), [home, index, `https://counselo-legal.com${blogPath(FUTURE_SLUG, language)}`]);
+    assert.deepEqual(articleGraph.find(item => item["@type"] === "BreadcrumbList").itemListElement.map((item: { item: string }) => item.item), [home, library, index, `https://counselo-legal.com${blogPath(FUTURE_SLUG, language)}`]);
   }
 });
 
@@ -118,15 +131,15 @@ for (const language of ["en", "ar"] as const) {
     const canonical = `https://counselo-legal.com${blogPath(FUTURE_SLUG, language)}`;
     const reviewer = BLOG_REVIEWER_ATTRIBUTION[language];
 
-    assert.match(html, new RegExp(`<link rel="canonical" href="${canonical}">`));
-    assert.match(html, new RegExp(`<meta property="og:url" content="${canonical}">`));
-    assert.match(html, new RegExp(`<meta property="og:image" content="${BLOG_SOCIAL_IMAGE.url}">`));
-    assert.match(html, /<meta property="og:image:width" content="1200">/);
-    assert.match(html, /<meta property="og:image:height" content="630">/);
-    assert.match(html, /<meta name="twitter:card" content="summary_large_image">/);
+    assert.match(html, new RegExp(`<link rel="canonical" href="${canonical}" data-rh="true">`));
+    assert.match(html, new RegExp(`<meta property="og:url" content="${canonical}" data-rh="true">`));
+    assert.match(html, new RegExp(`<meta property="og:image" content="${BLOG_SOCIAL_IMAGE.url}" data-rh="true">`));
+    assert.match(html, /<meta property="og:image:width" content="1200" data-rh="true">/);
+    assert.match(html, /<meta property="og:image:height" content="630" data-rh="true">/);
+    assert.match(html, /<meta name="twitter:card" content="summary_large_image" data-rh="true">/);
     assert.doesNotMatch(html, /name="reviewed-by"|"reviewedBy"/);
     const aboutPath = language === "ar" ? "/ar/about" : "/about";
-    assert.ok(html.includes(`<meta property="article:author" content="https://counselo-legal.com${aboutPath}">`));
+    assert.ok(html.includes(`<meta property="article:author" content="https://counselo-legal.com${aboutPath}" data-rh="true">`));
     assert.ok(html.includes(`href="${OMAR_OFFICIAL_PROFILE_URL}${language === "ar" ? "/ar" : ""}">${reviewer}</a>`));
     assert.ok(html.includes(`>${reviewer}</a>`));
     const visibleBody = html.split("<body>")[1].replace(/<script\b[\s\S]*?<\/script>/gi, "");
@@ -168,7 +181,7 @@ test("personal and law firm credits agree in the byline, social tags and article
       assert.equal(article.author.url, url);
       assert.equal(article.publisher["@id"], COUNSELO_ENTITY_IDS.organization);
       assert.ok(html.includes(`<a rel="author" href="${profile}">${name}</a>`));
-      assert.ok(html.includes(`<meta property="article:author" content="${url}">`));
+      assert.ok(html.includes(`<meta property="article:author" content="${url}" data-rh="true">`));
       assert.equal(article.mainEntityOfPage.reviewedBy, undefined);
     }
   }
@@ -176,8 +189,8 @@ test("personal and law firm credits agree in the byline, social tags and article
 
 test("route-like legacy SEO titles fall back to the descriptive article title", () => {
   const html = buildDynamicBlogHtml({ ...futurePost, seoTitleEn: `/blog/${FUTURE_SLUG}` }, "en", shell);
-  assert.match(html, /<title>A Future Contract Article Published Without a Rebuild \| CounselO Legal<\/title>/);
-  assert.doesNotMatch(html, new RegExp(`<title>/blog/${FUTURE_SLUG}`));
+  assert.match(html, /<title data-rh="true">A Future Contract Article Published Without a Rebuild \| CounselO Legal<\/title>/);
+  assert.doesNotMatch(html, new RegExp(`<title data-rh="true">/blog/${FUTURE_SLUG}`));
 });
 
 

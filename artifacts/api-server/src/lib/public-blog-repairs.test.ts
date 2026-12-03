@@ -121,3 +121,24 @@ test("CMS policy links reach the matching section and language directly", () => 
   assert.equal(article.bodyEn, '<a href="/privacy-and-terms?utm_source=article#terms">Terms</a> <a href="https://example.com/privacy-policy">Source</a>');
   assert.equal(article.bodyAr, '<a href="/ar/privacy-and-terms#privacy">الخصوصية</a>');
 });
+
+test("published English references use the corresponding English editions without changing intentional language links", () => {
+  const cases = [
+    ["saudi-franchise-online-orders-territorial-exclusivity", "/ar/our-work/dlyl-alamtyaz-altjary-fy-alsawdyh", "Saudi Franchise Guide", "/our-work/dlyl-alamtyaz-altjary-fy-alsawdyh"],
+    ["saudi-medical-malpractice-insurance-defense-costs", "/sa/ar/services/medical-malpractice/medical-negligence-claims", "request a written consultation from CounselO Legal", "/sa/services/medical-malpractice/medical-negligence-claims"],
+    ["hl-shml-thdyth-rswm-alarady-albyda-ardk-fy-alryad-thlath-khtwat-qbl-3-dysmbr", "/ar/our-work/nzaa-aqary-hyn-ykwn-dbt-ntaq-alaltzam-aqwa-mn-alinkar", "study of a real estate dispute concerning part of a parent property", "/our-work/nzaa-aqary-hyn-ykwn-dbt-ntaq-alaltzam-aqwa-mn-alinkar"],
+    ["hl-shml-thdyth-rswm-alarady-albyda-ardk-fy-alryad-thlath-khtwat-qbl-3-dysmbr", "/sa/ar/contact", "contact the CounselO Legal team in Saudi Arabia", "/contact"],
+    ["commercial-claim-readiness-saudi-arabia", "/ar/our-work/darsh-qdyh-qbl-alnzaa", "pre-litigation review of a claim for labor-supply receivables", "/our-work/darsh-qdyh-qbl-alnzaa"],
+    ["commercial-claim-readiness-saudi-arabia", "/ar/contact", "Contact CounselO Legal’s team in Saudi Arabia", "/contact"],
+  ];
+  const suffix = "?source=article&amp;ref=1#example";
+  for (const [slug, path, label, destination] of cases) {
+    const link = (url: string, text: string, attrs = "") => `<a target="_blank" href="${url}${suffix}"${attrs}>${text}</a>`;
+    const canonicalAr = path.replace("/sa/ar/contact", "/ar/contact");
+    const untouched = link(canonicalAr, "Read in Arabic") + link(canonicalAr, label, ' hreflang="ar"') + link("https://example.org" + path, label);
+    const repaired = repairPublicBlogPost({ slug, bodyEn: link("https://counselo-legal.com" + path, label) + untouched, bodyAr: link(canonicalAr, "النسخة العربية") });
+    assert.equal(repaired.bodyEn, link(destination, label) + untouched);
+    assert.equal(repaired.bodyAr, link(canonicalAr, "النسخة العربية"));
+    assert.deepEqual(repairPublicBlogPost(repaired), repaired);
+  }
+});

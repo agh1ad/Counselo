@@ -1,4 +1,4 @@
-import { migratedPublicPageRedirect, articleContextRegion, currentBrandRecord } from "@workspace/api-zod";
+import { migratedPublicPageRedirect, getAlternateLanguagePath, articleContextRegion, currentBrandRecord } from "@workspace/api-zod";
 import { repairSaudiServiceAssignment } from "./saudi-service-assignment.js";
 import { createHash } from "node:crypto";
 import { ARTICLE_CONTEXT, containsPublishingPlaceholder } from "@workspace/api-zod";
@@ -181,17 +181,42 @@ function repairBlogEditorialContent<T extends PublicBlogRecord>(post: T): T {
 
 export { CONTRACT_INTERPRETATION_ENGLISH_BODY };
 
+// These English references were published with their Arabic destination.
+const englishReferenceLabels: Record<string, Record<string, string>> = {
+  "saudi-franchise-online-orders-territorial-exclusivity": {
+    "/ar/our-work/dlyl-alamtyaz-altjary-fy-alsawdyh": "Saudi Franchise Guide",
+  },
+  "saudi-medical-malpractice-insurance-defense-costs": {
+    "/sa/ar/services/medical-malpractice/medical-negligence-claims": "request a written consultation from CounselO Legal",
+  },
+  "hl-shml-thdyth-rswm-alarady-albyda-ardk-fy-alryad-thlath-khtwat-qbl-3-dysmbr": {
+    "/ar/our-work/nzaa-aqary-hyn-ykwn-dbt-ntaq-alaltzam-aqwa-mn-alinkar": "study of a real estate dispute concerning part of a parent property",
+    "/ar/contact": "contact the CounselO Legal team in Saudi Arabia",
+  },
+  "commercial-claim-readiness-saudi-arabia": {
+    "/ar/our-work/darsh-qdyh-qbl-alnzaa": "pre-litigation review of a claim for labor-supply receivables",
+    "/ar/contact": "Contact CounselO Legal’s team in Saudi Arabia",
+  },
+};
+
 // Keep links in existing CMS articles current without editing the author's stored HTML.
-function updatedArticleLinks(html: string | null | undefined) {
-  return html?.replace(/(<a\b[^<>]*?\shref\s*=\s*)(["'])(?:https?:\/\/(?:www\.)?counselo-legal\.com)?(\/[^"']*)\2/gi,
-    (anchor, attribute, quote, path: string) => {
-      const destination = migratedPublicPageRedirect(path.replace(/&amp;/g, "&"));
-      return destination ? attribute + quote + destination.replace(/&/g, "&amp;") + quote : anchor;
+function updatedArticleLinks(html: string | null | undefined, englishSlug?: string) {
+  const referenceLabels = englishSlug ? englishReferenceLabels[englishSlug] : undefined;
+  return html?.replace(/(<a\b[^<>]*?\shref\s*=\s*)(["'])(?:https?:\/\/(?:www\.)?counselo-legal\.com)?(\/(?!\/)[^"']*)\2([^<>]*>)([\s\S]*?)<\/a>/gi,
+    (anchor, attribute, quote, href: string, afterHref, label: string) => {
+      const path = href.replace(/&amp;/g, "&");
+      const migrated = migratedPublicPageRedirect(path);
+      const current = migrated ?? path;
+      const expectedLabel = referenceLabels?.[current.split(/[?#]/, 1)[0]];
+      const localized = expectedLabel === label && !/\shreflang\s*=/i.test(attribute + afterHref);
+      if (!localized && !migrated) return anchor;
+      const destination = localized ? getAlternateLanguagePath(current) : current;
+      return attribute + quote + destination.replace(/&/g, "&amp;") + quote + afterHref + label + "</a>";
     }) ?? html;
 }
 
 export function repairPublicBlogPost<T extends PublicBlogRecord>(post: T): T {
   const article = currentBrandRecord(repairBlogEditorialContent(post));
   if (!article.bodyEn && !article.bodyAr) return article;
-  return { ...article, bodyEn: updatedArticleLinks(article.bodyEn), bodyAr: updatedArticleLinks(article.bodyAr) };
+  return { ...article, bodyEn: updatedArticleLinks(article.bodyEn, article.slug), bodyAr: updatedArticleLinks(article.bodyAr) };
 }

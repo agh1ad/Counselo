@@ -1,4 +1,4 @@
-import { regionalContactPath } from "@workspace/api-zod/browser";
+import { breadcrumbSchema, jurisdictionCrumb, siteHomeCrumb, regionalContactPath } from "@workspace/api-zod/browser";
 import { ServiceExperience, ServiceContact } from "@/components/legal/service-experience";
 import { servicePageCopy } from "@/lib/experience-page-copy";
 import { SERVICE_EXPERIENCE_UPDATED_AT } from "@/lib/service-experience-content";
@@ -10,9 +10,10 @@ import { SAUDI_SERVICE_SEARCH_UPDATED_AT, saudiServiceSearch } from "@/lib/saudi
 import * as m from "framer-motion/m";
 import { useParams, Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { ChevronRight, MessageSquareText, Phone, ShieldCheck } from "lucide-react";
+import { MessageSquareText, Phone, ShieldCheck } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useRegion } from "@/contexts/RegionContext";
+import { SiteBreadcrumbs } from "@/components/seo/site-breadcrumbs";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { SYR_SEO_DATA } from "@/lib/seo-data-syr";
 import { BILINGUAL_SERVICE_COVERAGE } from "@/lib/service-intake-content";
@@ -95,14 +96,17 @@ export default function ServiceDetail() {
   const pageCopy = servicePageCopy(region, id, lang, displayCovers, serviceLegalOverview(region, id, lang));
   const seoDesc = saudiSearch?.description ?? truncateMeta(pageCopy.hero);
   const countryName = isRTL ? (isSyr ? "سوريا" : isUae ? "الإمارات" : "السعودية") : (isSyr ? "Syria" : isUae ? "the UAE" : "Saudi Arabia");
-  const directoryLabel = isRTL ? `الخدمات القانونية في ${countryName}` : `Legal services in ${countryName}`;
   const problemPages = getLegalProblemPages(region, id);
   const frameworkSources = serviceFrameworkSources(region, id);
   const canonicalPath = `/services/${id}`;
   const langSeg = isRTL ? "/ar" : "";
   const regionSeg = `/${region}`;
   const canonicalUrlFull = `https://counselo-legal.com${regionSeg}${langSeg}${canonicalPath}`;
-  const regionBase = `https://counselo-legal.com${regionSeg}${langSeg}`;
+  const trail = [
+    siteHomeCrumb(lang),
+    jurisdictionCrumb(region, lang),
+    { name: data.title, path: regionPrefix + canonicalPath },
+  ];
   const inLanguage = isRTL ? (isSyr ? "ar-SY" : isUae ? "ar-AE" : "ar-SA") : (isSyr ? "en-SY" : isUae ? "en-AE" : "en-SA");
   const legalSources = [...new Map([
     ...frameworkSources,
@@ -137,19 +141,14 @@ export default function ServiceDetail() {
       "serviceType": data.title,
       "provider": { "@id": COUNSELO_ENTITY_IDS.organization },
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": isRTL ? "الرئيسية" : "Home", "item": `https://counselo-legal.com${isRTL ? "/ar" : "/"}` },
-        { "@type": "ListItem", "position": 2, "name": directoryLabel, "item": `${regionBase}/services` },
-        { "@type": "ListItem", "position": 3, "name": data.title, "item": canonicalUrlFull },
-      ],
-    },
+    breadcrumbSchema(trail),
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
       "@id": `${canonicalUrlFull}#webpage`,
+      "isPartOf": { "@id": `https://counselo-legal.com${regionPrefix}/services#webpage` },
+      "breadcrumb": { "@id": `${canonicalUrlFull}#breadcrumb` },
+      "mainEntity": { "@id": `https://counselo-legal.com/#${region}-service-${id}` },
       "url": canonicalUrlFull,
       "name": seoTitle,
       "description": seoDesc,
@@ -178,13 +177,7 @@ export default function ServiceDetail() {
 
       <section className="service-detail-hero">
         <div className="premium-content-shell relative z-10 py-14 lg:py-20">
-          <nav aria-label={isRTL ? "مسار التنقل" : "Breadcrumb"} className="mb-9 flex flex-wrap items-center text-sm text-white/62">
-            <Link href={isRTL ? "/ar" : "/"} className="inline-flex min-h-8 items-center transition-colors hover:text-[#d5ae5d]">{sd.breadcrumb.home}</Link>
-            <ChevronRight className={`mx-2 h-4 w-4 ${isRTL ? "rotate-180" : ""}`} />
-            <Link href={`${regionPrefix}/services`} className="inline-flex min-h-8 items-center transition-colors hover:text-[#d5ae5d]">{directoryLabel}</Link>
-            <ChevronRight className={`mx-2 h-4 w-4 ${isRTL ? "rotate-180" : ""}`} />
-            <span className="font-medium text-white">{data.title}</span>
-          </nav>
+          <SiteBreadcrumbs trail={trail} lang={lang} className="mb-9 text-white/80" />
 
           <m.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }} className="max-w-4xl">
             <h1 className="mb-6 max-w-4xl font-serif text-5xl font-medium leading-[1.02] tracking-[-0.035em] text-white lg:text-7xl">

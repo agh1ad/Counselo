@@ -70,7 +70,7 @@ export function auditStructuredData(parsed: JsonLdAudit, canonical: string, rout
     const index = `https://counselo-legal.com${ar ? "/ar" : ""}/our-work`;
     const expected = canonical === index ? [home, index] : [home, index, canonical];
     const breadcrumbs = parsed.nodes.filter(node => schemaTypes(node.value).includes("BreadcrumbList"));
-    const correct = breadcrumbs.some(({ value }) => {
+    const correct = breadcrumbs.length === 1 && breadcrumbs.some(({ value }) => {
       if (!Array.isArray(value.itemListElement)) return false;
       const items = value.itemListElement as JsonObject[];
       return items.length === expected.length && items.every((item, position) => {
@@ -86,15 +86,16 @@ export function auditStructuredData(parsed: JsonLdAudit, canonical: string, rout
   if (/^\/blog(?:\/ar|\/(?:en|ar)\/[^/]+)?$/.test(route)) {
     const ar = /^\/blog\/ar(?:\/|$)/.test(route);
     const index = `https://counselo-legal.com${ar ? "/blog/ar" : "/blog"}`;
-    const expected = [`https://counselo-legal.com${ar ? "/ar" : "/"}`, index, ...(canonical === index ? [] : [canonical])];
+    const library = `https://counselo-legal.com${ar ? "/ar" : ""}/legal-library`;
+    const expected = [`https://counselo-legal.com${ar ? "/ar" : "/"}`, library, index, ...(canonical === index ? [] : [canonical])];
     const breadcrumbs = parsed.nodes.filter(node => schemaTypes(node.value).includes("BreadcrumbList"));
-    const correct = breadcrumbs.some(({ value }) => Array.isArray(value.itemListElement)
+    const correct = breadcrumbs.length === 1 && breadcrumbs.some(({ value }) => Array.isArray(value.itemListElement)
       && value.itemListElement.length === expected.length
       && (value.itemListElement as JsonObject[]).every((item, position) => item.position === position + 1
         && (typeof item.item === "string" ? item.item : (item.item as JsonObject | undefined)?.["@id"]) === expected[position]));
-    if (!correct) issues.push({ rule: "article-breadcrumb-hierarchy", detail: "Article breadcrumbs must use the locale homepage, Legal Articles, then the current article where applicable" });
-    if (canonical === index && !pageNodes.some(({ value }) => (value.isPartOf as JsonObject | undefined)?.["@id"] === websiteId)) {
-      issues.push({ rule: "article-index-parent", detail: "Legal Articles must be a top-level collection within the root WebSite" });
+    if (!correct) issues.push({ rule: "article-breadcrumb-hierarchy", detail: "Article breadcrumbs must use the locale homepage, Legal Library, Legal Articles, then the current article where applicable" });
+    if (canonical === index && !pageNodes.some(({ value }) => (value.isPartOf as JsonObject | undefined)?.["@id"] === library + "#webpage")) {
+      issues.push({ rule: "article-index-parent", detail: "Legal Articles must identify its locale’s Legal Library as its parent collection" });
     }
     if (canonical !== index && !parsed.nodes.some(({ value }) => schemaTypes(value).includes("Article") && (value.isPartOf as JsonObject | undefined)?.["@id"] === `${index}#collection`)) {
       issues.push({ rule: "article-collection-parent", detail: "The article must identify its canonical language-specific Legal Articles collection" });

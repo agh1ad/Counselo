@@ -1,7 +1,9 @@
+import { SiteBreadcrumbs } from "@/components/seo/site-breadcrumbs";
+import { breadcrumbSchema, publicationTrail } from "@workspace/api-zod/browser";
 import { regionalContactPath, COUNSELO_CONTACT_PATHS } from "@workspace/api-zod/browser";
 import { Link, Redirect, useParams } from "wouter";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, ArrowRight, Calendar, Download, ExternalLink, FileCheck2, Languages, LockKeyhole, Scale } from "lucide-react";
+import { ArrowRight, Calendar, Download, ExternalLink, FileCheck2, Languages, LockKeyhole, Scale } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { workJurisdictionRegion } from "@/lib/work-jurisdiction";
 import { SEOHead } from "@/components/seo/SEOHead";
@@ -95,7 +97,7 @@ export default function WorkSample() {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
     "@id": `${canonical}#work-sample`,
-    mainEntityOfPage: { "@type": "WebPage", "@id": `${canonical}#webpage` },
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${canonical}#webpage`, breadcrumb: { "@id": `${canonical}#breadcrumb` } },
     name: title,
     headline: title,
     description: seoDescription,
@@ -128,21 +130,13 @@ export default function WorkSample() {
       publisher: { "@id": COUNSELO_ENTITY_IDS.organization },
     } : undefined,
   };
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: ar ? "الرئيسية" : "Home", item: `https://counselo-legal.com${ar ? "/ar" : "/"}` },
-      { "@type": "ListItem", position: 2, name: ar ? "أعمالنا" : "Our Work", item: `https://counselo-legal.com${workBasePath}` },
-      { "@type": "ListItem", position: 3, name: title, item: canonical },
-    ],
-  };
+  const trail = publicationTrail(lang, "work", { name: title, path: canonicalPath });
 
   return (
     <div className="counselo-editorial-page case-file-page min-h-screen bg-background" dir={isRTL ? "rtl" : "ltr"}>
-      <SEOHead heroArtwork="platform" title={seoTitle} description={seoDescription} canonical={canonicalPath} noRegionPrefix contentLanguage={lang} sharedLanguageAlternates={sample.titleEn && sample.titleAr ? { en: `/our-work/${sample.slug}`, ar: `/ar/our-work/${sample.slug}` } : undefined} keywords={`${workType}, ${jurisdiction}, ${ar ? "أعمال فريق كاونسلو, دراسات قضايا, صياغة قانونية" : "CounselO legal team work, case studies, legal drafting"}`} schema={schema} extraSchemas={[breadcrumbSchema]} ogType="article" articlePublishedTime={sample.date} articleModifiedTime={modifiedAt} />
+      <SEOHead heroArtwork="platform" title={seoTitle} description={seoDescription} canonical={canonicalPath} noRegionPrefix contentLanguage={lang} sharedLanguageAlternates={sample.titleEn && sample.titleAr ? { en: `/our-work/${sample.slug}`, ar: `/ar/our-work/${sample.slug}` } : undefined} keywords={`${workType}, ${jurisdiction}, ${ar ? "أعمال فريق كاونسلو, دراسات قضايا, صياغة قانونية" : "CounselO legal team work, case studies, legal drafting"}`} schema={schema} extraSchemas={[breadcrumbSchema(trail)]} ogType="article" articlePublishedTime={sample.date} articleModifiedTime={modifiedAt} />
       <section className="premium-page-hero text-white px-4 py-14">
-        <div className="max-w-6xl mx-auto"><Link href={workBasePath} className="inline-flex items-center gap-2 text-white/70 hover:text-white mb-8 text-sm"><ArrowLeft className={`h-4 w-4 ${ar ? "rotate-180" : ""}`} />{ui.back}</Link><div className="max-w-4xl"><div className="flex flex-wrap gap-2 mb-5">{workType && <span className="border border-white/25 bg-white/10 px-3 py-1 text-sm">{workType}</span>}{sample.featured && <span className="bg-white text-primary px-3 py-1 text-sm font-semibold">{ar ? "عمل مميز" : "Featured work"}</span>}</div><h1 className="text-4xl md:text-5xl font-serif font-bold leading-tight mb-5">{title}</h1><div className="premium-hero-rule mb-6" /><p className="text-lg text-white/75 leading-relaxed">{summary}</p></div></div>
+        <div className="max-w-6xl mx-auto"><SiteBreadcrumbs trail={trail} lang={lang} className="mb-8 text-white/80" /><div className="max-w-4xl"><div className="flex flex-wrap gap-2 mb-5">{workType && <span className="border border-white/25 bg-white/10 px-3 py-1 text-sm">{workType}</span>}{sample.featured && <span className="bg-white text-primary px-3 py-1 text-sm font-semibold">{ar ? "عمل مميز" : "Featured work"}</span>}</div><h1 className="text-4xl md:text-5xl font-serif font-bold leading-tight mb-5">{title}</h1><div className="premium-hero-rule mb-6" /><p className="text-lg text-white/75 leading-relaxed">{summary}</p></div></div>
       </section>
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid lg:grid-cols-[minmax(0,1fr)_360px] gap-10">

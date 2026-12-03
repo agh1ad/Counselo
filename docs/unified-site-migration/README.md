@@ -35,19 +35,36 @@ The former country policy pages and the four unprefixed policy aliases redirect 
 - The combined policy pages retain the privacy frameworks for each jurisdiction, data-handling terms, consultation fees, engagement and representation conditions.
 - Existing case studies, legal articles, service URLs and their translations remain available. Stored article-body links and legacy editorial profile and correction URLs resolve to their localized successors. The database migration changes defaults for future records. Existing editorial credits and sources remain intact.
 
+## Search hierarchy
+
+The English and Arabic homepages identify the same CounselO organization and website. Each homepage links directly to the global About and Contact pages, the three country directories, the Legal Library and Our Work in its own language.
+
+| Branch | Reader’s path |
+| --- | --- |
+| Jurisdiction-specific services | Home → legal services in the country → practice area → individual matter |
+| Firm and lawyer profiles | Home → About CounselO → member firm |
+| Articles | Home → Legal Library → Legal Articles → article |
+| Portfolio | Home → Our Work → case study |
+
+The visible links and the `BreadcrumbList` describe the same path. Individual articles retain their jurisdiction and their existing URLs within the Legal Library. The portfolio has a separate top-level collection. Google chooses sitelinks for each query and currently supports visible search-result breadcrumbs on desktop. [Google’s sitelink guidance](https://developers.google.com/search/docs/appearance/sitelinks) · [Breadcrumb documentation](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb)
+
+[Per-page hierarchy and click depth](hierarchy.csv) · [Hierarchy audit totals](hierarchy-summary.json) · [Reproduce the hierarchy audit](hierarchy.md)
+
 ## Verification
 
 | Check | Result |
 | --- | --- |
 | Sitemap comparison against the Git base | 1,599 entries before and 1,573 after. Removed 30 regional pages. Added `/contact`, `/ar/contact`, `/privacy-and-terms` and `/ar/privacy-and-terms`. |
 | Production build and typechecking | The workspace production build passed. Client assets, SSR, API and prerender completed. All 1,512 HTML routes rendered. |
-| Regression suites | 315 legal-site tests and 242 API tests passed. |
+| Regression suites | 318 legal-site tests and 243 API tests passed. |
+| Search hierarchy | All 756 English and 756 Arabic pages are reachable within two same-language links of their homepage. All 1,510 parent–child links work in both directions. Visible breadcrumbs match their JSON-LD on every interior page. The audit found zero orphan pages and zero wrong-language links. |
 | Crawlable HTML | All 1,512 canonical pages returned 200 in the local production HTTP crawl. The audit checked initial H1, title, canonical, language, direction, indexability, hreflang, links and JSON-LD. All internal page links and fragment targets resolved. All 3,208 localized hreflang links were reciprocal. |
 | Sitewide SEO validation | 1,512 pages, zero errors and zero warnings. The SEO ledger also reconciled 61 document URLs with zero additional issues. |
 | Redirect behavior | All 1,392 requests passed against the standalone SSR and Replit application entry points. The checks covered 624 corporate URL requests and 768 policy URL requests, including GET, HEAD, apex/www, slash variants, flat files and queries. The production-handler regression also checked 361 redirect sources and 44 unique destinations. |
-| CMS serving | All 242 article and work detail/collection routes passed the Replit HTTP layout check, including same-language navigation and reciprocal detail-page switching. |
+| CMS serving | All 242 article and work detail/collection routes passed the Replit HTTP layout check, including same-language navigation and reciprocal detail-page switching. In Chrome, 32 checks covered initial responses, hydrated pages and navigation back to a parent. Each state had one canonical, title, description, Open Graph URL, H1 and breadcrumb trail, plus the three expected language alternates. |
 | Published documents | 61 PDF URLs and 60 linked text alternatives returned 200 on the public domain with the expected media type. |
 | Browser regression | 37 checks across 390 px and 1,440 px, both languages and all three jurisdictions. Checks covered menu focus, Escape, horizontal overflow, language switching the selected contact topic, policy anchors, country credentials and the rotation of both six-item homepage panels. |
+| Hierarchy browser checks | 92 page and viewport checks, 28 keyboard journeys and four nested-menu checks passed across Chromium, Firefox and WebKit. Tests used local browsers at 320 to 1,440 CSS pixels. |
 | Database defaults | The migration passed in an isolated PostgreSQL runtime. Existing records, overrides and bilingual attribution survived reapplication. A new record received the global defaults. Rollback restored the original defaults. |
 
 [Per-URL HTTP ledger](urls.csv) · [Per-request redirect checks](redirect-checks.csv) · [Browser checks](browser-checks.json) · [SEO validation report](../../artifacts/legal-site/seo-validation-report.md)

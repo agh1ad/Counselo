@@ -5,8 +5,9 @@ import { useEffect, useState } from "react";
 import { Clock, Mail, Phone, MessageCircle } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { aboutRegions } from "@/components/about/about-content";
-import { COUNSELO_CONTACT_PATHS, COUNSELO_ENTITY_IDS, COUNSELO_ORGANIZATION, ENTITY_BASE_URL, type Region, CONSULTATION_SCOPE } from "@workspace/api-zod/browser";
+import { breadcrumbSchema, siteHomeCrumb, COUNSELO_CONTACT_PATHS, COUNSELO_ENTITY_IDS, COUNSELO_ORGANIZATION, ENTITY_BASE_URL, type Region, CONSULTATION_SCOPE } from "@workspace/api-zod/browser";
 import { latestPageUpdate } from "@/lib/site-content-dates";
+import { SiteBreadcrumbs } from "@/components/seo/site-breadcrumbs";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { getDirectContactDetails } from "@/lib/contact-direct-links";
 
@@ -18,6 +19,7 @@ export default function Contact() {
   const search = useSearch();
   const c = t.contact;
   const pagePath = COUNSELO_CONTACT_PATHS[language];
+  const trail = [siteHomeCrumb(language), { name: isRTL ? "تواصل معنا" : "Contact Us", path: pagePath }];
   const pageUrl = ENTITY_BASE_URL + pagePath;
   const description = isRTL
     ? "تواصل مع فريق كاونسلو عبر واتساب أو البريد الإلكتروني أو الهاتف بشأن الاستشارات والعقود والمنازعات والتمثيل القانوني في السعودية وسوريا والإمارات."
@@ -60,6 +62,7 @@ export default function Contact() {
             "@type": "ContactPage",
             "@id": `${pageUrl}#webpage`,
             "mainEntity": { "@id": COUNSELO_ENTITY_IDS.organization },
+            breadcrumb: { "@id": pageUrl + "#breadcrumb" },
             "spatialCoverage": ["Saudi Arabia", "Syria", "United Arab Emirates"].map(name => ({ "@type": "Country", name })),
             "inLanguage": language,
             "dateModified": latestPageUpdate(pagePath, "2026-12-03"),
@@ -68,19 +71,13 @@ export default function Contact() {
             "url": pageUrl,
           },
           { "@context": "https://schema.org", ...COUNSELO_ORGANIZATION },
-          {
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": isRTL ? "الرئيسية" : "Home", "item": ENTITY_BASE_URL + (isRTL ? "/ar" : "/") },
-              { "@type": "ListItem", "position": 2, "name": isRTL ? "اتصل بنا" : "Contact", "item": pageUrl },
-            ],
-          },
+          breadcrumbSchema(trail),
         ]}
       />
 
       <section className="premium-page-hero py-24 lg:py-28 border-b border-[#d4af60]/20">
         <div className="premium-content-shell text-center">
+          <SiteBreadcrumbs trail={trail} lang={language} className="mb-4 text-white [&_ol]:justify-center" />
           <h1 className="text-5xl md:text-6xl font-serif font-bold text-white mb-6">{isRTL ? "تواصل مع كاونسلو" : "Contact CounselO Legal"}</h1>
           <div className="premium-hero-rule mx-auto mb-8" />
           <p className="text-xl text-white/75 max-w-2xl mx-auto leading-relaxed">{isRTL

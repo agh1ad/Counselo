@@ -1,3 +1,5 @@
+import { SiteBreadcrumbs } from "@/components/seo/site-breadcrumbs";
+import { breadcrumbSchema, publicationTrail } from "@workspace/api-zod/browser";
 import { useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, BookOpen, BriefcaseBusiness, ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
@@ -40,26 +42,22 @@ export default function LegalLibrary() {
   const refined = filters.region !== "all" || filters.topic !== "all" || filters.sort !== "newest";
   const update = (patch: Partial<LibraryFilters>) => setFilters(current => ({ ...current, ...patch }));
   const reset = () => setFilters(DEFAULT_LIBRARY_FILTERS);
+  const trail = publicationTrail(lang, "library");
   const schemas = [{
     "@context": "https://schema.org", "@type": "CollectionPage", "@id": `https://counselo-legal.com${libraryPath}#webpage`,
     name: c.title, description: c.description, url: `https://counselo-legal.com${libraryPath}`, inLanguage: lang,
     dateModified: "2026-11-03", isPartOf: { "@id": COUNSELO_ENTITY_IDS.website }, about: { "@id": COUNSELO_ENTITY_IDS.organization },
-    hasPart: [
-      { "@type": "CollectionPage", name: c.article, url: `https://counselo-legal.com${libraryPath}#library-articles` },
-      { "@type": "CollectionPage", name: c.work, url: `https://counselo-legal.com${libraryPath}#library-work` },
-    ],
-  }, {
-    "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
-      { "@type": "ListItem", position: 1, name: ar ? "الرئيسية" : "Home", item: `https://counselo-legal.com${ar ? "/ar" : "/"}` },
-      { "@type": "ListItem", position: 2, name: c.title, item: `https://counselo-legal.com${libraryPath}` },
-    ],
-  }];
+    breadcrumb: { "@id": `https://counselo-legal.com${libraryPath}#breadcrumb` },
+    hasPart: { "@id": `https://counselo-legal.com${ar ? "/blog/ar" : "/blog"}#collection` },
+    relatedLink: `https://counselo-legal.com${ar ? "/ar" : ""}/our-work`,
+  }, breadcrumbSchema(trail)];
 
   return <div className="legal-library-page library-page" dir={isRTL ? "rtl" : "ltr"}>
     <SEOHead title={ar ? "المكتبة القانونية من كاونسلو | مقالات وتحليلات ونماذج أعمال" : "CounselO Legal Library | Articles, Analysis & Work Samples"}
       description={c.description} canonical={libraryPath} noRegionPrefix sharedLanguageAlternates={{ en: "/legal-library", ar: "/ar/legal-library" }} contentLanguage={lang} schema={schemas} />
     <section className="library-hero" aria-labelledby="library-title">
       <div className="library-shell">
+        <SiteBreadcrumbs trail={trail} lang={lang} className="mb-5 text-white/80" />
         <div className="library-hero__intro">
           <div><h1 id="library-title">{c.title}</h1><p className="library-hero__lead">{c.intro}</p><p className="library-hero__description">{c.description}</p></div>
           <nav className="library-hero__index" aria-label={c.browse}>

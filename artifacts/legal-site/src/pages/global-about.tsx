@@ -1,8 +1,9 @@
 import { Link } from "wouter";
 import { ArrowLeft, ArrowRight, MonitorSmartphone, UsersRound, Scale, Globe2, Check } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { SiteBreadcrumbs } from "@/components/seo/site-breadcrumbs";
 import { SEOHead } from "@/components/seo/SEOHead";
-import { COUNSELO_ABOUT_PATHS, COUNSELO_PRIVACY_TERMS_PATHS, COUNSELO_ORGANIZATION, COUNSELO_WEBSITE, OMAR_AL_BAGHDADI, OMAR_PORTRAIT, COOPERATING_OFFICES, COUNSELO_ENTITY_IDS, ENTITY_BASE_URL } from "@workspace/api-zod/browser";
+import { breadcrumbSchema, siteHomeCrumb, COUNSELO_ABOUT_PATHS, COUNSELO_PRIVACY_TERMS_PATHS, COUNSELO_ORGANIZATION, COUNSELO_WEBSITE, OMAR_AL_BAGHDADI, OMAR_PORTRAIT, COOPERATING_OFFICES, COUNSELO_ENTITY_IDS, ENTITY_BASE_URL } from "@workspace/api-zod/browser";
 import { ABOUT_UPDATED, globalAboutContent, aboutRegions } from "@/components/about/global-about-content";
 import { GlobalTeamDirectory } from "@/components/about/global-team-directory";
 import { EngagementStandards } from "@/components/legal/engagement-standards";
@@ -20,10 +21,9 @@ export default function GlobalAbout() {
   const c = globalAboutContent[language];
   const languagePath = isRTL ? "/ar" : "";
   const pagePath = COUNSELO_ABOUT_PATHS[language];
-  const homePath = languagePath || "/";
   const workPath = `${languagePath}/our-work`;
   const url = `${ENTITY_BASE_URL}${pagePath}`;
-  const breadcrumbId = `${url}#breadcrumb`;
+  const trail = [siteHomeCrumb(language), { name: c.label, path: pagePath }];
   const Arrow = isRTL ? ArrowLeft : ArrowRight;
   const offices = Object.values(COOPERATING_OFFICES);
   const countryName = (country: typeof countries[number]) => country === "uae"
@@ -42,15 +42,9 @@ export default function GlobalAbout() {
       mainEntity: { "@id": COUNSELO_ENTITY_IDS.organization },
       mentions: offices.map(office => ({ "@id": office["@id"] })),
       primaryImageOfPage: { "@id": OMAR_PORTRAIT["@id"] },
-      breadcrumb: { "@id": breadcrumbId },
+      breadcrumb: { "@id": url + "#breadcrumb" },
     },
-    {
-      "@context": "https://schema.org", "@type": "BreadcrumbList", "@id": breadcrumbId,
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: isRTL ? "الرئيسية" : "Home", item: `${ENTITY_BASE_URL}${homePath}` },
-        { "@type": "ListItem", position: 2, name: c.label, item: url },
-      ],
-    },
+    breadcrumbSchema(trail),
     {
       "@context": "https://schema.org", "@type": "FAQPage", "@id": `${url}#faq`,
       inLanguage: language,
@@ -68,7 +62,7 @@ export default function GlobalAbout() {
     <section className="about-hero" aria-labelledby="about-title">
       <div className="about-shell about-hero__grid">
         <div>
-          <p className="about-kicker">{c.label}</p>
+          <SiteBreadcrumbs trail={trail} lang={language} className="mb-4" />
           <h1 id="about-title">{c.heading}</h1>
           <p className="about-hero__lead">{c.lead}</p>
           <div className="about-actions">

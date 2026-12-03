@@ -207,7 +207,7 @@ test("detail HTML and bootstrap expose the verified edition without changing cas
     for (const language of ["en", "ar"] as const) {
       const html = buildDynamicWorkHtml(metadata as unknown as Parameters<typeof buildDynamicWorkHtml>[0], language,
         '<html><head><!--app-head--></head><body><div id="root"></div></body></html>');
-      const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([^]*?)<\/script>/)![1]);
+      const schema = JSON.parse(html.match(/<script\b[^>]*\btype="application\/ld\+json"[^>]*>([^]*?)<\/script>/)![1]);
       const bootstrap = JSON.parse(html.match(/window\.__SSR_WORK__=([^]*?);<\/script>/)![1]);
       assert.equal(schema.dateCreated, sample.date);
       assert.equal(schema.encoding.dateModified, entry.editionPublishedAt);

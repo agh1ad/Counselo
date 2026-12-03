@@ -22,7 +22,7 @@ test("both work renderers provide complete matching social previews before JavaS
   for (const language of ["en", "ar"] as const) {
     for (const html of [buildDynamicWorkHtml(sample, language, shell), buildDynamicWorkIndex([sample], language, shell)]) {
       const meta = new Map([...html.matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]*)"/g)].map(match => [match[1], match[2]]));
-      const title = html.match(/<title>([^]*?)<\/title>/)![1];
+      const title = html.match(/<title\b[^>]*>([^]*?)<\/title>/)![1];
       for (const prefix of ["og", "twitter"]) {
         assert.equal(meta.get(`${prefix}:title`), title);
         assert.equal(meta.get(`${prefix}:description`), meta.get("description"));

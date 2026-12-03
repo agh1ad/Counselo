@@ -34,7 +34,7 @@
 .home-refined .home-hero .home-lede { max-width: 59ch; margin-block: 1rem; font-size: 1.02rem; font-weight: 500; line-height: 1.65; color: #e0ebe5; }
 .home-refined .home-lede strong { display: block; color: #fff; font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-bottom: .6rem; }
 .home-refined .home-actions { margin-top: 1.4rem; gap: 1.5rem; }
-.home-refined .home-country-nav { padding-inline-start: 1.75rem; border-inline-start: 1px solid #47715e; }
+.home-refined .home-country-nav { scroll-margin-block-start: 6rem; padding-inline-start: 1.75rem; border-inline-start: 1px solid #47715e; }
 .home-refined .home-country-nav > p { font-size: .9rem; font-weight: 650; color: #d9e7de; margin-bottom: .65rem; }
 .home-refined .home-country-nav > div { display: grid; gap: .55rem; }
 .home-refined .home-country-nav a { display: flex; align-items: center; gap: .75rem; min-height: 62px; padding: .75rem; border: 1px solid #557665; background: #1d4a3b; border-radius: 8px; font-weight: 650; }
@@ -193,4 +193,17 @@
   .home-refined .home-contact-panel { padding: 1rem; }
   .home-refined .home-contact-countries a { font-size: .75rem; padding-inline: .5rem; }
   .home-refined .home-footer-bottom { flex-direction: column; align-items: start; gap: .5rem; }
+}
+
+.home-refined .home-country-nav .home-cross-border {
+  display: inline-flex;
+  min-height: 44px;
+  margin-block-start: .25rem;
+  padding: .25rem 0;
+  border: 0;
+  background: transparent;
+  color: #e5eee8;
+  font-size: .875rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }

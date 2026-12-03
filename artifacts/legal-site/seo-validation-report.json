@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02 23:45:45 UTC",
+  "generatedAt": "2026-12-03 00:09:15 UTC",
   "summary": {
     "pages": 1512,
     "redirects": 327,
@@ -219,6 +219,7 @@
       "description": "اطلب المساعدة القانونية العاجلة لأي اختصاص: إعداد مذكرة قانونية أو لائحة دعوى وتدقيق عقد أو اتفاقية. أرسل المستندات والموعد عبر واتساب أو البريد.",
       "issues": [],
       "schemaTypes": [
+        "WebPage",
         "Service",
         "ServiceChannel",
         "BreadcrumbList",
@@ -280,7 +281,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 14
+      "internalLinkCount": 13
     },
     {
       "file": "__pages/blog-ar-adarh-almkhatr-fy-alaqwd-wfq-alnzam-alsawdy.html",
@@ -298,7 +299,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 15
+      "internalLinkCount": 14
     },
     {
       "file": "__pages/blog-ar-alahlyh-fy-altaaqd-fy-alqanwn-alswry.html",
@@ -316,7 +317,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-ar-alaqd-fy-alqanwn-alswry.html",
@@ -334,7 +335,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-ar-alaywb-alkhfyh-fy-alaqwd-wathrha-alqanwny.html",
@@ -352,7 +353,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 11
+      "internalLinkCount": 10
     },
     {
       "file": "__pages/blog-ar-alfrq-byn-alfskh-waltawyd-fy-alaqwd-altjaryh.html",
@@ -370,7 +371,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 15
+      "internalLinkCount": 14
     },
     {
       "file": "__pages/blog-ar-alhdanh-amam-alqda-alsawdy.html",
@@ -388,7 +389,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 12
+      "internalLinkCount": 11
     },
     {
       "file": "__pages/blog-ar-almswwlyh-alaqdyh-fy-almaamlat-altjaryh.html",
@@ -406,7 +407,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 15
+      "internalLinkCount": 14
     },
     {
       "file": "__pages/blog-ar-almswwlyh-alaqdyh-fy-alqanwn-alswry.html",
@@ -424,7 +425,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-ar-almswwlyh-an-fal-alghyr.html",
@@ -442,7 +443,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 11
+      "internalLinkCount": 10
     },
     {
       "file": "__pages/blog-ar-alrda-fy-alqanwn-alswry.html",
@@ -460,7 +461,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 14
+      "internalLinkCount": 13
     },
     {
       "file": "__pages/blog-ar-alsnd-lamr-kadah-dman-mta-ythwl-ala-khtr-tnfydhy.html",
@@ -478,7 +479,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 15
+      "internalLinkCount": 14
     },
     {
       "file": "__pages/blog-ar-altakhr-fy-alrwatb-aw-alamtnaa-an-dfaha.html",
@@ -496,7 +497,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-ar-altawyd-an-alakhlal-balaqd-fy-alqanwn-alswry.html",
@@ -514,7 +515,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-ar-altwqya-ala-byad.html",
@@ -532,7 +533,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 9
+      "internalLinkCount": 8
     },
     {
       "file": "__pages/blog-ar-altwqya-ghla-byad-fy-alqanwn-alswry.html",
@@ -550,7 +551,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 10
+      "internalLinkCount": 9
     },
     {
       "file": "__pages/blog-ar-altwsyat-alamlyh-lsyaghh-aqd-qwy.html",
@@ -568,7 +569,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 15
+      "internalLinkCount": 14
     },
     {
       "file": "__pages/blog-ar-anha-aqd-alaml-bdwn-sbb-mshrwa.html",
@@ -586,7 +587,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 14
+      "internalLinkCount": 13
     },
     {
       "file": "__pages/blog-ar-aqwd-alamtyaz-altjary-alfrnshayz-fy-alnzam-alsawdy.html",
@@ -604,7 +605,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 14
+      "internalLinkCount": 13
     },
     {
       "file": "__pages/blog-ar-aqwd-almqawlat-fy-alnzam-alsawdy.html",
@@ -622,7 +623,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 15
+      "internalLinkCount": 14
     },
     {
       "file": "__pages/blog-ar-aqwd-alwkalat-altjaryh-fy-alnzam-alsawd.html",
@@ -640,7 +641,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-ar-athbat-alaqwd-amam-alqda-alsawdy.html",
@@ -658,7 +659,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 15
+      "internalLinkCount": 14
     },
     {
       "file": "__pages/blog-ar-bna-astratyjyh-aldfaa-qbl-bd-alkhswmh.html",
@@ -676,7 +677,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 12
+      "internalLinkCount": 11
     },
     {
       "file": "__pages/blog-ar-commercial-claim-readiness-saudi-arabia.html",
@@ -701,7 +702,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 17
+      "internalLinkCount": 16
     },
     {
       "file": "__pages/blog-ar-commercial-supply-contracts-in-saudi.html",
@@ -719,7 +720,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-ar-consensual-formal-real-contracts-syrian-law.html",
@@ -737,7 +738,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 14
+      "internalLinkCount": 13
     },
     {
       "file": "__pages/blog-ar-contract-interpretation-syrian-courts.html",
@@ -755,7 +756,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-ar-contractual-liability-in-commercial-transactions.html",
@@ -773,7 +774,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-ar-defects-of-will-syrian-law.html",
@@ -791,7 +792,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-ar-e-contracts-legal-validity-saudi-arabia.html",
@@ -815,7 +816,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 15
+      "internalLinkCount": 14
     },
     {
       "file": "__pages/blog-ar-formation-of-commercial-contracts-saudi-law.html",
@@ -833,7 +834,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-ar-fskh-alaqd-altjary-fy-alnzam-alsawdy.html",
@@ -851,7 +852,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 15
+      "internalLinkCount": 14
     },
     {
       "file": "__pages/blog-ar-hdwd-alymyn-alhasmh-fy-alathbat-almdny-swry.html",
@@ -869,7 +870,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-ar-hl-shml-thdyth-rswm-alarady-albyda-ardk-fy-alryad-thlath-khtwat-qbl-3-dysmbr.html",
@@ -887,7 +888,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-ar-hl-ykfy-dkhwl-almal-ala-alhsab-lathbat-almswwlyh.html",
@@ -905,7 +906,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 10
+      "internalLinkCount": 9
     },
     {
       "file": "__pages/blog-ar-hmayh-alamyl-mn-mswdh-alaqd-ala-altwqya.html",
@@ -923,7 +924,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-ar-hwkmh-alshrkat-kdmanh-mwdwayh-lhmayh-hqwq-msahmy-alaqlyh.html",
@@ -941,7 +942,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 15
+      "internalLinkCount": 14
     },
     {
       "file": "__pages/blog-ar-hyn-ykwn-alaqrar-aqwa-mn-alankar.html",
@@ -959,7 +960,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-ar-khta-shkly-wahd-qd-yghlq-bab-alastynaf-balkaml.html",
@@ -977,7 +978,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 10
+      "internalLinkCount": 9
     },
     {
       "file": "__pages/blog-ar-lys-kl-mblgh-ytalb-bh-yhkm-bh-kyf-tfkk-almtalbat-altjaryh-qbl-bna-aldfaa.html",
@@ -995,7 +996,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 15
+      "internalLinkCount": 14
     },
     {
       "file": "__pages/blog-ar-mdhkrh-altfahm-byn-alshrkat-ma-albnwd-alty-la-ynbghy-aghfalha.html",
@@ -1013,7 +1014,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 10
+      "internalLinkCount": 9
     },
     {
       "file": "__pages/blog-ar-mhl-alaqd-fy-alqanwn-alswry.html",
@@ -1031,7 +1032,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-ar-mn-almtalbh-alwdyh-ala-alqda.html",
@@ -1049,7 +1050,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 10
+      "internalLinkCount": 9
     },
     {
       "file": "__pages/blog-ar-mnhjyh-5why-fy-alaml-alqanwny.html",
@@ -1067,7 +1068,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 10
+      "internalLinkCount": 9
     },
     {
       "file": "__pages/blog-ar-mta-yfqd-shrt-althkym-athrh-alamly-fy-alnzaa.html",
@@ -1085,7 +1086,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 14
+      "internalLinkCount": 13
     },
     {
       "file": "__pages/blog-ar-mta-ykwn-alqrar-aladary-qabla-llalgha-amam-dywan-almzalm.html",
@@ -1103,7 +1104,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 12
+      "internalLinkCount": 11
     },
     {
       "file": "__pages/blog-ar-mta-ykwn-alslh-afdl-mn-alastmrar-fy-alkhswmh.html",
@@ -1121,7 +1122,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 11
+      "internalLinkCount": 10
     },
     {
       "file": "__pages/blog-ar-mta-yqbl-altmas-aaadh-alnzr-atjahat-qdayyh-mhmh.html",
@@ -1139,7 +1140,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 14
+      "internalLinkCount": 13
     },
     {
       "file": "__pages/blog-ar-mta-ysbh-astamal-alhq-tasfa-fy-alnzam-alsawdy.html",
@@ -1157,7 +1158,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-ar-mta-ysthq-alwsyt-altjary-kaml-amwlth.html",
@@ -1175,7 +1176,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 15
+      "internalLinkCount": 14
     },
     {
       "file": "__pages/blog-ar-mta-ythwl-twqya-alaaml-ala-mhdr-almrajah-ala-aqrar-balmswwlyh.html",
@@ -1193,7 +1194,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 15
+      "internalLinkCount": 14
     },
     {
       "file": "__pages/blog-ar-performance-of-contracts-in-good-faith-under-syrian-law.html",
@@ -1211,7 +1212,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-ar-saudi-franchise-online-orders-territorial-exclusivity.html",
@@ -1230,7 +1231,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 14
+      "internalLinkCount": 13
     },
     {
       "file": "__pages/blog-ar-saudi-labor-law-faq-private-sector.html",
@@ -1249,7 +1250,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 14
+      "internalLinkCount": 13
     },
     {
       "file": "__pages/blog-ar-saudi-medical-malpractice-insurance-defense-costs.html",
@@ -1267,7 +1268,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 11
+      "internalLinkCount": 10
     },
     {
       "file": "__pages/blog-ar-saudi-securities-class-action-investor-compensation.html",
@@ -1286,7 +1287,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 12
+      "internalLinkCount": 11
     },
     {
       "file": "__pages/blog-ar-snd-alamanh-byn-alns-walajthad-fy-alqanwn-alswry.html",
@@ -1304,7 +1305,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-ar-syghh-mdhkrh-tfahm-qablh-lltadyl.html",
@@ -1322,7 +1323,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 10
+      "internalLinkCount": 9
     },
     {
       "file": "__pages/blog-ar.html",
@@ -1364,7 +1365,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 14
+      "internalLinkCount": 13
     },
     {
       "file": "__pages/blog-en-adarh-almkhatr-fy-alaqwd-wfq-alnzam-alsawdy.html",
@@ -1382,7 +1383,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 15
+      "internalLinkCount": 14
     },
     {
       "file": "__pages/blog-en-alahlyh-fy-altaaqd-fy-alqanwn-alswry.html",
@@ -1400,7 +1401,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-en-alaqd-fy-alqanwn-alswry.html",
@@ -1418,7 +1419,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-en-alaywb-alkhfyh-fy-alaqwd-wathrha-alqanwny.html",
@@ -1442,7 +1443,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 11
+      "internalLinkCount": 10
     },
     {
       "file": "__pages/blog-en-alfrq-byn-alfskh-waltawyd-fy-alaqwd-altjaryh.html",
@@ -1460,7 +1461,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 15
+      "internalLinkCount": 14
     },
     {
       "file": "__pages/blog-en-alhdanh-amam-alqda-alsawdy.html",
@@ -1478,7 +1479,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 12
+      "internalLinkCount": 11
     },
     {
       "file": "__pages/blog-en-almswwlyh-alaqdyh-fy-almaamlat-altjaryh.html",
@@ -1502,7 +1503,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 15
+      "internalLinkCount": 14
     },
     {
       "file": "__pages/blog-en-almswwlyh-alaqdyh-fy-alqanwn-alswry.html",
@@ -1520,7 +1521,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-en-almswwlyh-an-fal-alghyr.html",
@@ -1538,7 +1539,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 11
+      "internalLinkCount": 10
     },
     {
       "file": "__pages/blog-en-alrda-fy-alqanwn-alswry.html",
@@ -1556,7 +1557,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 14
+      "internalLinkCount": 13
     },
     {
       "file": "__pages/blog-en-alsnd-lamr-kadah-dman-mta-ythwl-ala-khtr-tnfydhy.html",
@@ -1574,7 +1575,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 15
+      "internalLinkCount": 14
     },
     {
       "file": "__pages/blog-en-altakhr-fy-alrwatb-aw-alamtnaa-an-dfaha.html",
@@ -1592,7 +1593,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-en-altawyd-an-alakhlal-balaqd-fy-alqanwn-alswry.html",
@@ -1610,7 +1611,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-en-altwqya-ala-byad.html",
@@ -1628,7 +1629,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 9
+      "internalLinkCount": 8
     },
     {
       "file": "__pages/blog-en-altwqya-ghla-byad-fy-alqanwn-alswry.html",
@@ -1646,7 +1647,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 10
+      "internalLinkCount": 9
     },
     {
       "file": "__pages/blog-en-altwsyat-alamlyh-lsyaghh-aqd-qwy.html",
@@ -1664,7 +1665,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 15
+      "internalLinkCount": 14
     },
     {
       "file": "__pages/blog-en-anha-aqd-alaml-bdwn-sbb-mshrwa.html",
@@ -1682,7 +1683,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 14
+      "internalLinkCount": 13
     },
     {
       "file": "__pages/blog-en-aqwd-alamtyaz-altjary-alfrnshayz-fy-alnzam-alsawdy.html",
@@ -1700,7 +1701,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 14
+      "internalLinkCount": 13
     },
     {
       "file": "__pages/blog-en-aqwd-almqawlat-fy-alnzam-alsawdy.html",
@@ -1718,7 +1719,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 15
+      "internalLinkCount": 14
     },
     {
       "file": "__pages/blog-en-aqwd-alwkalat-altjaryh-fy-alnzam-alsawd.html",
@@ -1736,7 +1737,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-en-athbat-alaqwd-amam-alqda-alsawdy.html",
@@ -1754,7 +1755,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 15
+      "internalLinkCount": 14
     },
     {
       "file": "__pages/blog-en-bna-astratyjyh-aldfaa-qbl-bd-alkhswmh.html",
@@ -1772,7 +1773,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 12
+      "internalLinkCount": 11
     },
     {
       "file": "__pages/blog-en-commercial-claim-readiness-saudi-arabia.html",
@@ -1809,7 +1810,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-en-consensual-formal-real-contracts-syrian-law.html",
@@ -1827,7 +1828,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 14
+      "internalLinkCount": 13
     },
     {
       "file": "__pages/blog-en-contract-interpretation-syrian-courts.html",
@@ -1845,7 +1846,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-en-contractual-liability-in-commercial-transactions.html",
@@ -1863,7 +1864,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-en-defects-of-will-syrian-law.html",
@@ -1881,7 +1882,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-en-e-contracts-legal-validity-saudi-arabia.html",
@@ -1905,7 +1906,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 15
+      "internalLinkCount": 14
     },
     {
       "file": "__pages/blog-en-formation-of-commercial-contracts-saudi-law.html",
@@ -1923,7 +1924,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-en-fskh-alaqd-altjary-fy-alnzam-alsawdy.html",
@@ -1941,7 +1942,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 15
+      "internalLinkCount": 14
     },
     {
       "file": "__pages/blog-en-hdwd-alymyn-alhasmh-fy-alathbat-almdny-swry.html",
@@ -1965,7 +1966,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-en-hl-shml-thdyth-rswm-alarady-albyda-ardk-fy-alryad-thlath-khtwat-qbl-3-dysmbr.html",
@@ -2001,7 +2002,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 10
+      "internalLinkCount": 9
     },
     {
       "file": "__pages/blog-en-hmayh-alamyl-mn-mswdh-alaqd-ala-altwqya.html",
@@ -2019,7 +2020,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-en-hwkmh-alshrkat-kdmanh-mwdwayh-lhmayh-hqwq-msahmy-alaqlyh.html",
@@ -2037,7 +2038,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 15
+      "internalLinkCount": 14
     },
     {
       "file": "__pages/blog-en-hyn-ykwn-alaqrar-aqwa-mn-alankar.html",
@@ -2055,7 +2056,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-en-khta-shkly-wahd-qd-yghlq-bab-alastynaf-balkaml.html",
@@ -2073,7 +2074,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 10
+      "internalLinkCount": 9
     },
     {
       "file": "__pages/blog-en-lys-kl-mblgh-ytalb-bh-yhkm-bh-kyf-tfkk-almtalbat-altjaryh-qbl-bna-aldfaa.html",
@@ -2091,7 +2092,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 15
+      "internalLinkCount": 14
     },
     {
       "file": "__pages/blog-en-mdhkrh-altfahm-byn-alshrkat-ma-albnwd-alty-la-ynbghy-aghfalha.html",
@@ -2109,7 +2110,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 10
+      "internalLinkCount": 9
     },
     {
       "file": "__pages/blog-en-mhl-alaqd-fy-alqanwn-alswry.html",
@@ -2127,7 +2128,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-en-mn-almtalbh-alwdyh-ala-alqda.html",
@@ -2145,7 +2146,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 10
+      "internalLinkCount": 9
     },
     {
       "file": "__pages/blog-en-mnhjyh-5why-fy-alaml-alqanwny.html",
@@ -2163,7 +2164,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 10
+      "internalLinkCount": 9
     },
     {
       "file": "__pages/blog-en-mta-yfqd-shrt-althkym-athrh-alamly-fy-alnzaa.html",
@@ -2181,7 +2182,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 14
+      "internalLinkCount": 13
     },
     {
       "file": "__pages/blog-en-mta-ykwn-alqrar-aladary-qabla-llalgha-amam-dywan-almzalm.html",
@@ -2199,7 +2200,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 12
+      "internalLinkCount": 11
     },
     {
       "file": "__pages/blog-en-mta-ykwn-alslh-afdl-mn-alastmrar-fy-alkhswmh.html",
@@ -2217,7 +2218,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 11
+      "internalLinkCount": 10
     },
     {
       "file": "__pages/blog-en-mta-yqbl-altmas-aaadh-alnzr-atjahat-qdayyh-mhmh.html",
@@ -2235,7 +2236,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 14
+      "internalLinkCount": 13
     },
     {
       "file": "__pages/blog-en-mta-ysbh-astamal-alhq-tasfa-fy-alnzam-alsawdy.html",
@@ -2253,7 +2254,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-en-mta-ysthq-alwsyt-altjary-kaml-amwlth.html",
@@ -2277,7 +2278,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 15
+      "internalLinkCount": 14
     },
     {
       "file": "__pages/blog-en-mta-ythwl-twqya-alaaml-ala-mhdr-almrajah-ala-aqrar-balmswwlyh.html",
@@ -2295,7 +2296,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 15
+      "internalLinkCount": 14
     },
     {
       "file": "__pages/blog-en-performance-of-contracts-in-good-faith-under-syrian-law.html",
@@ -2313,7 +2314,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-en-saudi-franchise-online-orders-territorial-exclusivity.html",
@@ -2357,7 +2358,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 14
+      "internalLinkCount": 13
     },
     {
       "file": "__pages/blog-en-saudi-medical-malpractice-insurance-defense-costs.html",
@@ -2400,7 +2401,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 12
+      "internalLinkCount": 11
     },
     {
       "file": "__pages/blog-en-snd-alamanh-byn-alns-walajthad-fy-alqanwn-alswry.html",
@@ -2418,7 +2419,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 13
+      "internalLinkCount": 12
     },
     {
       "file": "__pages/blog-en-syghh-mdhkrh-tfahm-qablh-lltadyl.html",
@@ -2436,7 +2437,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 10
+      "internalLinkCount": 9
     },
     {
       "file": "__pages/blog.html",
@@ -8832,6 +8833,7 @@
       "description": "نعدّ صحيفة الدعوى أو المذكرة العاجلة ونراجع عقدك القائم بحسب الموعد المتفق عليه. وإذا احتجت إلى الإيداع أو التمثيل، يتولاه محامونا بتكليف وأتعاب يُتفق عليهما.",
       "issues": [],
       "schemaTypes": [
+        "WebPage",
         "Service",
         "ServiceChannel",
         "BreadcrumbList",
@@ -15576,6 +15578,7 @@
         }
       ],
       "schemaTypes": [
+        "WebPage",
         "Service",
         "ServiceChannel",
         "BreadcrumbList",
@@ -22493,6 +22496,7 @@
       "description": "اطلب المساعدة القانونية العاجلة في سوريا: إعداد مذكرة قانونية أو لائحة دعوى وتدقيق عقد أو اتفاقية. أرسل المستندات والموعد عبر واتساب أو البريد.",
       "issues": [],
       "schemaTypes": [
+        "WebPage",
         "Service",
         "ServiceChannel",
         "BreadcrumbList",
@@ -29649,6 +29653,7 @@
       "description": "Request urgent legal assistance in Syria: legal memoranda, statements of claim and existing contract review. Send documents via WhatsApp or email.",
       "issues": [],
       "schemaTypes": [
+        "WebPage",
         "Service",
         "ServiceChannel",
         "BreadcrumbList",
@@ -34531,6 +34536,7 @@
       "description": "اطلب المساعدة القانونية العاجلة في الإمارات: إعداد مذكرة قانونية أو لائحة دعوى وتدقيق عقد أو اتفاقية. أرسل المستندات والموعد عبر واتساب أو البريد.",
       "issues": [],
       "schemaTypes": [
+        "WebPage",
         "Service",
         "ServiceChannel",
         "BreadcrumbList",
@@ -39695,6 +39701,7 @@
       "description": "Request urgent legal assistance in UAE: legal memoranda, statements of claim and existing contract review. Send documents via WhatsApp or email.",
       "issues": [],
       "schemaTypes": [
+        "WebPage",
         "Service",
         "ServiceChannel",
         "BreadcrumbList",
@@ -39929,6 +39936,7 @@
       "description": "Request urgent legal assistance for any jurisdiction: legal memoranda, statements of claim and existing contract review. Send documents via WhatsApp or email.",
       "issues": [],
       "schemaTypes": [
+        "WebPage",
         "Service",
         "ServiceChannel",
         "BreadcrumbList",
@@ -39965,7 +39973,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 4
+      "internalLinkCount": 3
     },
     {
       "file": "../audit-pages/ar-our-work-hzmh-kawnslw-laqwd-widarh-msharya-almqawlat.html",
@@ -39990,7 +39998,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 4
+      "internalLinkCount": 3
     },
     {
       "file": "../audit-pages/our-work-drash-kawnslw-lhalh-lltan-balnqd.html",
@@ -40015,7 +40023,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-drash-kawnslw-lhalh-lltan-balnqd.html",
@@ -40040,7 +40048,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-kyf-ashmt-kawnslw-fy-ithbat-btlan-aqd-tmwyl-rqmy-ithr-ahtyal-ilktrwny.html",
@@ -40070,7 +40078,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-kyf-ashmt-kawnslw-fy-ithbat-btlan-aqd-tmwyl-rqmy-ithr-ahtyal-ilktrwny.html",
@@ -40095,7 +40103,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-hyn-yhsm-alakhtsas-qbl-asl-alhq.html",
@@ -40120,7 +40128,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-hyn-yhsm-alakhtsas-qbl-asl-alhq.html",
@@ -40145,7 +40153,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-dlyl-alamtyaz-altjary-fy-alsawdyh.html",
@@ -40170,7 +40178,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-dlyl-alamtyaz-altjary-fy-alsawdyh.html",
@@ -40195,7 +40203,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-msthqat-mqawl-tayyd-alhkm-fy-alastynaf.html",
@@ -40220,7 +40228,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-msthqat-mqawl-tayyd-alhkm-fy-alastynaf.html",
@@ -40245,7 +40253,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-hq-khas-rfd-mtalbh-malyh-dkhmh-wtayyd-alhkm-astynafya.html",
@@ -40275,7 +40283,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-hq-khas-rfd-mtalbh-malyh-dkhmh-wtayyd-alhkm-astynafya.html",
@@ -40300,7 +40308,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-ilgha-mtalbh-malyh-dd-mdyr-shrkh.html",
@@ -40330,7 +40338,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-ilgha-mtalbh-malyh-dd-mdyr-shrkh.html",
@@ -40355,7 +40363,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-drash-qanwnyh-llsb-abr-alrsayl-alalnyh-w-alkhash.html",
@@ -40380,7 +40388,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-drash-qanwnyh-llsb-abr-alrsayl-alalnyh-w-alkhash.html",
@@ -40405,7 +40413,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-kyf-tkshf-almrajah-alqanwnyh-almbkrh-mkhatr-alaqd-qbl-an-tthwl-ila-nzaa.html",
@@ -40435,7 +40443,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-kyf-tkshf-almrajah-alqanwnyh-almbkrh-mkhatr-alaqd-qbl-an-tthwl-ila-nzaa.html",
@@ -40465,7 +40473,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-kyf-ghyr-altkyyf-alqanwny-lsbb-trk-alaml-ntyjh-alastynaf.html",
@@ -40495,7 +40503,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-kyf-ghyr-altkyyf-alqanwny-lsbb-trk-alaml-ntyjh-alastynaf.html",
@@ -40520,7 +40528,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-nzaa-aqary-hyn-ykwn-dbt-ntaq-alaltzam-aqwa-mn-alinkar.html",
@@ -40550,7 +40558,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-nzaa-aqary-hyn-ykwn-dbt-ntaq-alaltzam-aqwa-mn-alinkar.html",
@@ -40575,7 +40583,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-kyf-saadt-kawnslw-fy-ksb-mtalbh-taaqdyh-bqymh-754177-ryal.html",
@@ -40600,7 +40608,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-kyf-saadt-kawnslw-fy-ksb-mtalbh-taaqdyh-bqymh-754177-ryal.html",
@@ -40625,7 +40633,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-mn-hw-alahq-balhdanh.html",
@@ -40650,7 +40658,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-mn-hw-alahq-balhdanh.html",
@@ -40675,7 +40683,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-mn-altathr-ila-alhkm-astrdad-16-mlywn-ryal-rghm-ghyab-almdaa-alyh.html",
@@ -40700,7 +40708,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-mn-altathr-ila-alhkm-astrdad-16-mlywn-ryal-rghm-ghyab-almdaa-alyh.html",
@@ -40730,7 +40738,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-kyf-rfdt-almhkmh-qdyh-malyh-dkhmh-rghm-thbwt-althwyl.html",
@@ -40760,7 +40768,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-kyf-rfdt-almhkmh-qdyh-malyh-dkhmh-rghm-thbwt-althwyl.html",
@@ -40785,7 +40793,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-kyf-saadt-kawnslw-fy-astrdad-300000-ryal-abr-slh-qdayy-fy-nzaa-tjary.html",
@@ -40815,7 +40823,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-kyf-saadt-kawnslw-fy-astrdad-300000-ryal-abr-slh-qdayy-fy-nzaa-tjary.html",
@@ -40845,7 +40853,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-kawnslw-w-tkhfyd-mtalbh-amwlh-tjaryh-mn-348-mlywn-ryal-ila-584-alf-ryal.html",
@@ -40875,7 +40883,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-kawnslw-w-tkhfyd-mtalbh-amwlh-tjaryh-mn-348-mlywn-ryal-ila-584-alf-ryal.html",
@@ -40905,7 +40913,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-kyf-sahmt-kawnslw-fy-tkhfyd-mtalbh-mn-500-alf-ryal-ila-227.html",
@@ -40935,7 +40943,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-kyf-sahmt-kawnslw-fy-tkhfyd-mtalbh-mn-500-alf-ryal-ila-227.html",
@@ -40960,7 +40968,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-ray-fy-mshrwa-qanwn-alwsath-alswry-maaljh-10-thghrat.html",
@@ -40985,7 +40993,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-ray-fy-mshrwa-qanwn-alwsath-alswry-maaljh-10-thghrat.html",
@@ -41010,7 +41018,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-kyf-qadt-astratyjyh-kawnslw-ila-rfd-dawa-fskh-aqd-bya-wtawydat-bmlayyn-alryalat.html",
@@ -41040,7 +41048,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-kyf-qadt-astratyjyh-kawnslw-ila-rfd-dawa-fskh-aqd-bya-wtawydat-bmlayyn-alryalat.html",
@@ -41070,7 +41078,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-msandh-kawnslw-fy-qdyh-aabrh-llhdwd.html",
@@ -41095,7 +41103,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-msandh-kawnslw-fy-qdyh-aabrh-llhdwd.html",
@@ -41120,7 +41128,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-astratyjyh-kawnslw-lastrdad-sndat-lamr-bqymh-17-mlywn-ryal.html",
@@ -41150,7 +41158,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-astratyjyh-kawnslw-lastrdad-sndat-lamr-bqymh-17-mlywn-ryal.html",
@@ -41175,7 +41183,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-kawnslw-wtswyh-alarsdh-almalyh-qanwna.html",
@@ -41205,7 +41213,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-kawnslw-wtswyh-alarsdh-almalyh-qanwna.html",
@@ -41230,7 +41238,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-mnhj-kawnslw-fy-mrajah-alaqwd-altjaryh.html",
@@ -41260,7 +41268,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-mnhj-kawnslw-fy-mrajah-alaqwd-altjaryh.html",
@@ -41285,7 +41293,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-kyf-adart-kawnslw-mrajah-mhasbyh-hsash.html",
@@ -41315,7 +41323,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-kyf-adart-kawnslw-mrajah-mhasbyh-hsash.html",
@@ -41340,7 +41348,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-algha-mkhalfat-aldfaa-almdny-bhkm-qdayy.html",
@@ -41365,7 +41373,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-algha-mkhalfat-aldfaa-almdny-bhkm-qdayy.html",
@@ -41390,7 +41398,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-rfd-dawa-fskh-aqd-amtyaz-tjary-wtawyd.html",
@@ -41420,7 +41428,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-rfd-dawa-fskh-aqd-amtyaz-tjary-wtawyd.html",
@@ -41445,7 +41453,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-mn-alkhta-ala-altawyd-kyf-hddt-kawnslw-almswwl-almbashran-hadth.html",
@@ -41475,7 +41483,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-mn-alkhta-ala-altawyd-kyf-hddt-kawnslw-almswwl-almbashran-hadth.html",
@@ -41505,7 +41513,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-thwyl-qdyh-mn-rfd-ala-qbwl-wtayyd.html",
@@ -41535,7 +41543,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-thwyl-qdyh-mn-rfd-ala-qbwl-wtayyd.html",
@@ -41560,7 +41568,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-alaatrad-ala-almkhalfat-albyyyh.html",
@@ -41585,7 +41593,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-alaatrad-ala-almkhalfat-albyyyh.html",
@@ -41610,7 +41618,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-tfkyk-mstndat-altmas-aaadh-alnzr-bnjah.html",
@@ -41635,7 +41643,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-tfkyk-mstndat-altmas-aaadh-alnzr-bnjah.html",
@@ -41660,7 +41668,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-thlyl-mkhatr-nql-alaswl-walmsthqat-byn-alshrkat-almrtbth-athna-altsfyh.html",
@@ -41690,7 +41698,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-thlyl-mkhatr-nql-alaswl-walmsthqat-byn-alshrkat-almrtbth-athna-altsfyh.html",
@@ -41720,7 +41728,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-adrah-almkhatr-fy-aqd-tamyny.html",
@@ -41745,7 +41753,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-adrah-almkhatr-fy-aqd-tamyny.html",
@@ -41770,7 +41778,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-kyf-athbtt-kawnslw-alshrakh.html",
@@ -41795,7 +41803,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-kyf-athbtt-kawnslw-alshrakh.html",
@@ -41820,7 +41828,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-kyf-sahmt-kawnslw-fy-anjah-mlf-thkymy-kaml.html",
@@ -41850,7 +41858,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-kyf-sahmt-kawnslw-fy-anjah-mlf-thkymy-kaml.html",
@@ -41875,7 +41883,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-kawnslw-tdam-shrkh-lastrdad-448958-ryala-an-aqd-mqawlat.html",
@@ -41900,7 +41908,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-kawnslw-tdam-shrkh-lastrdad-448958-ryala-an-aqd-mqawlat.html",
@@ -41925,7 +41933,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-fskh-aqd-iyjar-tjary-bsbb-khta-byanat-mnsh-iyjar.html",
@@ -41955,7 +41963,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-fskh-aqd-iyjar-tjary-bsbb-khta-byanat-mnsh-iyjar.html",
@@ -41980,7 +41988,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-mn-drash-almstndat-ila-alhkm-bjmya-altlbat.html",
@@ -42010,7 +42018,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-mn-drash-almstndat-ila-alhkm-bjmya-altlbat.html",
@@ -42035,7 +42043,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-tshyh-altkyyf-alqanwny-lanha-aqd-alaml.html",
@@ -42065,7 +42073,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-tshyh-altkyyf-alqanwny-lanha-aqd-alaml.html",
@@ -42090,7 +42098,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-andma-la-ykwn-alnzaa-hwl-alwaya-anma-altkyyf.html",
@@ -42120,7 +42128,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-andma-la-ykwn-alnzaa-hwl-alwaya-anma-altkyyf.html",
@@ -42145,7 +42153,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-fskh-aqd-snaay-wastrdad-aldfah-almqdmh.html",
@@ -42175,7 +42183,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-fskh-aqd-snaay-wastrdad-aldfah-almqdmh.html",
@@ -42200,7 +42208,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-mta-tkwn-hyyh-althkym-ghyr-mkhtsh-athr-mkhalfh-shrt-althkym.html",
@@ -42230,7 +42238,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-mta-tkwn-hyyh-althkym-ghyr-mkhtsh-athr-mkhalfh-shrt-althkym.html",
@@ -42255,7 +42263,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-mnazah-tnfydh.html",
@@ -42280,7 +42288,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-mnazah-tnfydh.html",
@@ -42305,7 +42313,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-alajrh-mqabl-almnfah-fy-aliyjar-altjary.html",
@@ -42330,7 +42338,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-alajrh-mqabl-almnfah-fy-aliyjar-altjary.html",
@@ -42355,7 +42363,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-hl-ymkn-tjawz-altqadm-brfa-dawa-alithra-bla-sbb.html",
@@ -42385,7 +42393,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-hl-ymkn-tjawz-altqadm-brfa-dawa-alithra-bla-sbb.html",
@@ -42410,7 +42418,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-hdwd-mswwlyh-alkfyl-fy-alsnd-lamr.html",
@@ -42440,7 +42448,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-hdwd-mswwlyh-alkfyl-fy-alsnd-lamr.html",
@@ -42465,7 +42473,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-almttlbat-alqanwnyh-walhwkmh-aldakhlyh.html",
@@ -42495,7 +42503,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-almttlbat-alqanwnyh-walhwkmh-aldakhlyh.html",
@@ -42520,7 +42528,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-astsharh-fy-ahtyal-maly.html",
@@ -42545,7 +42553,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-astsharh-fy-ahtyal-maly.html",
@@ -42570,7 +42578,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-drash-qdyh-aqaryh-maqdh-fy-swrya.html",
@@ -42595,7 +42603,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-drash-qdyh-aqaryh-maqdh-fy-swrya.html",
@@ -42620,7 +42628,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-darsh-qdyh-qbl-alnzaa.html",
@@ -42650,7 +42658,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-darsh-qdyh-qbl-alnzaa.html",
@@ -42675,7 +42683,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-mswwlyh-almqawlyn.html",
@@ -42705,7 +42713,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-mswwlyh-almqawlyn.html",
@@ -42730,7 +42738,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-maaljh-halh-khta-tby.html",
@@ -42755,7 +42763,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-maaljh-halh-khta-tby.html",
@@ -42780,7 +42788,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-ray-qanwny-fy-tswyh-aabrh-llhdwd.html",
@@ -42805,7 +42813,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-ray-qanwny-fy-tswyh-aabrh-llhdwd.html",
@@ -42830,7 +42838,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-altfawd-alqanwny-aldhky.html",
@@ -42860,7 +42868,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-altfawd-alqanwny-aldhky.html",
@@ -42885,7 +42893,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-qdyh-mna-sfr-dd-aaml.html",
@@ -42910,7 +42918,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-qdyh-mna-sfr-dd-aaml.html",
@@ -42935,7 +42943,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-hyn-la-tnthy-alqdyh-balhkm-alawl-kyf-qlbt-kawnslw-msar-nzaa-amaly.html",
@@ -42965,7 +42973,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-hyn-la-tnthy-alqdyh-balhkm-alawl-kyf-qlbt-kawnslw-msar-nzaa-amaly.html",
@@ -42995,7 +43003,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-mn-atham-maly-maqd-ila-brah-qtayh.html",
@@ -43025,7 +43033,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-mn-atham-maly-maqd-ila-brah-qtayh.html",
@@ -43050,7 +43058,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-atfaqyh-atar-ltqdym-alkhdmat-altqnyh-whlwl-aldhka-alastnaay.html",
@@ -43080,7 +43088,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-atfaqyh-atar-ltqdym-alkhdmat-altqnyh-whlwl-aldhka-alastnaay.html",
@@ -43105,7 +43113,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-drash-tan-amam-almhkmh-aladaryh-alalya.html",
@@ -43135,7 +43143,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-drash-tan-amam-almhkmh-aladaryh-alalya.html",
@@ -43160,7 +43168,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/our-work-ray-qanwny-fy-tlb-aflas.html",
@@ -43185,7 +43193,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     },
     {
       "file": "../audit-pages/ar-our-work-ray-qanwny-fy-tlb-aflas.html",
@@ -43204,7 +43212,7 @@
         "ListItem"
       ],
       "hreflangCount": 3,
-      "internalLinkCount": 5
+      "internalLinkCount": 4
     }
   ]
 }

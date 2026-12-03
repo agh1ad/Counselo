@@ -1,4 +1,4 @@
-import { CMS_LAYOUT_BODY, CMS_LAYOUT_SLUG, COUNSELO_CONTACT_PATHS, regionalContactPath } from "@workspace/api-zod";
+import { breadcrumbSchema, publicationTrail, breadcrumbNavHtml, CMS_LAYOUT_BODY, CMS_LAYOUT_SLUG, COUNSELO_CONTACT_PATHS, regionalContactPath } from "@workspace/api-zod";
 import { workAttachmentPath, publicWorkDocumentTextPath, selectPublicTestimonials } from "@workspace/api-zod";
 import express, { type Express, type Request, type Response } from "express";
 import { blogPostsTable, workSamplesTable } from "@workspace/db";
@@ -117,8 +117,11 @@ function liveCmsPage(shell: string | null, language: "en" | "ar", head: string, 
         .replace(CMS_LAYOUT_BODY, () => body.replace(/^<main>|<\/main>$/g, ""))
     : body;
   const template = shell ?? '<!doctype html><html><head><!--app-head--></head><body><div id="root"></div></body></html>';
+  // Match the prerendered head so SEOHead can retire this page’s metadata after React commits.
+  const managedHead = head.replace(/<title>|<meta (?:name|property)="[^"]+"[^>]*>|<link rel="(?:canonical|alternate)"[^>]*>|<script type="application\/ld\+json">/g,
+    tag => tag.slice(0, -1) + ' data-rh="true">');
   return template.replace(/<html\b[^>]*>/i, `<html lang="${language}" dir="${language === "ar" ? "rtl" : "ltr"}">`)
-    .replace("<!--app-head-->", () => head)
+    .replace("<!--app-head-->", () => managedHead)
     .replace(/<div id="root"><\/div>/, () => `<div id="root">${content}</div>`);
 }
 
@@ -208,6 +211,7 @@ export function buildDynamicBlogHtml(
   const title = isArabicPost
     ? safeSeoTitle(post.seoTitleAr, post.titleAr) || safeSeoTitle(post.seoTitleEn, post.titleEn) || siteName
     : safeSeoTitle(post.seoTitleEn, post.titleEn) || safeSeoTitle(post.seoTitleAr, post.titleAr) || siteName;
+  const postTitle = (isArabicPost ? post.titleAr : post.titleEn) || title;
   const brandedTitle = title.endsWith(siteName) ? title : `${title} | ${siteName}`;
   const description = normalizeDescription(
     isArabicPost ? post.seoDescriptionAr || post.seoDescriptionEn || "" : post.seoDescriptionEn || post.seoDescriptionAr || "",
@@ -266,14 +270,8 @@ export function buildDynamicBlogHtml(
       },
     } : {}),
   });
-  const articleBreadcrumbs = safeJson({
-    "@context": "https://schema.org", "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: isArabicPost ? "الرئيسية" : "Home", item: `${BASE_URL}${isArabicPost ? "/ar" : "/"}` },
-      { "@type": "ListItem", position: 2, name: isArabicPost ? "المقالات القانونية" : "Legal Articles", item: `${BASE_URL}${isArabicPost ? "/blog/ar" : "/blog"}` },
-      { "@type": "ListItem", position: 3, name: title, item: canonical },
-    ],
-  });
+  const trail = publicationTrail(requestedLanguage, "articles", { name: postTitle, path: blogPath(post.slug, requestedLanguage) });
+  const articleBreadcrumbs = safeJson(breadcrumbSchema(trail));
   const head = `<title>${esc(brandedTitle)}</title>
     <meta name="description" content="${esc(description.slice(0, 170))}">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -293,7 +291,7 @@ export function buildDynamicBlogHtml(
   const legalFields = contentType === "legal-guidance" && provenance.jurisdiction
     ? `<p>${isArabicPost ? "الاختصاص" : "Jurisdiction"}: ${esc(articleJurisdictionLabel(provenance.jurisdiction, isArabicPost))}</p><p>${isArabicPost ? "القانون المنطبق" : "Applicable law"}: ${esc(isArabicPost ? provenance.applicableLawAr : provenance.applicableLaw)}</p><p>${isArabicPost ? "المصادر والاقتباسات" : "Sources and citations"}: ${provenance.sources.map((source) => `<a href="${esc(source.href)}">${esc(isArabicPost ? source.titleAr : source.titleEn)}</a>`).join(" · ")}</p>`
     : "";
-  const body = `<article><h1>${esc(title)}</h1><p>${esc(description)}</p><section aria-labelledby="article-provenance-heading"><h2 id="article-provenance-heading">${contentType === "legal-guidance" ? (isArabicPost ? "بيانات المراجعة والمصادر" : "Review and source information") : (isArabicPost ? "بيانات المقال التحريري" : "Editorial information")}</h2><p>${isArabicPost ? "كتب بواسطة" : "Written by"}: <a rel="author" href="${esc(provenance.primaryAuthorUrl)}">${esc(authorByline)}</a></p><p>${reviewerLabel}: <a href="${articleReviewerProfileUrl(requestedLanguage)}">${esc(reviewerAttribution)}</a></p>${legalFields}<p>${isArabicPost ? "تاريخ النشر" : "Publication date"}: ${esc(post.date)}</p><p>${isArabicPost ? "تحديث المحتوى" : "Content updated"}: ${esc(contentUpdatedAt.slice(0, 10))}</p>${reviewedDateHtml}<p>${esc(isArabicPost ? provenance.keyLegalUpdateNoteAr : provenance.keyLegalUpdateNote)}</p><p>${esc(isArabicPost ? provenance.contentMethodologyAr : provenance.contentMethodology)}</p><p>${isArabicPost ? "هذا المقال لأغراض توعوية ولا يشكل مشورة قانونية." : "This article is informational only and is not legal advice."} <a href="${esc(correctionUrl)}">${isArabicPost ? "الإبلاغ عن تصحيح" : "Report a correction"}</a></p></section></article>`;
+  const body = `<article>${breadcrumbNavHtml(trail, requestedLanguage, esc)}<h1>${esc(postTitle)}</h1><p>${esc(description)}</p><section aria-labelledby="article-provenance-heading"><h2 id="article-provenance-heading">${contentType === "legal-guidance" ? (isArabicPost ? "بيانات المراجعة والمصادر" : "Review and source information") : (isArabicPost ? "بيانات المقال التحريري" : "Editorial information")}</h2><p>${isArabicPost ? "كتب بواسطة" : "Written by"}: <a rel="author" href="${esc(provenance.primaryAuthorUrl)}">${esc(authorByline)}</a></p><p>${reviewerLabel}: <a href="${articleReviewerProfileUrl(requestedLanguage)}">${esc(reviewerAttribution)}</a></p>${legalFields}<p>${isArabicPost ? "تاريخ النشر" : "Publication date"}: ${esc(post.date)}</p><p>${isArabicPost ? "تحديث المحتوى" : "Content updated"}: ${esc(contentUpdatedAt.slice(0, 10))}</p>${reviewedDateHtml}<p>${esc(isArabicPost ? provenance.keyLegalUpdateNoteAr : provenance.keyLegalUpdateNote)}</p><p>${esc(isArabicPost ? provenance.contentMethodologyAr : provenance.contentMethodology)}</p><p>${isArabicPost ? "هذا المقال لأغراض توعوية ولا يشكل مشورة قانونية." : "This article is informational only and is not legal advice."} <a href="${esc(correctionUrl)}">${isArabicPost ? "الإبلاغ عن تصحيح" : "Report a correction"}</a></p></section></article>`;
   const relatedArticles = (ARTICLE_CONTEXT[post.slug]?.relatedBlogSlugs ?? []).flatMap(slug => {
     const label = ARTICLE_LINK_LABELS[slug];
     return label ? [`<li><a href="${esc(blogPath(slug, requestedLanguage))}">${esc(label[requestedLanguage])}</a></li>`] : [];
@@ -358,7 +356,8 @@ export function buildDynamicBlogIndex(
     description,
     url: canonical,
     inLanguage: language,
-    isPartOf: { "@id": `${BASE_URL}/#website` },
+    isPartOf: { "@id": `${BASE_URL}${isArabic ? "/ar" : ""}/legal-library#webpage` },
+    breadcrumb: { "@id": `${canonical}#breadcrumb` },
   });
   const itemList = safeJson({
     "@context": "https://schema.org",
@@ -371,13 +370,8 @@ export function buildDynamicBlogIndex(
       url: `${BASE_URL}${blogPath(post.slug, language)}`,
     })),
   });
-  const indexBreadcrumbs = safeJson({
-    "@context": "https://schema.org", "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: isArabic ? "الرئيسية" : "Home", item: `${BASE_URL}${isArabic ? "/ar" : "/"}` },
-      { "@type": "ListItem", position: 2, name: isArabic ? "المقالات القانونية" : "Legal Articles", item: canonical },
-    ],
-  });
+  const trail = publicationTrail(language, "articles");
+  const indexBreadcrumbs = safeJson(breadcrumbSchema(trail));
   const head = `<title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}"><meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <link rel="canonical" href="${canonical}"><link rel="alternate" hreflang="en" href="${BASE_URL}/blog"><link rel="alternate" hreflang="ar" href="${BASE_URL}/blog/ar"><link rel="alternate" hreflang="x-default" href="${BASE_URL}/blog"><meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}">
@@ -390,7 +384,7 @@ export function buildDynamicBlogIndex(
         `<article><h2><a href="${blogPath(encodeURIComponent(post.slug), language)}">${esc(isArabic ? post.titleAr : post.titleEn)}</a></h2><p>${esc(isArabic ? post.excerptAr : post.excerptEn)}</p></article>`,
     )
     .join("");
-  const body = `<main><h1>${isArabic ? "مقالات قانونية وأدلة عملية" : "Legal articles and practical guides"}</h1>${links}</main>`;
+  const body = `<main>${breadcrumbNavHtml(trail, language, esc)}<h1>${isArabic ? "مقالات قانونية وأدلة عملية" : "Legal articles and practical guides"}</h1>${links}</main>`;
   return liveCmsPage(shell, language, head, body, isArabic ? "/blog/ar" : "/blog");
 }
 
@@ -463,7 +457,7 @@ export function buildDynamicWorkHtml(sample: PublicWorkSample, language: "en" | 
     "@context": "https://schema.org",
     "@type": "CreativeWork",
     "@id": `${canonical}#work-sample`,
-    mainEntityOfPage: { "@type": "WebPage", "@id": `${canonical}#webpage` },
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${canonical}#webpage`, breadcrumb: { "@id": `${canonical}#breadcrumb` } },
     name: title,
     headline: title,
     description,
@@ -492,15 +486,8 @@ export function buildDynamicWorkHtml(sample: PublicWorkSample, language: "en" | 
       publisher: { "@id": COUNSELO_ENTITY_IDS.organization },
     } : undefined,
   });
-  const breadcrumbs = safeJson({
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: isArabic ? "الرئيسية" : "Home", item: `${BASE_URL}${isArabic ? "/ar" : "/"}` },
-      { "@type": "ListItem", position: 2, name: isArabic ? "أعمالنا" : "Our Work", item: `${BASE_URL}${basePath}` },
-      { "@type": "ListItem", position: 3, name: title, item: canonical },
-    ],
-  });
+  const trail = publicationTrail(language, "work", { name: localized(sample.titleEn, sample.titleAr), path: `${basePath}/${sample.slug}` });
+  const breadcrumbs = safeJson(breadcrumbSchema(trail));
   const head = `<title>${esc(title)}</title>
     <meta name="description" content="${esc(description.slice(0, 170))}"><meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <link rel="canonical" href="${canonical}">${sample.titleEn && sample.titleAr ? `<link rel="alternate" hreflang="en" href="${englishUrl}"><link rel="alternate" hreflang="ar" href="${arabicUrl}">` : ""}<link rel="alternate" hreflang="x-default" href="${sample.titleEn ? englishUrl : arabicUrl}">
@@ -533,7 +520,7 @@ export function buildDynamicWorkHtml(sample: PublicWorkSample, language: "en" | 
   const attribution = `<p>${esc(copy.publishedBy)}: <a href="${BASE_URL}">${esc(copy.publisherName)}</a></p><p>${esc(copy.preparedBy)}: ${preparedBy}</p>`;
   const updated = context ? `<p>${isArabic ? "تحديث المحتوى" : "Content updated"}: ${esc(workModifiedAt(sample.slug, sample.updatedAt, sample.date)?.slice(0, 10) ?? sample.date)}</p>` : "";
   const textLink = textPath ? `<p><a href="${BASE_URL}${esc(textPath)}">${isArabic ? "قراءة المستند كنص" : "Read document as text"}</a></p>` : "";
-  const body = `<main><article><h1>${esc(localized(sample.titleEn, sample.titleAr))}</h1>${attribution}${updated}<p>${esc(localized(sample.summaryEn, sample.summaryAr))}</p><p>${esc(localized(sample.workTypeEn, sample.workTypeAr))} · ${esc(localized(sample.jurisdictionEn, sample.jurisdictionAr))}</p>${resultSection}${evidenceNote}${sections}${readerGuidance}<section><h2>${esc(copy.privacy)}</h2><p>${esc(copy.privacyText)}</p></section>${related}<section><h2>${esc(enquiry.ctaTitle)}</h2><p>${esc(enquiry.ctaText)}</p><a href="${contactPath}">${esc(enquiry.cta)}</a></section>${sample.fileSize > 0 ? `<section><h2>${esc(copy.document)}</h2><a href="${fileUrl}">${esc(copy.open)}</a>${textLink}</section>` : ""}</article></main>`;
+  const body = `<main><article>${breadcrumbNavHtml(trail, language, esc)}<h1>${esc(localized(sample.titleEn, sample.titleAr))}</h1>${attribution}${updated}<p>${esc(localized(sample.summaryEn, sample.summaryAr))}</p><p>${esc(localized(sample.workTypeEn, sample.workTypeAr))} · ${esc(localized(sample.jurisdictionEn, sample.jurisdictionAr))}</p>${resultSection}${evidenceNote}${sections}${readerGuidance}<section><h2>${esc(copy.privacy)}</h2><p>${esc(copy.privacyText)}</p></section>${related}<section><h2>${esc(enquiry.ctaTitle)}</h2><p>${esc(enquiry.ctaText)}</p><a href="${contactPath}">${esc(enquiry.cta)}</a></section>${sample.fileSize > 0 ? `<section><h2>${esc(copy.document)}</h2><a href="${fileUrl}">${esc(copy.open)}</a>${textLink}</section>` : ""}</article></main>`;
   return liveCmsPage(shell, language, head, body, basePath, sample.slug);
 }
 
@@ -559,19 +546,14 @@ export function buildDynamicWorkIndex(samples: PublicWorkSample[], language: "en
     publisher: { "@id": COUNSELO_ENTITY_IDS.organization },
     isPartOf: { "@id": `${BASE_URL}/#website` },
     mainEntity: { "@id": `${canonical}#work-list` },
+    breadcrumb: { "@id": `${canonical}#breadcrumb` },
   });
   const itemList = safeJson({
     "@context": "https://schema.org", "@type": "ItemList", "@id": `${canonical}#work-list`, numberOfItems: visibleSamples.length,
     itemListElement: visibleSamples.map((sample, index) => ({ "@type": "ListItem", position: index + 1, name: isArabic ? sample.titleAr : sample.titleEn, url: `${canonical}/${sample.slug}`, item: { "@id": `${canonical}/${sample.slug}#work-sample` } })),
   });
-  const breadcrumbs = safeJson({
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: isArabic ? "الرئيسية" : "Home", item: `${BASE_URL}${isArabic ? "/ar" : "/"}` },
-      { "@type": "ListItem", position: 2, name: isArabic ? "أعمالنا القانونية" : "Our Legal Work", item: canonical },
-    ],
-  });
+  const trail = publicationTrail(language, "work");
+  const breadcrumbs = safeJson(breadcrumbSchema(trail));
   const head = `<title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large"><link rel="canonical" href="${canonical}"><link rel="alternate" hreflang="en" href="${BASE_URL}/our-work"><link rel="alternate" hreflang="ar" href="${BASE_URL}/ar/our-work"><link rel="alternate" hreflang="x-default" href="${BASE_URL}/our-work">${workSocialMeta(title, description, canonical, language, "website")}<script type="application/ld+json">${collection}</script><script type="application/ld+json">${itemList}</script><script type="application/ld+json">${breadcrumbs}</script><script>window.__SSR_WORK_SAMPLES__=${safeJson(visibleSamples.map(publicWorkBootstrap))};</script>`;
   const countryNamesAr: Record<string, string> = { "Saudi Arabia": "السعودية", Syria: "سوريا", "United Arab Emirates": "الإمارات" };
   const languageNamesAr: Record<string, string> = { Arabic: "العربية", English: "الإنجليزية" };
@@ -596,7 +578,7 @@ export function buildDynamicWorkIndex(samples: PublicWorkSample[], language: "en
     return `<article><h2><a href="${isArabic ? "/ar" : ""}/our-work/${encodeURIComponent(sample.slug)}">${esc(isArabic ? sample.titleAr : sample.titleEn)}</a></h2><p>${esc(copy.preparedBy)}${esc(attribution)}</p><p>${esc(isArabic ? sample.summaryAr : sample.summaryEn)}</p></article>`;
   }).join("");
   const contactPath = COUNSELO_CONTACT_PATHS[isArabic ? "ar" : "en"];
-  const body = `<main><p>${esc(copy.eyebrow)}</p><h1>${esc(copy.title)}</h1><p>${esc(introduction)}</p>${facts}${capabilities}${workCards || `<p>${esc(copy.empty)}</p>`}<section><h2>${esc(copy.ctaTitle)}</h2><p>${esc(copy.ctaText)}</p><a href="${contactPath}">${esc(copy.cta)}</a></section></main>`;
+  const body = `<main>${breadcrumbNavHtml(trail, language, esc)}<p>${esc(copy.eyebrow)}</p><h1>${esc(copy.title)}</h1><p>${esc(introduction)}</p>${facts}${capabilities}${workCards || `<p>${esc(copy.empty)}</p>`}<section><h2>${esc(copy.ctaTitle)}</h2><p>${esc(copy.ctaText)}</p><a href="${contactPath}">${esc(copy.cta)}</a></section></main>`;
   return liveCmsPage(shell, language, head, body, isArabic ? "/ar/our-work" : "/our-work");
 }
 

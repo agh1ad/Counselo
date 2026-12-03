@@ -1,3 +1,5 @@
+import { SiteBreadcrumbs } from "@/components/seo/site-breadcrumbs";
+import { breadcrumbSchema, publicationTrail } from "@workspace/api-zod/browser";
 import { COUNSELO_CONTACT_PATHS } from "@workspace/api-zod/browser";
 import { useState } from "react";
 import { readingSearchKey } from "@/lib/article-reading";
@@ -41,11 +43,13 @@ export default function OurWork() {
   const matchingSamples = visibleSamples.filter(sample => readingSearchKey(`${sample.titleEn} ${sample.titleAr} ${sample.workTypeEn} ${sample.workTypeAr} ${sample.jurisdictionEn} ${sample.jurisdictionAr}`).includes(readingSearchKey(search)));
   const ui = PORTFOLIO_PAGE_COPY[ar ? "ar" : "en"];
 
+  const trail = publicationTrail(lang, "work");
   const schemas = [
     {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
       "@id": `https://counselo-legal.com${workBasePath}#webpage`,
+      breadcrumb: { "@id": `https://counselo-legal.com${workBasePath}#breadcrumb` },
       name: ui.collectionName,
       description: ui.intro,
       url: `https://counselo-legal.com${workBasePath}`,
@@ -67,14 +71,7 @@ export default function OurWork() {
         url: `https://counselo-legal.com${workSamplePath(sample, ar)}`,
       })),
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: ar ? "الرئيسية" : "Home", item: `https://counselo-legal.com${ar ? "/ar" : "/"}` },
-        { "@type": "ListItem", position: 2, name: ar ? "أعمالنا" : "Our Work", item: `https://counselo-legal.com${workBasePath}` },
-      ],
-    },
+    breadcrumbSchema(trail),
   ];
 
   return (
@@ -93,6 +90,7 @@ export default function OurWork() {
 
       <section className="premium-page-hero text-white px-4 py-20">
         <div className="max-w-5xl mx-auto text-center">
+          <SiteBreadcrumbs trail={trail} lang={lang} className="mb-5 text-white/80" />
           <div className={`inline-flex items-center gap-2 text-[#e0c078] text-xs font-semibold mb-5 ${ar ? "" : "uppercase tracking-[0.18em]"}`}><BriefcaseBusiness className="h-4 w-4" />{ui.eyebrow}</div>
           <h1 className="text-4xl md:text-6xl font-serif font-bold leading-tight mb-6">{ui.title}</h1>
           <div className="premium-hero-rule mx-auto mb-7" />

@@ -1,0 +1,5 @@
+.site-breadcrumbs { font-size: .875rem; line-height: 1.65; }
+.site-breadcrumbs ol { display: flex; flex-wrap: wrap; gap: .15rem 0; margin: 0; padding: 0; list-style: none; }
+.site-breadcrumbs li { display: inline; min-width: 0; overflow-wrap: anywhere; }
+.site-breadcrumbs a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.site-breadcrumbs__separator { margin-inline: .5rem; opacity: .65; }

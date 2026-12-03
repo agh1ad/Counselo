@@ -1,4 +1,4 @@
-import { regionalContactPath } from "@workspace/api-zod/browser";
+import { breadcrumbSchema, jurisdictionCrumb, siteHomeCrumb, regionalContactPath } from "@workspace/api-zod/browser";
 import { ServiceExperience, ServiceContact } from "@/components/legal/service-experience";
 import { problemPageCopy } from "@/lib/experience-page-copy";
 import { SERVICE_EXPERIENCE_UPDATED_AT } from "@/lib/service-experience-content";
@@ -6,9 +6,10 @@ import { problemContentDescription } from "@/lib/problem-content-quality";
 import { serviceSearchCopy } from "@/lib/search-intent-copy";
 import { saudiMatterSearch } from "@/lib/saudi-matter-search";
 import { Link, Redirect, useParams } from "wouter";
-import { ChevronRight, Mail, MessageSquareText, Phone, ShieldCheck } from "lucide-react";
+import { Mail, MessageSquareText, Phone, ShieldCheck } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useRegion } from "@/contexts/RegionContext";
+import { SiteBreadcrumbs } from "@/components/seo/site-breadcrumbs";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { LatestContentCarousels } from "@/components/content/latest-content-carousels";
 import { LEGAL_PROBLEM_REDIRECTS, getLegalProblemLanguageAlternates, getLegalProblemPage, getTopicalLegalProblemPages, legalProblemPath } from "@/lib/legal-problem-pages";
@@ -23,10 +24,10 @@ import { consultationSchema } from "@/lib/consultation-schema";
 
 export default function LegalProblemDetail() {
   const { id = "", problem = "" } = useParams<{ id: string; problem: string }>();
-  const { t, isRTL } = useLanguage();
+  const { t, isRTL, lang } = useLanguage();
   const { region, regionPrefix } = useRegion();
   const page = getLegalProblemPage(region, id, problem);
-  const parent = t.serviceDetail.services[id as keyof typeof t.serviceDetail.services] as Record<string, unknown> | undefined;
+  const parent = t.serviceDetail.services[id as keyof typeof t.serviceDetail.services];
   const redirect = LEGAL_PROBLEM_REDIRECTS[`${regionPrefix}/services/${id}/${problem}`];
   if (redirect) return <Redirect to={redirect} replace />;
 
@@ -44,13 +45,18 @@ export default function LegalProblemDetail() {
   }
 
   const relatedMatters = region === "sa" ? getTopicalLegalProblemPages(page) : [];
-  const parentTitle = serviceSearchCopy(id, region, isRTL ? "ar" : "en")?.label ?? (isRTL ? page.serviceTitleAr : page.serviceTitleEn);
+  const parentTitle = serviceSearchCopy(id, region, lang)?.label ?? (isRTL ? page.serviceTitleAr : page.serviceTitleEn);
   const countryName = region === "uae" ? (isRTL ? "الإمارات" : "the UAE") : region === "syr" ? (isRTL ? "سوريا" : "Syria") : (isRTL ? "السعودية" : "Saudi Arabia");
-  const directoryLabel = isRTL ? `الخدمات القانونية في ${countryName}` : `Legal services in ${countryName}`;
   const matterSearch = saudiMatterSearch(region, id, problem, isRTL ? "ar" : "en");
   const topicTitle = matterSearch?.label ?? (isRTL ? page.titleAr : page.titleEn);
   const topicWithCountry = `${topicTitle}${topicTitle.endsWith(countryName) ? "" : ` ${isRTL ? "في" : "in"} ${countryName}`}`;
   const canonical = `/services/${id}/${problem}`;
+  const trail = [
+    siteHomeCrumb(lang),
+    jurisdictionCrumb(region, lang),
+    { name: parent.title, path: `${regionPrefix}/services/${id}` },
+    { name: topicTitle, path: regionPrefix + canonical },
+  ];
   const sourceGuidance = matterSourceGuidance(region, id, problem);
   const pageCopy = problemPageCopy(page, isRTL ? "ar" : "en");
   const consultationPrice = getConsultationPrice(region, id, problem);
@@ -111,7 +117,8 @@ export default function LegalProblemDetail() {
             "name": parentTitle,
             "provider": { "@id": COUNSELO_ENTITY_IDS.organization },
           },
-          "isPartOf": { "@id": "https://counselo-legal.com/#website" },
+          "isPartOf": { "@id": `https://counselo-legal.com${regionPrefix}/services/${id}#webpage` },
+          "breadcrumb": { "@id": `https://counselo-legal.com${regionPrefix}${canonical}#breadcrumb` },
           "inLanguage": isRTL ? "ar" : "en",
           "keywords": keywords,
         }}
@@ -121,29 +128,12 @@ export default function LegalProblemDetail() {
         }, {
           "@context": "https://schema.org",
           ...OMAR_AL_BAGHDADI,
-        }, {
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": isRTL ? "الرئيسية" : "Home", "item": `https://counselo-legal.com${isRTL ? "/ar" : "/"}` },
-            { "@type": "ListItem", "position": 2, "name": directoryLabel, "item": `https://counselo-legal.com${regionPrefix}/services` },
-            { "@type": "ListItem", "position": 3, "name": parentTitle, "item": `https://counselo-legal.com${regionPrefix}/services/${id}` },
-            { "@type": "ListItem", "position": 4, "name": topicTitle, "item": `https://counselo-legal.com${regionPrefix}/services/${id}/${problem}` },
-          ],
-        }]}
+        }, breadcrumbSchema(trail)]}
       />
 
       <section className="service-detail-hero">
         <div className="premium-content-shell relative z-10 py-14 lg:py-20">
-          <nav aria-label={isRTL ? "مسار التنقل" : "Breadcrumb"} className="mb-9 flex flex-wrap items-center text-sm text-white/62">
-            <Link href={isRTL ? "/ar" : "/"} className="inline-flex min-h-8 items-center transition-colors hover:text-[#d5ae5d]">{isRTL ? "الرئيسية" : "Home"}</Link>
-            <ChevronRight className={`mx-2 h-4 w-4 ${isRTL ? "rotate-180" : ""}`} />
-            <Link href={`${regionPrefix}/services`} className="inline-flex min-h-8 items-center transition-colors hover:text-[#d5ae5d]">{directoryLabel}</Link>
-            <ChevronRight className={`mx-2 h-4 w-4 ${isRTL ? "rotate-180" : ""}`} />
-            <Link href={`${regionPrefix}/services/${id}`} className="inline-flex min-h-8 items-center transition-colors hover:text-[#d5ae5d]">{parentTitle}</Link>
-            <ChevronRight className={`mx-2 h-4 w-4 ${isRTL ? "rotate-180" : ""}`} />
-            <span className="font-medium text-white">{topicTitle}</span>
-          </nav>
+          <SiteBreadcrumbs trail={trail} lang={lang} className="mb-9 text-white/80" />
           <div className="max-w-5xl">
             <p className="mb-5 text-sm uppercase tracking-[0.18em] text-[#d5ae5d]">{parentTitle}</p>
             <h1 className="mb-6 max-w-5xl font-serif text-5xl font-medium leading-[1.02] tracking-[-0.035em] text-white lg:text-7xl">{topicWithCountry}</h1>

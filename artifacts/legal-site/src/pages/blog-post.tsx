@@ -1,3 +1,5 @@
+import { SiteBreadcrumbs } from "@/components/seo/site-breadcrumbs";
+import { breadcrumbSchema, publicationTrail } from "@workspace/api-zod/browser";
 import { regionalContactPath, COUNSELO_CONTACT_PATHS } from "@workspace/api-zod/browser";
 import { prepareArticleHtml } from "@/lib/article-reading";
 import { PageContents } from "@/components/legal/page-contents";
@@ -318,15 +320,7 @@ export default function BlogPost() {
     } : {}),
   };
 
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": useAr ? "الرئيسية" : "Home", "item": `https://counselo-legal.com${useAr ? "/ar" : "/"}` },
-      { "@type": "ListItem", "position": 2, "name": useAr ? "المقالات القانونية" : "Legal Articles", "item": `https://counselo-legal.com${useAr ? "/blog/ar" : "/blog"}` },
-      { "@type": "ListItem", "position": 3, "name": seoTitle, "item": canonicalArticleUrl },
-    ],
-  };
+  const trail = publicationTrail(effectiveLanguage, "articles", { name: title, path: canonicalArticlePath });
 
   return (
     <div className="counselo-editorial-page legal-article-page w-full bg-background min-h-screen" dir={isRTL ? "rtl" : "ltr"}>
@@ -354,16 +348,14 @@ export default function BlogPost() {
         ogImageAlt={!reviewDate ? title : useAr
           ? `مقال قانوني من كاونسلو، راجعه ${reviewerAttribution}`
           : `CounselO Legal article reviewed by ${reviewerAttribution}`}
-        extraSchemas={[articleSchema, breadcrumbSchema]}
+        extraSchemas={[articleSchema, breadcrumbSchema(trail)]}
       />
 
       {/* Hero */}
       <section className="premium-page-hero text-white py-16 px-4">
         <div className="max-w-3xl mx-auto">
           <m.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <Link href={useAr ? "/blog/ar" : "/blog"} className="inline-flex items-center gap-2 text-white/60 hover:text-white text-sm font-medium mb-8 transition-colors">
-              <BackArrow className="h-4 w-4" /> {ui.back}
-            </Link>
+            <SiteBreadcrumbs trail={trail} lang={effectiveLanguage} className="mb-8 text-white/80" />
             <div className="flex items-center gap-3 mb-4 flex-wrap">
               <span className="bg-white/10 text-[#e0c078] text-xs font-medium px-3 py-1 border border-[#d4af60]/35">
                 {category}

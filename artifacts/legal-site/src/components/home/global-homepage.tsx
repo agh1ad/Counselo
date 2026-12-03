@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link } from "wouter";
 import { Helmet } from "react-helmet-async";
 import { ArrowRight, Mail, MessageCircle, Phone, Globe2, MonitorSmartphone, Clock3, MessagesSquare } from "lucide-react";
-import { COOPERATING_OFFICES, COUNSELO_ABOUT_PATHS, COUNSELO_CONTACT_PATHS, COUNSELO_BRAND, COUNSELO_ENTITY_IDS, COUNSELO_ORGANIZATION, COUNSELO_WEBSITE, OMAR_AL_BAGHDADI } from "@workspace/api-zod/browser";
+import { canonicalPublicUrl, jurisdictionCrumb, UAE_SYRIA_CONSULTATION_PATHS, COOPERATING_OFFICES, COUNSELO_ABOUT_PATHS, COUNSELO_CONTACT_PATHS, COUNSELO_BRAND, COUNSELO_ENTITY_IDS, COUNSELO_ORGANIZATION, COUNSELO_WEBSITE, OMAR_AL_BAGHDADI } from "@workspace/api-zod/browser";
 import { PracticeDirectory } from "./practice-directory";
 import { LatestContentCarousels } from "@/components/content/latest-content-carousels";
 import { homepageContent } from "./homepage-content";
@@ -25,6 +25,9 @@ export default function GlobalHomepage({ isArabic = false }: { isArabic?: boolea
   const url = `https://counselo-legal.com${isArabic ? "/ar" : "/"}`;
   const aboutPath = COUNSELO_ABOUT_PATHS[lang];
   const aboutLabel = isArabic ? "عن كاونسلو" : "About CounselO Legal";
+  const directories = regions.map(region => ({ ...region, ...jurisdictionCrumb(region.id, lang) }));
+  const primaryPaths = [isArabic ? "/ar" : "/", aboutPath, COUNSELO_CONTACT_PATHS[lang],
+    ...directories.map(directory => directory.path), suffix + "/legal-library", suffix + "/our-work"];
   const countryLabels = isArabic ? ["السعودية", "سوريا", "الإمارات"] : ["Saudi Arabia", "Syria", "UAE"];
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -33,7 +36,7 @@ export default function GlobalHomepage({ isArabic = false }: { isArabic?: boolea
   const graph = {
     "@context": "https://schema.org",
     "@graph": [
-      COUNSELO_WEBSITE,
+      { ...COUNSELO_WEBSITE, hasPart: primaryPaths.map(path => ({ "@id": canonicalPublicUrl(path) + "#webpage" })) },
       { ...COUNSELO_ORGANIZATION, description: c.intro },
       ...Object.values(COOPERATING_OFFICES),
       OMAR_AL_BAGHDADI,
@@ -108,12 +111,15 @@ export default function GlobalHomepage({ isArabic = false }: { isArabic?: boolea
                 <a className="home-text-link" href="#services">{c.secondary}</a>
               </div>
             </div>
-            <nav className="home-country-nav" aria-label={c.picker}>
+            <nav id="services-by-country" className="home-country-nav" aria-label={c.picker}>
               <p>{c.picker}</p>
-              <div>{regions.map((r, i) => <Link key={r.id} href={`/${r.id}${suffix}/services`}>
+              <div>{directories.map((r, i) => <Link key={r.id} href={r.path} aria-label={r.name}>
                 <img src={r.flag} width="36" height="24" alt="" />
                 <span>{countryLabels[i]}</span>{arrow}
               </Link>)}</div>
+              <Link className="home-cross-border" href={UAE_SYRIA_CONSULTATION_PATHS[lang]}>
+                {isArabic ? "استشارة لمسألة بين سوريا والإمارات" : "Consultation for a Syria–UAE matter"}
+              </Link>
             </nav>
           </div>
           <div className="home-container home-strengths">

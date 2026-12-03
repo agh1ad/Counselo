@@ -149,9 +149,45 @@ test("fallback blog markup keeps hostile editorial strings inside JSON and hydra
   const blocks = scripts(html);
   assert.equal(blocks.length, 3);
   assert.equal(JSON.parse(blocks[0]).headline, payload);
-  assert.equal(JSON.parse(blocks[1]).itemListElement[2].name, payload);
+  assert.equal(JSON.parse(blocks[1]).itemListElement.at(-1).name, payload);
   const post = JSON.parse(blocks[2].replace(/^window\.__SSR_POST__=/, "").replace(/;$/, ""));
   assert.equal(post.bodyEn, payload);
+});
+
+test("standalone article templates use requested-language canonicals, headings and Legal Library parents", () => {
+  const post = {
+    id: 1, slug: "bilingual", date: "2026-11-12", titleEn: "English title", titleAr: "عنوان عربي",
+    seoTitleEn: "English search title", seoTitleAr: "عنوان البحث", excerptEn: "English", excerptAr: "عربي",
+    categoryEn: "Legal analysis", categoryAr: "تحليل قانوني", readTime: 2, published: true,
+  };
+  for (const lang of ["ar", "en"] as const) {
+    const ar = lang === "ar";
+    const title = ar ? post.titleAr : post.titleEn;
+    const paths = [ar ? "/ar" : "/", (ar ? "/ar" : "") + "/legal-library", ar ? "/blog/ar" : "/blog", `/blog/${lang}/bilingual`];
+    const html = buildBlogHtmlFromTemplate(template, post.slug, post, lang);
+    const [article, breadcrumb] = scripts(html).slice(0, 2).map(block => JSON.parse(block));
+    const canonical = "https://counselo-legal.com" + paths.at(-1);
+    assert.ok(html.includes(`rel="canonical" href="${canonical}"`));
+    assert.equal(article.mainEntityOfPage.breadcrumb["@id"], canonical + "#breadcrumb");
+    assert.equal(breadcrumb["@id"], canonical + "#breadcrumb");
+    assert.deepEqual(breadcrumb.itemListElement.map((item: { item: string }) => new URL(item.item).pathname), paths);
+    for (const path of paths.slice(0, -1)) assert.ok(html.includes(`<a href="${path}">`));
+    assert.ok(html.includes(`<span aria-current="page">${title}</span>`));
+    assert.ok(html.includes(`<h1>${title}</h1>`));
+  }
+});
+
+test("standalone article metadata can use the secondary language when primary fields are empty", () => {
+  const post = {
+    id: 1, slug: "seo-only", date: "2026-11-12", titleEn: "", titleAr: "",
+    seoTitleAr: "عنوان من بيانات البحث", seoDescriptionAr: "وصف محفوظ للمقال من بيانات البحث",
+    excerptEn: "", excerptAr: "", categoryEn: "", categoryAr: "", readTime: 1, published: true,
+  };
+  const html = buildBlogHtmlFromTemplate(template, post.slug, post, "en");
+  assert.equal(metadata(html, "og:title"), post.seoTitleAr);
+  assert.equal(metadata(html, "description"), post.seoDescriptionAr);
+  assert.ok(html.includes(`href="https://counselo-legal.com/blog/en/${post.slug}"`));
+  assert.ok(html.includes(`aria-current="page">${post.seoTitleAr}</span>`));
 });
 
 test("fallback work markup safely serializes Arabic and English editorial content", () => {
@@ -166,7 +202,7 @@ test("fallback work markup safely serializes Arabic and English editorial conten
     assert.equal(blocks.length, 3);
     // Metadata titles normalize trailing Unicode whitespace; hydration preserves the original content.
     assert.equal(JSON.parse(blocks[0]).name, payload.trim());
-    assert.equal(JSON.parse(blocks[1]).itemListElement[2].name, payload.trim());
+    assert.equal(JSON.parse(blocks[1]).itemListElement.at(-1).name, payload);
     const work = JSON.parse(blocks[2].replace(/^window\.__SSR_WORK__=/, "").replace(/;$/, ""));
     assert.equal(work.titleEn, payload);
     assert.equal(work.titleAr, payload);
@@ -235,6 +271,8 @@ test("standalone work metadata and entity relationships remain consistent in bot
     assert.equal(work.encoding.publisher["@id"], work.publisher["@id"]);
     assert.equal(breadcrumbs.itemListElement[0].item, `https://counselo-legal.com${ar ? "/ar" : "/"}`);
     assert.equal(breadcrumbs.itemListElement[2].item, canonical);
+    assert.equal(work.mainEntityOfPage.breadcrumb["@id"], breadcrumbs["@id"]);
+    assert.ok(html.includes(`<span aria-current="page">${title}</span>`));
   }
 });
 

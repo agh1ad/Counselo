@@ -329,6 +329,7 @@ export function articleProvenanceSchema(
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": `${canonical}#webpage`,
+      breadcrumb: { "@id": `${canonical}#breadcrumb` },
       url: canonical,
       ...(reviewDate ? {
         lastReviewed: reviewDate,

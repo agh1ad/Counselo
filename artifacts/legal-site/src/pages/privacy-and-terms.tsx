@@ -1,5 +1,6 @@
 import { Link } from "wouter";
-import { COUNSELO_CONTACT_PATHS, COUNSELO_ENTITY_IDS, COUNSELO_PRIVACY_TERMS_PATHS, ENTITY_BASE_URL } from "@workspace/api-zod/browser";
+import { breadcrumbSchema, siteHomeCrumb, COUNSELO_CONTACT_PATHS, COUNSELO_ENTITY_IDS, COUNSELO_PRIVACY_TERMS_PATHS, ENTITY_BASE_URL } from "@workspace/api-zod/browser";
+import { SiteBreadcrumbs } from "@/components/seo/site-breadcrumbs";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { privacyContent } from "@/components/legal/privacy-content";
 import { termsContent } from "@/components/legal/terms-content";
@@ -16,6 +17,7 @@ export default function PrivacyAndTerms() {
     ? "تعرّف على كيفية تعامل كاونسلو مع معلوماتك، وعلى شروط الاستشارة والدفع والتفويض والتمثيل في المسائل القانونية في السعودية وسوريا والإمارات."
     : "Read how CounselO handles your personal information and the terms for consultations, payment and legal representation in Saudi Arabia, Syria and the UAE.";
   const countries = isRTL ? ["السعودية", "سوريا", "الإمارات"] : ["Saudi Arabia", "Syria", "United Arab Emirates"];
+  const trail = [siteHomeCrumb(lang), { name: title, path }];
   const contactPath = COUNSELO_CONTACT_PATHS[lang];
 
   return <div className="counselo-editorial-page legal-document-page w-full bg-background min-h-screen" dir={isRTL ? "rtl" : "ltr"}>
@@ -28,16 +30,11 @@ export default function PrivacyAndTerms() {
           breadcrumb: { "@id": url + "#breadcrumb" },
           hasPart: [{ "@type": "WebPageElement", "@id": url + "#privacy", name: privacy.heading }, { "@type": "WebPageElement", "@id": url + "#terms", name: terms.heading }],
         },
-        {
-          "@context": "https://schema.org", "@type": "BreadcrumbList", "@id": url + "#breadcrumb",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: isRTL ? "الرئيسية" : "Home", item: ENTITY_BASE_URL + (isRTL ? "/ar" : "/") },
-            { "@type": "ListItem", position: 2, name: title, item: url },
-          ],
-        },
+        breadcrumbSchema(trail),
       ]} />
     <header className="premium-page-hero py-16 px-4">
       <div className="mx-auto max-w-4xl">
+        <SiteBreadcrumbs trail={trail} lang={lang} className="mb-4 text-white" />
         <h1 className="text-4xl md:text-5xl font-serif font-bold leading-tight text-white">{title}</h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/85">{description}</p>
         <p className="mt-4 text-sm text-white/80">{privacy.lastUpdated}</p>

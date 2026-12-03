@@ -6,6 +6,7 @@ import {
   ShieldCheck,
   ExternalLink,
 } from "lucide-react";
+import { SiteBreadcrumbs } from "@/components/seo/site-breadcrumbs";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useRegion } from "@/contexts/RegionContext";
@@ -15,7 +16,7 @@ import {
   UAE_SERVICES,
   type UaeLegalService,
 } from "@/data/uae-legal-services";
-import { COUNSELO_ENTITY_IDS, regionalContactPath } from "@workspace/api-zod/browser";
+import { COUNSELO_ENTITY_IDS, type SiteCrumb, breadcrumbSchema, jurisdictionCrumb, siteHomeCrumb, regionalContactPath } from "@workspace/api-zod/browser";
 
 
 const copy = {
@@ -86,7 +87,7 @@ function Arrow({ rtl }: { rtl: boolean }) {
   return rtl ? <ArrowLeft aria-hidden="true" /> : <ArrowRight aria-hidden="true" />;
 }
 
-function LegalServiceSchema({ service, lang }: { service: UaeLegalService; lang: "en" | "ar" }) {
+function LegalServiceSchema({ service, lang, trail }: { service: UaeLegalService; lang: "en" | "ar"; trail: readonly SiteCrumb[] }) {
   const { regionPrefix } = useRegion();
   return (
     <SEOHead
@@ -110,15 +111,7 @@ function LegalServiceSchema({ service, lang }: { service: UaeLegalService; lang:
             availableLanguage: ["Arabic", "English"],
           },
         },
-        {
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: lang === "ar" ? "الرئيسية" : "Home", item: `https://counselo-legal.com${lang === "ar" ? "/ar" : "/"}` },
-            { "@type": "ListItem", position: 2, name: lang === "ar" ? "الخدمات" : "Services", item: `https://counselo-legal.com${regionPrefix}/services` },
-            { "@type": "ListItem", position: 3, name: service.title[lang] },
-          ],
-        },
+        breadcrumbSchema(trail),
       ]}
     />
   );
@@ -127,10 +120,11 @@ function LegalServiceSchema({ service, lang }: { service: UaeLegalService; lang:
 export function UaeServices() {
   const { lang, isRTL, c } = useUaeCopy();
   const { regionPrefix } = useRegion();
+  const trail = [siteHomeCrumb(lang), jurisdictionCrumb("uae", lang)];
   return (
     <div className="uae-site uae-inner">
-      <SEOHead title={lang === "ar" ? "جميع الخدمات القانونية في الإمارات" : "All UAE Legal Services"} description={c.servicesBody} canonical="/services" keywords="UAE legal services, UAE lawyer online, Dubai law firm, Abu Dhabi legal advice" schema={[{ "@context": "https://schema.org", "@type": "CollectionPage", name: c.servicesTitle, url: `https://counselo-legal.com${regionPrefix}/services` }, { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: lang === "ar" ? "الرئيسية" : "Home", item: `https://counselo-legal.com${lang === "ar" ? "/ar" : "/"}` }, { "@type": "ListItem", position: 2, name: lang === "ar" ? "الخدمات" : "Services" }] }]} />
-      <header className="uae-inner-hero"><div className="uae-shell"><p className="uae-eyebrow">{c.servicesEyebrow}</p><h1>{lang === "ar" ? "جميع الخدمات القانونية في الإمارات" : "All UAE legal services"}</h1><p>{c.servicesBody}</p></div></header>
+      <SEOHead title={lang === "ar" ? "جميع الخدمات القانونية في الإمارات" : "All UAE Legal Services"} description={c.servicesBody} canonical="/services" keywords="UAE legal services, UAE lawyer online, Dubai law firm, Abu Dhabi legal advice" schema={[{ "@context": "https://schema.org", "@type": "CollectionPage", name: c.servicesTitle, url: `https://counselo-legal.com${regionPrefix}/services` }, breadcrumbSchema(trail)]} />
+      <header className="uae-inner-hero"><div className="uae-shell"><SiteBreadcrumbs trail={trail} lang={lang} className="mb-9" /><p className="uae-eyebrow">{c.servicesEyebrow}</p><h1>{lang === "ar" ? "جميع الخدمات القانونية في الإمارات" : "All UAE legal services"}</h1><p>{c.servicesBody}</p></div></header>
       <div className="uae-shell uae-all-services">
         {(Object.keys(UAE_CATEGORIES) as Array<keyof typeof UAE_CATEGORIES>).map((category) => (
           <section key={category}><h2>{UAE_CATEGORIES[category][lang]}</h2><div className="uae-service-list">{UAE_SERVICES.filter((service) => service.category === category).map((service, index) => <Link key={service.slug} href={`${regionPrefix}/services/${service.slug}`} className="uae-service-row"><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{service.title[lang]}</h3><p>{service.short[lang]}</p></div><Arrow rtl={isRTL} /></Link>)}</div></section>
@@ -146,11 +140,12 @@ export function UaeServiceDetail() {
   const { regionPrefix } = useRegion();
   const service = getUaeService(id);
   if (!service) return <div className="uae-site uae-not-found"><h1>{lang === "ar" ? "الخدمة غير موجودة" : "Service not found"}</h1><Link href={`${regionPrefix}/services`}>{lang === "ar" ? "جميع الخدمات" : "All services"}</Link></div>;
+  const trail = [siteHomeCrumb(lang), jurisdictionCrumb("uae", lang), { name: service.title[lang], path: `${regionPrefix}/services/${service.slug}` }];
   const related = UAE_SERVICES.filter((item) => item.category === service.category && item.slug !== service.slug).slice(0, 3);
   return (
     <article className="uae-site uae-detail">
-      <LegalServiceSchema service={service} lang={lang} />
-      <header className="uae-detail-hero"><div className="uae-shell"><Link href={`${regionPrefix}/services`} className="uae-back"><Arrow rtl={!isRTL} />{lang === "ar" ? "جميع الخدمات" : "All services"}</Link><p className="uae-eyebrow">{UAE_CATEGORIES[service.category][lang]} · UAE</p><h1>{service.title[lang]}</h1><p>{service.short[lang]}</p></div></header>
+      <LegalServiceSchema service={service} lang={lang} trail={trail} />
+      <header className="uae-detail-hero"><div className="uae-shell"><SiteBreadcrumbs trail={trail} lang={lang} className="mb-9" /><p className="uae-eyebrow">{UAE_CATEGORIES[service.category][lang]} · UAE</p><h1>{service.title[lang]}</h1><p>{service.short[lang]}</p></div></header>
       <div className="uae-shell uae-detail-grid">
         <main><section><h2>{lang === "ar" ? "كيف نساعد" : "How we help"}</h2><p>{service.overview[lang]}</p></section><section><h2>{lang === "ar" ? "ما تغطيه الخدمة" : "What this service covers"}</h2><ul className="uae-check-list">{service.covers[lang].map((item) => <li key={item}><Check />{item}</li>)}</ul></section><section><h2>{lang === "ar" ? "مفاهيم قانونية رئيسية" : "Key UAE legal concepts"}</h2><ul className="uae-concepts">{service.concepts[lang].map((item) => <li key={item}>{item}</li>)}</ul></section><section><h2>{lang === "ar" ? "خدمات مرتبطة" : "Related legal services"}</h2><div className="uae-related-links">{related.map((item) => <Link key={item.slug} href={`${regionPrefix}/services/${item.slug}`}>{item.title[lang]}<Arrow rtl={isRTL} /></Link>)}<Link href={lang === "ar" ? "/blog/ar" : "/blog"}>{lang === "ar" ? "مركز كاونسلو للمعرفة القانونية" : "CounselO Legal knowledge centre"}<Arrow rtl={isRTL} /></Link></div></section></main>
         <aside><p className="uae-eyebrow">{lang === "ar" ? "مصدر رسمي" : "OFFICIAL SOURCE"}</p><a href={service.authority.href} target="_blank" rel="noreferrer">{service.authority[lang]}<ExternalLink /></a><hr/><h2>{lang === "ar" ? "ناقش مسألتك بسرية" : "Discuss your matter confidentially"}</h2><p>{lang === "ar" ? "نؤكد الاختصاص والنطاق والخطوة التالية قبل بدء العمل." : "We confirm jurisdiction, scope and the next step before work begins."}</p><Link href={`${regionalContactPath("uae", lang)}&service=${service.slug}`} className="uae-btn uae-btn-primary">{lang === "ar" ? "ابدأ الاستشارة" : "Start a consultation"}<Arrow rtl={isRTL} /></Link></aside>

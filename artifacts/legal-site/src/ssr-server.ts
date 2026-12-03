@@ -35,6 +35,12 @@ import { LEGAL_PROBLEM_REDIRECTS } from "./lib/legal-problem-pages.js";
 import { resolveBlogRoute } from "./lib/blog-route-policy.js";
 import { publicDocumentProxy } from "./lib/public-document-proxy.js";
 import {
+  blogPath,
+  blogLanguageAlternates,
+  canonicalPublicUrl,
+  breadcrumbSchema,
+  breadcrumbNavHtml,
+  publicationTrail,
   ARTICLE_CONTEXT,
   WORK_CONTEXT,
   workAttachmentPath,
@@ -220,36 +226,31 @@ function buildBlogHtml(slug: string, post: ApiPost): string {
   return buildBlogHtmlFromTemplate(readFileSync(shellHtml, "utf-8"), slug, post);
 }
 
-export function buildBlogHtmlFromTemplate(template: string, slug: string, post: ApiPost): string {
-  const isArabicPost = Boolean(post.titleAr?.trim() && !post.titleEn?.trim());
-
-  const seoTitleEn =
-    post.seoTitleEn || post.titleEn || post.seoTitleAr || post.titleAr;
-  const seoTitleAr =
-    post.seoTitleAr || post.titleAr || post.seoTitleEn || post.titleEn;
-  const seoDescEn =
-    post.seoDescriptionEn ||
-    post.excerptEn ||
-    stripHtml(post.bodyEn || "").slice(0, 160);
-  const seoDescAr =
-    post.seoDescriptionAr ||
-    post.excerptAr ||
-    stripHtml(post.bodyAr || "").slice(0, 160);
-
-  const canonical = `https://counselo-legal.com/blog/${slug}`;
-  const primaryTitle = seoTitleEn || seoTitleAr;
-  const brand = isArabicPost ? COUNSELO_BRAND.ar : COUNSELO_BRAND.en;
+export function buildBlogHtmlFromTemplate(
+  template: string, slug: string, post: ApiPost,
+  language: BlogLanguage = post.titleAr?.trim() && !post.titleEn?.trim() ? "ar" : "en",
+): string {
+  const isArabicPost = language === "ar";
+  const editorialTitle = isArabicPost ? post.titleAr : post.titleEn;
+  const alternateTitle = isArabicPost ? post.titleEn : post.titleAr;
+  const primaryTitle = (isArabicPost ? post.seoTitleAr : post.seoTitleEn) || editorialTitle ||
+    (isArabicPost ? post.seoTitleEn : post.seoTitleAr) || alternateTitle;
+  const pageTitle = editorialTitle || alternateTitle || primaryTitle;
+  const primaryDesc = normalizeSeoDescription(
+    (isArabicPost ? post.seoDescriptionAr : post.seoDescriptionEn) ||
+    (isArabicPost ? post.excerptAr : post.excerptEn) ||
+    stripHtml((isArabicPost ? post.bodyAr : post.bodyEn) || "") ||
+    (isArabicPost ? post.seoDescriptionEn : post.seoDescriptionAr) ||
+    (isArabicPost ? post.excerptEn : post.excerptAr) ||
+    stripHtml((isArabicPost ? post.bodyEn : post.bodyAr) || ""),
+  );
+  const path = blogPath(slug, language);
+  const canonical = canonicalPublicUrl(path);
+  const trail = publicationTrail(language, "articles", { name: pageTitle, path });
+  const brand = COUNSELO_BRAND[language];
   const brandedTitle = limitSeoTitle(
     primaryTitle.endsWith(brand) ? primaryTitle : `${primaryTitle.replace(/\s*\|\s*(?:CounselO|كاونسلو)$/i, "")} | ${brand}`,
   );
-  const primaryDesc = normalizeSeoDescription(
-    seoDescEn ||
-      seoDescAr ||
-      post.excerptEn ||
-      post.excerptAr ||
-      stripHtml(post.bodyEn || post.bodyAr || ""),
-  );
-  const language = isArabicPost ? "ar" : "en";
   const provenance = assignArticleProvenance(post, language);
   const provenanceSchema = articleProvenanceSchema(provenance, canonical, language);
 
@@ -270,26 +271,6 @@ export function buildBlogHtmlFromTemplate(template: string, slug: string, post: 
     },
   });
 
-  const breadcrumbSchema = safeJson({
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: "https://counselo-legal.com/",
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Blog",
-        item: "https://counselo-legal.com/blog",
-      },
-      { "@type": "ListItem", position: 3, name: primaryTitle, item: canonical },
-    ],
-  });
-
   const headTags = [
     `<title data-rh="true">${escapeHtml(brandedTitle)}</title>`,
     `<meta data-rh="true" name="description" content="${escapeHtml(primaryDesc)}">`,
@@ -301,14 +282,15 @@ export function buildBlogHtmlFromTemplate(template: string, slug: string, post: 
       authorUrl: provenanceSchema.author.url,
     }),
     `<link data-rh="true" rel="canonical" href="${escapeHtml(canonical)}">`,
+    ...blogLanguageAlternates(slug).map(([lang, url]) => `<link data-rh="true" rel="alternate" hreflang="${lang}" href="${escapeHtml(url)}">`),
     `<script data-rh="true" type="application/ld+json">${articleSchema}</script>`,
-    `<script data-rh="true" type="application/ld+json">${breadcrumbSchema}</script>`,
+    `<script data-rh="true" type="application/ld+json">${safeJson(breadcrumbSchema(trail))}</script>`,
   ].join("\n");
 
   return appendHydrationData(template
     .replace(/<html\b[^>]*>/i, `<html lang="${isArabicPost ? "ar" : "en"}" dir="${isArabicPost ? "rtl" : "ltr"}">`)
-    .replace("<!--app-head-->", headTags)
-    .replace(/<div id="root"><\/div>/, `<div id="root" data-ssr="true"></div>`),
+    .replace("<!--app-head-->", () => headTags)
+    .replace(/<div id="root"><\/div>/, () => `<div id="root" data-ssr="true">${breadcrumbNavHtml(trail, language, escapeHtml)}<h1>${escapeHtml(pageTitle)}</h1></div>`),
     `<script>window.__SSR_POST__=${safeJson(post)};</script>`);
 }
 
@@ -394,7 +376,10 @@ export function buildWorkHtmlFromTemplate(
   );
 
   const basePath = isArabic ? "/ar/our-work" : "/our-work";
-  const canonical = `${BASE}${basePath}/${sample.slug}`;
+  const path = `${basePath}/${sample.slug}`;
+  const canonical = canonicalPublicUrl(path);
+  const pageTitle = (isArabic ? sample.titleAr : sample.titleEn) || title;
+  const trail = publicationTrail(language, "work", { name: pageTitle, path });
   const englishUrl = `${BASE}/our-work/${sample.slug}`;
   const arabicUrl = `${BASE}/ar/our-work/${sample.slug}`;
   const fileUrl = `${BASE}${workAttachmentPath(sample)}`;
@@ -412,7 +397,7 @@ export function buildWorkHtmlFromTemplate(
     "@context": "https://schema.org",
     "@type": "CreativeWork",
     "@id": `${canonical}#work-sample`,
-    mainEntityOfPage: { "@type": "WebPage", "@id": `${canonical}#webpage` },
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${canonical}#webpage`, breadcrumb: { "@id": `${canonical}#breadcrumb` } },
     name: title,
     headline: title,
     description,
@@ -446,26 +431,6 @@ export function buildWorkHtmlFromTemplate(
     } : undefined,
   });
 
-  const breadcrumbSchema = safeJson({
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: isArabic ? "الرئيسية" : "Home",
-        item: `${BASE}${isArabic ? "/ar" : "/"}`,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: isArabic ? "أعمالنا" : "Our Work",
-        item: `${BASE}${basePath}`,
-      },
-      { "@type": "ListItem", position: 3, name: title, item: canonical },
-    ],
-  });
-
   const headTags = [
     `<title data-rh="true">${escapeHtml(title)}</title>`,
     `<meta data-rh="true" name="description" content="${escapeHtml(description.slice(0, 170))}" >`,
@@ -485,13 +450,13 @@ export function buildWorkHtmlFromTemplate(
     `<meta data-rh="true" name="twitter:image" content="${BASE}/og-image.png">`,
     `<meta data-rh="true" name="twitter:image:alt" content="${escapeHtml(title)}">`,
     `<script data-rh="true" type="application/ld+json">${workSchema}</script>`,
-    `<script data-rh="true" type="application/ld+json">${breadcrumbSchema}</script>`,
+    `<script data-rh="true" type="application/ld+json">${safeJson(breadcrumbSchema(trail))}</script>`,
   ].join("\n");
 
   return appendHydrationData(template
     .replace(/<html\b[^>]*>/i, `<html lang="${language}" dir="${isArabic ? "rtl" : "ltr"}">`)
-    .replace("<!--app-head-->", headTags)
-    .replace(/<div id="root"><\/div>/, `<div id="root" data-ssr="true"></div>`),
+    .replace("<!--app-head-->", () => headTags)
+    .replace(/<div id="root"><\/div>/, () => `<div id="root" data-ssr="true">${breadcrumbNavHtml(trail, language, escapeHtml)}<h1>${escapeHtml(pageTitle)}</h1></div>`),
     `<script>window.__SSR_WORK__=${safeJson(sample)};</script>`);
 }
 

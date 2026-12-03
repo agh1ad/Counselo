@@ -1,6 +1,6 @@
 # CounselO Legal SEO Validation Report
 
-_Generated: 2026-12-02 23:45:45 UTC_
+_Generated: 2026-12-03 00:09:15 UTC_
 
 ## Summary
 
@@ -89,7 +89,7 @@ _Generated: 2026-12-02 23:45:45 UTC_
 - `/ar/our-work/tshyh-altkyyf-alqanwny-lanha-aqd-alaml` — schemas: CreativeWork, WebPage, Service, Organization, MediaObject, BreadcrumbList, ListItem
 - `/ar/privacy-and-terms` — schemas: WebPage, WebPageElement, BreadcrumbList, ListItem
 - `/ar/uae-syria-legal-consultation` — schemas: Service, Country, BreadcrumbList, ListItem
-- `/ar/urgent-legal-assistance` — schemas: Service, ServiceChannel, BreadcrumbList, ListItem
+- `/ar/urgent-legal-assistance` — schemas: WebPage, Service, ServiceChannel, BreadcrumbList, ListItem
 - `/blog` — schemas: CollectionPage, Blog, Organization, ItemList, ListItem, BreadcrumbList
 - `/blog/ar` — schemas: CollectionPage, Blog, Organization, ItemList, ListItem, BreadcrumbList
 - `/blog/ar/adarh-almkhatr-fy-alaqwd-wfq-alnzam-alsawdy` — schemas: Article, WebPage, Organization, ImageObject, BreadcrumbList, ListItem
@@ -511,7 +511,7 @@ _Generated: 2026-12-02 23:45:45 UTC_
 - `/sa/ar/services/tax-zakat/vat-refund-and-registration-dispute` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
 - `/sa/ar/services/tax-zakat/withholding-tax-assessment-and-objection` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
 - `/sa/ar/services/tax-zakat/zatca-e-invoicing-compliance-problem` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
-- `/sa/ar/services/urgent-legal-assistance` — schemas: Service, ServiceChannel, BreadcrumbList, ListItem
+- `/sa/ar/services/urgent-legal-assistance` — schemas: WebPage, Service, ServiceChannel, BreadcrumbList, ListItem
 - `/sa/services` — schemas: CollectionPage, ItemList, ListItem, Service, Country, ServiceChannel, OfferCatalog, Offer, Organization, ImageObject, ContactPoint, Person, EducationalOrganization, AboutPage, BreadcrumbList
 - `/sa/services/administrative-law` — schemas: Service, Country, ServiceChannel, BreadcrumbList, ListItem, WebPage, Offer
 - `/sa/services/administrative-law/administrative-objections-and-appeals` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
@@ -748,7 +748,7 @@ _Generated: 2026-12-02 23:45:45 UTC_
 - `/sa/services/tax-zakat/vat-refund-and-registration-dispute` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
 - `/sa/services/tax-zakat/withholding-tax-assessment-and-objection` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
 - `/sa/services/tax-zakat/zatca-e-invoicing-compliance-problem` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
-- `/sa/services/urgent-legal-assistance` — schemas: Service, ServiceChannel, BreadcrumbList, ListItem
+- `/sa/services/urgent-legal-assistance` — schemas: WebPage, Service, ServiceChannel, BreadcrumbList, ListItem
 - `/syr/about/baghdadi-law` — schemas: ProfilePage, BreadcrumbList, ListItem, LegalService
 - `/syr/about/omar-al-abdullah` — schemas: ProfilePage, BreadcrumbList, ListItem, LegalService, Country, Person
 - `/syr/ar/about/baghdadi-law` — schemas: ProfilePage, BreadcrumbList, ListItem, LegalService
@@ -1008,7 +1008,7 @@ _Generated: 2026-12-02 23:45:45 UTC_
 - `/syr/ar/services/tax-zakat/vat-and-customs-issues` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
 - `/syr/ar/services/tax-zakat/vat-invoice-and-tax-correction-dispute` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
 - `/syr/ar/services/tax-zakat/vat-refund-and-registration-dispute` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
-- `/syr/ar/services/urgent-legal-assistance` — schemas: Service, ServiceChannel, BreadcrumbList, ListItem
+- `/syr/ar/services/urgent-legal-assistance` — schemas: WebPage, Service, ServiceChannel, BreadcrumbList, ListItem
 - `/syr/services` — schemas: CollectionPage, ItemList, ListItem, Service, Country, ServiceChannel, OfferCatalog, Offer, Organization, ImageObject, ContactPoint, Person, EducationalOrganization, AboutPage, BreadcrumbList
 - `/syr/services/administrative-law` — schemas: Service, Country, ServiceChannel, BreadcrumbList, ListItem, WebPage, Offer
 - `/syr/services/administrative-law/administrative-compensation-claim` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
@@ -1264,7 +1264,7 @@ _Generated: 2026-12-02 23:45:45 UTC_
 - `/syr/services/tax-zakat/vat-and-customs-issues` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
 - `/syr/services/tax-zakat/vat-invoice-and-tax-correction-dispute` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
 - `/syr/services/tax-zakat/vat-refund-and-registration-dispute` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
-- `/syr/services/urgent-legal-assistance` — schemas: Service, ServiceChannel, BreadcrumbList, ListItem
+- `/syr/services/urgent-legal-assistance` — schemas: WebPage, Service, ServiceChannel, BreadcrumbList, ListItem
 - `/uae-syria-legal-consultation` — schemas: Service, Country, BreadcrumbList, ListItem
 - `/uae/ar/services` — schemas: CollectionPage, ItemList, ListItem, Service, Country, ServiceChannel, OfferCatalog, Offer, Organization, ImageObject, ContactPoint, Person, EducationalOrganization, AboutPage, BreadcrumbList
 - `/uae/ar/services/administrative-regulatory` — schemas: Service, Country, ServiceChannel, BreadcrumbList, ListItem, WebPage, Offer
@@ -1393,7 +1393,7 @@ _Generated: 2026-12-02 23:45:45 UTC_
 - `/uae/ar/services/technology-data-protection/hacked-account-and-unauthorized-access` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
 - `/uae/ar/services/technology-data-protection/online-defamation-and-removal-request` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
 - `/uae/ar/services/technology-data-protection/personal-data-breach-response` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
-- `/uae/ar/services/urgent-legal-assistance` — schemas: Service, ServiceChannel, BreadcrumbList, ListItem
+- `/uae/ar/services/urgent-legal-assistance` — schemas: WebPage, Service, ServiceChannel, BreadcrumbList, ListItem
 - `/uae/ar/services/wills-estates` — schemas: Service, Country, ServiceChannel, BreadcrumbList, ListItem, WebPage, Offer
 - `/uae/ar/services/wills-estates/estate-administration-and-asset-transfer` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
 - `/uae/ar/services/wills-estates/foreign-will-recognition-and-probate` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
@@ -1525,12 +1525,12 @@ _Generated: 2026-12-02 23:45:45 UTC_
 - `/uae/services/technology-data-protection/hacked-account-and-unauthorized-access` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
 - `/uae/services/technology-data-protection/online-defamation-and-removal-request` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
 - `/uae/services/technology-data-protection/personal-data-breach-response` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
-- `/uae/services/urgent-legal-assistance` — schemas: Service, ServiceChannel, BreadcrumbList, ListItem
+- `/uae/services/urgent-legal-assistance` — schemas: WebPage, Service, ServiceChannel, BreadcrumbList, ListItem
 - `/uae/services/wills-estates` — schemas: Service, Country, ServiceChannel, BreadcrumbList, ListItem, WebPage, Offer
 - `/uae/services/wills-estates/estate-administration-and-asset-transfer` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
 - `/uae/services/wills-estates/foreign-will-recognition-and-probate` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
 - `/uae/services/wills-estates/inheritance-distribution-dispute` — schemas: WebPage, Service, Country, ServiceChannel, Offer, Organization, ImageObject, ContactPoint, OfferCatalog, Person, EducationalOrganization, AboutPage, BreadcrumbList, ListItem
-- `/urgent-legal-assistance` — schemas: Service, ServiceChannel, BreadcrumbList, ListItem
+- `/urgent-legal-assistance` — schemas: WebPage, Service, ServiceChannel, BreadcrumbList, ListItem
 
 ## 🔀 Redirect Pages (327)
 

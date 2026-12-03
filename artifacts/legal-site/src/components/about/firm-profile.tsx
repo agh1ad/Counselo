@@ -1,9 +1,9 @@
-import { COUNSELO_ABOUT_PATHS } from "@workspace/api-zod/browser";
 import {
   ABDULLAH_PROFILE_ALTERNATES, ABDULLAH_PROFILE_PATHS, BAGHDADI_LAW_PROFILE_ALTERNATES, BAGHDADI_LAW_PROFILE_PATHS,
-  COOPERATING_OFFICES, COUNSELO_ENTITY_IDS,
+  breadcrumbSchema, siteHomeCrumb, COUNSELO_ABOUT_PATHS, COOPERATING_OFFICES, COUNSELO_ENTITY_IDS,
   COUNSELO_FIRM_TEAM, ENTITY_BASE_URL, OMAR_ABDULLAH_PROFILE_ALTERNATES, OMAR_ABDULLAH_PROFILE_PATHS,
 } from "@workspace/api-zod/browser";
+import { SiteBreadcrumbs } from "@/components/seo/site-breadcrumbs";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { SAUDI_LAWYER_DIRECTORY, SAUDI_PARTNER_LICENCE, SYRIAN_ABDULLAH_LICENCE } from "./about-content";
@@ -68,17 +68,11 @@ export function FirmProfile({ practice }: { practice: keyof typeof practices }) 
   const name = isRTL ? office.alternateName : office.name;
   const pageUrl = ENTITY_BASE_URL + firm.paths[lang];
   const logoPath = "logo" in office ? new URL(office.logo).pathname : `/images/baghdadi-law-logo-${lang}.webp`;
-  const teamUrl = ENTITY_BASE_URL + COUNSELO_ABOUT_PATHS[isRTL ? "ar" : "en"];
+  const trail = [siteHomeCrumb(lang), { name: isRTL ? "عن كاونسلو" : "About CounselO Legal", path: COUNSELO_ABOUT_PATHS[lang] }, { name, path: firm.paths[lang] }];
   const schema = {
     "@context": "https://schema.org", "@type": "ProfilePage", "@id": pageUrl + "#webpage",
     url: pageUrl, name, inLanguage: lang, isPartOf: { "@id": COUNSELO_ENTITY_IDS.website },
-    breadcrumb: {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: isRTL ? "فريق كاونسلو" : "CounselO Legal team", item: teamUrl },
-        { "@type": "ListItem", position: 2, name, item: pageUrl },
-      ],
-    },
+    breadcrumb: breadcrumbSchema(trail),
     mainEntity: {
       ...office, name, alternateName: isRTL ? office.name : office.alternateName,
       url: lawyer ? pageUrl : office.url, logo: ENTITY_BASE_URL + logoPath, description: c.lead, mainEntityOfPage: { "@id": pageUrl + "#webpage" },
@@ -100,6 +94,7 @@ export function FirmProfile({ practice }: { practice: keyof typeof practices }) 
     <header className="firm-profile__hero">
       <div className="firm-profile__shell firm-profile__masthead">
         <div>
+          <SiteBreadcrumbs trail={trail} lang={lang} className="mb-4" />
           <p className="firm-profile__location">{c.location}</p>
           <h1>{name}</h1>
           <p className="firm-profile__lead">{c.lead}</p>

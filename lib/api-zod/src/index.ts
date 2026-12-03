@@ -29,6 +29,8 @@ export * from "./legal-updates-discovery.js";
 export * from "./legal-updates-sources.js";
 
 export * from "./brand";
+export * from "./site-hierarchy";
+export * from "./site-hierarchy-html";
 
 export * from "./retired-public-routes";
 

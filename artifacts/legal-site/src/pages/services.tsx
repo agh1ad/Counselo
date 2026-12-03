@@ -1,4 +1,4 @@
-import { regionalServiceDirectoryEntity, regionalContactPath, COUNSELO_ABOUT_PATHS, ENTITY_BASE_URL, COUNSELO_ORGANIZATION, OMAR_AL_BAGHDADI } from "@workspace/api-zod/browser";
+import { regionalServiceDirectoryEntity, breadcrumbSchema, jurisdictionCrumb, siteHomeCrumb, regionalContactPath, COUNSELO_ABOUT_PATHS, ENTITY_BASE_URL, COUNSELO_ORGANIZATION, OMAR_AL_BAGHDADI } from "@workspace/api-zod/browser";
 import { serviceExperience } from "@/lib/service-experience-content";
 import { searchIntentMeta } from "@/lib/search-intent-copy";
 import { serviceDirectoryContent } from "@/components/home/service-directory-content";
@@ -32,6 +32,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { COUNSELO_ENTITY_IDS, getConsultationPrice, CONSULTATION_SCOPE, CONSULTATION_PRICES_UPDATED_AT } from "@workspace/api-zod/browser";
 import { consultationPriceLabel } from "@/components/legal/consultation-price";
 import { useRegion } from "@/contexts/RegionContext";
+import { SiteBreadcrumbs } from "@/components/seo/site-breadcrumbs";
 import { SEOHead } from "@/components/seo/SEOHead";
 
 import "./services-directory.css";
@@ -78,6 +79,7 @@ export default function Services() {
   ).filter((column) => column.length > 0);
 
   const language = isRTL ? "ar" : "en";
+  const trail = [siteHomeCrumb(language), jurisdictionCrumb(region, language)];
   const contact = regionalContactPath(region, language);
   const directoryMeta = searchIntentMeta(`${regionPrefix}/services`)!;
   const seoTitle = directoryMeta.title;
@@ -90,6 +92,8 @@ export default function Services() {
       "@type": "CollectionPage",
       "@id": `${baseUrl}/services#webpage`,
       "description": seoDesc,
+      "isPartOf": { "@id": COUNSELO_ENTITY_IDS.website },
+      "breadcrumb": { "@id": `${baseUrl}/services#breadcrumb` },
       "mainEntity": { "@id": `${baseUrl}/services#service-list` },
       "name": seoTitle,
       "inLanguage": isRTL ? "ar" : "en",
@@ -118,14 +122,7 @@ export default function Services() {
     { "@context": "https://schema.org", ...regionalServiceDirectoryEntity(region, isRTL ? "ar" : "en", isRTL ? "الخدمات القانونية من كاونسلو" : "CounselO Legal services", seoDesc, s.items) },
     { "@context": "https://schema.org", ...COUNSELO_ORGANIZATION },
     { "@context": "https://schema.org", ...OMAR_AL_BAGHDADI },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": isRTL ? "الرئيسية" : "Home", "item": ENTITY_BASE_URL + (isRTL ? "/ar" : "/") },
-        { "@type": "ListItem", "position": 2, "name": isRTL ? "الخدمات" : "Services", "item": `${baseUrl}/services` },
-      ],
-    },
+    breadcrumbSchema(trail),
     {
       "@context": "https://schema.org",
       "@type": "OfferCatalog",
@@ -159,6 +156,7 @@ export default function Services() {
       />
       <section id="services-introduction" className={`services-directory-hero premium-page-hero py-20 lg:py-28 services-directory-hero--strong`}>
         <div className="premium-content-shell relative z-10">
+          <SiteBreadcrumbs trail={trail} lang={language} className="mb-9 text-white/80" />
           <m.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="max-w-3xl">
             <h1 id={`${region}-reference-title`} className="mb-7 font-serif text-5xl font-medium leading-[0.98] tracking-[-0.035em] text-white md:text-7xl">
               {isRTL ? `الخدمات القانونية في ${country}` : `Legal services in ${country}`}
