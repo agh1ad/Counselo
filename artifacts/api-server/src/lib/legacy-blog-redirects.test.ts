@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import express from "express";
 
-test("the production handler redirects the verified title alias before blog lookup and leaves unrelated Saudi errors as 404", async () => {
+test("the production handler redirects exact search aliases before database lookup and preserves genuine 404s", async () => {
   process.env.NODE_ENV = "production";
   process.env.DATABASE_URL = "postgresql://test:test@127.0.0.1:1/legacy_alias_fixture";
   const { registerOgPageRoutes } = await import("../og-pages.js");
@@ -16,10 +16,16 @@ test("the production handler redirects the verified title alias before blog look
   assert.ok(address && typeof address !== "string");
   const origin = `http://127.0.0.1:${address.port}`;
   try {
-    for (const method of ["GET", "HEAD"]) {
-      const response = await fetch(`${origin}/blog/Termination-of-Commercial-Contracts-under-Saudi-Law`, { method, redirect: "manual" });
-      assert.equal(response.status, 301);
-      assert.equal(response.headers.get("location"), "/blog/en/fskh-alaqd-altjary-fy-alnzam-alsawdy");
+    const aliases = [
+      ["/blog/Termination-of-Commercial-Contracts-under-Saudi-Law", "/blog/en/fskh-alaqd-altjary-fy-alnzam-alsawdy"],
+      ["/blog/أنواع-العقود-في-القانون-السوري", "/blog/ar/consensual-formal-real-contracts-syrian-law"],
+      ["/syr/ar/ar/services/arbitration/emergency-arbitration-and-interim-measures", "/syr/ar/services/arbitration/emergency-arbitration-and-interim-measures"],
+      ["/sa/ar/services/criminal-procedure/investigation-rights", "/sa/ar/services/criminal-law/investigation-and-questioning"],
+    ];
+    for (const [from, to] of aliases) for (const method of ["GET", "HEAD"]) {
+      const response = await fetch(origin + from, { method, redirect: "manual" });
+      assert.equal(response.status, 301, from);
+      assert.equal(response.headers.get("location"), to, from);
       await response.body?.cancel();
     }
     const absent = await fetch(`${origin}/sa/services/civil-procedure/evidence-and-procedural-objections`, { redirect: "manual" });

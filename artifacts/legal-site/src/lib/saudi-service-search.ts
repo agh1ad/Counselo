@@ -67,7 +67,7 @@ const practices: Record<string, Record<"en" | "ar", SaudiServiceSearch>> = {
       label: "Medical malpractice lawyer",
       heading: "Medical malpractice lawyer in Saudi Arabia",
       intro: "We review your treatment records, medical reports and any complaint you have already filed. If you seek compensation for an injury, we prepare your claim and represent you in court.",
-      description: `Our lawyers file medical negligence claims and represent patients seeking compensation. Initial discussion is free. A written consultation costs SAR ${medicalConsultationFee}.`,
+      description: `We review treatment records and represent patients in Saudi malpractice claims. The initial discussion is free. Written legal advice costs SAR ${medicalConsultationFee}.`,
       searches: ["medical malpractice lawyer", "medical negligence lawyer Saudi Arabia", "medical injury lawyer", "medical negligence compensation claim"],
     },
   },

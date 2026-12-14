@@ -1,4 +1,5 @@
 /** Reconcile the deployed site with the last acknowledged production observation. */
+import { readSearchUrl } from "./search-read.ts";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, renameSync } from "node:fs";
 import { dirname } from "node:path";
@@ -33,8 +34,8 @@ function sameSitePath(url: string): string {
 }
 
 async function get(path: string): Promise<Response> {
-  return fetch(ORIGIN + sameSitePath(path), { redirect: "manual", signal: AbortSignal.timeout(30_000),
-    headers: { "Cache-Control": "no-cache", "User-Agent": "CounselO-SearchFreshness/1.0" } });
+  return readSearchUrl(ORIGIN + sameSitePath(path), { redirect: "manual",
+    headers: { "Cache-Control": "no-cache", "User-Agent": "CounselO-SearchFreshness/1.0" } }, 30_000);
 }
 
 class PublicHttpError extends Error {
@@ -145,6 +146,9 @@ export async function observedDigest(path: string, response: Response, signal?: 
   }
   const html = await response.text();
   const page = indexNowPage(html);
+  if (/^\/blog\/(?:en|ar)\/[^/]+$/.test(path) && !page.hasArticleBody) {
+    throw new Error("Missing rendered article body: " + path);
+  }
   const canonical = page.canonicals[0];
   if (page.canonicals.length !== 1 || !canonical?.startsWith(ORIGIN) || sameSitePath(canonical) !== path || page.robotsBlocked) {
     throw new Error("Incorrect canonical or robots directive: " + path);

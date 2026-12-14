@@ -8,6 +8,7 @@ import { enSyr } from "../translations/en-syr.js";
 import { arSyr } from "../translations/ar-syr.js";
 import { enUae } from "../translations/en-uae.js";
 import { arUae } from "../translations/ar-uae.js";
+import { servicePageCopy } from "./experience-page-copy";
 import { limitSeoTitle } from "./seo-title.js";
 
 test("every regional service has consistent bilingual discovery, intake and page subjects", () => {
@@ -58,5 +59,24 @@ test("each country directory owns its jurisdictional search metadata", () => {
 test("retired vision pages have no search metadata", () => {
   for (const region of ["sa", "syr", "uae"]) for (const locale of ["", "/ar"]) {
     assert.equal(searchIntentMeta(`/${region}${locale}/vision`), undefined);
+  }
+});
+
+test("Syrian practice snippets match the visible opening in each language and stay local to the service", () => {
+  for (const [slug, enTerm, arTerm] of [
+    ["arbitration", "arbitration", "التحكيم"],
+    ["real-estate", "title records", "القيد العقاري"],
+    ["business-law", "invoices", "فواتير"],
+  ]) {
+    for (const lang of ["en", "ar"] as const) {
+      const route = `/syr${lang === "ar" ? "/ar" : ""}/services/${slug}`;
+      const description = searchIntentMeta(route)!.description;
+      assert.equal(description, servicePageCopy("syr", slug, lang, []).hero);
+      assert.ok(description.includes(lang === "ar" ? arTerm : enTerm));
+      assert.ok(description.includes(lang === "ar" ? "سوريا" : "Syria"));
+      assert.ok(description.length <= 158);
+      assert.notEqual(description, serviceSearchCopy(slug, "sa", lang)?.description);
+      assert.equal(searchIntentMeta(route + "/another-matter"), undefined);
+    }
   }
 });

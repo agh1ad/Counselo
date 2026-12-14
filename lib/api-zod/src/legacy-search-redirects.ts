@@ -1,6 +1,8 @@
-// Historical malformed and cross-template URLs observed in Google Search Console on 2026-09-06.
+// Historical malformed and cross-template URLs observed in Google Search Console.
 // Explicit destinations retain language and jurisdiction. Unknown URLs still return 404.
 export const LEGACY_SEARCH_REDIRECTS: Readonly<Record<string, string>> = {
+  "/syr/ar/ar/services/arbitration/emergency-arbitration-and-interim-measures": "/syr/ar/services/arbitration/emergency-arbitration-and-interim-measures",
+  "/sa/ar/services/criminal-procedure/investigation-rights": "/sa/ar/services/criminal-law/investigation-and-questioning",
   "/sa/services/enforcement/execution-of-a-syrian-court-judgment": "/sa/services/enforcement/foreign-judgment-enforcement",
   "/sa/services/criminal-procedure/evidence-challenge-in-criminal-case": "/sa/services/criminal-law/digital-and-documentary-evidence",
   "/sa/services/civil-law/property-and-possession-disputes": "/sa/services/real-estate/property-ownership-disputes",

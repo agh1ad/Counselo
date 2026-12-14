@@ -1,4 +1,5 @@
 import { SERVICE_INTAKE_CONTENT } from "./service-intake-content";
+import { syrianServiceIntro } from "./syrian-service-intros";
 import { saudiServiceSearch } from "./saudi-service-search";
 import { COUNSELO_BRAND } from "@workspace/api-zod/browser";
 import { siteSectionMeta } from "./site-section-meta";
@@ -199,11 +200,12 @@ export function serviceSearchCopy(id: string, region: Region, lang: Locale) {
   const country = SEARCH_COUNTRIES[region][lang];
   const heading = `${label} ${lang === "ar" ? "في" : "in"} ${country}`;
   const summary = SERVICE_INTAKE_CONTENT[id]?.summary[lang];
+  const intro = region === "syr" ? syrianServiceIntro(id, lang) : undefined;
   return { label, heading, summary,
     title: commercialPracticeTitle(region, id, lang) ?? `${heading} | ${lang === "ar" ? "كاونسلو" : "CounselO Legal"}`,
-    description: id === "urgent-legal-assistance" && summary ? summary : lang === "ar"
+    description: intro ?? (id === "urgent-legal-assistance" && summary ? summary : lang === "ar"
       ? `استشارة قانونية مكتوبة بشأن ${label} في ${country} بالرسوم المنشورة لمجالها. تعرّف على المسائل والمستندات التي نراجعها، مع المناقشة والأسئلة ضمن موضوع الاستشارة.`
-      : `Written legal advice on ${label.toLowerCase()} in ${country} at the published category fee. See the issues and documents we review, with discussion and questions on the same topic included.`,
+      : `Written legal advice on ${label.toLowerCase()} in ${country} at the published category fee. See the issues and documents we review, with discussion and questions on the same topic included.`),
   };
 }
 

@@ -7,6 +7,7 @@ import { getMatterIntentBrief } from "./matter-intent-briefs";
 import { getMatterSupport } from "./matter-support-copy";
 import { serviceExperience, teamIntroduction } from "./service-experience-content";
 import { saudiServiceSearch, SAUDI_SERVICE_SEARCH_UPDATED_AT } from "./saudi-service-search";
+import { syrianServiceIntro } from "./syrian-service-intros";
 import { saudiMatterSearch } from "./saudi-matter-search";
 import { detailedServiceCoverage } from "./service-coverage-details";
 
@@ -37,13 +38,15 @@ function closing(region: Region, lang: Lang, topic: string, support: string): Pi
 export function servicePageCopy(region: Region, service: string, lang: Lang, covers: string[], overview?: string): ExperienceCopy & { hero: string } {
   if (region === "sa" && service === "family-law") return saudiFamilyServiceCopy[lang];
   const p = serviceExperience(region, service, lang);
+  const intro = region === "syr" ? syrianServiceIntro(service, lang)
+    : region === "sa" && service !== "urgent-legal-assistance" ? saudiServiceSearch(service, lang)?.intro : undefined;
   const definition = getServiceDefinition(service, region);
   if (!definition) throw new Error(`Missing service definition: ${region}/${service}`);
   const topic = lang === "ar" ? definition.titleAr : definition.titleEn;
   const country = experienceCountry(region, lang);
   return {
     ...closing(region, lang, topic, p.approach),
-    hero: region === "sa" && service !== "urgent-legal-assistance" ? saudiServiceSearch(service, lang)?.intro ?? p.hero : p.hero,
+    hero: intro ?? p.hero,
     heading: lang === "ar" ? `${topic}: مشورة وصياغة وتمثيل قانوني` : `${topic}: advice, drafting and representation`,
     introduction: `${teamIntroduction(region, lang, topic)} ${p.hero}`,
     experience: p.approach,

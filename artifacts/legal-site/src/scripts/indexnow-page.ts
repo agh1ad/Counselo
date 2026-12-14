@@ -71,5 +71,9 @@ export function indexNowPage(html: string) {
     root?.attribs.lang, root?.attribs.dir, title, metadata.sort(),
     schemas.sort(), dates, links, images, whitespace(readerText(main)),
   ])).digest("hex");
-  return { digest, canonicals, robotsBlocked, title };
+  // Navigation, related links and hydration payloads can survive a missing article.
+  const article = DomUtils.findOne(node => node.attribs.id === "article-content" ||
+    tokens(node.attribs.class).includes("legal-article-body"), main.children);
+  const hasArticleBody = !!article && /[\p{L}\p{N}]/u.test(readerText(article));
+  return { digest, canonicals, robotsBlocked, title, hasArticleBody };
 }
