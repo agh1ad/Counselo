@@ -1,3 +1,5 @@
+import { saudiServiceExample } from "./saudi-service-examples";
+import { saudiMatterSearch } from "./saudi-matter-search";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { getServicesForRegion } from "@workspace/api-zod/browser";
@@ -50,4 +52,28 @@ test("Saudi briefs do not appear on another jurisdiction or replace urgent intak
     assert.equal(saudiServiceBrief("uae", service.slug, "en"), undefined);
   }
   assert.equal(saudiServiceBrief("sa", "urgent-legal-assistance", "en"), undefined);
+});
+
+test("Saudi examples lead to published bilingual matters and remain jurisdiction specific", () => {
+  const labels = new Set<string>();
+  for (const service of ["insurance-law", "contracts", "medical-malpractice", "banking-finance", "enforcement"]) {
+    const pages = getLegalProblemPages("sa", service);
+    for (const lang of ["ar", "en"] as const) {
+      const item = saudiServiceExample("sa", service, lang)!;
+      assert.ok(pages.some(page => page.slug === item.slug), service);
+      assert.equal(item.slug, saudiServiceExample("sa", service, "en")?.slug);
+      assert.equal(labels.has(item.link), false);
+      labels.add(item.link);
+      assert.equal(saudiServiceExample("syr", service, lang), undefined);
+      assert.equal(saudiServiceExample("uae", service, lang), undefined);
+      const copy = serviceSearchCopy(service, "sa", lang)!;
+      assert.notEqual(copy.summary, copy.description);
+      assert.equal(servicePageCopy("sa", service, lang, []).hero, copy.summary);
+    }
+  }
+  for (const lang of ["ar", "en"] as const) {
+    const matter = saudiMatterSearch("sa", "enforcement", "unpaid-invoices-and-payment-claims", lang)!;
+    assert.match(matter.label, lang === "ar" ? /فواتير/ : /Unpaid invoice lawyer/);
+    assert.ok(getLegalProblemPages("sa").some(page => page.parentServiceSlug + "/" + page.slug === matter.next));
+  }
 });

@@ -416,7 +416,7 @@
       "intent": "service",
       "pageType": "service",
       "publishStatus": "live",
-      "contentBrief": "Our debt collection lawyers review the judgment or promissory note, negotiate payment and represent creditors or debtors in Saudi enforcement proceedings."
+      "contentBrief": "Need debt collection in Saudi Arabia? We review invoices, promissory notes or judgments, explain your options in writing and draft a demand for the balance."
     },
     {
       "region": "sa",
@@ -508,7 +508,7 @@
       "intent": "service",
       "pageType": "service",
       "publishStatus": "live",
-      "contentBrief": "We draft and negotiate contracts, including payment, liability and exit terms. If performance breaks down, our lawyers prepare notices and represent you in the dispute."
+      "contentBrief": "A Saudi contract lawyer reviews Arabic and English drafts, highlights payment, liability and termination risks and suggests practical edits before you sign."
     },
     {
       "region": "sa",
@@ -600,7 +600,7 @@
       "intent": "service",
       "pageType": "service",
       "publishStatus": "live",
-      "contentBrief": "Our banking lawyers check disputed charges or finance balances against your records, prepare complaints, negotiate settlements and represent you in formal proceedings."
+      "contentBrief": "A banking lawyer in Saudi Arabia can review a disputed debit or financing balance, check the bank’s response and help draft your complaint."
     },
     {
       "region": "sa",
@@ -830,7 +830,7 @@
       "intent": "service",
       "pageType": "service",
       "publishStatus": "live",
-      "contentBrief": "When an insurer denies or underpays a claim, our lawyers examine the policy and loss reports, challenge the decision, negotiate payment and represent you in the dispute."
+      "contentBrief": "A Saudi insurance coverage lawyer reviews the refusal letter, exclusions and loss report and helps you draft a challenge to a denied or underpaid claim."
     },
     {
       "region": "sa",
@@ -3101,23 +3101,23 @@
       "slug": "unpaid-invoices-and-payment-claims",
       "pathEn": "/sa/services/enforcement/unpaid-invoices-and-payment-claims",
       "pathAr": "/sa/ar/services/enforcement/unpaid-invoices-and-payment-claims",
-      "keywordEn": "Unpaid invoices and payment claims",
-      "keywordAr": "الفواتير والمطالبات المالية غير المدفوعة",
+      "keywordEn": "Unpaid invoice lawyer for payment claims",
+      "keywordAr": "محامي مطالبات مالية بفواتير غير مسددة",
       "keywordVariantsEn": [
-        "Unpaid invoices and payment claims",
+        "Unpaid invoice lawyer for payment claims",
         "Which unpaid items form the total claim and what offsets are disputed?",
         "Which person or entity agreed to pay?",
         "Was the work or delivery accepted, rejected or left unanswered?",
         "What remains after credits, deductions and part payments?"
       ],
       "keywordVariantsAr": [
-        "الفواتير والمطالبات المالية غير المدفوعة",
+        "محامي مطالبات مالية بفواتير غير مسددة",
         "ما البنود غير المدفوعة التي تكوّن المطالبة وما المقاصة المختلف عليها؟",
         "من الشخص أو المنشأة التي اتفقت على الدفع؟",
         "هل قُبل العمل أو التسليم أم رُفض أم بقي دون رد؟",
         "ما الرصيد بعد الإشعارات الدائنة والحسميات والدفعات الجزئية؟"
       ],
-      "contentBrief": "Answer the specific Unpaid invoices and payment claims problem in Saudi Arabia: facts, documents, process, jurisdiction limits, expected deliverables, FAQs, related service, and consultation CTA.",
+      "contentBrief": "Has a Saudi customer paid only part of an invoice? We check delivery records, credits and transfers, then prepare a demand for the outstanding balance.",
       "publishStatus": "live"
     },
     {

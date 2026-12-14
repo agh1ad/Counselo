@@ -10,6 +10,21 @@ type MatterSearch = { en: MatterLanguage; ar: MatterLanguage; next?: string };
 
 // These existing URLs need a more precise ownership boundary than their inherited titles.
 const matters: Readonly<Record<string, MatterSearch>> = {
+  "enforcement/unpaid-invoices-and-payment-claims": {
+    en: {
+      label: "Unpaid invoice lawyer for payment claims",
+      intro: "Has a Saudi customer paid only part of an invoice? We check delivery records, credits and transfers, then prepare a demand for the outstanding balance.",
+      work: "We reconcile each invoice with the order, delivery note and bank statement. We separate deductions the customer accepts from disputed items and prepare a breakdown to accompany the payment demand.",
+      link: "What if the customer disputes the delivery itself?",
+    },
+    ar: {
+      label: "محامي مطالبات مالية بفواتير غير مسددة",
+      intro: "هل سدد العميل جزءاً من الفاتورة فقط؟ نطابق مستندات التسليم والحوالات والإشعارات الدائنة، ثم نعد مطالبة بالرصيد المتبقي في السعودية.",
+      work: "نطابق كل فاتورة بأمر الشراء وإيصال التسليم وكشف الحساب. ونفصل الخصومات المتفق عليها عن المبالغ المختلف عليها ونعد بياناً يرفق بالمطالبة بالسداد.",
+      link: "ماذا لو أنكر العميل استلام البضاعة؟",
+    },
+    next: "business-law/unpaid-business-invoices",
+  },
   "enforcement/commercial-debt-recovery": {
     en: {
       label: "Proving a commercial debt before enforcement",
