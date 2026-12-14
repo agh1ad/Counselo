@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { ArrowRight, UsersRound, MonitorSmartphone, Languages, ShieldCheck, ClipboardCheck, MessagesSquare, MessageCircle } from "lucide-react";
 import { CONSULTATION_SCOPE, type Region } from "@workspace/api-zod/browser";
 import { saudiMatterSearch } from "@/lib/saudi-matter-search";
+import { saudiServiceExample } from "@/lib/saudi-service-examples";
 import { saudiServiceBrief } from "@/lib/saudi-service-briefs";
 import type { LegalSource } from "@/lib/regional-legal-sources";
 import { legalProblemPath } from "@/lib/legal-problem-pages";
@@ -50,6 +51,7 @@ export function ServiceExperience({ copy: c, isArabic, region, service, contactH
 }) {
   const lang = isArabic ? "ar" : "en";
   const brief = problems.length ? saudiServiceBrief(region, service, lang) : undefined;
+  const example = brief && saudiServiceExample(region, service, lang);
   const choiceLabels = new Map(brief?.choices.map(choice => [choice.path, choice.label]));
   const otherChoices = brief?.choices.filter(choice => !problems.some(problem => choice.path === service + "/" + problem.slug)) ?? [];
   const family = region === "sa" && service === "family-law";
@@ -66,6 +68,10 @@ export function ServiceExperience({ copy: c, isArabic, region, service, contactH
       <h2 id="service-overview-heading">{c.heading}</h2>
       <p className="legal-experience-introduction__lead">{c.introduction}</p>
       <p>{c.experience}</p>
+      {example && problems.some(problem => problem.slug === example.slug) && <>
+        <h3 className="mt-6 text-xl font-semibold">{example.question}</h3>
+        <p>{example.detail}{" "}<Link className="underline underline-offset-4" href={legalProblemPath(region, lang, service, example.slug)}>{example.link}</Link></p>
+      </>}
       <p>{c.invitation}</p>
       <ContactLink href={contactHref} className="legal-experience-contact" data-cta={contactHref.startsWith("mailto:") ? "email" : "contact"} data-conversion-position="service-introduction" data-region={region} data-lang={isArabic ? "ar" : "en"}>
         {c.contact}<ArrowRight size={18} aria-hidden="true" />
