@@ -119,6 +119,7 @@ function bilingualSite() {
       <meta property="article:modified_time" content="2026-01-01"><link rel="canonical" href="${origin}${path}">
       <script type="application/ld+json">{"name":"CounselO","nested":{"dateModified":"2026-01-01"}}</script>
       </head><body><main><h1>${label}</h1><time datetime="2026-01-01">1</time>
+      ${articlePaths.includes(path) ? `<div class="legal-article-body prose"><p>${label}</p></div>` : ""}
       <section aria-labelledby="related-content-heading"><a href="/first">${label}</a></section></main></body></html>`;
   };
   const html = Object.fromEntries(allPaths.map(path => [path, render(path)]));
@@ -238,4 +239,17 @@ test("legacy checkpoints seed on the old live build and retain pending pages thr
   await site.check();
   assert.deepEqual(site.sent, [...staticPaths].sort());
   assert.equal((await site.check()).checked, 0);
+});
+
+test("a 200 response with an empty article body cannot enter either search notification channel", async () => {
+  const site = bilingualSite();
+  for (const path of articlePaths) {
+    const shell = site.html[path].replace(/<div class="legal-article-body prose">.*?<\/div>/,
+      '<div class="legal-article-body"><script>window.post = "text"</script>&nbsp;</div>');
+    const signal = { checksum: "edit", lastmod: "", html: true };
+    await assert.rejects(observedDigest(path, new Response(shell), signal), /Missing rendered article body/);
+    await assert.rejects(observedDigest(path, new Response(shell.replace("legal-article-body", "unrelated")), signal),
+      /Missing rendered article body/);
+    assert.ok((await observedDigest(path, new Response(site.html[path]), signal)).indexNowDigest);
+  }
 });

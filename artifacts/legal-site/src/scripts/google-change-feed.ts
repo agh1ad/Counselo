@@ -1,3 +1,5 @@
+import { setTimeout as delay } from "node:timers/promises";
+import { readSearchUrl } from "./search-read.ts";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -83,21 +85,34 @@ export function saveGoogleFeed(dir: string, feed: GoogleFeed) {
   }
 }
 
-export async function notifyGoogleHub(expected: string, acknowledged: string, request = fetch) {
+function buildTime(xml: string) {
+  return Date.parse(xml.match(/<lastBuildDate>([^<]+)<\/lastBuildDate>/)?.[1] ?? "");
+}
+
+export async function notifyGoogleHub(expected: string, acknowledged: string, request = fetch, pause: (ms: number) => Promise<void> = delay) {
   const digest = createHash("sha256").update(expected).digest("hex");
   if (digest === acknowledged || !expected.includes("<lastBuildDate>")) return;
-  const options = { redirect: "error" as const, signal: AbortSignal.timeout(20_000), cache: "no-cache" as const };
-  const live = await request(TOPIC, options);
-  const rss = live.headers.get("content-type")?.includes("application/rss+xml");
-  if (live.status === 404 || (live.ok && !rss)) {
-    const robots = await request(ORIGIN + "/robots.txt", options);
-    if (robots.ok && !(await robots.text()).split(/\r?\n/).some(line => line.trim() === "Sitemap: " + TOPIC)) {
-      console.log("Google updates feed awaits publication on the canonical domain");
-      return;
+  const read = (url: string) => readSearchUrl(url, { redirect: "error", cache: "no-cache" }, 20_000, request, pause);
+  // The state push precedes propagation through the source cache and the site's 30s RSS cache.
+  // Poll only an older copy of our own feed. Never publish an unverified or superseded revision.
+  const waits = [35_000, 75_000, 200_000];
+  for (let attempt = 0; ; attempt++) {
+    const live = await read(TOPIC);
+    const rss = live.headers.get("content-type")?.includes("application/rss+xml");
+    if (live.status === 404 || (live.ok && !rss)) {
+      const robots = await read(ORIGIN + "/robots.txt");
+      if (robots.ok && !(await robots.text()).split(/\r?\n/).some(line => line.trim() === "Sitemap: " + TOPIC)) {
+        console.log("Google updates feed awaits publication on the canonical domain");
+        return;
+      }
     }
-  }
-  if (!live.ok || !rss || (await live.text()) !== expected) {
-    throw new Error("Published Google feed does not match the verified checkpoint (HTTP " + live.status + ")");
+    const xml = live.ok && rss ? await live.text() : "";
+    if (xml === expected) break;
+    if (attempt >= waits.length || !xml.includes('rel="self" href="' + TOPIC + '"') ||
+        !(buildTime(xml) < buildTime(expected))) {
+      throw new Error("Published Google feed does not match the verified checkpoint (HTTP " + live.status + ")");
+    }
+    await pause(waits[attempt]);
   }
   const receipt = await request(HUB, { method: "POST", redirect: "error", signal: AbortSignal.timeout(20_000),
     body: new URLSearchParams({ "hub.mode": "publish", "hub.url": TOPIC }) });

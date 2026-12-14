@@ -21,6 +21,13 @@ test("client navigation retains the verified historical English article destinat
   assert.equal(resolveUnqualifiedBlogPath("contract-guide"), "/blog/en/contract-guide", "unmapped article slugs retain their existing canonical path");
 });
 
+test("Arabic article titles resolve to the same language before or after route decoding", () => {
+  const title = "أنواع-العقود-في-القانون-السوري";
+  for (const slug of [title, encodeURIComponent(title)]) {
+    assert.equal(resolveUnqualifiedBlogPath(slug), "/blog/ar/consensual-formal-real-contracts-syrian-law");
+  }
+});
+
 test("serves bilingual blog language URLs used by metadata and sitemaps", () => {
   assert.deepEqual(resolveBlogRoute(bilingualPost, "en"), {
     action: "serve",
