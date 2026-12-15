@@ -214,6 +214,25 @@ export default function Services() {
           </div>
         </div>
       </section>
+      {region === "sa" && (
+        <section id="civil-procedure" aria-labelledby="civil-procedure-heading" className="scroll-mt-28 bg-background py-10">
+          <div className="premium-content-shell">
+            <h2 id="civil-procedure-heading" className="font-serif text-3xl mb-4">
+              {isRTL ? "إجراءات الدعوى المدنية في السعودية" : "Civil procedure in Saudi Arabia"}
+            </h2>
+            <p className="max-w-3xl leading-8">
+              {isRTL
+                ? "حدّد مرحلة النزاع قبل اختيار الاستشارة. عند إعداد مطالبة تعاقدية، رتّب العقد والمراسلات وإثبات الدفع بحسب التاريخ. إذا وصلك تبليغ، احتفظ بنسخته وتاريخ استلامه وموعد الجلسة. وإذا صدر حكم، جهّز نسخة الحكم وبيانات طلب التنفيذ إن وُجد."
+                : "Choose the stage of your dispute. For a contract claim, put the agreement, correspondence and payment records in date order. If you received a court notice, keep a copy with the date of receipt and the hearing date. If you have a judgment, prepare a copy and any enforcement application details."}
+            </p>
+            <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3 font-semibold text-[#0d4a31] underline underline-offset-4">
+              <li><Link href={`${regionPrefix}/services/contracts/contract-evidence-and-electronic-messages`}>{isRTL ? "إثبات المطالبة التعاقدية" : "Evidence for a contract claim"}</Link></li>
+              <li><Link href={`${regionPrefix}/services/urgent-legal-assistance`}>{isRTL ? "مراجعة تبليغ أو موعد قريب" : "Review an urgent notice or hearing date"}</Link></li>
+              <li><Link href={`${regionPrefix}/services/enforcement/enforcement-of-court-judgments`}>{isRTL ? "تنفيذ حكم قضائي" : "Enforce a court judgment"}</Link></li>
+            </ul>
+          </div>
+        </section>
+      )}
       {copy.framework && <section id="service-legal-checks" aria-labelledby="service-legal-checks-heading" className="border-y border-border bg-background py-12">
         <div className="premium-content-shell">
           <h2 id="service-legal-checks-heading" className="font-serif text-3xl mb-7">{copy.framework}</h2>

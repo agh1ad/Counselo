@@ -17,6 +17,10 @@ test("the production handler redirects exact search aliases before database look
   const origin = `http://127.0.0.1:${address.port}`;
   try {
     const aliases = [
+      ["/sa/ar/services/criminal-procedure", "/sa/ar/services/criminal-law"],
+      ["/sa/ar/ar/services/real-estate/property-encroachment-and-boundary-dispute", "/sa/ar/services/real-estate/property-encroachment-and-boundary-dispute"],
+      ["/sa/services/civil-procedure", "/sa/services#civil-procedure"],
+      ["/blog/anha-alaqd-bdwn-sbb-mshrwa", "/blog/ar/anha-aqd-alaml-bdwn-sbb-mshrwa"],
       ["/blog/Termination-of-Commercial-Contracts-under-Saudi-Law", "/blog/en/fskh-alaqd-altjary-fy-alnzam-alsawdy"],
       ["/blog/أنواع-العقود-في-القانون-السوري", "/blog/ar/consensual-formal-real-contracts-syrian-law"],
       ["/syr/ar/ar/services/arbitration/emergency-arbitration-and-interim-measures", "/syr/ar/services/arbitration/emergency-arbitration-and-interim-measures"],
