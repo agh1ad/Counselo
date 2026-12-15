@@ -1,6 +1,9 @@
 // Historical malformed and cross-template URLs observed in Google Search Console.
 // Explicit destinations retain language and jurisdiction. Unknown URLs still return 404.
 export const LEGACY_SEARCH_REDIRECTS: Readonly<Record<string, string>> = {
+  "/sa/ar/services/criminal-procedure": "/sa/ar/services/criminal-law",
+  "/sa/ar/ar/services/real-estate/property-encroachment-and-boundary-dispute": "/sa/ar/services/real-estate/property-encroachment-and-boundary-dispute",
+  "/sa/services/civil-procedure": "/sa/services#civil-procedure",
   "/syr/ar/ar/services/arbitration/emergency-arbitration-and-interim-measures": "/syr/ar/services/arbitration/emergency-arbitration-and-interim-measures",
   "/sa/ar/services/criminal-procedure/investigation-rights": "/sa/ar/services/criminal-law/investigation-and-questioning",
   "/sa/services/enforcement/execution-of-a-syrian-court-judgment": "/sa/services/enforcement/foreign-judgment-enforcement",

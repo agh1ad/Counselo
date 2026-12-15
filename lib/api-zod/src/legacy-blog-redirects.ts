@@ -1,5 +1,6 @@
 // Exact retained redirect contracts for removed legacy blog routes.
 export const LEGACY_BLOG_REDIRECTS: Readonly<Record<string, string>> = {
+  "/blog/anha-alaqd-bdwn-sbb-mshrwa": "/blog/ar/anha-aqd-alaml-bdwn-sbb-mshrwa",
   // Express matches the encoded request path before decoding route parameters.
   ["/blog/" + encodeURIComponent("أنواع-العقود-في-القانون-السوري")]: "/blog/ar/consensual-formal-real-contracts-syrian-law",
 
