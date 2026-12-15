@@ -215,6 +215,36 @@ export default function Services() {
         </div>
       </section>
       {region === "sa" && (
+        <section id="payment-and-coverage" aria-labelledby="payment-coverage-heading" className="border-t border-border py-12">
+          <div className="premium-content-shell">
+            <h2 id="payment-coverage-heading" className="font-serif text-3xl mb-7">
+              {isRTL ? "كيف أرتّب مستندات المطالبة قبل الاستشارة؟" : "Which records should I prepare for a claim?"}
+            </h2>
+            <div className="grid gap-8 md:grid-cols-2">
+              <article className="border-s border-border ps-5">
+                <h3 className="font-semibold text-xl">{isRTL ? "سلّمت البضاعة وخصم العميل جزءاً من الفاتورة. كيف أحدّد الرصيد؟" : "My customer paid only part of a supply invoice. How do I show the balance?"}</h3>
+                <p className="mt-3 mb-4 leading-8">{isRTL
+                  ? "اربط كل فاتورة بأمر الشراء وإيصال التسليم. دوّن ما قبضته وما اتفقتما على خصمه، وافصل أي خصم تعترض عليه. إذا قال العميل إنّه أعاد جزءاً من البضاعة، فطابق إشعار الإرجاع بالكميات المسلّمة."
+                  : "Match each invoice to the purchase order and signed delivery note. List payments and agreed credits separately from disputed deductions. If the buyer says goods were returned, compare the return note with the quantities delivered."}</p>
+                <Link className="font-semibold text-primary underline underline-offset-4" href={`${regionPrefix}/services/business-law/unpaid-business-invoices`}>
+                  {isRTL ? "مراجعة فواتير التوريد غير المسددة" : "Review unpaid business invoices"}
+                </Link>
+              </article>
+              <article className="border-s border-border ps-5">
+                <h3 className="font-semibold text-xl">{isRTL ? "رفضت شركة التأمين المطالبة استناداً إلى استثناء. ماذا أراجع؟" : "My insurer cited an exclusion. What should I check?"}</h3>
+                <p className="mt-3 mb-4 leading-8">{isRTL
+                  ? "حدّد البند الذي يشير إليه خطاب الرفض في نسخة الوثيقة السارية يوم الحادث. راجع أي ملحق عدّل التغطية، ثم قارن وصف الحادث في الخطاب بما ورد في التقرير. سجّل موضع الاختلاف وأرفق ما يؤيده."
+                  : "Find the clause quoted in the denial letter in the policy in force on the date of the incident. Check whether an endorsement changed that clause. Compare the insurer’s account with the incident report and mark any difference the records can clarify."}</p>
+                <Link className="font-semibold text-primary underline underline-offset-4" href={`${regionPrefix}/services/insurance-law/coverage-and-policy-interpretation`}>
+                  {isRTL ? "تفسير وثيقة التأمين وحدود التغطية" : "Check policy wording and coverage"}
+                </Link>
+              </article>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {region === "sa" && (
         <section id="civil-procedure" aria-labelledby="civil-procedure-heading" className="scroll-mt-28 bg-background py-10">
           <div className="premium-content-shell">
             <h2 id="civil-procedure-heading" className="font-serif text-3xl mb-4">
