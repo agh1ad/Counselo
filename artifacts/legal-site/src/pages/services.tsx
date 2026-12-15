@@ -1,3 +1,4 @@
+import { consultationPreparation } from "@/lib/consultation-preparation";
 import { regionalServiceDirectoryEntity, breadcrumbSchema, jurisdictionCrumb, siteHomeCrumb, regionalContactPath, COUNSELO_ABOUT_PATHS, ENTITY_BASE_URL, COUNSELO_ORGANIZATION, OMAR_AL_BAGHDADI } from "@workspace/api-zod/browser";
 import { serviceExperience } from "@/lib/service-experience-content";
 import { searchIntentMeta } from "@/lib/search-intent-copy";
@@ -79,6 +80,7 @@ export default function Services() {
   ).filter((column) => column.length > 0);
 
   const language = isRTL ? "ar" : "en";
+  const preparation = consultationPreparation(region, language);
   const trail = [siteHomeCrumb(language), jurisdictionCrumb(region, language)];
   const contact = regionalContactPath(region, language);
   const directoryMeta = searchIntentMeta(`${regionPrefix}/services`)!;
@@ -251,6 +253,28 @@ export default function Services() {
           <Link className="mt-4 inline-flex min-h-11 items-center text-primary underline underline-offset-4" href={`${COUNSELO_ABOUT_PATHS[language]}#about-country-${region}`}>{isRTL ? `تعرّف على فريقنا القانوني في ${country}` : `Meet our legal team in ${country}`}</Link>
         </div>
       </section>}
+      {preparation.length > 0 && (
+        <section id="consultation-preparation" aria-labelledby="consultation-preparation-title" className="scroll-mt-28 bg-background py-10">
+          <div className="premium-content-shell">
+            <h2 id="consultation-preparation-title" className="font-serif text-3xl mb-7">
+              {region === "sa"
+                ? (isRTL ? "كيف أستعد لاستشارة سعودية عن بُعد من داخل المملكة أو خارجها؟" : "Preparing for a Saudi legal consultation from home or abroad")
+                : (isRTL ? "استشارات للسوريين المغتربين بشأن الوكالات والتركات والعقود" : "Powers of attorney, estates and contracts for Syrians abroad")}
+            </h2>
+            <dl className="grid gap-7 lg:grid-cols-3">
+              {preparation.map(({ path, question, answer, label }) => (
+                <div key={path}>
+                  <dt className="mb-2 font-semibold">{question}</dt>
+                  <dd className="leading-7 text-muted-foreground">
+                    <p>{answer}</p>
+                    <Link className="mt-2 inline-flex min-h-11 items-center text-primary underline underline-offset-4" href={`${regionPrefix}/services/${path}`}>{label}</Link>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      )}
       <LatestContentCarousels isArabic={isRTL} region={region} />
       <section id="services-final-cta" className="bg-[#073d2b] py-14 lg:py-20 text-white" aria-labelledby="services-final-title">
         <div className="premium-content-shell">
