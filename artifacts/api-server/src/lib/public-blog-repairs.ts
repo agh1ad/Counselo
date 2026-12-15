@@ -226,6 +226,16 @@ export function repairPublicBlogPost<T extends PublicBlogRecord>(post: T): T {
   // same localized heading that public HTML uses for those rows.
   if (article.titleEn && isRouteLikeSeoTitle(article.seoTitleEn)) article.seoTitleEn = article.titleEn;
   if (article.titleAr && isRouteLikeSeoTitle(article.seoTitleAr)) article.seoTitleAr = article.titleAr;
+
+  // Keep the original headlines and any subsequent editorial changes to search titles.
+  if (article.slug === "e-contracts-legal-validity-saudi-arabia"
+    && (article.seoTitleAr?.trim() || article.titleAr)?.replace(/\s*\|\s*كاونسلو$/, "") === "حجية العقود الإلكترونية في السعودية | طرق الإثبات أمام القضاء") {
+    article.seoTitleAr = "حجية العقود الإلكترونية في السعودية وطرق إثباتها";
+  }
+  if (article.slug === "almswwlyh-alaqdyh-fy-almaamlat-altjaryh"
+    && (article.seoTitleEn?.trim() || article.titleEn)?.replace(/\s*\|\s*CounselO Legal$/, "") === "Proving Commercial Contract Breach and Loss in Saudi Arabia") {
+    article.seoTitleEn = "Proving Contract Breach and Loss in Saudi Arabia";
+  }
   if (!article.bodyEn && !article.bodyAr) return article;
   return { ...article, bodyEn: updatedArticleLinks(article.bodyEn, article.slug), bodyAr: updatedArticleLinks(article.bodyAr) };
 }

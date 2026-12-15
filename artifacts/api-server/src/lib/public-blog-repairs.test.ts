@@ -153,3 +153,19 @@ test("legacy URL-shaped CMS titles use the article heading in public discovery a
   assert.equal(row.seoTitleAr, "/blog/العقود");
   assert.equal(repairPublicBlogPost({ ...row, seoTitleEn: "A specific editorial title" }).seoTitleEn, "A specific editorial title");
 });
+
+test("short Saudi search titles leave article headlines and later CMS edits intact", () => {
+  const ar = { slug: "e-contracts-legal-validity-saudi-arabia", titleAr: "العقود الإلكترونية", seoTitleAr: "حجية العقود الإلكترونية في السعودية | طرق الإثبات أمام القضاء" };
+  const en = { slug: "almswwlyh-alaqdyh-fy-almaamlat-altjaryh", titleEn: "Proving Commercial Contract Breach and Loss in Saudi Arabia", seoTitleEn: "" };
+  const a = repairPublicBlogPost(ar);
+  const b = repairPublicBlogPost(en);
+  assert.equal(a.titleAr, ar.titleAr);
+  assert.equal(b.titleEn, en.titleEn);
+  assert.equal(a.seoTitleAr, "حجية العقود الإلكترونية في السعودية وطرق إثباتها");
+  assert.equal(b.seoTitleEn, "Proving Contract Breach and Loss in Saudi Arabia");
+  assert.ok((a.seoTitleAr + " | كاونسلو").length < 70);
+  assert.ok((b.seoTitleEn + " | CounselO Legal").length < 70);
+  assert.equal(repairPublicBlogPost({ ...ar, seoTitleAr: "عنوان محرر" }).seoTitleAr, "عنوان محرر");
+  assert.equal(repairPublicBlogPost({ ...en, seoTitleEn: "Revised title" }).seoTitleEn, "Revised title");
+  assert.equal(repairPublicBlogPost({ ...ar, slug: "other-article" }).seoTitleAr, ar.seoTitleAr);
+});

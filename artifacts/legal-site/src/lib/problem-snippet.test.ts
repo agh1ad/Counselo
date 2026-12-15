@@ -175,3 +175,15 @@ test("self-describing Arabic tax topics do not repeat the entire service label",
   });
   assert.equal(title, "مشكلة التسجيل والإقرار بضريبة الشركات في الإمارات | كاونسلو");
 });
+
+test("concise matter titles keep jurisdiction and branding within 69 characters", () => {
+  const titles = [
+    buildArabicProblemTitle({ titleAr: "مشكلة تصديق المستند وإضفاء الصفة القانونية", serviceTitleAr: "العقود", countryNameAr: "سوريا" }),
+    buildArabicProblemTitle({ titleAr: "مشكلة إعلان الدعوى والتبليغ القضائي", serviceTitleAr: "التقاضي المدني والتجاري", countryNameAr: "الإمارات" }),
+    buildEnglishProblemTitle({ titleEn: "Termination of an exclusive distribution relationship in Syria", serviceTitleEn: "Business Law", countryNameEn: "Syria" }),
+  ];
+  assert.match(titles[0], /تصديق المستند وإضفاء الصفة القانونية في سوريا \| كاونسلو$/);
+  assert.match(titles[1], /إعلان الدعوى والتبليغ القضائي في الإمارات \| كاونسلو$/);
+  assert.match(titles[2], /Exclusive Distribution Agreements in Syria \| CounselO Legal$/);
+  for (const title of titles) assert.ok(title.length < 70, title);
+});
