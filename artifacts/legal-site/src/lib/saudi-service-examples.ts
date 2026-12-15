@@ -1,11 +1,25 @@
 type Example = { question: string; detail: string; link: string };
-type PracticeExample = { slug: string; en: Example; ar: Example };
+type BilingualExample = { slug: string; en: Example; ar: Example };
+type PracticeExample = BilingualExample & { followUp?: BilingualExample };
 
 // The Arabic and English examples lead to the same existing matter. These
 // illustrations concern the review process and make no promises of an outcome.
 const examples: Readonly<Record<string, PracticeExample>> = {
   "medical-malpractice": {
     slug: "medical-record-access-dispute",
+    followUp: {
+      slug: "misdiagnosis-and-delayed-diagnosis",
+      en: {
+        question: "Can I claim compensation if I received a test result late?",
+        detail: "The delay alone does not tell us whether it caused harm. Compare the date the lab released the result, the first documented attempt to contact you and the date your treatment changed. Keep the report, messages and follow-up notes. A medical expert can assess whether earlier action could have changed the outcome.",
+        link: "Review a possible delay in diagnosis",
+      },
+      ar: {
+        question: "هل أستحق تعويضاً إذا تأخّر إبلاغي بنتيجة الفحص؟",
+        detail: "لا يكفي التأخّر وحده لإثبات أن الضرر نتج عنه. قارن بين تاريخ صدور النتيجة وأول محاولة موثّقة لإبلاغك وتاريخ تغيير العلاج. احتفظ بتقرير الفحص والرسائل وملاحظات المتابعة. ويقيّم الخبير الطبي ما إذا كان التدخّل المبكر سيغيّر النتيجة.",
+        link: "تقييم حالة تأخّر التشخيص",
+      },
+    },
     en: {
       question: "What if the hospital gave me only a discharge summary?",
       detail: "List the dates of the visits, which reports you requested and what the hospital supplied. That lets us identify the gaps before reviewing the treatment timeline and any complaint already filed.",
@@ -74,5 +88,10 @@ const examples: Readonly<Record<string, PracticeExample>> = {
 export function saudiServiceExample(region: string, service: string, lang: "en" | "ar") {
   if (region !== "sa" || !Object.hasOwn(examples, service)) return undefined;
   const example = examples[service];
-  return { slug: example.slug, ...example[lang] };
+  const next = example.followUp;
+  return {
+    slug: example.slug,
+    ...example[lang],
+    followUp: next && { slug: next.slug, ...next[lang] },
+  };
 }

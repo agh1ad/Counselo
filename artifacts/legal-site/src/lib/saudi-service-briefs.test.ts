@@ -77,3 +77,17 @@ test("Saudi examples lead to published bilingual matters and remain jurisdiction
     assert.ok(getLegalProblemPages("sa").some(page => page.parentServiceSlug + "/" + page.slug === matter.next));
   }
 });
+
+test("Saudi medical guidance distinguishes missing records from a delayed result", () => {
+  const service = "medical-malpractice";
+  const pages = getLegalProblemPages("sa", service);
+  for (const lang of ["ar", "en"] as const) {
+    const item = saudiServiceExample("sa", service, lang)!;
+    assert.equal(item.slug, "medical-record-access-dispute");
+    assert.ok(item.followUp);
+    assert.equal(item.followUp.slug, "misdiagnosis-and-delayed-diagnosis");
+    assert.ok(pages.some(page => page.slug === item.followUp?.slug));
+    assert.match(item.followUp.detail, lang === "ar" ? /الخبير الطبي/ : /medical expert/);
+  }
+  assert.equal(saudiServiceExample("sa", "enforcement", "en")?.followUp, undefined);
+});
