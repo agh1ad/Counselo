@@ -32,6 +32,10 @@ const SELF_DESCRIBING_ARABIC_TOPICS = new Set([
 export function buildArabicProblemTitle({titleAr, serviceTitleAr, countryNameAr}: ArabicProblemSnippetInput): string {
   const topic = arabicTopic(titleAr, countryNameAr);
   if (countryNameAr === "سوريا" && /أجنبية (?:لنشاط سوري|لمعاملة سورية)$/.test(topic)) return `${topic} | كاونسلو`;
+  if ((countryNameAr === "سوريا" && topic === "مشكلة تصديق المستند وإضفاء الصفة القانونية")
+    || (countryNameAr === "الإمارات" && topic === "مشكلة إعلان الدعوى والتبليغ القضائي")) {
+    return `${topic} في ${countryNameAr} | كاونسلو`;
+  }
   const needsContext = /^(?:عدم وضوح|الحاجة إلى|مشكلة|وجود|نزاع بشأن)/.test(topic)
     && !SELF_IDENTIFYING_ARABIC_SUBJECT.test(topic) && !SELF_DESCRIBING_ARABIC_TOPICS.has(topic);
   const context = needsContext ? ` | ${CONCISE_ARABIC_SERVICE_CONTEXT[serviceTitleAr] ?? serviceTitleAr}` : "";
@@ -40,6 +44,9 @@ export function buildArabicProblemTitle({titleAr, serviceTitleAr, countryNameAr}
 export function buildEnglishProblemTitle({titleEn, serviceTitleEn, countryNameEn}: EnglishProblemSnippetInput): string {
   const topic = englishTopic(titleEn, countryNameEn);
   if (countryNameEn === "Syria" && /^Foreign VAT .*Syrian (?:business|transaction)$/.test(topic)) return `${topic} | CounselO Legal`;
+  if (countryNameEn === "Syria" && topic === "Termination of an exclusive distribution relationship") {
+    return "Ending Exclusive Distribution Agreements in Syria | CounselO Legal";
+  }
   const context = /^(?:Uncertainty|Unclear|A need|A dispute|A problem)/i.test(topic) ? ` | ${serviceTitleEn}` : "";
   return `${topic}${context} in ${countryNameEn} | CounselO Legal`;
 }
