@@ -94,14 +94,14 @@ const practices: Record<string, Record<"en" | "ar", SaudiServiceSearch>> = {
   "contracts": {
     ar: {
       label: "صياغة العقود ومراجعتها",
-      heading: "مراجعة العقود قبل التوقيع في السعودية",
+      heading: "محامي عقود في السعودية للمراجعة قبل التوقيع",
       intro: "قبل التوقيع، نطابق مسودة العقد العربية أو الإنجليزية مع عرض السعر والملاحق. نحدّد أي تعارض في شروط التسليم والسداد والإنهاء ونقترح صياغة للتفاوض عليها.",
       description: "مراجعة العقود العربية والإنجليزية في السعودية. نبيّن مواضع الاختلاف في شروط الدفع والتسليم والفسخ ونقترح صياغة أوضح قبل التوقيع.",
       searches: ["محامي عقود", "محامي صياغة عقود", "استشارات قانونية للعقود", "محامي منازعات تعاقدية"],
     },
     en: {
       label: "Contract drafting and review",
-      heading: "Contract review before signing in Saudi Arabia",
+      heading: "Saudi contract lawyer for pre-signing review",
       intro: "Before you sign, we compare the Arabic or English draft with your quotation and schedules. We flag conflicting terms on delivery, payment and termination and suggest wording for your negotiations.",
       description: "A Saudi contract lawyer reviews Arabic and English drafts, highlights payment, liability and termination risks and suggests practical edits before you sign.",
       searches: ["contract lawyer Saudi Arabia", "Saudi contract lawyer", "Saudi contract drafting lawyer", "legal advice on Saudi agreements"],
