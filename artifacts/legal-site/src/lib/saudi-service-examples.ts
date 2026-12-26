@@ -60,14 +60,40 @@ const examples: Readonly<Record<string, PracticeExample>> = {
   contracts: {
     slug: "contract-drafting-and-review",
     en: {
-      question: "What if the contract and its schedule set different payment dates?",
-      detail: "One document may start the payment period on delivery while the other starts it on acceptance. We flag the conflict and propose a single trigger, a named approver and a record both parties can check.",
-      link: "Request a review of the contract and its schedules",
+      question: "What should I send before signing a supply contract in Saudi Arabia?",
+      detail: "Gather the latest draft, quotation, purchase order and delivery specifications. If the quote says payment follows delivery but the order requires inspection, flag both clauses. Who signs the inspection record, and how long do they have? Include any email that changes the agreed terms.",
+      link: "Request a review of the draft and its schedules",
     },
     ar: {
-      question: "ماذا لو اختلف موعد السداد بين العقد وملحقه؟",
-      detail: "قد يبدأ حساب مهلة السداد في العقد من التسليم وفي الملحق من اعتماد العمل. نبيّن أثر الفرق ونقترح صياغة تحدد واقعة واحدة لبدء المهلة ومن يعتمدها والمستند الذي يثبتها.",
-      link: "مراجعة مسودة العقد وملاحقه",
+      question: "ما الذي أجهّزه لمراجعة عقد توريد في السعودية قبل التوقيع؟",
+      detail: "جهّز آخر مسودة وعرض السعر وأمر الشراء ومواصفات التسليم. إذا ربط العرض السداد بالتسليم واشترط أمر الشراء الفحص، فحدّد البندين واسأل من يوقّع محضر الفحص وكم من الوقت لديه. أرفق أي مراسلة عدّلت ما اتفقتما عليه.",
+      link: "اطلب مراجعة مسودة العقد وملاحقه",
+    },
+  },
+  "employment-law": {
+    slug: "employment-settlement-and-final-dues-calculation",
+    en: {
+      question: "How do I check a final settlement after my employment ends?",
+      detail: "Gather your contract and renewals, termination notice, last payslips and leave record. Compare each line of the settlement with your bank transfers. If one transfer covers both salary and leave, ask for a breakdown before counting either amount twice.",
+      link: "Review the settlement and final payments",
+    },
+    ar: {
+      question: "كيف أراجع المخالصة بعد انتهاء عقد العمل؟",
+      detail: "جهّز عقد العمل وتجديداته وإشعار الإنهاء وآخر مسيرات الأجر وسجل الإجازات. طابق كل بند في المخالصة مع الحوالات البنكية. إذا جمعت حوالة واحدة الراتب وبدل الإجازة، فاطلب تفصيل المبلغ حتى لا تحسب أيّاً منهما مرتين.",
+      link: "اطلب مراجعة المخالصة والمستحقات النهائية",
+    },
+    followUp: {
+      slug: "delayed-or-unpaid-salary",
+      en: {
+        question: "What if I am still working and only part of my salary arrived?",
+        detail: "For each month, list the wage on your payslip, the amount received and the transfer date. Mark any deduction you cannot explain and keep the employer’s response with that month’s record.",
+        link: "Check a late or partial salary payment",
+      },
+      ar: {
+        question: "ما الذي أوثّقه إذا استمر عملي ووصلني جزء من الراتب فقط؟",
+        detail: "اكتب لكل شهر الأجر الوارد في المسير والمبلغ الذي قبضته وتاريخ الحوالة. حدّد أي حسم لم يتضح سببه واحتفظ بردّ صاحب العمل مع مستندات الشهر نفسه.",
+        link: "راجع الراتب المتأخر أو المدفوع جزئياً",
+      },
     },
   },
   "banking-finance": {
