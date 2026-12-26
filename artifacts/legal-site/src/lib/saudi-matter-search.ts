@@ -1,5 +1,9 @@
 type MatterLanguage = {
   label: string;
+  // Use a matter name in sentences when the search heading describes a lawyer.
+  subject?: string;
+  preparation?: string;
+  updatedAt?: string;
   intro: string;
   work?: string;
   question?: string;
@@ -13,12 +17,18 @@ const matters: Readonly<Record<string, MatterSearch>> = {
   "enforcement/unpaid-invoices-and-payment-claims": {
     en: {
       label: "Unpaid invoice lawyer for payment claims",
+      subject: "Unpaid invoice claims",
+      preparation: "For example, on a SAR 12,000 invoice, a SAR 7,000 transfer and a separate SAR 1,000 credit note leave a balance of SAR 4,000. If the customer also disputes SAR 500, list that amount separately. Bring the delivery note, transfer reference and credit note, and ask which part of the balance the customer has confirmed.",
+      updatedAt: "2026-12-27",
       intro: "Has a Saudi customer paid only part of an invoice? We check delivery records, credits and transfers, then prepare a demand for the outstanding balance.",
       work: "We reconcile each invoice with the order, delivery note and bank statement. We separate deductions the customer accepts from disputed items and prepare a breakdown to accompany the payment demand.",
       link: "What if the customer disputes the delivery itself?",
     },
     ar: {
       label: "محامي مطالبات مالية بفواتير غير مسددة",
+      subject: "مطالبات الفواتير غير المسددة",
+      preparation: "مثال توضيحي: إذا كانت الفاتورة ١٢٬٠٠٠ ريال، وحوّل العميل ٧٬٠٠٠ ريال، وأصدرت له إشعاراً دائناً مستقلاً بألف ريال، يبقى في الحساب ٤٬٠٠٠ ريال. إذا اعترض العميل على ٥٠٠ ريال من هذا الرصيد، فبيّنها في بند مستقل. جهّز سند التسليم ومرجع الحوالة والإشعار الدائن، واسأل عن الجزء الذي أكّد العميل استحقاقه.",
+      updatedAt: "2026-12-27",
       intro: "هل سدد العميل جزءاً من الفاتورة فقط؟ نطابق مستندات التسليم والحوالات والإشعارات الدائنة، ثم نعد مطالبة بالرصيد المتبقي في السعودية.",
       work: "نطابق كل فاتورة بأمر الشراء وإيصال التسليم وكشف الحساب. ونفصل الخصومات المتفق عليها عن المبالغ المختلف عليها ونعد بياناً يرفق بالمطالبة بالسداد.",
       link: "ماذا لو أنكر العميل استلام البضاعة؟",
