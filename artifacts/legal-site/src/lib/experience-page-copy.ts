@@ -91,7 +91,8 @@ export function problemPageCopy(page: LegalProblemPage, lang: Lang): ExperienceC
   const focus = reviewFocus(brief?.answer[lang] ?? page.heroSummary[lang], lang);
   const evidence = brief?.documents[lang] ?? (lang === "ar" ? page.documentsAr : page.documentsEn).join(lang === "ar" ? "، " : ", ");
   const country = experienceCountry(page.region, lang);
-  const topic = lang === "ar" ? matterSearch?.label ?? page.titleAr : sentenceTopic(matterSearch?.label ?? page.titleEn);
+  const subject = matterSearch?.subject ?? matterSearch?.label;
+  const topic = lang === "ar" ? subject ?? page.titleAr : sentenceTopic(subject ?? page.titleEn);
   const directAnswer = getMatterAnswer(page.region, page.parentServiceSlug, page.slug);
   const question = directAnswer?.question[lang] ?? brief?.question[lang] ?? page.keyQuestions[lang][0];
   const answer = directAnswer?.answer[lang] ?? brief?.answer[lang] ?? page.heroSummary[lang];
@@ -103,8 +104,8 @@ export function problemPageCopy(page: LegalProblemPage, lang: Lang): ExperienceC
     introduction: `${teamIntroduction(page.region, lang, topic)} ${work}`,
     experience: `${focus} ${nextSteps.join(" ")}`,
     coverageTitle: lang === "ar" ? `خدماتنا بشأن ${topic}` : `How we help with ${topic}`,
-    coverageIntro: contractReview?.[lang],
-    updatedAt: matterSearch ? SAUDI_SERVICE_SEARCH_UPDATED_AT : contractReview?.updatedAt,
+    coverageIntro: matterSearch?.preparation ?? contractReview?.[lang],
+    updatedAt: matterSearch ? matterSearch.updatedAt ?? SAUDI_SERVICE_SEARCH_UPDATED_AT : contractReview?.updatedAt,
     coverage: lang === "ar" ? [
       { title: "فحص الأدلة والمستندات", text: `تشمل المراجعة ${evidence}. نحدد ما يؤيد موقفك وما يحتاج إلى توضيح أو استكمال.` },
       { title: question, text: answer },

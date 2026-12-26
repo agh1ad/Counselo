@@ -48,7 +48,9 @@ export default function LegalProblemDetail() {
   const countryName = region === "uae" ? (isRTL ? "الإمارات" : "the UAE") : region === "syr" ? (isRTL ? "سوريا" : "Syria") : (isRTL ? "السعودية" : "Saudi Arabia");
   const matterSearch = saudiMatterSearch(region, id, problem, isRTL ? "ar" : "en");
   const topicTitle = matterSearch?.label ?? (isRTL ? page.titleAr : page.titleEn);
+  const subject = matterSearch?.subject ?? topicTitle;
   const topicWithCountry = `${topicTitle}${topicTitle.endsWith(countryName) ? "" : ` ${isRTL ? "في" : "in"} ${countryName}`}`;
+  const supportTopic = matterSearch?.subject ? `${subject} ${isRTL ? "في" : "in"} ${countryName}` : topicWithCountry;
   const canonical = `/services/${id}/${problem}`;
   const trail = [
     siteHomeCrumb(lang),
@@ -62,8 +64,8 @@ export default function LegalProblemDetail() {
   const serviceContactHref = `${regionalContactPath(region, isRTL ? "ar" : "en")}&service=${id}${consultationPrice ? `&consultation=${consultationPrice.id}&problem=${encodeURIComponent(problem)}` : ""}#consultation-request`;
   const legalSupportHref = `${regionalContactPath(region, isRTL ? "ar" : "en")}&service=${id}&problem=${encodeURIComponent(problem)}#consultation-request`;
   const legalSupportWhatsappUrl = `https://wa.me/966594850247?text=${encodeURIComponent(isRTL
-    ? `مرحباً كاونسلو، أحتاج إلى دعم قانوني بشأن ${topicWithCountry}. أود مناقشة مسألتي وما أحتاج إليه من مشورة أو صياغة أو تمثيل مع فريقكم.`
-    : `Hello CounselO, I need legal support with ${topicWithCountry}. I would like to discuss my matter and the advice, drafting or representation I need with your team.`)}`;
+    ? `مرحباً كاونسلو، أحتاج إلى دعم قانوني بشأن ${supportTopic}. أود مناقشة مسألتي وما أحتاج إليه من مشورة أو صياغة أو تمثيل مع فريقكم.`
+    : `Hello CounselO, I need legal support with ${supportTopic}. I would like to discuss my matter and the advice, drafting or representation I need with your team.`)}`;
   const title = isRTL
     ? buildArabicProblemTitle({
         titleAr: topicTitle,
@@ -85,8 +87,8 @@ export default function LegalProblemDetail() {
   ].filter((value, index, list) => list.indexOf(value) === index).join(", ");
   const sources: LegalSource[] = [...new Map([...(directAnswer?.sources ?? []), ...getRegionalLegalSources(region, id), ...sourceGuidance.flatMap(item => item.sources)].map(source => [source.href, source])).values()];
   const whatsappMessage = consultationPrice
-    ? (isRTL ? `مرحباً كاونسلو، أود طلب استشارة قانونية مكتوبة أونلاين بشأن ${topicTitle} بسعر ${consultationPriceLabel(consultationPrice, true)}، مع المناقشة والأسئلة ضمن موضوع الاستشارة.` : `Hello CounselO, I would like a written online legal consultation about ${topicTitle} at ${consultationPriceLabel(consultationPrice, false)}, including discussion and questions on the consultation topic.`)
-    : (isRTL ? `مرحباً كاونسلو، أحتاج إلى مراجعة بخصوص: ${topicTitle}.` : `Hello CounselO Legal, I need a review regarding: ${topicTitle}.`);
+    ? (isRTL ? `مرحباً كاونسلو، أود طلب استشارة قانونية مكتوبة أونلاين بشأن ${subject} بسعر ${consultationPriceLabel(consultationPrice, true)}، مع المناقشة والأسئلة ضمن موضوع الاستشارة.` : `Hello CounselO, I would like a written online legal consultation about ${subject} at ${consultationPriceLabel(consultationPrice, false)}, including discussion and questions on the consultation topic.`)
+    : (isRTL ? `مرحباً كاونسلو، أحتاج إلى مراجعة بخصوص: ${subject}.` : `Hello CounselO Legal, I need a review regarding: ${subject}.`);
   const whatsappUrl = `https://wa.me/966594850247?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
@@ -120,7 +122,7 @@ export default function LegalProblemDetail() {
           "inLanguage": isRTL ? "ar" : "en",
           "keywords": keywords,
         }}
-        extraSchemas={[...(consultationPrice ? [consultationSchema(consultationPrice, isRTL, `https://counselo-legal.com${regionPrefix}${canonical}`, serviceContactHref, topicTitle)] : []), {
+        extraSchemas={[...(consultationPrice ? [consultationSchema(consultationPrice, isRTL, `https://counselo-legal.com${regionPrefix}${canonical}`, serviceContactHref, subject)] : []), {
           "@context": "https://schema.org",
           ...COUNSELO_ORGANIZATION,
         }, {
@@ -170,7 +172,7 @@ export default function LegalProblemDetail() {
           <aside className="hidden lg:block lg:col-span-4 xl:col-span-3">
             <div className="service-consultation-panel sticky top-36 overflow-hidden bg-[#0d4a31] p-7 text-white shadow-[0_24px_65px_rgba(13,74,49,0.18)] lg:p-8">
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#d5ae5d]">{isRTL ? "مراجعة قانونية محددة" : "Matter-specific legal review"}</p>
-              <h2 className="mb-4 font-serif text-3xl font-semibold leading-tight text-white">{isRTL ? `استشارة ${topicTitle}` : `${topicTitle} consultation`}</h2>
+              <h2 className="mb-4 font-serif text-3xl font-semibold leading-tight text-white">{isRTL ? `استشارة ${subject}` : `${subject} consultation`}</h2>
               <div className="mb-6 h-px w-14 bg-[#d5ae5d]" />
               {consultationPrice && <p className="text-xl font-bold"><bdi>{consultationPriceLabel(consultationPrice, isRTL)}</bdi><span className="mt-1 block text-sm font-medium">{isRTL ? "للاستشارة المكتوبة أونلاين" : "For the written online consultation"}</span></p>}
               <p className="mb-7 leading-relaxed text-white/68">

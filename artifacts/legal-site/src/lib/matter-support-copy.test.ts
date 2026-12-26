@@ -14,7 +14,8 @@ test("every published issue names the matter and supplies an explicit service of
     for (const lang of locales) {
       const copy = problemPageCopy(page, lang);
       const search = saudiMatterSearch(page.region, page.parentServiceSlug, page.slug, lang);
-      const topic = lang === "ar" ? search?.label ?? page.titleAr : sentenceTopic(search?.label ?? page.titleEn);
+      const subject = search?.subject ?? search?.label;
+      const topic = lang === "ar" ? subject ?? page.titleAr : sentenceTopic(subject ?? page.titleEn);
       for (const field of [copy.heading, copy.introduction, copy.invitation, copy.contactTitle]) {
         assert.ok(field.includes(topic), `${page.region}/${page.slug}/${lang}: missing matter name`);
       }
@@ -78,4 +79,16 @@ test("preparation guidance reads as the team’s work without changing names or 
   assert.equal(reviewFocus("Keep the complete notice and record how and when it arrived.", "en"), "We review the complete notice and record how and when it arrived.");
   assert.equal(reviewFocus("حدّد النص المختلف عليه وقارنه بالواقعة وتفسير المؤمن.", "ar"), "نحدد النص المختلف عليه ونقارنه بالواقعة وتفسير المؤمن.");
   assert.equal(reviewFocus("حدّد مساهمة كل طرف، ثم افصل الاتفاق عن السجلات.", "ar"), "نحدد مساهمة كل طرف، ثم نفصل الاتفاق عن السجلات.");
+});
+
+test("Saudi invoice copy separates the lawyer heading from the claim and the disputed amount", () => {
+  const page = LEGAL_PROBLEM_PAGES.find(p => p.region === "sa" && p.parentServiceSlug === "enforcement" && p.slug === "unpaid-invoices-and-payment-claims");
+  assert.ok(page);
+  for (const lang of locales) {
+    const copy = problemPageCopy(page, lang);
+    const text = [copy.heading, copy.introduction, copy.invitation, copy.coverageTitle, copy.contactTitle].join(" ");
+    assert.doesNotMatch(text, /unpaid invoice lawyer|محامي مطالبات/i);
+    assert.match(copy.coverageIntro ?? "", lang === "ar" ? /٤٬٠٠٠.*٥٠٠/ : /4,000.*500/);
+    assert.equal(copy.updatedAt, "2026-12-27");
+  }
 });
