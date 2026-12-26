@@ -46,13 +46,15 @@ const practices: Record<string, Record<"en" | "ar", SaudiServiceSearch>> = {
   "employment-law": {
     ar: {
       label: "محامي قضايا عمالية",
-      heading: "محامي قضايا عمالية في السعودية",
+      heading: "محامي عمالي في السعودية للفصل والأجور المتأخرة",
+      intro: "هل تراجع مخالصة نهاية الخدمة أم تنتظر راتباً متأخراً؟ نطابق العقد والإشعارات والحوالات لنبيّن للعامل أو صاحب العمل ما سُدّد وما بقي محل خلاف.",
       description: "نراجع الأجر المتأخر ومكافأة نهاية الخدمة وقرار الفصل، ونتفاوض على التسوية. ويمثل محامونا العامل أو صاحب العمل في الدعوى أمام المحكمة العمالية.",
       searches: ["محامي قضايا عمالية", "محامي عمالي", "استشارة في نزاع عمالي", "محامي مكتب العمل"],
     },
     en: {
       label: "Employment and labour lawyer",
-      heading: "Employment lawyer for Saudi labour disputes",
+      heading: "Saudi employment lawyer for pay and dismissal",
+      intro: "Are you reviewing a final settlement or still waiting for wages? We help employees and employers in Saudi Arabia compare the contract, notice and bank transfers to identify missing or disputed payments.",
       description: "For unpaid wages, dismissal or end-of-service benefits, we negotiate settlements, prepare claims and represent employees or employers before the Saudi labour court.",
       searches: ["employment lawyer Saudi Arabia", "Saudi labour lawyer", "employment dispute lawyer", "employment law advice Saudi Arabia"],
     },
@@ -92,15 +94,15 @@ const practices: Record<string, Record<"en" | "ar", SaudiServiceSearch>> = {
   "contracts": {
     ar: {
       label: "صياغة العقود ومراجعتها",
-      heading: "محامي عقود في السعودية للصياغة والمراجعة",
-      intro: "هل يتوقف السداد على الاستلام أم الاعتماد النهائي؟ نراجع صياغة شروط القبول والدفع والإنهاء في العقد وملاحقه، ونقترح تعديلات محددة قبل التوقيع.",
+      heading: "محامي عقود في السعودية للمراجعة قبل التوقيع",
+      intro: "قبل التوقيع، نطابق مسودة العقد العربية أو الإنجليزية مع عرض السعر والملاحق. نحدّد أي تعارض في شروط التسليم والسداد والإنهاء ونقترح صياغة للتفاوض عليها.",
       description: "مراجعة العقود العربية والإنجليزية في السعودية. نبيّن مواضع الاختلاف في شروط الدفع والتسليم والفسخ ونقترح صياغة أوضح قبل التوقيع.",
       searches: ["محامي عقود", "محامي صياغة عقود", "استشارات قانونية للعقود", "محامي منازعات تعاقدية"],
     },
     en: {
       label: "Contract drafting and review",
-      heading: "Contract lawyer in Saudi Arabia for draft reviews",
-      intro: "Does payment depend on delivery or final approval? We compare the draft with its schedules, flag conflicting terms and propose wording you can take into negotiations.",
+      heading: "Saudi contract lawyer for pre-signing review",
+      intro: "Before you sign, we compare the Arabic or English draft with your quotation and schedules. We flag conflicting terms on delivery, payment and termination and suggest wording for your negotiations.",
       description: "A Saudi contract lawyer reviews Arabic and English drafts, highlights payment, liability and termination risks and suggests practical edits before you sign.",
       searches: ["contract lawyer Saudi Arabia", "Saudi contract lawyer", "Saudi contract drafting lawyer", "legal advice on Saudi agreements"],
     },

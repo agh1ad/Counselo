@@ -56,7 +56,7 @@ test("Saudi briefs do not appear on another jurisdiction or replace urgent intak
 
 test("Saudi examples lead to published bilingual matters and remain jurisdiction specific", () => {
   const labels = new Set<string>();
-  for (const service of ["insurance-law", "contracts", "medical-malpractice", "banking-finance", "enforcement"]) {
+  for (const service of ["insurance-law", "contracts", "employment-law", "medical-malpractice", "banking-finance", "enforcement"]) {
     const pages = getLegalProblemPages("sa", service);
     for (const lang of ["ar", "en"] as const) {
       const item = saudiServiceExample("sa", service, lang)!;
@@ -90,4 +90,20 @@ test("Saudi medical guidance distinguishes missing records from a delayed result
     assert.match(item.followUp.detail, lang === "ar" ? /الخبير الطبي/ : /medical expert/);
   }
   assert.equal(saudiServiceExample("sa", "enforcement", "en")?.followUp, undefined);
+});
+
+test("Saudi pre-signature review and both employment routes have distinct bilingual guidance", () => {
+  for (const lang of ["ar", "en"] as const) {
+    const supply = saudiServiceExample("sa", "contracts", lang)!;
+    const employment = saudiServiceExample("sa", "employment-law", lang)!;
+    assert.equal(supply.slug, "contract-drafting-and-review");
+    assert.match(supply.detail, lang === "ar" ? /أمر الشراء/ : /purchase order/);
+    assert.equal(employment.slug, "employment-settlement-and-final-dues-calculation");
+    assert.match(employment.detail, lang === "ar" ? /سجل الإجازات/ : /leave record/);
+    assert.ok(employment.followUp);
+    assert.equal(employment.followUp.slug, "delayed-or-unpaid-salary");
+    const salary = employment.followUp;
+    assert.ok(getLegalProblemPages("sa", "employment-law").some(page => page.slug === salary.slug));
+    assert.match(salary.detail, lang === "ar" ? /لكل شهر/ : /each month/);
+  }
 });
