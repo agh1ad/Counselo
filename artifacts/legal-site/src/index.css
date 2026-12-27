@@ -1,8 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-/* The contact process is above the fold in prerendered HTML. Load its layout
-   before first paint instead of waiting for the contact page JavaScript. */
-@import "./components/contact/consultation-steps.css";
+/* Load the single contact view before the first paint of prerendered pages. */
+@import "./pages/contact.css";
 @import "./components/about/firm-profile.css";
 @import "./components/seo/site-breadcrumbs.css";
 @plugin "@tailwindcss/typography";

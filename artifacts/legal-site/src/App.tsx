@@ -344,7 +344,7 @@ function AppShell({ children }: { children?: React.ReactNode }) {
         {children ?? <Router />}
       </main>
       <Footer />
-      {!/^\/(?:sa\/|syr\/|uae\/)?(?:ar\/)?about(?:\/|$)/.test(location) && <WhatsAppFloat />}
+      {!/^\/(?:sa\/|syr\/|uae\/)?(?:ar\/)?(?:about|contact)(?:\/|$)/.test(location) && <WhatsAppFloat />}
     </div>
   );
 }

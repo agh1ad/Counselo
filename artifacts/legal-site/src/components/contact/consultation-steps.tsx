@@ -1,8 +1,5 @@
-import { ArrowRight, ClipboardCheck, FileSearch, MessageSquareText, MessagesSquare } from "lucide-react";
-
 const steps = [
   {
-    Icon: MessageSquareText,
     en: {
       title: "Send your request",
       description: "Tell us your legal matter, country, documents and the help you need.",
@@ -13,7 +10,6 @@ const steps = [
     },
   },
   {
-    Icon: FileSearch,
     en: {
       title: "Team review",
       description: "Our team reviews your matter and identifies the advice, drafting or representation required.",
@@ -24,7 +20,6 @@ const steps = [
     },
   },
   {
-    Icon: ClipboardCheck,
     en: {
       title: "Agree the work and fees",
       description: "Consultations have published fixed fees. We agree drafting and representation fees, scope and timing before work begins.",
@@ -35,7 +30,6 @@ const steps = [
     },
   },
   {
-    Icon: MessagesSquare,
     en: {
       title: "One team follows through",
       description: "The same CounselO team handles your online communication, legal work and representation, including required court attendance through its appropriately licensed members.",
@@ -57,15 +51,13 @@ export function ConsultationSteps({ isArabic, isConsultation = false }: { isArab
             : (isArabic ? "من طلبك إلى إنجاز العمل القانوني" : "From your request to legal action")}</h2>
         </header>
         <ol className="contact-process__steps" role="list">
-          {steps.map(({ Icon, en, ar }, index) => {
+          {steps.map(({ en, ar }, index) => {
             const copy = isArabic ? ar : en;
             return (
               <li className="contact-process__step" key={en.title}>
                 <div className="contact-process__marker" aria-hidden="true">
-                  <Icon size={21} strokeWidth={1.5} />
                   <span dir="ltr">{String(index + 1).padStart(2, "0")}</span>
                 </div>
-                {index < steps.length - 1 && <ArrowRight className="contact-process__arrow" size={16} strokeWidth={1.5} aria-hidden="true" />}
                 <div className="contact-process__copy">
                   <h3>{isConsultation && index === 2
                     ? (isArabic ? "الاتفاق والسداد" : "Confirm and pay")

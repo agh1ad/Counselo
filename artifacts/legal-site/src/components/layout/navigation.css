@@ -139,21 +139,21 @@
 .counselo-footer-policy { display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; text-underline-offset:3px; }
 
 /* Shared homepage and services masthead */
-#main-content:has(.chapters, .services-directory-page, .practice-page, .case-file-page) { padding-top: 81px; }
-body:has(.chapters, .services-directory-page, .practice-page, .case-file-page) .counselo-header {
+#main-content:has(.chapters, .services-directory-page, .practice-page, .case-file-page, .contact-page) { padding-top: 81px; }
+body:has(.chapters, .services-directory-page, .practice-page, .case-file-page, .contact-page) .counselo-header {
   --nav-line: #ffffff47;
   color: #fffdf6;
   background: #071e1b;
   border-color: #e6cf9d38;
 }
-body:has(.chapters, .services-directory-page, .practice-page, .case-file-page) .counselo-header :is(.counselo-brand small, .counselo-header__region) { color: #eacb8d; }
-body:has(.chapters, .services-directory-page, .practice-page, .case-file-page) .counselo-header__region { border-color: #ffffff45; }
-body:has(.chapters, .services-directory-page, .practice-page, .case-file-page) .counselo-header .counselo-header__consult {
+body:has(.chapters, .services-directory-page, .practice-page, .case-file-page, .contact-page) .counselo-header :is(.counselo-brand small, .counselo-header__region) { color: #eacb8d; }
+body:has(.chapters, .services-directory-page, .practice-page, .case-file-page, .contact-page) .counselo-header__region { border-color: #ffffff45; }
+body:has(.chapters, .services-directory-page, .practice-page, .case-file-page, .contact-page) .counselo-header .counselo-header__consult {
   background: none;
   color: #f4d498;
   border: 1px solid #dcb977;
 }
-body:has(.chapters, .services-directory-page, .practice-page, .case-file-page) .counselo-header :is(a,button):hover { background-color: #ffffff12; color: #ffdfa3; }
-body:has(.chapters, .services-directory-page, .practice-page, .case-file-page) .counselo-wa-button { width: 54px; height: 54px; flex-basis: 54px; border-width: 1px; }
-body:has(.chapters, .services-directory-page, .practice-page, .case-file-page) .counselo-wa-button__icon { width: 28px; height: 28px; }
-body:has(.chapters, .services-directory-page, .practice-page, .case-file-page) .counselo-brand img { border-radius: 6px; }
+body:has(.chapters, .services-directory-page, .practice-page, .case-file-page, .contact-page) .counselo-header :is(a,button):hover { background-color: #ffffff12; color: #ffdfa3; }
+body:has(.chapters, .services-directory-page, .practice-page, .case-file-page, .contact-page) .counselo-wa-button { width: 54px; height: 54px; flex-basis: 54px; border-width: 1px; }
+body:has(.chapters, .services-directory-page, .practice-page, .case-file-page, .contact-page) .counselo-wa-button__icon { width: 28px; height: 28px; }
+body:has(.chapters, .services-directory-page, .practice-page, .case-file-page, .contact-page) .counselo-brand img { border-radius: 6px; }

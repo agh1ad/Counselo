@@ -30,7 +30,7 @@ test("the contact page offers direct channels at the existing anchor without a f
   assert.equal(new URL(direct.whatsappUrl).pathname, `/${contactPoint.telephone.slice(1)}`);
 });
 
-test("both contact pages place the process between the hero and direct contact channels", () => {
+test("both languages keep direct contact in one slide and the four steps in its guide", () => {
   for (const path of ["/contact", "/ar/contact"]) {
     const content = createElement(RegionProvider, { children:
       createElement(LanguageProvider, { children: createElement(Contact) }),
@@ -38,9 +38,13 @@ test("both contact pages place the process between the hero and direct contact c
     const html = renderToStaticMarkup(createElement(HelmetProvider, {},
       createElement(Router, { ssrPath: path }, content)));
     const sections = [...html.matchAll(/<section\b([^>]*)>/g)].map(match => match[1]);
-    assert.match(sections[0], /premium-page-hero/, path);
+    assert.equal(sections.length, 2, path);
+    assert.match(sections[0], /id="consultation-request".*class="contact-slide"/, path);
+    assert.match(html, /<dialog id="contact-guide"[^>]*>.*<section[^>]+id="consultation-process"/s, path);
+    assert.equal((html.match(/class="contact-process__step"/g) ?? []).length, 4, path);
+    assert.equal((html.match(/data-conversion-position="contact-direct"/g) ?? []).length, 3, path);
+    assert.ok(html.lastIndexOf('data-conversion-position="contact-direct"') < html.indexOf("<dialog"), path);
     assert.match(sections[1], /id="consultation-process"/, path);
-    assert.match(sections[2], /id="consultation-request"/, path);
     assert.doesNotMatch(html, /href="#consultation-request"|Contact our team directly|تواصل مباشرة مع فريقنا|href="(?:\/ar)?\/uae-syria-legal-consultation"|Services and enquiries by country|خدماتنا وطرق التواصل حسب الدولة/, path);
     for (const channel of ["whatsapp", "email", "phone"]) {
       assert.ok(html.includes(`data-cta="${channel}"`), `${path} ${channel}`);
