@@ -176,23 +176,20 @@ html:has(.chapters) { --chapter-header: 81px; }
 .chapters[data-motion=off] .home-latest-feed__playback { display: none; }
 .chapters[data-motion=on] .chapter-scroll svg { transition: transform .35s ease; }
 .chapters[data-motion=on] .chapter-scroll:hover svg { transform: translateY(4px); }
-.chapters[data-motion=on] .chapter[id] { min-height: calc(100dvh - var(--chapter-header)); }
-.chapters .chapter[data-fading] {
-  z-index: 2;
-  pointer-events: none;
-  overflow-anchor: none;
-}
 
-/* Keep touch landing points aligned and leave room to read the footer. */
-@media (pointer: coarse) {
-  /* Reserve the header once on the viewport, so both ends of a tall
-     chapter align correctly when swiping back into it. */
-  html:has(.chapters[data-motion=on]) {
-    scroll-snap-type: y mandatory;
-    scroll-padding-top: var(--chapter-header);
+/* Leave wheel, touch and keyboard scrolling to the browser. Section links
+   use the same fixed-header margin as direct links into the page. */
+html:has(.chapters[data-motion=on]) { scroll-behavior: smooth !important; }
+
+@supports (animation-timeline: view()) {
+  .chapters[data-motion=on] .chapter[id]:not(:focus-within) {
+    animation: chapter-fade linear both;
+    animation-timeline: view(block var(--chapter-header) 0px);
   }
-  .chapters[data-motion=on] :is(.chapter[id], .about-team-anchor, #services-by-country) { scroll-margin-top: 0; }
-  body:has(.chapters[data-motion=on]) footer { scroll-snap-align: start; }
-  /* The outgoing layer must never become the browser’s new snap target. */
-  .chapters[data-motion=on] .chapter:not([data-fading]) { scroll-snap-align: start; scroll-snap-stop: always; }
+
+  /* Keep the whole reading area opaque, including oversized chapters. */
+  @keyframes chapter-fade {
+    entry 0%, exit 100% { opacity: .8; }
+    entry 36%, exit 64% { opacity: 1; }
+  }
 }

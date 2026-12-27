@@ -1,7 +1,6 @@
 import { Pause, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { watchChapterTurns } from "./chapter-turns";
 import "./chapter-navigation.css";
 
 export type Chapter = readonly [id: string, en: string, ar: string];
@@ -27,16 +26,15 @@ export function ChapterNavigation({ isArabic, enabled, toggle, chapters = homeCh
       const node = document.getElementById(id);
       return node ? [node] : [];
     });
-    const stop = enabled ? watchChapterTurns(sections, setCurrent) : undefined;
-    // Percentages in IntersectionObserver root margins are relative to width.
-    // Use the actual viewport height to track its centre on wide displays too.
+    // The dots follow the middle of the visible area below the fixed header.
+    const header = document.querySelector(".counselo-header");
     let observer: IntersectionObserver;
     const observe = () => {
       observer?.disconnect();
-      const middle = Math.max(0, Math.floor(innerHeight / 2) - 1);
+      const middle = Math.floor((innerHeight + (header?.getBoundingClientRect().bottom ?? 0)) / 2);
       observer = new IntersectionObserver(entries => {
         for (const entry of entries) {
-          if (!entry.isIntersecting || entry.target.hasAttribute("data-fading")) continue;
+          if (!entry.isIntersecting) continue;
           setCurrent(entry.target.id);
           // Give the next background time to decode while this chapter is read.
           if (enabled) {
@@ -45,13 +43,12 @@ export function ChapterNavigation({ isArabic, enabled, toggle, chapters = homeCh
             void image?.decode?.().catch(() => { /* Keep normal image loading as a fallback. */ });
           }
         }
-      }, { rootMargin: `-${middle}px 0px -${middle}px 0px` });
+      }, { rootMargin: `-${middle}px 0px -${innerHeight - middle - 1}px 0px` });
       sections.forEach(section => observer.observe(section));
     };
     observe();
     window.addEventListener("resize", observe);
     return () => {
-      stop?.();
       observer.disconnect();
       window.removeEventListener("resize", observe);
     };
