@@ -1,61 +1,71 @@
-import { useId } from "react";
 import { Link } from "wouter";
-import { ArrowLeft, ArrowRight, FileText } from "lucide-react";
+import { ArrowLeft, ArrowRight, FilePenLine, Globe2, Landmark, Scale, type LucideIcon } from "lucide-react";
 import { publicApiUrl } from "@/lib/public-api";
 import type { WorkSamplePublic } from "@/lib/work-samples";
 import { publicWorkDocumentPath } from "@workspace/api-zod/browser";
 import { portfolioCapabilities } from "./portfolio-capabilities-data";
+import { CaseDocument, CaseShowcase } from "./case-showcase";
 import "./portfolio-capabilities.css";
 
-export function PortfolioCapabilities({ isArabic, samples }: { isArabic: boolean; samples: WorkSamplePublic[] }) {
-  const headingId = useId();
+// Each cover is a vector crop of the corresponding Arabic PDF's first page.
+const covers: Record<string, { cover: string; icon: LucideIcon; en: string; ar: string }> = {
+  "kawnslw-w-tkhfyd-mtalbh-amwlh-tjaryh-mn-348-mlywn-ryal-ila-584-alf-ryal":
+    { cover: "defence", icon: Scale, en: "Defence", ar: "الدفاع التجاري" },
+  "msandh-kawnslw-fy-qdyh-aabrh-llhdwd":
+    { cover: "cross-border", icon: Globe2, en: "Cross-border", ar: "عبر الحدود" },
+  "kyf-sahmt-kawnslw-fy-anjah-mlf-thkymy-kaml":
+    { cover: "arbitration", icon: Landmark, en: "Arbitration", ar: "التحكيم" },
+  "mnhj-kawnslw-fy-mrajah-alaqwd-altjaryh":
+    { cover: "review", icon: FilePenLine, en: "Contracts", ar: "العقود" },
+};
+
+export function featuredCases(samples: WorkSamplePublic[]) {
+  return portfolioCapabilities.flatMap(item => {
+    const sample = samples.find(sample => sample.slug === item.slug && sample.published);
+    const art = covers[item.slug];
+    if (!sample || !art) return [];
+    return [{
+      slug: item.slug, cover: art.cover, icon: art.icon,
+      en: { ...item.en, tab: art.en }, ar: { ...item.ar, tab: art.ar },
+      documentPath: publicWorkDocumentPath(sample),
+    }];
+  });
+}
+
+export function PortfolioCapabilities({ isArabic, cases }: { isArabic: boolean; cases: ReturnType<typeof featuredCases> }) {
   const locale = isArabic ? "ar" : "en";
   const base = isArabic ? "/ar/our-work" : "/our-work";
   const Arrow = isArabic ? ArrowLeft : ArrowRight;
-  const copy = isArabic ? {
-    title: "خبرتنا القانونية في التطبيق",
-    intro: "اطّلع على دور فريقنا في تحليل العقود والمطالبات التجارية والمنازعات العابرة للحدود، والاستراتيجية والعمل القانوني الذي أنجزناه.",
-    role: "دور فريق كاونسلو",
-    documents: "المستندات التي درسناها",
-    case: "اقرأ دراسة القضية",
-    document: "ملف العمل المنشور · PDF بالعربية",
-  } : {
-    title: "Our legal experience in practice",
-    intro: "Explore our team’s analysis of contracts, commercial claims and cross-border disputes, the strategy we developed and the legal work we delivered.",
-    role: "Our team’s role",
-    documents: "Documents examined",
-    case: "Read the case study",
-    document: "Published work file · Arabic PDF",
-  };
-
-  const available = portfolioCapabilities.flatMap(item => {
-    const sample = samples.find(sample => sample.slug === item.slug && sample.published && (isArabic ? sample.titleAr : sample.titleEn));
-    return sample ? [{ ...item, documentPath: publicWorkDocumentPath(sample) }] : [];
-  });
-  if (!available.length) return null;
-
-  return <section className="portfolio-capabilities" dir={isArabic ? "rtl" : "ltr"} aria-labelledby={headingId}>
-    <header className="portfolio-capabilities__intro">
-      <h2 id={headingId}>{copy.title}</h2>
-      <p>{copy.intro}</p>
-    </header>
-    <div className="portfolio-capabilities__grid">
-      {available.map(item => {
-        const content = item[locale];
-        const casePath = `${base}/${item.slug}`;
-        return <article key={item.slug} className="portfolio-capabilities__case">
-          <h3><Link href={casePath}>{content.title}<Arrow size={17} aria-hidden="true" /></Link></h3>
-          <p className="portfolio-capabilities__capability">{content.capability}</p>
-          <dl>
-            <div><dt>{copy.role}</dt><dd>{content.role}</dd></div>
-            <div><dt>{copy.documents}</dt><dd>{content.documents}</dd></div>
-          </dl>
-          <div className="portfolio-capabilities__links">
-            <Link href={casePath} aria-label={`${copy.case}: ${content.title}`}>{copy.case}<Arrow size={16} aria-hidden="true" /></Link>
-            {item.documentPath && <a href={publicApiUrl(item.documentPath)} target="_blank" rel="noopener noreferrer" aria-label={`${copy.document}: ${content.title}`}><FileText size={16} aria-hidden="true" />{copy.document}</a>}
+  return <CaseShowcase key={cases.map(item => item.slug).join("/")} isArabic={isArabic} examples={cases}
+    header={
+      <header className="work-heading">
+        <div>
+          <p className="work-kicker">{isArabic ? "ملفات مختارة" : "Selected matters"}</p>
+          <h2 id="published-work-evidence-title">{isArabic ? "كيف درسنا كل قضية" : "Inside the case files"}</h2>
+        </div>
+        <a href="#published-work-library" className="work-archive">
+          {isArabic ? "جميع الأعمال" : "All work"}<Arrow size={18} aria-hidden="true" />
+        </a>
+      </header>
+    }
+    renderCase={item => {
+      const content = item[locale];
+      return <>
+        <article>
+          <div className="work-summary">
+            <div className="work-meta">{isArabic ? "دراسة قضية" : "Case study"}</div>
+            <h3>{content.title}</h3>
+            <p>{content.capability}</p>
           </div>
-        </article>;
-      })}
-    </div>
-  </section>;
+          <dl>
+            <div><dt>{isArabic ? "دور فريق كاونسلو" : "Our team’s role"}</dt><dd>{content.role}</dd></div>
+            <div><dt>{isArabic ? "المستندات التي درسناها" : "Documents examined"}</dt><dd>{content.documents}</dd></div>
+          </dl>
+          <Link href={base + "/" + item.slug} className="work-read">
+            {isArabic ? "اقرأ دراسة القضية" : "Read case study"}<Arrow size={18} aria-hidden="true" />
+          </Link>
+        </article>
+        {item.documentPath && <CaseDocument isArabic={isArabic} title={content.title} href={publicApiUrl(item.documentPath)} cover={item.cover} />}
+      </>;
+    }} />;
 }

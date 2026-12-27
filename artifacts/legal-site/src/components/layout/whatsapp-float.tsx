@@ -28,7 +28,8 @@ export function WhatsAppFloat() {
   const [location] = useLocation();
   const isHomepage = location === "/" || location === "/ar";
   const isService = /^\/(?:ar\/)?urgent-legal-assistance\/?$|^\/(sa|syr|uae)\/(?:ar\/)?services(?:\/|$)/.test(location);
-  const suppressPrompt = isHomepage || isService;
+  const isPortfolio = /^\/(?:ar\/)?our-work\/?$/.test(location);
+  const suppressPrompt = isHomepage || isService || isPortfolio;
   const [promptVisible, setPromptVisible] = useState(false);
   const buttonRef = useRef<HTMLAnchorElement>(null);
   const { region, lang, isSharedPath } = useRegion();

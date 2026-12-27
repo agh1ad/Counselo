@@ -62,3 +62,48 @@ test("the bilingual homepage links each matter to the original PDF and distingui
     assert.match(cards[2], isArabic ? /أوصت الشركة بطلب/ : /recommended applying/);
   }
 });
+
+test("Our Work keeps scrolling independent of its bilingual featured case rotation", async () => {
+  const { registerHooks } = await import("node:module");
+  const styles = registerHooks({
+    load(url, context, next) {
+      return url.endsWith(".css") ? { format: "module", source: "", shortCircuit: true } : next(url, context);
+    },
+  });
+  const { default: OurWork } = await import("../pages/our-work").finally(() => styles.deregister());
+  const { portfolioCapabilities } = await import("../components/work/portfolio-capabilities-data");
+  const { QueryClient, QueryClientProvider } = await import("@tanstack/react-query");
+  const { LanguageContext } = await import("../contexts/LanguageContextCore");
+  const { RegionProvider } = await import("../contexts/RegionContext");
+  const { HelmetProvider } = await import("react-helmet-async");
+  const { createElement: h } = await import("react");
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  const { Router } = await import("wouter");
+  for (const lang of ["en", "ar"] as const) {
+    const isRTL = lang === "ar";
+    const path = isRTL ? "/ar/our-work" : "/our-work";
+    const client = new QueryClient();
+    const samples = portfolioCapabilities.map((item, index) => ({
+      id: index + 1, slug: item.slug, titleEn: item.en.title, titleAr: item.ar.title,
+      date: "2026-11-13", published: true, documentLanguage: "ar", fileSize: 100, fileMimeType: "application/pdf",
+      jurisdictionEn: "Saudi Arabia", jurisdictionAr: "السعودية",
+    }));
+    client.setQueryData(["work-samples"], [
+      ...samples,
+      { ...samples[0], id: 20, slug: "draft-example", published: false },
+    ]);
+    const value = { lang, isRTL, t: {} as import("../contexts/LanguageContextCore").Translations, toggleLang() {} };
+    const html = renderToStaticMarkup(h(QueryClientProvider, { client }, h(HelmetProvider, {},
+      h(Router, { ssrPath: path }, h(RegionProvider, {}, h(LanguageContext.Provider, { value }, h(OurWork)))))));
+    assert.doesNotMatch(html, /chapter-index|motion-toggle|data-motion="on"|draft-example/);
+    assert.match(html, /class="work-playback"/);
+    assert.equal(html.match(/role="tab"/g)?.length, 4);
+    assert.equal(html.match(/aria-selected="true"/g)?.length, 1);
+    for (const { slug } of samples) {
+      assert.ok(html.includes('href="' + path + '/' + slug + '"'));
+      assert.ok(html.includes('href="/documents/' + slug + '.pdf"'));
+    }
+    assert.match(html, /id="published-work-library"/);
+    assert.match(html, /id="work-search"/);
+  }
+});
