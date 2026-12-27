@@ -48,6 +48,9 @@ test("Global About retains the founder, professional credentials, country scope 
         assert.ok(founder);
         assert.match(founder, /<figure\b[^>]*class="global-founder__portrait"[^>]*>\s*<img\b[^>]*src="\/omar-baghdadi\.jpg"/);
         assert.ok(founder.includes(`>${copy.founderName}</h2>`));
+        assert.ok(founder.includes(`<bdi dir="ltr">${copy.founderYears}</bdi>`));
+        assert.ok(founder.includes(copy.founderExperience) && founder.includes("1996"));
+        for (const fact of copy.founderFacts) assert.ok(founder.includes(fact.text));
         const team = body.match(/<section\b[^>]*\bid="team-office"[^>]*>([\s\S]*?)<\/section>/)?.[1];
         assert.ok(team?.includes('class="team-directory__register"'));
         assert.ok(body.includes('id="engagement-standards"'));

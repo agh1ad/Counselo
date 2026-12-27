@@ -1,98 +1,128 @@
-.about-platform-page .global-founder {
-  padding-block: clamp(2.6rem, 5vw, 4.7rem);
-  background: #f3f4ed;
-  border-block: 1px solid #d2d4c3;
-  color: #173e30;
+/* The portrait arch picks up the shape of the window on the opening slide. */
+.global-about-page .about-leadership { background: var(--chapter-paper); }
+.global-about-page .chapter.about-leadership::before {
+  width: 34%;
+  inset-inline-end: auto;
+  background: linear-gradient(165deg, #032f29cf, #082c25f7),
+    url("/images/optimized/home-arches-860.webp") 54% center / cover;
 }
 .global-founder__grid {
   display: grid;
-  grid-template-columns: minmax(12rem, .7fr) minmax(0, 1.65fr);
-  grid-template-areas: "portrait identity" "portrait biography";
-  gap: 1.15rem clamp(2rem, 6vw, 5.7rem);
-  align-items: start;
+  grid-template-columns: 43% minmax(0, 1fr);
+  gap: 8%;
+  align-items: center;
 }
 .global-founder__portrait {
-  grid-area: portrait;
-  margin: 0;
-  padding: clamp(.3rem, .6vw, .5rem);
-  border: 1px solid #b8a578;
-  background: #faf9f3;
+  position: relative;
+  width: min(100%, 53svh);
+  justify-self: center;
+  aspect-ratio: 3 / 4;
+  border-radius: 50% 50% 0 0 / 37.5% 37.5% 0 0;
+  box-shadow: 0 1.6rem 3.4rem #041d1926;
+}
+.global-founder__portrait::before {
+  content: "";
+  position: absolute;
+  inset: -.8rem;
+  border: 1px solid #ccad6c;
+  border-radius: inherit;
+  pointer-events: none;
 }
 .global-founder__portrait img {
-  display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
+  height: 100%;
+  border-radius: inherit;
   object-fit: cover;
-  object-position: center 24%;
+  object-position: center 16%;
 }
-.global-founder__identity { grid-area: identity; align-self: end; min-width: 0; }
-.global-founder__identity .global-founder__label {
+.global-founder__portrait figcaption {
+  position: absolute;
+  inset: auto 0 0;
   display: flex;
   align-items: center;
-  gap: .65rem;
-  margin: 0 0 .6rem;
-  color: #655127;
-  font-size: .87rem;
-  font-weight: 650;
-  line-height: 1.5;
+  gap: clamp(.9rem,1.45vw,1.6rem);
+  padding: 26% 7% 8%;
+  background: linear-gradient(transparent,#041c19ee 78%);
+  color: #fffaf1;
+  font-weight: 600;
+  line-height: 1.45;
 }
-.global-founder__label::before { content: ""; flex: 0 0 1.55rem; border-top: 1px solid #997b3f; }
-.about-platform-page .global-founder h2 {
-  margin: 0;
-  font-family: var(--app-font-serif);
-  font-weight: 550;
-  line-height: 1.17;
-  letter-spacing: -.025em;
+.global-founder__portrait bdi {
+  color: var(--chapter-gold);
+  font: 500 clamp(3.2rem,5.5vw,5rem)/1 var(--app-font-serif);
+  letter-spacing: -.045em;
 }
-.about-platform-page .global-founder h2 { font-size: clamp(2rem, 4.4vw, 3.8rem); }
-.global-founder__identity .global-founder__role { margin: .45rem 0 0; color: #456153; font-size: 1rem; line-height: 1.55; }
-.global-founder__bio { grid-area: biography; min-width: 0; }
-.global-founder__bio > p { max-width: 72ch; margin: 0; color: #42584d; font-size: 1rem; line-height: 1.74; }
-.global-founder__bio > .global-founder__intro { color: #214b3a; font-size: 1.09rem; }
-.global-founder__bio > p + p { margin-top: .65rem; }
-.global-founder__facts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  margin: 1.4rem 0 .65rem;
-  padding: 1rem 0;
-  border-block: 1px solid #c5c9b6;
+.global-founder__portrait span {
+  padding-inline-start: clamp(.9rem,1.45vw,1.6rem);
+  border-inline-start: 1px solid #e4c585aa;
 }
-.global-founder__facts dt { color: #68552c; font-size: .89rem; font-weight: 650; line-height: 1.45; }
-.global-founder__facts dd { margin: .35rem 0 0; font-size: .96rem; line-height: 1.55; }
-.global-founder__profile {
-  display: inline-flex;
-  align-items: center;
-  gap: .55rem;
-  min-height: 44px;
-  color: #194532;
-  font-weight: 650;
-  text-decoration: underline;
-  text-decoration-color: #a1874f;
-  text-underline-offset: .3em;
-}
-.global-founder__profile:hover { color: #6c5424; }
-.global-founder__profile svg { flex: none; }
-.about-platform-page[dir="rtl"] .global-founder h2 { font-weight: 700; letter-spacing: 0; line-height: 1.45; }
-.about-platform-page[dir="rtl"] .global-founder__bio p,
-.about-platform-page[dir="rtl"] .global-founder__facts dd { line-height: 1.85; }
-.about-platform-page[dir="rtl"] .global-founder__label,
-.about-platform-page[dir="rtl"] .global-founder__facts dt,
-.about-platform-page[dir="rtl"] .global-founder__profile { font-weight: 700; }
+.global-founder__portrait small { display: block; color: #e1e8e4; font-size: .9em; margin-top: .22rem; font-weight: 400; }
 
-@media (max-width: 780px) {
-  .global-founder__grid { grid-template-columns: minmax(0, .45fr) minmax(0, 1fr); grid-template-areas: "portrait identity" "biography biography"; gap: 1.25rem clamp(1rem, 3vw, 1.5rem); }
-  .global-founder__identity { align-self: center; }
-  .global-founder__portrait { max-width: 10rem; }
+.global-about-page .chapter .global-founder h2 {
+  font-size: clamp(2.75rem,5.12vw,5.1rem);
+  line-height: 1.08;
+  letter-spacing: -.04em;
 }
-@media (max-width: 520px) {
-  .global-founder__grid { grid-template-columns: minmax(5rem, .52fr) minmax(0, 1fr); gap: .9rem; }
-  .global-founder__identity .global-founder__label { display: block; margin-bottom: .35rem; font-size: .79rem; }
-  .global-founder__label::before { display: none; }
-  .global-founder__identity .global-founder__role { margin-top: .25rem; font-size: .91rem; }
-  .about-platform-page .global-founder h2 { font-size: 1.8rem; }
-  .global-founder__facts { grid-template-columns: 1fr; gap: .6rem; }
-  .global-founder__facts > div { display: grid; grid-template-columns: minmax(5.7rem, .65fr) minmax(0, 1.35fr); gap: .7rem; }
-  .global-founder__facts dd { margin: 0; }
+.global-about-page .global-founder .global-founder__role {
+  margin-top: .7rem;
+  font-size: clamp(1.1rem,1.5vw,1.45rem);
+  line-height: 1.45;
+  color: #6f5225;
+  font-weight: 500;
+}
+.global-about-page[dir=rtl] .global-founder h2 { letter-spacing: 0; line-height: 1.35; }
+.global-founder__intro {
+  margin-top: clamp(1.25rem,3.4svh,2.4rem);
+  color: #294b40;
+  font-size: clamp(1.05rem,1.3vw,1.23rem);
+  max-width: 53ch;
+}
+.global-founder__facts {
+  margin-block: clamp(1.35rem,3.5svh,2.5rem);
+  border-block: 1px solid #cfc5aa;
+}
+.global-founder__facts > div {
+  position: relative;
+  padding-block: clamp(.9rem,1.95svh,1.45rem);
+  padding-inline-start: 2.75rem;
+}
+.global-founder__facts > div + div { border-top: 1px solid #dcd6c4; }
+.global-founder__facts svg { position: absolute; inset-inline-start: 0; color: #936d2c; }
+.global-founder__facts dt { font-size: 1rem; line-height: 1.5; font-weight: 680; }
+.global-founder__facts dd { color: #37554a; margin-top: .2rem; line-height: 1.55; }
+.global-founder .global-founder__profile { background: #0c392e; color: white; gap: 1.25rem; }
+.global-founder__profile svg { color: var(--chapter-gold); }
+.global-founder .global-founder__profile:hover { background: #1a5144; }
+[dir=rtl] .global-founder__portrait bdi { letter-spacing: 0; }
+[dir=rtl] .global-founder__facts dd { line-height: 1.8; }
+@media (max-width: 1050px), (max-height: 690px) {
+  .global-founder__grid { gap: 6%; }
+  .global-founder__portrait { width: min(100%, max(320px,55svh)); }
+  .global-founder__portrait figcaption { font-size: .9rem; padding-inline: 5%; gap: .75rem; }
+  .global-founder__portrait span { padding-inline-start: .75rem; }
+  .global-founder__portrait bdi { font-size: 3.3rem; }
+  .global-founder__facts > div { padding-inline-start: 2.3rem; }
+  .global-founder__intro { font-size: 1rem; }
+}
+@media (max-width: 760px) {
+  .global-about-page .chapter.about-leadership:not(.opening) { padding-block: 1.65rem 1.3rem; }
+  .global-about-page .chapter.about-leadership::before { width: 100%; height: clamp(10rem,22svh,13rem); }
+  .global-founder__grid { grid-template-columns: minmax(0,1fr); gap: 1.5rem; max-width: 33rem; }
+  .global-founder__portrait { width: min(88%, clamp(14.5rem,29svh,18rem)); aspect-ratio: 1; border-radius: 50% 50% 0 0; }
+  .global-founder__portrait::before { inset: -.5rem; }
+  .global-founder__portrait img { object-position: center 10%; }
+  .global-founder__portrait figcaption { padding: 23% 5% 4%; font-size: .8rem; gap: .6rem; }
+  .global-founder__portrait bdi { font-size: 2.45rem; }
+  .global-founder__portrait span { padding-inline-start: .65rem; }
+  .global-founder__bio header :is(h2,p) { text-align: center; }
+  .global-about-page .global-founder .about-label { margin-bottom: .5rem; justify-content: center; font-size: .72rem; }
+  .global-about-page[dir=rtl] .global-founder .about-label { font-size: .94rem; }
+  .global-founder .about-label::after { content: ""; width: 2.7rem; height: 1px; background: currentColor; }
+  .global-about-page .chapter .global-founder h2 { font-size: clamp(2rem,9vw,3.5rem); }
+  .global-about-page .global-founder .global-founder__role { font-size: 1rem; margin-top: .4rem; }
+  .global-about-page .global-founder__intro { margin-top: .8rem; font-size: .97rem; line-height: 1.6; }
+  .global-founder__facts { margin-block: .9rem 1rem; }
+  .global-founder__facts > div { padding-block: .6rem; }
+  .global-founder__facts dd { font-size: .94rem; line-height: 1.45; }
+  .global-founder .global-founder__profile { display: flex; width: fit-content; margin-inline: auto; }
 }

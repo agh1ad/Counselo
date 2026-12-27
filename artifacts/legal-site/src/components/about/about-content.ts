@@ -1,6 +1,6 @@
 import type { Region } from "@workspace/api-zod/browser";
 import { BAGHDADI_LAW_PROFILE_PATHS, COOPERATING_OFFICES, OMAR_ABDULLAH_PROFILE_PATHS, OMAR_AL_ABDULLAH_OFFICE_LOGO_PATH, SAUDI_OFFICE_DIRECTORY_URL } from "@workspace/api-zod/browser";
-import { COUNSELO_CLIENT_TRUST } from "@/lib/public-claims";
+import { COUNSELO_CLIENT_TRUST, COUNSELO_PROFESSIONAL_START_YEAR, getCounseloYearsOfPractice } from "@/lib/public-claims";
 
 // Owner-confirmed team relationship, 2026-11-18: the local lawyers and offices
 // are part of the CounselO team. Licence 37/440 identifies Abdullah Al-Anzi;
@@ -113,17 +113,18 @@ export const aboutContent = {
     standards: `${COUNSELO_CLIENT_TRUST.en} We earn that trust through careful analysis, precise drafting and clear communication. Our advice connects your evidence to your legal position, explains your options and identifies the next practical step. You know what we are preparing and when to expect it.`,
     privacy: "We handle your information under applicable professional confidentiality and privacy obligations. The documents we request serve the assessment of your matter; any additional service, local representation or continuing support is discussed and agreed with you.",
     privacyLink: "Privacy and handling of your information",
-    founderLabel: "Our founder and legal leadership",
+    founderLabel: "Founder of CounselO Legal",
     founderName: "Omar Al-Baghdadi",
-    founderRole: "Lawyer and Legal Counsel · Founder of CounselO Legal",
-    founderIntro: "Omar founded CounselO to bring experienced legal work into an accessible online service. His role combines professional direction, review of legal analysis and coordination of work that crosses legal systems and jurisdictions.",
-    founderExperience: "His practice began in 1996 and includes commercial disputes, contract drafting, arbitration and cross-border matters. His responsibilities at CounselO include professional direction, reviewing legal analysis and supporting the team’s development through training and supervision.",
+    founderRole: "Lawyer and Legal Counsel",
+    founderIntro: "Omar leads CounselO’s legal team. He reviews legal opinions, mentors lawyers and coordinates cross-border cases in Saudi Arabia, Syria and the UAE.",
+    founderYears: `${getCounseloYearsOfPractice()}+`,
+    founderYearsLabel: "Years of legal practice",
+    founderExperience: `Since ${COUNSELO_PROFESSIONAL_START_YEAR}`,
     founderFacts: [
+      { title: "Areas of practice", text: "Commercial disputes, contract drafting and arbitration" },
       { title: "Education", text: "Faculty of Law, Damascus University, 1996" },
-      { title: "Professional practice", text: "Contracts, disputes, arbitration and cross-border legal analysis" },
-      { title: "At CounselO", text: "Legal direction, review and coordination of the team’s work" },
     ],
-    profileLink: "View his professional profile",
+    profileLink: "View professional profile",
     partnerLabel: "Part of our CounselO team in Saudi Arabia",
     licenceLabel: "Abdullah Al-Anzi’s lawyer licence",
     directoryLabel: "Search the Saudi Bar Association lawyers directory",
@@ -181,15 +182,16 @@ export const aboutContent = {
     standards: `${COUNSELO_CLIENT_TRUST.ar} ونكسب هذه الثقة بدقة التحليل وجودة الصياغة ووضوح التواصل. تربط استشارتنا أدلتك بموقفك القانوني، وتشرح خياراتك، وتحدد الخطوة العملية التالية. وتعرف ما الذي نعدّه لك ومتى تتسلمه.`,
     privacy: "نتعامل مع معلوماتك وفق التزامات السرية المهنية والخصوصية المنطبقة. والمستندات التي نطلبها تخدم تقييم مسألتك؛ أما أي خدمة إضافية أو تمثيل محلي أو دعم مستمر، فنناقشه معك ونتفق عليه.",
     privacyLink: "الخصوصية والتعامل مع معلوماتك",
-    founderLabel: "مؤسس كاونسلو وقيادتها القانونية",
+    founderLabel: "مؤسس كاونسلو",
     founderName: "عمر البغدادي",
-    founderRole: "محامٍ ومستشار قانوني · مؤسس كاونسلو",
-    founderIntro: "أسس عمر البغدادي كاونسلو ليقدم العمل القانوني القائم على الخبرة عبر خدمة أونلاين يسهل الوصول إليها. ويجمع دوره بين التوجيه المهني ومراجعة التحليل القانوني وتنسيق الأعمال المرتبطة بأكثر من نظام قانوني أو اختصاص.",
-    founderExperience: "بدأ ممارسته المهنية عام 1996، وتشمل خبرته المنازعات التجارية وصياغة العقود والتحكيم والمسائل العابرة للحدود. وتشمل مسؤولياته في كاونسلو التوجيه المهني ومراجعة التحليل القانوني ودعم التطوير المهني للفريق بالتدريب والإشراف.",
+    founderRole: "محامٍ ومستشار قانوني",
+    founderIntro: "يقود عمر البغدادي فريق كاونسلو القانوني، ويراجع الآراء القانونية، ويشرف على تدريب المحامين وينسّق العمل في القضايا العابرة للحدود بين السعودية وسوريا والإمارات.",
+    founderYears: `${getCounseloYearsOfPractice().toLocaleString("ar-EG")}+`,
+    founderYearsLabel: "عاماً من الخبرة القانونية",
+    founderExperience: `منذ عام ${COUNSELO_PROFESSIONAL_START_YEAR}`,
     founderFacts: [
-      { title: "التعليم", text: "كلية الحقوق بجامعة دمشق، 1996" },
-      { title: "الممارسة المهنية", text: "العقود والمنازعات والتحكيم والتحليل القانوني للمسائل العابرة للحدود" },
-      { title: "دوره في كاونسلو", text: "التوجيه القانوني والمراجعة وتنسيق عمل الفريق" },
+      { title: "مجالات الممارسة", text: "المنازعات التجارية وصياغة العقود والتحكيم" },
+      { title: "المؤهل العلمي", text: "كلية الحقوق، جامعة دمشق، 1996" },
     ],
     profileLink: "اطّلع على ملفه المهني",
     partnerLabel: "من فريق كاونسلو في السعودية",

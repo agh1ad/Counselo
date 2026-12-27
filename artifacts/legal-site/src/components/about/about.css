@@ -55,13 +55,7 @@
 .about-hero__copy p { max-width: min(43vw,47ch); font-size: clamp(1.02rem,1.32vw,1.33rem); margin-top: 1.5rem; color: #f1f4ed; }
 .about-hero .opening-base a:hover { color: var(--chapter-gold); }
 
-/* Founder and regional offices */
-.about-leadership { background: linear-gradient(var(--wash),#ece8db, var(--chapter-paper) 53%); }
-.global-about-page .global-founder { padding: 0; background: none; border: 0; }
-.global-about-page .global-founder__grid { grid-template-columns: minmax(0,.82fr) minmax(0,1.45fr); }
-.global-about-page .global-founder__portrait { align-self: center; box-shadow: 0 1.5rem 3rem #2c301d20; }
-.global-about-page .global-founder__label { letter-spacing: .1em; text-transform: uppercase; font-size: .79rem; }
-.global-about-page[dir=rtl] .global-founder__label { letter-spacing: 0; font-size: 1rem; }
+/* Regional offices */
 .about-teams { color: #fefcf6; background: linear-gradient(125deg,#08271f,#134c41); }
 .global-about-page.chapters[data-motion=on] #team-office.chapter > .about-team-anchor { animation: none; }
 .about-team-anchor { position: absolute; top: 0; scroll-margin-top: var(--chapter-header); }
@@ -141,7 +135,6 @@
   .about-split { gap: 5%; }
   .global-about-page .about-shell { width: calc(100% - 7rem); }
   .about-hero__copy p { max-width: 51vw; }
-  .global-about-page .global-founder__grid { gap: 1.2rem 2rem; }
 }
 @media (max-width: 899px) {
   .global-about-page .about-shell { width: calc(100% - 3rem); }
@@ -150,9 +143,6 @@
   .about-team-choices a { padding: 1rem; }
   .about-approach::before { background: #03221ad9; }
   .about-faq .about-split { align-items: start; }
-}
-@media (max-width: 780px) {
-  .global-about-page .global-founder__grid { grid-template-columns: minmax(0,.52fr) minmax(0,1fr); gap: 1rem; }
 }
 @media (max-width: 700px) {
   .global-about-page .about-shell { width: calc(100% - 2.5rem); }
