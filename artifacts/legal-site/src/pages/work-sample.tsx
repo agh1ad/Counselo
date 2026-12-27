@@ -3,13 +3,16 @@ import { breadcrumbSchema, publicationTrail } from "@workspace/api-zod/browser";
 import { regionalContactPath, COUNSELO_CONTACT_PATHS } from "@workspace/api-zod/browser";
 import { Link, Redirect, useParams } from "wouter";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, Calendar, Download, ExternalLink, FileCheck2, Languages, LockKeyhole, Scale } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, Calendar, ExternalLink, LockKeyhole, MapPin, Plus } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { workJurisdictionRegion } from "@/lib/work-jurisdiction";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { type WorkSamplePublic, documentLanguageLabel, formatWorkDate, localized } from "@/lib/work-samples";
 import { fetchPublicJson, publicApiUrl, isMissingPublicContent } from "@/lib/public-api";
-import { PdfDocumentPreview } from "@/components/content/pdf-document-preview";
+import { CaseDocumentPanel } from "@/components/work/case-document";
+import { CaseContents, CaseText } from "@/components/work/case-contents";
+import { formatArticleDate } from "@/lib/article-reading";
+import "./work-sample.css";
 import { ContentRecovery } from "@/components/content/content-recovery";
 import { ARTICLE_LINK_LABELS, blogPath, workAttachmentPath, publicWorkDocumentTextPath, WORK_CONTEXT, WORK_PUBLICATION_COPY, SAUDI_PUBLICATION_CONTACT, WORK_READER_GUIDANCE, workModifiedAt, COUNSELO_ENTITY_IDS, getServiceDefinition, getServicesForRegion } from "@workspace/api-zod/browser";
 
@@ -50,7 +53,9 @@ export default function WorkSample() {
   const workBasePath = ar ? "/ar/our-work" : "/our-work";
   const ui = WORK_PUBLICATION_COPY[lang];
 
-  if (isLoading) return <div className="min-h-[60vh] flex items-center justify-center text-muted-foreground">{ar ? "جارٍ التحميل…" : "Loading…"}</div>;
+  if (isLoading) return <div className="case-file-page" dir={ar ? "rtl" : "ltr"}>
+    <div className="case-cover case-loading" role="status"><div className="case-shell">{ar ? "جارٍ تحميل الملف…" : "Loading case file…"}</div></div>
+  </div>;
   if (isError && !isMissingPublicContent(error) && !sample) return <ContentRecovery isArabic={ar} retry={() => { void refetch(); }} retrying={isFetching} backHref={workBasePath} backLabel={ui.back} />;
   if (isMissingPublicContent(error) || !sample) return <div className="min-h-[60vh] flex flex-col items-center justify-center gap-4"><h1 className="text-2xl font-serif font-bold">{ui.notFound}</h1><Link href={workBasePath} className="text-primary hover:underline">{ui.back}</Link></div>;
   if (ar && !sample.titleAr) return <Redirect to={`/our-work/${sample.slug}`} replace />;
@@ -132,58 +137,114 @@ export default function WorkSample() {
   };
   const trail = publicationTrail(lang, "work", { name: title, path: canonicalPath });
 
-  return (
-    <div className="counselo-editorial-page case-file-page min-h-screen bg-background" dir={isRTL ? "rtl" : "ltr"}>
-      <SEOHead heroArtwork="platform" title={seoTitle} description={seoDescription} canonical={canonicalPath} noRegionPrefix contentLanguage={lang} sharedLanguageAlternates={sample.titleEn && sample.titleAr ? { en: `/our-work/${sample.slug}`, ar: `/ar/our-work/${sample.slug}` } : undefined} keywords={`${workType}, ${jurisdiction}, ${ar ? "أعمال فريق كاونسلو, دراسات قضايا, صياغة قانونية" : "CounselO legal team work, case studies, legal drafting"}`} schema={schema} extraSchemas={[breadcrumbSchema(trail)]} ogType="article" articlePublishedTime={sample.date} articleModifiedTime={modifiedAt} />
-      <section className="premium-page-hero text-white px-4 py-14">
-        <div className="max-w-6xl mx-auto"><SiteBreadcrumbs trail={trail} lang={lang} className="mb-8 text-white/80" /><div className="max-w-4xl"><div className="flex flex-wrap gap-2 mb-5">{workType && <span className="border border-white/25 bg-white/10 px-3 py-1 text-sm">{workType}</span>}{sample.featured && <span className="bg-white text-primary px-3 py-1 text-sm font-semibold">{ar ? "عمل مميز" : "Featured work"}</span>}</div><h1 className="text-4xl md:text-5xl font-serif font-bold leading-tight mb-5">{title}</h1><div className="premium-hero-rule mb-6" /><p className="text-lg text-white/75 leading-relaxed">{summary}</p></div></div>
-      </section>
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid lg:grid-cols-[minmax(0,1fr)_360px] gap-10">
-          <div className="work-reading-body space-y-6">
-            {context && <p className="text-sm text-muted-foreground">{ar ? "تحديث المحتوى: " : "Content updated: "}{modifiedAt?.slice(0, 10)}</p>}
-            <div className="border-s-4 border-primary ps-4 text-sm leading-relaxed">
-              <p className="font-semibold">{ui.publishedBy}: {ui.publisherName}</p>
-              <p className="mt-1 text-muted-foreground">{ui.preparedBy}: {context?.creator === "baghdadi-law" ? <><a href={ar ? "https://www.baghdadilaw.co/ar/who-we-are" : "https://www.baghdadilaw.co/who-we-are"} className="text-primary underline">{ar ? "البغدادي للمحاماة" : "Baghdadi Law"}</a> — {ui.memberOffice}</> : ui.teamName}</p>
-            </div>
-            <div className="work-facts">
-              {[
-                [Calendar, ui.completed, formatWorkDate(sample.date, lang)],
-                [Scale, ui.jurisdiction, jurisdiction],
-                [FileCheck2, ar ? "نوع العمل" : "Work type", workType],
-                [Languages, ui.documentLanguage, documentLanguageLabel(sample.documentLanguage, lang)],
-              ].filter(([, , value]) => value).map(([Icon, label, value]) => {
-                const ItemIcon = Icon as typeof Calendar;
-                return <div key={String(label)} className="flex gap-3 border-b border-border py-3"><ItemIcon className="h-5 w-5 text-primary shrink-0" /><div><p className="text-xs uppercase tracking-wider text-muted-foreground mb-1">{String(label)}</p><p className="font-semibold">{String(value)}</p></div></div>;
-              })}
-            </div>
-            {clientType && <div className="border-s-4 border-primary bg-muted/40 p-5"><p className="text-xs uppercase tracking-wider text-muted-foreground mb-1">{ui.clientType}</p><p className="font-semibold">{clientType}</p></div>}
-            {outcome && <article><h2 className="text-2xl font-serif font-bold mb-4">{ui.outcome}</h2><p className="text-muted-foreground leading-8 whitespace-pre-line">{outcome}</p></article>}
-            {context?.evidenceNote && <section aria-labelledby="work-evidence-heading" className="border-s-4 border-primary bg-muted/40 p-5"><h2 id="work-evidence-heading" className="text-xl font-serif font-bold mb-3">{ui.resultContext}</h2><p className="text-muted-foreground leading-8">{context.evidenceNote[lang]}</p></section>}
-            {[[ui.matter, challenge], [ui.approach, approach]].filter(([, value]) => value).map(([heading, value]) => <article key={heading}><h2 className="text-2xl font-serif font-bold mb-4">{heading}</h2><p className="text-muted-foreground leading-8 whitespace-pre-line">{value}</p></article>)}
-            {saudiReading.length > 0 && <nav aria-labelledby="work-reading-heading">
-              <h2 id="work-reading-heading" className="text-2xl font-serif font-bold mb-4">{ar ? "خدمات وقراءات مرتبطة بالقضية" : "Services and reading for this case"}</h2>
-              <ul className="list-disc ms-5 space-y-2">{saudiReading.map(link => <li key={link.href}><Link href={link.href} className="text-primary underline underline-offset-4">{link.text}</Link></li>)}</ul>
-            </nav>}
-            {WORK_READER_GUIDANCE[sample.slug]?.[lang].map(answer => <section key={answer.q}><h2 className="text-2xl font-serif font-bold mb-4">{answer.q}</h2><p className="text-muted-foreground leading-8">{answer.a}</p></section>)}
-          </div>
+  const Arrow = ar ? ArrowLeft : ArrowRight;
+  const overview = ar ? "نظرة عامة" : "Overview";
+  const sections = [
+    { id: "case-matter", label: ar ? "المسألة" : "The matter", heading: ui.matter, value: challenge },
+    { id: "case-approach", label: ar ? "منهجنا" : "Our approach", heading: ui.approach, value: approach },
+    { id: "case-results", label: ui.outcome, heading: ui.outcome, value: outcome },
+  ].filter(section => section.value);
+  const guidance = WORK_READER_GUIDANCE[sample.slug]?.[lang] ?? [];
+  const facts = [
+    [ar ? "نوع العمل" : "Work type", workType],
+    [ui.clientType, clientType],
+    [ui.jurisdiction, jurisdiction],
+    ...(sample.hasFile ? [[ui.documentLanguage, documentLanguageLabel(sample.documentLanguage, lang)]] : []),
+  ].filter(([, value]) => value);
+  const isPdf = sample.fileMimeType === "application/pdf";
+  const kind = sample.featured ? (ar ? "عمل مميز" : "Featured work")
+    : /guide/i.test(sample.workTypeEn) ? (ar ? "دليل قانوني" : "Legal guide")
+    : /legal opinion/i.test(sample.workTypeEn) ? (ar ? "رأي قانوني" : "Legal opinion")
+    : (ar ? "دراسة قضية" : "Case study");
 
-          {sample.hasFile && <aside className="space-y-6">
-            <div className="border border-border bg-card p-5 sticky top-28">
-              <h2 className="text-xl font-serif font-bold mb-4">{ui.document}</h2>
-              <div id="work-document-preview" className="aspect-[3/4] bg-muted border border-border overflow-hidden mb-4 flex items-center justify-center">
-                {sample.fileMimeType.startsWith("image/") ? <img src={fileUrl} alt={title} className="w-full h-full object-contain" /> : <PdfDocumentPreview key={fileUrl} src={fileUrl} title={`${ui.document}: ${title}`} isArabic={ar} />}
-              </div>
-              <a href={fileUrl} target="_blank" rel="noopener noreferrer" className="w-full flex items-center justify-center gap-2 bg-primary text-white px-4 py-3 font-semibold hover:bg-primary/90"><ExternalLink className="h-4 w-4" />{ui.open}</a>
-              <a href={`${fileUrl}?download=1`} download={sample.fileName} className="mt-2 w-full flex items-center justify-center gap-2 border border-border px-4 py-3 font-semibold hover:bg-muted"><Download className="h-4 w-4" />{ui.download}</a>
-              {textPath && <a href={publicApiUrl(textPath)} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4">{ar ? "قراءة نص المستند" : "Read document as text"}</a>}
-              <div className="mt-5 pt-5 border-t border-border"><div className="flex gap-2 font-semibold text-sm mb-2"><LockKeyhole className="h-4 w-4 text-primary" />{ui.privacy}</div><p className="text-xs text-muted-foreground leading-relaxed">{ui.privacyText}</p></div>
+  return (
+    <div key={sample.slug} id="case-top" className="case-file-page" dir={isRTL ? "rtl" : "ltr"}>
+      <SEOHead title={seoTitle} description={seoDescription} canonical={canonicalPath} noRegionPrefix contentLanguage={lang} sharedLanguageAlternates={sample.titleEn && sample.titleAr ? { en: `/our-work/${sample.slug}`, ar: `/ar/our-work/${sample.slug}` } : undefined} keywords={`${workType}, ${jurisdiction}, ${ar ? "أعمال فريق كاونسلو, دراسات قضايا, صياغة قانونية" : "CounselO legal team work, case studies, legal drafting"}`} schema={schema} extraSchemas={[breadcrumbSchema(trail)]} ogType="article" articlePublishedTime={sample.date} articleModifiedTime={modifiedAt} />
+      <header className="case-cover">
+        <img className="case-cover__image" alt="" width="1672" height="941" fetchPriority="high"
+          src="/images/optimized/case-contract-1672.webp"
+          srcSet="/images/optimized/case-contract-860.webp 860w, /images/optimized/case-contract-1672.webp 1672w"
+          sizes="(max-width: 720px) 100vw, 82vw" />
+        <div className="case-shell">
+          <SiteBreadcrumbs trail={trail} lang={lang} />
+          <div className="case-cover__copy">
+            <p className="case-label">{kind}</p>
+            <h1 className={title.length > 79 ? "case-title-long" : undefined}>{title}</h1>
+            <div className="case-byline">
+              {jurisdiction && <span><MapPin size={18} aria-hidden="true" />{jurisdiction.split(/[,،]/)[0]}</span>}
+              {sample.date && <span><Calendar size={17} aria-hidden="true" /><time dateTime={sample.date}>{formatWorkDate(sample.date, lang)}</time></span>}
             </div>
-          </aside>}
+            <div className="case-actions">
+              <a className="case-button" href="#case-overview">{ar ? "اقرأ الدراسة" : "Read the study"}<ArrowDown size={18} aria-hidden="true" /></a>
+              {sample.hasFile && <a href={fileUrl} className="case-link" target="_blank" rel="noopener noreferrer">
+                {isPdf ? (ar ? "افتح ملف PDF" : "Open PDF") : ui.open}<ExternalLink size={16} aria-hidden="true" />
+              </a>}
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div className="case-study">
+        <CaseContents isArabic={ar} links={[{ id: "case-overview", label: overview }, ...sections]} />
+
+        <div className={"case-shell case-layout" + (sample.hasFile ? "" : " case-layout--text")}>
+          <section id="case-overview" className="case-intro" aria-labelledby="case-overview-title">
+            <h2 id="case-overview-title">{ar ? "ملخص الدراسة" : "Case overview"}</h2>
+            {summary && <CaseText text={summary} />}
+            <dl className="case-facts">
+              {facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+            </dl>
+          </section>
+
+          {sample.hasFile && <CaseDocumentPanel key={fileUrl} sample={sample} fileUrl={fileUrl} textPath={textPath} lang={lang} title={title} />}
+
+          <div className="case-analysis">
+            {sections.map(({ id, heading, value }, index) =>
+              <section id={id} key={id} aria-labelledby={id + "-title"} className="case-section">
+                <h2 id={id + "-title"}><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{heading}</h2>
+                <CaseText text={value} />
+              </section>
+            )}
+            {context?.evidenceNote && <section aria-labelledby="work-evidence-heading" className="case-note">
+              <h2 id="work-evidence-heading">{ui.resultContext}</h2>
+              <p>{context.evidenceNote[lang]}</p>
+            </section>}
+
+            <div className="case-credit">
+              <p><strong>{ui.preparedBy}</strong> {context?.creator === "baghdadi-law" ? <><a href={ar ? "https://www.baghdadilaw.co/ar/who-we-are" : "https://www.baghdadilaw.co/who-we-are"}>{ar ? "البغدادي للمحاماة" : "Baghdadi Law"}</a> — {ui.memberOffice}</> : ui.teamName}</p>
+              <p><strong>{ui.publishedBy}</strong> {ui.publisherName}</p>
+              {context && modifiedAt && <p><strong>{ar ? "آخر تحديث" : "Content updated"}</strong> <time dateTime={modifiedAt}>{formatArticleDate(modifiedAt, lang)}</time></p>}
+            </div>
+            <div className="case-privacy"><LockKeyhole size={19} aria-hidden="true" />
+              <p><strong>{ui.privacy}</strong> {ui.privacyText}</p>
+            </div>
+            {guidance.length > 0 && <section className="case-guidance" aria-labelledby="case-guidance-title">
+              <h2 id="case-guidance-title">{ar ? "أسئلة حول الدراسة" : "Questions about this case"}</h2>
+              {guidance.map(answer => <details key={answer.q}>
+                <summary>{answer.q}<Plus size={19} aria-hidden="true" /></summary>
+                <p>{answer.a}</p>
+              </details>)}
+            </section>}
+            {saudiReading.length > 0 && <nav className="case-reading" aria-labelledby="work-reading-heading">
+              <h2 id="work-reading-heading">{ar ? "خدمات وقراءات مرتبطة بالقضية" : "Services and reading for this case"}</h2>
+              <ul>{saudiReading.map(link => <li key={link.href}><Link href={link.href}>{link.text}<Arrow size={18} aria-hidden="true" /></Link></li>)}</ul>
+            </nav>}
+          </div>
+        </div>
+      </div>
+
+      <section className="case-contact" aria-labelledby="case-contact-title">
+        <img alt="" width="1672" height="941" src="/images/optimized/home-library-1672.webp" loading="lazy"
+          srcSet="/images/optimized/home-library-860.webp 860w, /images/optimized/home-library-1672.webp 1672w" sizes="100vw" />
+        <div className="case-shell">
+          <h2 id="case-contact-title">{enquiry.ctaTitle}</h2>
+          <p>{enquiry.ctaText}</p>
+          <div className="case-actions">
+            <Link href={contactPath} className="case-button">{enquiry.cta}<Arrow size={18} aria-hidden="true" /></Link>
+            <Link href={workBasePath} className="case-link">{ui.back}<Arrow size={17} aria-hidden="true" /></Link>
+          </div>
         </div>
       </section>
-
-      <section className="bg-muted border-y border-border px-4 py-14 text-center"><h2 className="text-3xl font-serif font-bold mb-4">{enquiry.ctaTitle}</h2><p className="mx-auto max-w-2xl text-muted-foreground mb-6">{enquiry.ctaText}</p><Link href={contactPath} className="inline-flex items-center gap-2 bg-primary text-white px-7 py-3 font-semibold hover:bg-primary/90">{enquiry.cta}<ArrowRight className={`h-4 w-4 ${ar ? "rotate-180" : ""}`} /></Link></section>
     </div>
   );
 }

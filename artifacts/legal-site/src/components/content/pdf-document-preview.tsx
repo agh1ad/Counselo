@@ -5,11 +5,13 @@ import { verifyPdfPreview } from "@/lib/pdf-preview";
  * navigation cannot display an old document or an old request's error. */
 export function PdfDocumentPreview({ src, title, isArabic }: { src: string; title: string; isArabic: boolean }) {
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
+  const [loaded, setLoaded] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
     setState("loading");
+    setLoaded(false);
     void verifyPdfPreview(src, { signal: controller.signal }).then(
       () => { if (!controller.signal.aborted) setState("ready"); },
       () => { if (!controller.signal.aborted) setState("error"); },
@@ -17,8 +19,21 @@ export function PdfDocumentPreview({ src, title, isArabic }: { src: string; titl
     return () => controller.abort();
   }, [src, attempt]);
 
+  // A valid HTTP response alone cannot tell us whether this browser can
+  // embed PDFs. Keep the direct open and download actions available.
+  useEffect(() => {
+    if (state !== "ready" || loaded) return;
+    const timeout = window.setTimeout(() => setState("error"), 15_000);
+    return () => window.clearTimeout(timeout);
+  }, [state, loaded]);
+
   if (state === "ready") {
-    return <iframe src={src} title={title} className="w-full h-full" onError={() => setState("error")} />;
+    return <div className="relative w-full h-full">
+      {!loaded && <p role="status" className="absolute inset-0 grid place-items-center p-5 text-center">
+        {isArabic ? "جارٍ تحميل معاينة المستند…" : "Loading document preview…"}
+      </p>}
+      <iframe src={src} title={title} className="relative w-full h-full" onLoad={() => setLoaded(true)} onError={() => setState("error")} />
+    </div>;
   }
   return <div className="w-full p-6 text-center" aria-busy={state === "loading"}>
     {state === "loading" ? <p role="status" className="text-sm text-muted-foreground">{isArabic ? "جارٍ تحميل معاينة المستند…" : "Loading document preview…"}</p> : <>

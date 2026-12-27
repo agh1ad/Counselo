@@ -1445,16 +1445,6 @@
   }
 }
 
-.case-file-page > section:nth-of-type(2) {
-  background:
-    linear-gradient(90deg, #fff 0%, #fff 72%, #eef4f0 72%, #eef4f0 100%);
-}
-
-.case-file-page article {
-  border-top: 1px solid rgb(13 74 49 / 0.16);
-  padding-top: 1.75rem;
-}
-
 .legal-intake-page .premium-page-hero::after {
   background-image: var(--counselo-platform-art);
   opacity: 0.14;
@@ -1538,10 +1528,6 @@
     width: 34rem;
     inset-inline-end: -18rem;
     opacity: 0.08;
-  }
-
-  .case-file-page > section:nth-of-type(2) {
-    background: #fff;
   }
 }
 
