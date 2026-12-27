@@ -51,6 +51,5 @@
   .chapters .chapter-index:not(:has(a:first-child[aria-current])) .motion-toggle { display: none; }
   .chapters .chapter-index:has(a:first-child[aria-current]) .motion-toggle:focus-visible { outline-offset: 1px; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .chapter-index a::after, .chapter-index a span { transition: opacity .25s ease; }
-}
+.chapters[data-motion=on] .chapter-index a::after,
+.chapters[data-motion=on] .chapter-index a span { transition: opacity .25s ease; }

@@ -171,42 +171,28 @@ html:has(.chapters) { --chapter-header: 81px; }
   .chapters .chapter-countries a { font-size: .77rem; }
 }
 
-/* The page setting initially follows the device preference. */
+/* Only pages with a presentation control opt into slide transitions. */
 .chapters[data-motion=on] .home-latest-feed__playback { display: grid; }
 .chapters[data-motion=off] .home-latest-feed__playback { display: none; }
-html:has(.chapters[data-motion=on]) { scroll-behavior: smooth !important; }
+.chapters[data-motion=on] .chapter-scroll svg { transition: transform .35s ease; }
+.chapters[data-motion=on] .chapter-scroll:hover svg { transform: translateY(4px); }
+.chapters[data-motion=on] .chapter[id] { min-height: calc(100dvh - var(--chapter-header)); }
+.chapters .chapter[data-fading] {
+  z-index: 2;
+  pointer-events: none;
+  overflow-anchor: none;
+}
 
-@media (prefers-reduced-motion: no-preference) {
-  .chapter-scroll svg { transition: transform .35s ease; }
-  .chapter-scroll:hover svg { transform: translateY(4px); }
-}
+/* Keep touch landing points aligned and leave room to read the footer. */
 @media (pointer: coarse) {
-    html:has(.chapters[data-motion=on]) { scroll-snap-type: y mandatory; }
-    body:has(.chapters[data-motion=on]) footer { scroll-snap-align: start; scroll-margin-top: var(--chapter-header); }
-    .chapters[data-motion=on] .chapter { scroll-snap-align: start; scroll-snap-stop: always; }
+  /* Reserve the header once on the viewport, so both ends of a tall
+     chapter align correctly when swiping back into it. */
+  html:has(.chapters[data-motion=on]) {
+    scroll-snap-type: y mandatory;
+    scroll-padding-top: var(--chapter-header);
   }
-@supports (animation-timeline: view()) {
-    .chapters[data-motion=on] .chapter {
-      view-timeline: --scene block;
-      view-timeline-inset: var(--chapter-header) 0;
-    }
-    .chapters[data-motion=on] .chapter > .chapter-image {
-      animation: chapter-pan linear both;
-      animation-timeline: --scene;
-    }
-    .chapters[data-motion=on] .chapter:not(.opening) > :not(.chapter-image,#services-by-country,.country-services) {
-      animation: chapter-arrive linear both;
-      animation-timeline: --scene;
-      animation-range: entry 0% entry 63%;
-    }
-    .chapters[data-motion=on] .chapter:focus-within > :not(.chapter-image,#services-by-country,.country-services) { animation: none; }
-}
-@keyframes chapter-pan {
-  0% { scale: 1.15; translate: 0 -6%; }
-  48%,52% { scale: 1; translate: 0 0; }
-  100% { scale: 1.16; translate: 0 7%; }
-}
-@keyframes chapter-arrive {
-  from { opacity: .24; translate: 0 4rem; }
-  to { opacity: 1; translate: 0 0; }
+  .chapters[data-motion=on] :is(.chapter[id], .about-team-anchor, #services-by-country) { scroll-margin-top: 0; }
+  body:has(.chapters[data-motion=on]) footer { scroll-snap-align: start; }
+  /* The outgoing layer must never become the browser’s new snap target. */
+  .chapters[data-motion=on] .chapter:not([data-fading]) { scroll-snap-align: start; scroll-snap-stop: always; }
 }

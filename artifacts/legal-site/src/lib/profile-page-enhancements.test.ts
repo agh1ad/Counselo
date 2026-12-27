@@ -38,6 +38,7 @@ test("Global About retains the founder, professional credentials, country scope 
         assert.deepEqual([...body.matchAll(/<(?:section|div)\b(?=[^>]*class="chapter )[^>]*\bid="([^"]+)"/g)].map(m => m[1]), chapters);
         const index = body.match(/<nav class="chapter-index"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";
         assert.deepEqual([...index.matchAll(/href="#([^"]+)"/g)].map(m => m[1]), chapters);
+        assert.match(body, /class="[^"]*global-about-page chapters" data-motion="on"/);
         assert.match(index, /class="motion-toggle"/);
         assert.match(body, /about-library-1672.webp/);
         assert.match(body, /class="chapter-scroll" href="#approach"/);

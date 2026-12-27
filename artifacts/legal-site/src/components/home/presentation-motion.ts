@@ -4,17 +4,10 @@ export const PresentationMotion = createContext(false);
 const preference = "counselo-home-motion";
 
 export function usePresentationMotion() {
-  const [enabled, setEnabled] = useState(false);
+  const [enabled, setEnabled] = useState(true);
   useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => {
-      let choice: string | null = null;
-      try { choice = sessionStorage.getItem(preference); } catch { /* Private browsing */ }
-      setEnabled(choice === null ? !media.matches : choice === "on");
-    };
-    sync();
-    media.addEventListener("change", sync);
-    return () => media.removeEventListener("change", sync);
+    // The presentation starts on unless the visitor paused it in this tab.
+    try { setEnabled(sessionStorage.getItem(preference) !== "off"); } catch { /* Private browsing */ }
   }, []);
   function toggle() {
     try { sessionStorage.setItem(preference, enabled ? "off" : "on"); } catch { /* Use in-memory state */ }
