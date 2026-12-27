@@ -19,10 +19,10 @@ import "@/components/about/about.css";
 const serviceIcons = [UsersRound, House, BriefcaseBusiness, Scale];
 const chapters = [
   ["overview", "About CounselO", "عن كاونسلو"],
+  ["approach", "How we work", "كيف نعمل"],
   ["founder", "Our founder", "مؤسس كاونسلو"],
   ["team-office", "Our legal teams", "فرقنا القانونية"],
   ["about-services", "Our services", "خدماتنا"],
-  ["approach", "How we work", "كيف نعمل"],
   ["published-work", "Published work", "أعمالنا المنشورة"],
   ["faq", "Common questions", "الأسئلة الشائعة"],
 ] as const;
@@ -94,34 +94,8 @@ export default function GlobalAbout() {
               <TeamDirectoryFlag region={region} />{region === "uae" ? (isRTL ? "الإمارات" : "UAE") : countryName(region)}
             </a>)}
           </nav>
-          <a className="chapter-scroll" href="#founder"><ArrowDown aria-hidden="true" />{isRTL ? "مؤسس كاونسلو" : "Our founder"}</a>
+          <a className="chapter-scroll" href="#approach"><ArrowDown aria-hidden="true" />{isRTL ? "كيف نعمل" : "How we work"}</a>
         </div>
-      </div>
-    </section>
-
-    <div className="chapter about-leadership" id="founder">
-      <AboutFounder content={c} language={language} />
-    </div>
-
-    <GlobalTeamDirectory language={language} />
-
-    <section id="about-services" className="chapter about-practice" aria-labelledby="about-services-heading">
-      <div className="about-shell about-split">
-        <header>
-          <p className="about-label">{isRTL ? "٢٥ مجالاً قانونياً" : "25 fields of law"}</p>
-          <h2 id="about-services-heading">{c.servicesTitle}</h2>
-          <p>{c.servicesIntro}</p>
-          <nav aria-label={c.countryServicesLink} className="about-country-links">
-            <h3>{c.countryServicesLink}</h3>
-            {countries.map(country => <Link key={country} href={`/${country}${languagePath}/services`}>
-              <TeamDirectoryFlag region={country} />{countryName(country)}<Arrow size={17} aria-hidden="true" />
-            </Link>)}
-          </nav>
-        </header>
-        <ul className="about-service-list">{c.services.map((item, index) => {
-          const Icon = serviceIcons[index];
-          return <li key={item.title}><Icon size={26} strokeWidth={1.5} aria-hidden="true" /><div><h3>{item.title}</h3><p>{item.text}</p></div></li>;
-        })}</ul>
       </div>
     </section>
 
@@ -145,6 +119,32 @@ export default function GlobalAbout() {
             <EngagementStandards isArabic={isRTL} />
           </details>
         </div>
+      </div>
+    </section>
+
+    <div className="chapter about-leadership" id="founder">
+      <AboutFounder content={c} language={language} />
+    </div>
+
+    <GlobalTeamDirectory language={language} motion={enabled} />
+
+    <section id="about-services" className="chapter about-practice" aria-labelledby="about-services-heading">
+      <div className="about-shell about-split">
+        <header>
+          <p className="about-label">{isRTL ? "٢٥ مجالاً قانونياً" : "25 fields of law"}</p>
+          <h2 id="about-services-heading">{c.servicesTitle}</h2>
+          <p>{c.servicesIntro}</p>
+          <nav aria-label={c.countryServicesLink} className="about-country-links">
+            <h3>{c.countryServicesLink}</h3>
+            {countries.map(country => <Link key={country} href={`/${country}${languagePath}/services`}>
+              <TeamDirectoryFlag region={country} />{countryName(country)}<Arrow size={17} aria-hidden="true" />
+            </Link>)}
+          </nav>
+        </header>
+        <ul className="about-service-list">{c.services.map((item, index) => {
+          const Icon = serviceIcons[index];
+          return <li key={item.title}><Icon size={26} strokeWidth={1.5} aria-hidden="true" /><div><h3>{item.title}</h3><p>{item.text}</p></div></li>;
+        })}</ul>
       </div>
     </section>
 

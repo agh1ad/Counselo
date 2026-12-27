@@ -60,25 +60,47 @@
 .global-about-page.chapters[data-motion=on] #team-office.chapter > .about-team-anchor { animation: none; }
 .about-team-anchor { position: absolute; top: 0; scroll-margin-top: var(--chapter-header); }
 .about-team-intro { display: grid; align-items: center; grid-template-columns: 1fr 1.1fr; gap: 6%; }
-.about-team-intro h2 + p { margin: 0; color: #e4ede5; font-size: 1rem; }
+.about-team-intro > p { margin: 0; color: #e4ede5; font-size: 1rem; }
+.about-team-title { display: flex; align-items: center; gap: 1rem; justify-content: space-between; }
+.about-team-playback {
+  flex: none; display: grid; place-items: center; width: 42px; height: 42px;
+  border: 1px solid #edcb8899; color: var(--chapter-gold); border-radius: 50%; cursor: pointer;
+}
+.about-team-playback:hover { background: #ffffff14; }
 .about-team-choices { display: grid; grid-template-columns: repeat(3,1fr); margin-top: 2rem; gap: .35rem; }
 .about-team-choices a {
-  position: relative; isolation: isolate; overflow: hidden; min-height: clamp(6.5rem,14svh,11rem);
+  position: relative; isolation: isolate; overflow: hidden; min-height: clamp(8rem,15vw,13rem);
   display: flex; align-items: end; gap: .75rem; padding: 1.25rem;
   font-weight: 650; border-bottom: 4px solid transparent;
 }
 .about-team-choices a > img:first-child, .about-team-choices a::before {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2;
 }
-.about-team-choices a::before { content: ""; z-index: -1; background: linear-gradient(#041e1a50,#041c18e8); }
-.about-team-choices a:is(:hover,[aria-current])::before { background: linear-gradient(transparent,#031914d9); }
+/* The portrait originals have different skylines. Keep the spires clear of the top edge. */
+.about-team-choices [data-skyline=sa] { object-position: 50% 15%; }
+.about-team-choices [data-skyline=syr] { object-position: 50% 10%; }
+.about-team-choices [data-skyline=uae] { object-position: 50% 6%; }
+.about-team-choices a::before {
+  content: ""; z-index: -1; background: linear-gradient(transparent 28%,#041c1838 56%,#031914ec);
+}
+.about-team-choices a:not([aria-current],:hover) > img:first-child { opacity: .68; }
 .about-team-choices a[aria-current] { border-color: var(--chapter-gold); }
+.global-about-page[data-motion=on] .about-team-choices a { transition: border-color .45s ease; }
+.global-about-page[data-motion=on] .about-team-choices a > img:first-child { transition: opacity .55s ease; }
 .about-team-choices img:last-child, .about-country-links img { width: 1.8rem; height: 1.2rem; object-fit: cover; margin-bottom: .15rem; }
 .about-teams .team-directory__entries > .team-directory__description { display: block; border-top: 1px solid #d6ccaf; padding-top: .65rem; }
 .about-teams .team-directory__entries > .team-directory__description p { display: inline; margin-inline-end: .45em; font-size: .92rem; }
 .about-teams .about-text-link { min-height: 2rem; }
-.global-about-page[data-motion=on] .team-directory__country:not([hidden]) { animation: about-show .36s ease-out; }
-@keyframes about-show { from { opacity: .35; transform: translateY(6px); } }
+/* Size the register to the tallest profile so a change never moves the slide. */
+.team-directory__register { display: grid; }
+.team-directory__country { grid-area: 1 / 1; min-width: 0; align-self: center; }
+.team-directory__country[aria-hidden=true] { opacity: 0; visibility: hidden; pointer-events: none; }
+.global-about-page[data-motion=on] .team-directory__country {
+  transition: opacity .38s ease .18s, visibility 0s;
+}
+.global-about-page[data-motion=on] .team-directory__country[aria-hidden=true] {
+  transition: opacity .24s ease, visibility 0s .24s;
+}
 
 /* Practice areas and client journey */
 .about-split { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.26fr); gap: 9%; align-items: start; }
@@ -162,10 +184,14 @@
   .about-hero .opening-base { gap: .1rem; }
   .global-about-page .chapter:not(.opening) { padding-block: 2.4rem; }
   .global-about-page h2 + p { font-size: 1rem; margin-top: .9rem; }
-  .about-team-intro { gap: .2rem; }
+  .about-team-intro { gap: .8rem; }
   .about-team-choices { margin-top: 1.25rem; gap: .2rem; }
   .about-team-choices a { min-height: 6rem; text-align: center; padding: .6rem .15rem; font-size: .8rem; flex-direction: column; align-items: center; justify-content: end; gap: .4rem; }
-  .about-team-choices img:last-child { width: 1.45rem; height: 1rem; }
+  .about-team-choices a::before { background: linear-gradient(transparent 18%,#041c1870 50%,#031914f5); }
+  .about-team-choices img:last-child {
+    position: absolute; top: .5rem; inset-inline-start: .5rem;
+    width: 1.35rem; height: .9rem; box-shadow: 0 1px 4px #001a1670;
+  }
   .about-teams .team-directory__register, .about-steps { padding: 1.25rem; }
   .about-service-list li, .about-process li { gap: .85rem; }
   .about-process span { font-size: 1.45rem; }

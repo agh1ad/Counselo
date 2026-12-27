@@ -60,12 +60,12 @@ export const SYRIAN_ABDULLAH_LICENCE = "4519";
 // records already published in en-syr.ts and ar-syr.ts.
 export const syrianPartners = {
   en: [
-    { name: COOPERATING_OFFICES.alBaghdadi.name, location: "Syria", description: "Riyad Al-Baghdadi founded the firm in 1957. The next generation, lawyers Mosef and Omar Al-Baghdadi, carried the family practice forward. Today Omar leads a regional firm that retains its roots in the Syrian legal profession and brings together lawyers and member firms across Syria, Saudi Arabia and the United Arab Emirates.", licence: null, licenceLabel: null, logo: "/images/baghdadi-law-logo-en.webp", profileHref: BAGHDADI_LAW_PROFILE_PATHS.en, profileLabel: "Firm profile", logoAlt: "Baghdadi Law logo" },
-    { name: COOPERATING_OFFICES.syriaAbdullah.name, location: "Damascus, Syria", description: "Omar Al-Abdullah Law Office is an established Damascus firm with its own team of lawyers licensed in Syria. Omar Al-Abdullah practises alongside colleagues whose professional experience is rooted in the Syrian capital. Together they form the Damascus office’s team within CounselO Legal.", licence: SYRIAN_ABDULLAH_LICENCE, licenceLabel: "Omar Al-Abdullah’s lawyer licence, as listed by CounselO Legal", logo: OMAR_AL_ABDULLAH_OFFICE_LOGO_PATH, profileHref: OMAR_ABDULLAH_PROFILE_PATHS.en, profileLabel: "Firm profile", logoAlt: "Omar Al-Abdullah Law Office logo" },
+    { name: COOPERATING_OFFICES.alBaghdadi.name, location: "Syria", description: "Riyad Al-Baghdadi founded the firm in 1957. His sons Mosef and Omar continued the practice. Omar now leads the regional firm.", licence: null, licenceLabel: null, logo: "/images/baghdadi-law-logo-en.webp", profileHref: BAGHDADI_LAW_PROFILE_PATHS.en, profileLabel: "Firm profile", logoAlt: "Baghdadi Law logo" },
+    { name: COOPERATING_OFFICES.syriaAbdullah.name, location: "Damascus, Syria", description: "In Damascus, Omar Al-Abdullah and his team of lawyers licensed in Syria work together as part of CounselO Legal.", licence: SYRIAN_ABDULLAH_LICENCE, licenceLabel: "Omar Al-Abdullah’s lawyer licence, as listed by CounselO Legal", logo: OMAR_AL_ABDULLAH_OFFICE_LOGO_PATH, profileHref: OMAR_ABDULLAH_PROFILE_PATHS.en, profileLabel: "Firm profile", logoAlt: "Omar Al-Abdullah Law Office logo" },
   ],
   ar: [
-    { name: COOPERATING_OFFICES.alBaghdadi.alternateName, location: "سوريا", description: "أسّس المحامي رياض البغدادي المكتب عام 1957، وواصل المحاميان مسعف وعمر البغدادي مسيرته في الجيل الثاني من العائلة. يقود عمر اليوم مكتباً إقليمياً يحتفظ بجذوره في المحاماة السورية، ويجمع ضمن شبكته المهنية محامين ومكاتب محاماة في سوريا والسعودية والإمارات العربية المتحدة.", licence: null, licenceLabel: null, logo: "/images/baghdadi-law-logo-ar.webp", profileHref: BAGHDADI_LAW_PROFILE_PATHS.ar, profileLabel: "ملف المكتب", logoAlt: "شعار البغدادي للمحاماة" },
-    { name: COOPERATING_OFFICES.syriaAbdullah.alternateName, location: "دمشق، سوريا", description: "مكتب المحامي عمر العبد الله مكتب محاماة راسخ في دمشق، يضمّ فريقاً من المحامين المرخّصين في سوريا. يزاول عمر العبد الله المحاماة إلى جانب زملائه في العاصمة السورية، حيث تكوّنت خبرتهم المهنية. ويشكّل محامو المكتب معاً جزءاً من فريق كاونسلو القانوني.", licence: SYRIAN_ABDULLAH_LICENCE, licenceLabel: "رقم رخصة المحامي عمر العبد الله بحسب بيانات كاونسلو", logo: OMAR_AL_ABDULLAH_OFFICE_LOGO_PATH, profileHref: OMAR_ABDULLAH_PROFILE_PATHS.ar, profileLabel: "ملف المكتب", logoAlt: "شعار مكتب المحامي عمر العبد الله" },
+    { name: COOPERATING_OFFICES.alBaghdadi.alternateName, location: "سوريا", description: "أسّس رياض البغدادي المكتب عام 1957. واصل ابناه مسعف وعمر مسيرته في الجيل الثاني، ويقود عمر اليوم المكتب الإقليمي.", licence: null, licenceLabel: null, logo: "/images/baghdadi-law-logo-ar.webp", profileHref: BAGHDADI_LAW_PROFILE_PATHS.ar, profileLabel: "ملف المكتب", logoAlt: "شعار البغدادي للمحاماة" },
+    { name: COOPERATING_OFFICES.syriaAbdullah.alternateName, location: "دمشق، سوريا", description: "يعمل عمر العبد الله في دمشق مع فريق من المحامين المرخّصين في سوريا، وجميعهم أعضاء في فريق كاونسلو.", licence: SYRIAN_ABDULLAH_LICENCE, licenceLabel: "رقم رخصة المحامي عمر العبد الله بحسب بيانات كاونسلو", logo: OMAR_AL_ABDULLAH_OFFICE_LOGO_PATH, profileHref: OMAR_ABDULLAH_PROFILE_PATHS.ar, profileLabel: "ملف المكتب", logoAlt: "شعار مكتب المحامي عمر العبد الله" },
   ],
 } as const;
 
@@ -116,7 +116,7 @@ export const aboutContent = {
     founderLabel: "Founder of CounselO Legal",
     founderName: "Omar Al-Baghdadi",
     founderRole: "Lawyer and Legal Counsel",
-    founderIntro: "Omar leads CounselO’s legal team. He reviews legal opinions, mentors lawyers and coordinates cross-border cases in Saudi Arabia, Syria and the UAE.",
+    founderIntro: "Omar joined Al-Baghdadi Law Firm, founded by his father in 1957. He now leads the firm and CounselO, reviewing legal opinions and guiding lawyers on cross-border disputes.",
     founderYears: `${getCounseloYearsOfPractice()}+`,
     founderYearsLabel: "Years of legal practice",
     founderExperience: `Since ${COUNSELO_PROFESSIONAL_START_YEAR}`,
@@ -185,7 +185,7 @@ export const aboutContent = {
     founderLabel: "مؤسس كاونسلو",
     founderName: "عمر البغدادي",
     founderRole: "محامٍ ومستشار قانوني",
-    founderIntro: "يقود عمر البغدادي فريق كاونسلو القانوني، ويراجع الآراء القانونية، ويشرف على تدريب المحامين وينسّق العمل في القضايا العابرة للحدود بين السعودية وسوريا والإمارات.",
+    founderIntro: "بدأ عمر مسيرته في مكتب البغدادي للمحاماة الذي أسّسه والده عام 1957. ويقود اليوم المكتب وفريق كاونسلو، حيث يراجع الآراء القانونية ويُشرف على عمل المحامين في المنازعات العابرة للحدود.",
     founderYears: `${getCounseloYearsOfPractice().toLocaleString("ar-EG")}+`,
     founderYearsLabel: "عاماً من الخبرة القانونية",
     founderExperience: `منذ عام ${COUNSELO_PROFESSIONAL_START_YEAR}`,

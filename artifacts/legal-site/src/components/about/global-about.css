@@ -88,3 +88,27 @@
   .team-directory__office p { grid-area: copy; }
   .team-directory__links { grid-area: link; }
 }
+
+/* Syria has two member offices. Keep their profiles side by side on wider screens. */
+@media (min-width: 900px) {
+  [data-region=syr] .team-directory__entries {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.5rem;
+  }
+  [data-region=syr] .team-directory__entries > .team-directory__description {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .team-directory__office--wordmark {
+    grid-template-columns: 1fr 6.5rem;
+    grid-template-rows: auto 1fr auto;
+    align-items: center;
+    gap: 0 .7rem;
+  }
+  .team-directory__office--wordmark + .team-directory__office { padding: 0; margin: 0; border: none; }
+  .team-directory__office--wordmark .team-directory__description { display: contents; }
+  .team-directory__office--wordmark p { grid-column: 1 / -1; align-self: start; }
+  .team-directory__office--wordmark .team-directory__links { grid-column: 1 / -1; }
+  .team-directory__office--wordmark .team-directory__mark { padding: .2rem; }
+}
