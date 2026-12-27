@@ -180,16 +180,85 @@ html:has(.chapters) { --chapter-header: 81px; }
 /* Leave wheel, touch and keyboard scrolling to the browser. Section links
    use the same fixed-header margin as direct links into the page. */
 html:has(.chapters[data-motion=on]) { scroll-behavior: smooth !important; }
+.chapters[data-motion=on] .chapter[id],
+body:has(.chapters[data-motion=on]) footer.regional-reference-footer {
+  min-height: calc(100dvh - var(--chapter-header));
+}
+body:has(.chapters[data-motion=on]) footer.regional-reference-footer { align-content: center; }
 
+/* Tie the layers to the same scroll position. All movement stops while a
+   chapter fills the viewport, including while reading a long chapter. */
 @supports (animation-timeline: view()) {
-  .chapters[data-motion=on] .chapter[id]:not(:focus-within) {
+  .chapters[data-motion=on] .chapter[id] {
+    view-timeline: --chapter block;
+    view-timeline-inset: var(--chapter-header) 0px;
     animation: chapter-fade linear both;
-    animation-timeline: view(block var(--chapter-header) 0px);
+    animation-timeline: --chapter;
   }
-
-  /* Keep the whole reading area opaque, including oversized chapters. */
+  .chapters[data-motion=on] .service-scene { overflow: clip; }
+  .chapters[data-motion=on] .chapter :is(.chapter-image, .service-scene__city[data-active=true]) {
+    animation: chapter-depth linear both;
+    animation-timeline: --chapter;
+  }
+  .chapters[data-motion=on] .chapter :is(
+    .opening-body, .about-hero__copy, .chapter-story, .service-menu, .work-heading,
+    .home-latest__heading, .home-contact-copy, .about-split > :first-child,
+    .global-founder__bio, .about-team-intro, .about-work > .about-shell
+  ) {
+    animation: chapter-copy linear both;
+    animation-timeline: --chapter;
+  }
+  .chapters[data-motion=on] .chapter :is(
+    .opening-base, .home-strengths, .work-panel[aria-hidden=false], .home-latest__grid,
+    .home-contact-panel, .about-steps, .global-founder__portrait, .team-directory__register,
+    .about-service-list, .about-faq__answers
+  ) {
+    animation: chapter-detail linear both;
+    animation-timeline: --chapter;
+  }
   @keyframes chapter-fade {
-    entry 0%, exit 100% { opacity: .68; }
-    entry 68%, exit 32% { opacity: 1; }
+    entry 0%, exit 100% { opacity: .65; }
+    entry 72%, exit 28% { opacity: 1; }
+  }
+  @keyframes chapter-depth {
+    entry 0% { scale: 1.055; translate: 0 -2%; }
+    entry 100%, exit 0% { scale: 1; translate: none; }
+    exit 100% { scale: 1.055; translate: 0 2%; }
+  }
+  @keyframes chapter-copy {
+    entry 0% { translate: 0 1.25rem; }
+    entry 75%, exit 25% { translate: none; }
+    exit 100% { translate: 0 -1.25rem; }
+  }
+  @keyframes chapter-detail {
+    entry 0% { translate: 0 2rem; }
+    entry 95%, exit 5% { translate: none; }
+    exit 100% { translate: 0 -2rem; }
+  }
+}
+
+.chapters[data-motion=on] :is(.home-button, .about-button, .work-read, .home-whatsapp, .motion-toggle) {
+  transition: translate .22s ease, background-color .22s ease, color .22s ease;
+}
+.chapters[data-motion=on] :is(.home-text-link, .about-text-link, .work-archive, .service-menu a, .home-latest-panel a) svg:last-child {
+  transition: translate .24s ease;
+}
+@media (hover: hover) {
+  .chapters[data-motion=on] :is(.home-button, .about-button, .work-read, .home-whatsapp, .motion-toggle):hover {
+    translate: 0 -2px;
+  }
+  .chapters[data-motion=on] :is(.home-text-link, .about-text-link, .work-archive, .service-menu a, .home-latest-panel a):hover svg:last-child {
+    translate: var(--arrow-shift, 4px) 0;
+  }
+  .chapters[dir=rtl] { --arrow-shift: -4px; }
+}
+@media (min-width: 900px) {
+  .chapters[data-motion=on] .chapter-index a::after {
+    scale: .65;
+    transition: scale .28s ease, opacity .25s ease;
+  }
+  .chapters[data-motion=on] .chapter-index a:is([aria-current], :hover, :focus-visible)::after {
+    scale: 1;
+    opacity: 1;
   }
 }

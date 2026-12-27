@@ -1,6 +1,7 @@
 import { Pause, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import { chapterLanding } from "./chapter-landing";
 import "./chapter-navigation.css";
 
 export type Chapter = readonly [id: string, en: string, ar: string];
@@ -13,33 +14,34 @@ const homeChapters = [
   ["contact", "Contact", "تواصل معنا"],
 ] as const;
 
-// Let the browser finish the gesture, then complete a near landing. Never
-// pull a short scroll back to the slide it just left.
-function alignNearbyChapter(sections: HTMLElement[], header: Element | null) {
+// Let the browser carry the gesture, then align only if a shared edge
+// between consecutive chapters is still visible below the fixed header.
+function alignChapters(sections: HTMLElement[], header: Element | null) {
   let previous = window.scrollY;
   let start = previous;
   let direction = 0;
+  let landing: number | undefined;
+  const footer = document.querySelector<HTMLElement>("footer.regional-reference-footer");
+  const boundaries = sections.slice(1);
+  if (footer) boundaries.push(footer);
   let timer: number | undefined;
   const hasScrollEnd = "onscrollend" in window;
 
   function settle() {
-    const travel = previous - start;
-    start = previous;
-    // A last-second reversal should never snap back past the gesture's origin.
-    if (travel * direction <= 0 || (window.visualViewport?.scale ?? 1) !== 1) return;
-    if (document.querySelector('[role="dialog"],dialog[open]')) return;
+    const origin = start;
+    const position = window.scrollY;
+    start = position;
+    landing = undefined;
+    if ((window.visualViewport?.scale ?? 1) !== 1 || document.querySelector('[role="dialog"],dialog[open]')) return;
     const top = header?.getBoundingClientRect().bottom ?? 0;
-    // The assist should never travel farther than the user's own scroll.
-    const range = Math.min((innerHeight - top) / 3, Math.abs(travel), 220);
-    for (const section of sections) {
-      const rect = section.getBoundingClientRect();
-      // Approach long sections from their first line going down, or their
-      // last line going up. Leave all scrolling within the section alone.
-      const distance = direction > 0 ? rect.top - top : rect.bottom - innerHeight;
-      if (distance * direction > 1 && Math.abs(distance) <= range) {
-        window.scrollBy({ top: distance, behavior: "smooth" });
-        break;
-      }
+    for (const section of boundaries) {
+      const edge = section.getBoundingClientRect().top;
+      if (edge <= top + 1) continue;
+      if (edge >= innerHeight - 1) break;
+      const boundary = position + edge;
+      landing = chapterLanding(origin, position, direction, boundary - innerHeight, boundary - top);
+      window.scrollTo({ top: landing, behavior: "smooth" });
+      break;
     }
   }
 
@@ -47,18 +49,39 @@ function alignNearbyChapter(sections: HTMLElement[], header: Element | null) {
     window.clearTimeout(timer);
     timer = window.setTimeout(settle, 120);
   }
+  // A native smooth scroll can otherwise keep going after a user reverses.
+  // Cancel only our own landing, without cancelling the user's input.
+  function onWheel(event: WheelEvent) {
+    if (landing === undefined || event.ctrlKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+    const position = window.scrollY;
+    if ((landing - position) * event.deltaY >= 0) return;
+    start = landing;
+    landing = undefined;
+    previous = position;
+    direction = Math.sign(event.deltaY);
+    window.scrollTo({ top: position, behavior: "instant" });
+    schedule();
+  }
   function track() {
     window.clearTimeout(timer);
     const position = window.scrollY;
-    direction = Math.sign(position - previous);
+    if (position !== previous) direction = Math.sign(position - previous);
     previous = position;
+    if (landing !== undefined && Math.abs(position - landing) <= 1) {
+      landing = undefined;
+      start = position;
+    }
     if (!hasScrollEnd) schedule();
   }
+  window.addEventListener("wheel", onWheel, { passive: true });
   window.addEventListener("scroll", track, { passive: true });
+  window.addEventListener("resize", schedule);
   if (hasScrollEnd) window.addEventListener("scrollend", schedule);
   return () => {
     window.clearTimeout(timer);
+    window.removeEventListener("wheel", onWheel);
     window.removeEventListener("scroll", track);
+    window.removeEventListener("resize", schedule);
     window.removeEventListener("scrollend", schedule);
   };
 }
@@ -78,7 +101,7 @@ export function ChapterNavigation({ isArabic, enabled, toggle, chapters = homeCh
     });
     // The dots follow the middle of the visible area below the fixed header.
     const header = document.querySelector(".counselo-header");
-    const stopAlignment = enabled ? alignNearbyChapter(sections, header) : undefined;
+    const stopAlignment = enabled ? alignChapters(sections, header) : undefined;
     let observer: IntersectionObserver;
     const observe = () => {
       observer?.disconnect();
