@@ -27,6 +27,8 @@ function rememberPromptDismissal() {
 export function WhatsAppFloat() {
   const [location] = useLocation();
   const isHomepage = location === "/" || location === "/ar";
+  const isDirectory = /^\/(sa|syr|uae)\/(?:ar\/)?services\/?$/.test(location);
+  const suppressPrompt = isHomepage || isDirectory;
   const [promptVisible, setPromptVisible] = useState(false);
   const buttonRef = useRef<HTMLAnchorElement>(null);
   const { region, lang, isSharedPath } = useRegion();
@@ -45,14 +47,14 @@ export function WhatsAppFloat() {
   };
 
   useEffect(() => {
-    if (isHomepage || hasDismissedPrompt()) {
+    if (suppressPrompt || hasDismissedPrompt()) {
       setPromptVisible(false);
       return;
     }
 
     const timeout = window.setTimeout(() => setPromptVisible(true), PROMPT_DELAY_MS);
     return () => window.clearTimeout(timeout);
-  }, [isHomepage]);
+  }, [suppressPrompt]);
 
   useEffect(() => {
     if (!promptVisible) return;
@@ -71,7 +73,7 @@ export function WhatsAppFloat() {
       dir={isRTL ? "rtl" : "ltr"}
       lang={lang}
     >
-      {promptVisible && (
+      {!suppressPrompt && promptVisible && (
         <section
           className="counselo-wa-prompt"
           role="region"

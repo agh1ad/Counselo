@@ -10,8 +10,9 @@ const readLib = (name: string) => readFileSync(resolve(import.meta.dirname, name
 
 test("service directories use scoped descriptions instead of legacy promotional narratives", () => {
   const template = readPage("services.tsx");
-  assert.doesNotMatch(template, /\{service\.longDesc\}/);
-  assert.match(template, /serviceExperience\(region, service.id/);
+  const browser = readPage("practice-browser.tsx");
+  assert.doesNotMatch(template + browser, /service\.longDesc/);
+  assert.match(template, /<PracticeBrowser/);
   assert.match(template, /data-conversion-position="services-final"/);
   assert.doesNotMatch(template, /id="services-opening-cta"|id="services-framework"/);
 });

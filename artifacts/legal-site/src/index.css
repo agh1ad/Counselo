@@ -1244,80 +1244,8 @@
 
 /* Page-specific art direction ------------------------------------------------ */
 
-.services-directory-page .premium-page-hero::after {
-  background-image: var(--counselo-gold-art);
-  opacity: 0.22;
-}
-
-.services-directory-page .services-directory-hero {
-  color: #fff;
-  border-bottom-color: rgb(213 174 93 / 0.4);
-  background: #073d2b;
-}
-
-.services-directory-page .services-directory-hero::before {
-  width: 36rem;
-  height: 36rem;
-  inset-inline-end: 3vw;
-  top: -13rem;
-  border-color: rgb(213 174 93 / 0.16);
-  box-shadow:
-    0 0 0 5rem rgb(213 174 93 / 0.025),
-    0 0 0 10rem rgb(255 255 255 / 0.018);
-}
-
-.services-directory-page .services-directory-hero::after {
-  width: min(38rem, 44vw);
-  height: 130%;
-  inset-inline-end: 5vw;
-  top: -15%;
-  opacity: 0.2;
-  background-size: contain;
-}
-
-.services-directory-page .services-directory-hero h1 {
-  color: #fff !important;
-}
-
-.services-directory-page .services-directory-hero p,
-.services-directory-page .services-directory-hero [class*="text-white"] {
-  color: rgb(255 255 255 / 0.76) !important;
-}
-
-.services-directory-page .services-directory-hero .premium-hero-rule::after {
-  background: #073d2b;
-}
-
 .services-consultation-rail {
   box-shadow: inset 0 0 0 1px rgb(13 74 49 / 0.06);
-}
-
-.services-directory-column {
-  min-width: 0;
-}
-
-@media (min-width: 1024px) {
-  .services-directory-column {
-    padding-inline: clamp(1.25rem, 2.1vw, 2.25rem);
-    border-inline-end: 1px solid rgb(13 74 49 / 0.14);
-  }
-
-  .services-directory-column:first-child {
-    padding-inline-start: 0;
-  }
-
-  .services-directory-column:last-child {
-    padding-inline-end: 0;
-    border-inline-end: 0;
-  }
-}
-
-.services-editorial-directory article:first-child {
-  padding-top: 0;
-}
-
-.services-editorial-directory article:last-child {
-  border-bottom-color: transparent;
 }
 
 .service-brief-page {
@@ -1422,7 +1350,6 @@
 }
 
 @media (max-width: 1023px) {
-  .services-directory-page .services-directory-hero::after,
   .service-detail-hero::before {
     inset-inline-end: -8rem;
     opacity: 0.11;
@@ -1434,11 +1361,6 @@
 }
 
 @media (max-width: 639px) {
-  .services-directory-page .services-directory-hero::after {
-    width: 24rem;
-    inset-inline-end: -11rem;
-  }
-
   .service-detail-hero::before {
     width: 22rem;
     inset-inline-end: -9rem;

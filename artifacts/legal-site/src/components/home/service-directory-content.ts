@@ -9,11 +9,11 @@ type DirectoryContent = DirectoryIntroduction & (
 export const serviceDirectoryContent: Record<Region, Record<"en" | "ar", DirectoryContent>> = {
   sa: {
     en: {
-      introLead: "Find a Saudi lawyer for your contract, claim or court case.",
+      introLead: "The initial discussion to identify your legal questions is free. Choose a service below to see the fee for written advice.",
       intro: "Choose a practice area to see how our team advises, drafts and negotiates, and how our Saudi-licensed lawyers can represent you. An initial discussion to identify your legal questions is free. Each service lists its written consultation fee. We agree the work and fees for drafting, negotiation or representation before we begin.",
     },
     ar: {
-      introLead: "اختر المحامي المناسب لعقدك أو مطالبتك أو قضيتك في السعودية.",
+      introLead: "المناقشة الأولى لتحديد أسئلتك القانونية مجانية. اختر الخدمة للاطّلاع على أتعاب الاستشارة المكتوبة.",
       intro: "اختر مجال مسألتك لتتعرّف على ما يقدّمه فريقنا من استشارات وصياغة وتفاوض وتمثيل أمام القضاء بأعضائه المرخّصين في السعودية. التواصل الأولي لتحديد أسئلتك القانونية مجاني. تجد أتعاب الاستشارة المكتوبة في صفحة كل خدمة، ونتفق معك على نطاق الصياغة أو التفاوض أو التمثيل وأتعابه قبل البدء.",
     },
   },
