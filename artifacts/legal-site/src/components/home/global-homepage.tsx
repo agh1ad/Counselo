@@ -1,15 +1,17 @@
 import { useEffect } from "react";
 import { Link } from "wouter";
 import { Helmet } from "react-helmet-async";
-import { ArrowRight, Mail, MessageCircle, Phone, Globe2, MonitorSmartphone, Clock3, MessagesSquare } from "lucide-react";
+import { ArrowDown, ArrowRight, Mail, MessageCircle, Phone, Globe2, MonitorSmartphone, Clock3, MessagesSquare } from "lucide-react";
 import { canonicalPublicUrl, jurisdictionCrumb, UAE_SYRIA_CONSULTATION_PATHS, COOPERATING_OFFICES, COUNSELO_ABOUT_PATHS, COUNSELO_CONTACT_PATHS, COUNSELO_BRAND, COUNSELO_ENTITY_IDS, COUNSELO_ORGANIZATION, COUNSELO_WEBSITE, OMAR_AL_BAGHDADI } from "@workspace/api-zod/browser";
 import { PracticeDirectory } from "./practice-directory";
 import { LatestContentCarousels } from "@/components/content/latest-content-carousels";
 import { homepageContent } from "./homepage-content";
 import { homepagePresentation } from "./homepage-presentation";
 import { PublishedWorkEvidence } from "./published-work-evidence";
+import { ChapterImage, ChapterNavigation } from "./chapter-navigation";
 import "./homepage.css";
 import "./homepage-refined.css";
+import "./chapters.css";
 
 const regions = [
   { id: "sa", flag: "/images/optimized/saudi-arabia-flag.webp" },
@@ -20,7 +22,11 @@ const strengthIcons = [MonitorSmartphone, Clock3, MessagesSquare, Globe2];
 
 export default function GlobalHomepage({ isArabic = false }: { isArabic?: boolean }) {
   const lang = isArabic ? "ar" : "en";
-  const c = { ...homepageContent[lang], ...homepagePresentation[lang], h1: homepageContent[lang].h1 };
+  const c = {
+    ...homepageContent[lang],
+    ...homepagePresentation[lang],
+    h1: homepageContent[lang].h1.split(" | ").map(part => <span key={part}>{part}{" "}</span>),
+  };
   const suffix = isArabic ? "/ar" : "";
   const url = `https://counselo-legal.com${isArabic ? "/ar" : "/"}`;
   const aboutPath = COUNSELO_ABOUT_PATHS[lang];
@@ -50,7 +56,7 @@ export default function GlobalHomepage({ isArabic = false }: { isArabic?: boolea
   };
   const arrow = <ArrowRight aria-hidden="true" className="home-arrow" />;
   return (
-    <div className="counselo-home home-refined" dir={isArabic ? "rtl" : "ltr"}>
+    <div className="counselo-home home-refined chapters" dir={isArabic ? "rtl" : "ltr"}>
       <Helmet>
         <html lang={lang} dir={isArabic ? "rtl" : "ltr"} />
         <title>{c.title}</title>
@@ -101,66 +107,83 @@ export default function GlobalHomepage({ isArabic = false }: { isArabic?: boolea
           {JSON.stringify(graph).replace(/</g, "\\u003c")}
         </script>
       </Helmet>
-        <section className="home-hero" aria-labelledby="home-title">
-          <div className="home-container home-hero-main">
-            <div className="home-hero-copy">
-              <h1 id="home-title">{c.h1}</h1>
-              <p className="home-lede"><strong>{c.heroSummaryLead}</strong>{" "}{c.heroSummary}</p>
-              <div className="home-actions">
-                <Link className="home-button" href={COUNSELO_CONTACT_PATHS[lang]}>{c.primary}{arrow}</Link>
-                <a className="home-text-link" href="#services">{c.secondary}</a>
-              </div>
-            </div>
-            <nav id="services-by-country" className="home-country-nav" aria-label={c.picker}>
-              <p>{c.picker}</p>
-              <div>{directories.map((r, i) => <Link key={r.id} href={r.path} aria-label={r.name}>
-                <img src={r.flag} width="36" height="24" alt="" />
-                <span>{countryLabels[i]}</span>{arrow}
-              </Link>)}</div>
-              <Link className="home-cross-border" href={UAE_SYRIA_CONSULTATION_PATHS[lang]}>
-                {isArabic ? "استشارة لمسألة بين سوريا والإمارات" : "Consultation for a Syria–UAE matter"}
-              </Link>
-            </nav>
+      <ChapterNavigation isArabic={isArabic} />
+      <section id="welcome" className="chapter opening" aria-labelledby="home-title">
+        <ChapterImage scene="justice" />
+        <div className="home-container opening-body">
+          <h1 id="home-title">{c.h1}</h1>
+          <p>{isArabic
+            ? "من الاستشارة إلى التمثيل أمام القضاء، يتولى فريقنا مسألتك في السعودية وسوريا والإمارات بالعربية أو الإنجليزية."
+            : "From consultation to court representation, our team works with you in Arabic or English across Saudi Arabia, Syria and the UAE."}</p>
+          <div className="home-actions">
+            <Link className="home-button" href={COUNSELO_CONTACT_PATHS[lang]}>{isArabic ? "ناقش مسألتك معنا" : "Discuss your matter"}{arrow}</Link>
+            <a className="home-text-link" href="#services">{c.secondary}</a>
           </div>
-          <div className="home-container home-strengths">
+        </div>
+        <div className="home-container opening-base">
+          <nav id="services-by-country" className="chapter-countries" aria-label={c.picker}>
+            {directories.map((r, i) => <Link key={r.id} href={r.path} aria-label={r.name}>
+              <img src={r.flag} width="27" height="18" alt="" />
+              <span>{countryLabels[i]}</span>
+            </Link>)}
+          </nav>
+          <a className="chapter-scroll" href="#about"><ArrowDown size={18} aria-hidden="true" />
+            {isArabic ? "مرّر لاستكشاف المزيد" : "Scroll to explore"}
+          </a>
+        </div>
+      </section>
+      <section id="about" className="chapter introduction" aria-labelledby="about-title">
+        <ChapterImage scene="arches" />
+        <div className="home-container">
+          <div className="chapter-story">
+            <h2 id="about-title">{c.about}</h2>
+            <p>{c.intro}</p>
+            <details>
+              <summary>{c.aboutTextLead}</summary>
+              <p>{c.aboutText}</p>
+            </details>
+            <Link className="home-text-link" href={aboutPath}>{aboutLabel}{arrow}</Link>
+          </div>
+          <div className="home-strengths">
             {c.strengths.map(([title, detail], i) => {
               const Icon = strengthIcons[i];
               return <div key={title}><Icon size={25} strokeWidth={1.7} aria-hidden="true" /><span><strong>{title}</strong>{detail && <small>{detail}</small>}</span></div>;
             })}
           </div>
-        </section>
-        <section id="about" className="home-introduction home-container" aria-labelledby="about-title">
-          <div className="home-intro-heading"><h2 id="about-title">{c.about}</h2></div>
-          <div className="home-intro-copy">
-            <p className="home-intro-lead">{c.intro}</p>
-            <p><strong className="home-professional-standard">{c.aboutTextLead}</strong>{" "}{c.aboutText}</p>
-            <div className="home-actions">
-              <Link className="home-button" href={COUNSELO_CONTACT_PATHS[lang]}>{c.aboutPrimary}{arrow}</Link>
-              <Link className="home-text-link" href={aboutPath}>{aboutLabel}{arrow}</Link>
-            </div>
-          </div>
-        </section>
+        </div>
+      </section>
+      <div id="services" className="chapter services-chapter">
+        <PracticeDirectory isArabic={isArabic} variant="home" />
+        <Link className="home-text-link" href={UAE_SYRIA_CONSULTATION_PATHS[lang]}>
+          {isArabic ? "استشارة لمسألة بين سوريا والإمارات" : "Consultation for a Syria–UAE matter"}{arrow}
+        </Link>
+      </div>
+      <div id="matters" className="chapter matters-chapter">
         <PublishedWorkEvidence isArabic={isArabic} />
-        <div id="services" className="home-directory-section"><PracticeDirectory isArabic={isArabic} variant="home" /></div>
+      </div>
+      <div id="insights" className="chapter library-chapter">
+        <ChapterImage scene="library" />
         <LatestContentCarousels isArabic={isArabic} variant="home" />
-        <section id="contact" className="home-contact" aria-labelledby="contact-title">
-          <div className="home-container home-contact-grid">
-            <div className="home-contact-copy">
-              <h2 id="contact-title">{c.contact}</h2>
-              <p>{c.contactText}</p>
-              <p className="home-contact-note">{c.contactNote}</p>
-              <a className="home-text-link underline" href="#services">{c.pricingLink}{arrow}</a>
-            </div>
-            <div className="home-contact-panel">
-              <a className="home-whatsapp" href="https://wa.me/966594850247"><MessageCircle size={26} aria-hidden="true" /><span><strong>{c.whatsapp}</strong><small>{isArabic ? "ابدأ الحديث مع فريقنا القانوني" : "Start a conversation with our legal team"}</small></span>{arrow}</a>
-              <div className="home-direct-contacts">
-                <a href="mailto:info@counselo-legal.com"><Mail size={20} aria-hidden="true" /><span>{c.email}<strong><bdi>info@counselo-legal.com</bdi></strong></span></a>
-                <a href="tel:+966594850247"><Phone size={20} aria-hidden="true" /><span>{c.phone}<strong><bdi>+966 59 485 0247</bdi></strong></span></a>
-              </div>
-              <div className="home-contact-countries"><Link href={COUNSELO_CONTACT_PATHS[lang]}>{isArabic ? "بيانات التواصل مع كاونسلو" : "CounselO contact details"}{arrow}</Link></div>
-            </div>
+      </div>
+      <section id="contact" className="chapter home-contact" aria-labelledby="contact-title">
+        <ChapterImage scene="pen" />
+        <div className="home-container home-contact-grid">
+          <div className="home-contact-copy">
+            <h2 id="contact-title">{c.contact}</h2>
+            <p>{c.contactText}</p>
+            <p className="home-contact-note">{c.contactNote}</p>
+            <a className="home-text-link underline" href="#services">{c.pricingLink}{arrow}</a>
           </div>
-        </section>
+          <div className="home-contact-panel">
+            <a className="home-whatsapp" href="https://wa.me/966594850247"><MessageCircle size={26} aria-hidden="true" /><span><strong>{c.whatsapp}</strong><small>{isArabic ? "ابدأ الحديث مع فريقنا القانوني" : "Start a conversation with our legal team"}</small></span>{arrow}</a>
+            <div className="home-direct-contacts">
+              <a href="mailto:info@counselo-legal.com"><Mail size={20} aria-hidden="true" /><span>{c.email}<strong><bdi>info@counselo-legal.com</bdi></strong></span></a>
+              <a href="tel:+966594850247"><Phone size={20} aria-hidden="true" /><span>{c.phone}<strong><bdi>+966 59 485 0247</bdi></strong></span></a>
+            </div>
+            <div className="home-contact-countries"><Link href={COUNSELO_CONTACT_PATHS[lang]}>{isArabic ? "بيانات التواصل مع كاونسلو" : "CounselO contact details"}{arrow}</Link></div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useLocation } from "wouter";
 import { useRegion } from "@/contexts/RegionContext";
 import "./whatsapp-float.css";
 
@@ -24,6 +25,8 @@ function rememberPromptDismissal() {
 }
 
 export function WhatsAppFloat() {
+  const [location] = useLocation();
+  const isHomepage = location === "/" || location === "/ar";
   const [promptVisible, setPromptVisible] = useState(false);
   const buttonRef = useRef<HTMLAnchorElement>(null);
   const { region, lang, isSharedPath } = useRegion();
@@ -42,11 +45,14 @@ export function WhatsAppFloat() {
   };
 
   useEffect(() => {
-    if (hasDismissedPrompt()) return;
+    if (isHomepage || hasDismissedPrompt()) {
+      setPromptVisible(false);
+      return;
+    }
 
     const timeout = window.setTimeout(() => setPromptVisible(true), PROMPT_DELAY_MS);
     return () => window.clearTimeout(timeout);
-  }, []);
+  }, [isHomepage]);
 
   useEffect(() => {
     if (!promptVisible) return;
