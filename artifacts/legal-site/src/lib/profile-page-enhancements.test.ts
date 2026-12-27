@@ -34,9 +34,12 @@ test("Global About retains the founder, professional credentials, country scope 
             createElement(LanguageContext.Provider, { value: { lang, isRTL: ar, t: {} as Translations, toggleLang() {} } },
               createElement(About)))))));
         const body = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
-        for (const section of ["about-hero", "about-features", "about-story__row", "about-process", "about-faq__answers"]) {
-          assert.ok(body.includes(`class="${section}"`), `Missing original ${section} layout`);
-        }
+        const chapters = ["overview", "founder", "team-office", "about-services", "approach", "published-work", "faq"];
+        assert.deepEqual([...body.matchAll(/<(?:section|div)\b(?=[^>]*class="chapter )[^>]*\bid="([^"]+)"/g)].map(m => m[1]), chapters);
+        const index = body.match(/<nav class="chapter-index"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";
+        assert.deepEqual([...index.matchAll(/href="#([^"]+)"/g)].map(m => m[1]), chapters);
+        assert.match(index, /class="motion-toggle"/);
+        assert.match(body, /about-library-1672.webp/);
         assert.ok(body.includes(`dir="${ar ? "rtl" : "ltr"}"`));
         assert.deepEqual([...body.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)].map(match => match[1]), [copy.heading]);
         assert.doesNotMatch(body, /about-legal-folio/);
