@@ -92,7 +92,7 @@ export default function LegalProblemDetail() {
   const whatsappUrl = `https://wa.me/966594850247?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
-    <ServicePresentation related={relatedMatters.length > 0} id="legal-problem-page">
+    <ServicePresentation id="legal-problem-page">
       <SEOHead
         title={title}
         description={description}

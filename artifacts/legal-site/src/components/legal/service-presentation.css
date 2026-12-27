@@ -1,6 +1,4 @@
 .practice-page {
-  --chapter-header: 81px;
-  --slide: calc(100svh - var(--chapter-header));
   --ink: #0a3028;
   --paper: #faf8f1;
   --muted: #405b52;
@@ -18,7 +16,7 @@
 .practice-page[dir=rtl] { --type: var(--app-font-sans); --wash: 270deg; }
 .practice-shell { margin-inline: var(--edge); }
 .practice-page :is(a,button):focus-visible { outline: 3px solid #c49344; outline-offset: 4px; }
-.public-readable-site .practice-page :is([id],a) { scroll-margin-top: var(--chapter-header); }
+.public-readable-site .practice-page :is([id],a) { scroll-margin-top: 81px; }
 .practice-page :is(h1,h2) { font: 500 clamp(2rem,3.2vw,3rem)/1.17 var(--type); letter-spacing: -.03em; text-wrap: balance; }
 .practice-page[dir=rtl] :is(h1,h2) { letter-spacing: 0; line-height: 1.42; font-weight: 700; }
 .practice-page svg { flex: none; }
@@ -97,20 +95,8 @@
 .practice-page .latest-content__inner { width: auto; margin-inline: var(--edge); }
 .practice-page .latest-content__card { border-radius: 2px; box-shadow: none; }
 @media (prefers-reduced-motion: no-preference) {
-  html:has(.practice-page[data-motion=on]) { scroll-behavior: smooth; }
-  [data-motion=on] .practice-cover__image { animation: practice-photo 1.3s cubic-bezier(.22,.65,.25,1) both; }
-  [data-motion=on] .practice-cover__copy { animation: practice-intro .75s cubic-bezier(.2,.65,.28,1) both; }
-  @supports (animation-timeline: view()) {
-    .practice-page[data-motion=on] :is(.legal-experience-content > section, .legal-experience-closing, .practice-options, .urgent-request, .practice-related, #service-reading) > * {
-      animation: practice-slide linear;
-      animation-timeline: view();
-      animation-range: entry 0% entry 45%;
-    }
-  }
+  html:has(.practice-page) { scroll-behavior: smooth; }
 }
-@keyframes practice-slide { from { translate: 0 2.4rem; opacity: .55; } }
-@keyframes practice-photo { from { scale: 1.07; opacity: .55; } }
-@keyframes practice-intro { from { opacity: .25; translate: 0 1.6rem; } }
 @media(max-width: 1080px) {
   .practice-options:not([data-region=sa]) { grid-template-columns: 1.5fr 1fr; gap: .65rem 3rem; }
 }
@@ -136,14 +122,6 @@
   body:has(.practice-page) .counselo-wa-widget { bottom: max(10px, env(safe-area-inset-bottom, 0px)); }
 }
 
-/* Follow the homepage's full-height composition, allowing long legal text to grow. */
-.practice-page :is(.practice-cover, #consultation-options, .legal-experience-content > section, .legal-experience-closing, .practice-related, #service-reading) {
-  min-height: var(--slide);
-  align-content: center;
-}
-.practice-cover { display: flex; flex-direction: column; }
-.practice-cover .practice-shell { display: flex; flex-direction: column; flex: 1; }
-.practice-cover .practice-cover__copy { margin-block: auto; }
 .practice-options__heading { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 1.4rem; justify-content: space-between; align-items: center; padding-bottom: 2rem; margin-bottom: 2.5rem; border-bottom: 1px solid #bdab82; }
 .practice-options .practice-options__heading h2 { font-size: clamp(2.5rem,4.25vw,4.3rem); }
 .practice-options .practice-book { color: var(--ink); border: 1px solid #8e9f95; background: transparent; }
@@ -151,33 +129,21 @@
 .practice-page .practice-options .saudi-consultation-price .saudi-consultation-price-scope,
 .practice-page .practice-options .saudi-consultation-price .saudi-discussion-note { font-size: clamp(1rem,1.3vw,1.2rem); }
 .practice-page #service-reading { background: #f1f0e8; }
-.practice-page .chapter-index:has(:is([href="#consultation-options"],[href="#service-overview"],[href="#service-coverage"],[href="#service-issues"],[href="#related-matters"],[href="#service-reading"])[aria-current]) a::before { background: var(--ink); }
-.practice-page .chapter-index:has(:is([href="#consultation-options"],[href="#service-overview"],[href="#service-coverage"],[href="#service-issues"],[href="#related-matters"],[href="#service-reading"])[aria-current]) a::after { border-color: #865e1d; }
-.practice-page .chapter-index a { scroll-margin-top: 0; }
 .practice-page .legal-experience-closing__copy h2 { font-size: clamp(2.6rem,4.8vw,4.9rem); }
 .practice-page .legal-experience-closing p { font-size: clamp(1rem,1.35vw,1.25rem); }
 .practice-page .legal-experience-closing .legal-experience-closing__note { font-size: 1rem; }
-@media (pointer: coarse) {
-  html:has(.practice-page[data-motion=on]) { scroll-snap-type: y mandatory; }
-  .practice-page[data-motion=on] :is(.practice-cover,#consultation-options,.legal-experience-content > section,.legal-experience-closing,.practice-related,#service-reading,.urgent-jurisdictions),
-  body:has(.practice-page[data-motion=on]) footer { scroll-snap-align: start; scroll-snap-stop: always; scroll-margin-top: 81px; }
-}
 @media(max-width: 1100px) {
   .practice-page { --edge: 6.5%; }
   .practice-cover__copy { width: 60%; }
 }
 @media(max-width: 899px) {
-  .practice-page .practice-cover .practice-shell { padding-top: 3.5rem; }
   .practice-page .practice-cover h1 { font-size: clamp(2.4rem,5.25vw,3.4rem); }
   .practice-page .practice-cover .site-breadcrumbs { max-width: 100%; }
-  .practice-page .chapter-index:has([aria-current]) a[aria-current]::before { background: #edbd65; }
-  .practice-page .chapter-index a { min-width: 0; }
-  .practice-page .chapter-index .motion-toggle { width: 36px; height: 36px; margin-top: .4rem; }
 }
 @media(max-width: 740px) {
-  .practice-cover__image { height: max(285px,44svh); width: 100%; object-position: 66% 45%; }
-  .practice-cover::before { background: linear-gradient(0deg,#061f1c 0%,#061f1cd9 12%,transparent 44%,#061f1caa 81%,#061f1cf5) top / 100% max(285px,44svh) no-repeat; }
-  .practice-cover .practice-cover__copy { width: 100%; margin-block: auto 0; padding-block: max(10rem,calc(44svh - 8rem)) clamp(2rem,6svh,4rem); }
+  .practice-cover__image { height: clamp(285px,66vw,410px); width: 100%; object-position: 66% 45%; }
+  .practice-cover::before { background: linear-gradient(0deg,#061f1c 0%,#061f1cd9 12%,transparent 44%,#061f1caa 81%,#061f1cf5) top / 100% clamp(285px,66vw,410px) no-repeat; }
+  .practice-cover .practice-cover__copy { width: 100%; padding-block: clamp(10.75rem,34vw,15rem) 2.1rem; }
   .practice-page .practice-cover h1 { font-size: clamp(2.1rem,9.7vw,3.2rem); }
   .practice-page .legal-experience-closing__copy h2 { font-size: clamp(2rem,8.7vw,3rem); }
   .practice-options__heading { margin-bottom: 1.6rem; padding-bottom: 1.5rem; gap: 1rem; }

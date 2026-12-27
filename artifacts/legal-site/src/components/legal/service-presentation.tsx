@@ -1,11 +1,8 @@
-import { useMemo, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { ArrowDown } from "lucide-react";
-import { useLocation } from "wouter";
 import { getServiceDefinition, type SiteCrumb } from "@workspace/api-zod/browser";
 import { useRegion } from "@/contexts/RegionContext";
 import { SiteBreadcrumbs } from "@/components/seo/site-breadcrumbs";
-import { ChapterNavigation, type Chapter } from "@/components/home/chapter-navigation";
-import { usePresentationMotion } from "@/components/home/presentation-motion";
 import "./service-presentation.css";
 
 function coverArt(topic: string, saudi: boolean) {
@@ -63,34 +60,9 @@ export function ServiceCover({ service, trail, title, summary, issues, children 
   </div>;
 }
 
-type PresentationProps = {
-  children: ReactNode;
-  issues?: boolean;
-  related?: boolean;
-  urgent?: boolean;
-  id?: string;
-};
-
-export function ServicePresentation({ children, issues, related, urgent, id }: PresentationProps) {
+export function ServicePresentation({ children, id }: { children: ReactNode; id?: string }) {
   const { lang } = useRegion();
-  const [location] = useLocation();
-  const { enabled, toggle } = usePresentationMotion();
-  const chapters = useMemo(() => {
-    const items: Chapter[] = [
-      ["service-start", "Service", "الخدمة"],
-      urgent ? ["consultation-options", "Urgent request", "طلب عاجل"] : ["consultation-options", "Consultation fees", "أتعاب الاستشارة"],
-      ["service-overview", "Overview", "نظرة عامة"],
-      ["service-coverage", "What we cover", "نطاق الخدمة"],
-      ["service-legal-checks", "Why CounselO", "لماذا كاونسلو؟"],
-    ];
-    if (issues) items.push(["service-issues", "Legal issues", "المسائل القانونية"]);
-    if (related) items.push(["related-matters", "Related issues", "مسائل ذات صلة"]);
-    items.push(["service-contact", "Contact", "التواصل"]);
-    if (!urgent) items.push(["service-reading", "Related reading", "قراءات ذات صلة"]);
-    return items;
-  }, [issues, related, urgent]);
-  return <div className="practice-page" id={id} data-motion={enabled ? "on" : "off"} dir={lang === "ar" ? "rtl" : "ltr"}>
-    <ChapterNavigation key={location} chapters={chapters} isArabic={lang === "ar"} enabled={enabled} toggle={toggle} />
+  return <div className="practice-page" id={id} dir={lang === "ar" ? "rtl" : "ltr"}>
     {children}
   </div>;
 }

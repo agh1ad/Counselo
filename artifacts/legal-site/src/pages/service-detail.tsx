@@ -161,7 +161,7 @@ export default function ServiceDetail() {
   if (consultationPrice) schemas.push(consultationSchema(consultationPrice, isRTL, canonicalUrlFull, serviceContactHref, data.title));
 
   return (
-    <ServicePresentation issues={problemPages.length > 0}>
+    <ServicePresentation>
       <SEOHead
         title={seoTitle}
         description={seoDesc}

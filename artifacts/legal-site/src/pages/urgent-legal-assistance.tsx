@@ -68,7 +68,7 @@ export default function UrgentLegalAssistance() {
   pageCopy.invitation = isRTL ? "تواصل مع فريقنا لتقييم المستند المطلوب وموعده بسرعة. تشمل الخدمة العاجلة بهدف التسليم خلال ثلاث ساعات المستند أو مراجعة العقد القائم المتفق عليها. وإذا احتجت إلى الإيداع لدى المحكمة أو حضور الجلسات أو متابعة المواعيد، يتولى محامو فريقنا المرخصون محلياً ذلك بعد الاتفاق معك على النطاق والأتعاب والوقت اللازم." : "Contact our team for a prompt assessment of the document and deadline. The three-hour urgent package covers the agreed document or review of an existing contract. If you need court filing, hearing attendance or deadline management, our locally licensed team lawyers handle that work after we agree its scope, fees and timing with you.";
   const contactHref = regional ? `${regionalContactPath(region, isRTL ? "ar" : "en")}&service=urgent-legal-assistance#consultation-request` : contacts.email;
 
-  return <ServicePresentation urgent>
+  return <ServicePresentation>
     <Helmet>{regional && <meta name="geo.region" content={{ sa: "SA", syr: "SY", uae: "AE" }[region]} />}</Helmet>
     <SEOHead title={regionalSearch?.title ?? (isRTL ? "صياغة مذكرات قانونية ومراجعة عقود عاجلة" : "Urgent legal drafting and contract review")} description={description} canonical={path} noRegionPrefix
       contentLanguage={lang} regionalLanguageAlternates={alternates}

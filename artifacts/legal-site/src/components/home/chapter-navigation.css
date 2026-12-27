@@ -1,4 +1,4 @@
-:is(.chapters,.practice-page) .chapter-index {
+.chapters .chapter-index {
   position: fixed;
   top: 50%;
   inset-inline-end: 1.3vw;
@@ -6,7 +6,7 @@
   display: grid;
   z-index: 10;
 }
-:is(.chapters,.practice-page) .chapter-index a { position: relative; display: grid; width: 42px; height: 38px; place-items: center; }
+.chapters .chapter-index a { position: relative; display: grid; width: 42px; height: 38px; place-items: center; }
 .chapter-index a::before, .chapter-index a::after {
   content: ""; position: absolute; width: 7px; height: 7px; border-radius: 50%;
   background: #fff9ee; box-shadow: 0 0 0 1px #142d2566, 0 1px 5px #061a1666;
@@ -22,34 +22,34 @@
 .chapter-index a:is(:hover,:focus-visible) span { opacity: 1; }
 
 @media (max-width: 1100px) {
-  :is(.chapters,.practice-page) .chapter-index { inset-inline-end: .3vw; }
+  .chapters .chapter-index { inset-inline-end: .3vw; }
 }
 @media (max-width: 899px) {
-  :is(.chapters,.practice-page) .chapter-index {
+  .chapters .chapter-index {
     display: flex; inset: var(--chapter-header) 0 auto; transform: none;
     height: 3px; gap: 2px;
   }
-  :is(.chapters,.practice-page) .chapter-index a { flex: 1; height: 3px; align-items: start; pointer-events: none; }
-  :is(.chapters,.practice-page) .chapter-index a::before, :is(.chapters,.practice-page) .chapter-index a[aria-current]::before {
+  .chapters .chapter-index a { flex: 1; height: 3px; align-items: start; pointer-events: none; }
+  .chapters .chapter-index a::before, .chapters .chapter-index a[aria-current]::before {
     border-radius: 0; width: 100%; height: 3px; background: #9f967d66; box-shadow: none;
   }
-  :is(.chapters,.practice-page) .chapter-index a[aria-current]::before { background: #efbc62; }
-  :is(.chapters,.practice-page) .chapter-index a::after { display: none; }
-  :is(.chapters,.practice-page) .chapter-index a span { inset: 4px auto auto; }
-  :is(.chapters,.practice-page) .chapter-index a:first-child span { inset-inline-start: 0; }
-  :is(.chapters,.practice-page) .chapter-index a:last-child span { inset-inline-end: 0; }
-  :is(.chapters,.practice-page) .chapter-index a:not(:focus-visible) span { opacity: 0; }
-  :is(.chapters,.practice-page) .chapter-index a:focus-visible { pointer-events: auto; }
+  .chapters .chapter-index a[aria-current]::before { background: #efbc62; }
+  .chapters .chapter-index a::after { display: none; }
+  .chapters .chapter-index a span { inset: 4px auto auto; }
+  .chapters .chapter-index a:first-child span { inset-inline-start: 0; }
+  .chapters .chapter-index a:last-child span { inset-inline-end: 0; }
+  .chapters .chapter-index a:not(:focus-visible) span { opacity: 0; }
+  .chapters .chapter-index a:focus-visible { pointer-events: auto; }
 }
-:is(.chapters,.practice-page) .motion-toggle {
+.chapters .motion-toggle {
   width: 38px; height: 38px; display: grid; place-items: center; margin: .7rem auto 0;
   background: #092d27; color: #ffda93; border: 1px solid #dfc18399; border-radius: 50%; cursor: pointer;
 }
-:is(.chapters,.practice-page) .motion-toggle:hover { background: #174b40; }
+.chapters .motion-toggle:hover { background: #174b40; }
 @media (max-width: 899px) {
-  :is(.chapters,.practice-page) .motion-toggle { position: absolute; inset-inline-start: 1rem; top: .25rem; }
-  :is(.chapters,.practice-page) .chapter-index:not(:has(a:first-child[aria-current])) .motion-toggle { display: none; }
-  :is(.chapters,.practice-page) .chapter-index:has(a:first-child[aria-current]) .motion-toggle:focus-visible { outline-offset: 1px; }
+  .chapters .motion-toggle { position: absolute; inset-inline-start: 1rem; top: .25rem; }
+  .chapters .chapter-index:not(:has(a:first-child[aria-current])) .motion-toggle { display: none; }
+  .chapters .chapter-index:has(a:first-child[aria-current]) .motion-toggle:focus-visible { outline-offset: 1px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .chapter-index a::after, .chapter-index a span { transition: opacity .25s ease; }

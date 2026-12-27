@@ -21,6 +21,7 @@ function renderTrail(Component: ComponentType, pattern: string, paths: string[])
       createElement(QueryClientProvider, { client: new QueryClient() }, createElement(HelmetProvider, {}, route)),
     }) })));
   if (paths.length > 2 || path.endsWith("/urgent-legal-assistance")) {
+    assert.doesNotMatch(html, /class="(?:chapter-index|motion-toggle)"/, path);
     const cover = html.match(/<img [^>]*class="practice-cover__image"[^>]*>/)?.[0];
     assert.ok(cover, path);
     const images = cover.match(/\/images\/optimized\/[a-z-]+-\d+\.webp/g) ?? [];
