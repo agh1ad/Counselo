@@ -173,7 +173,7 @@
   .global-about-page .about-hero::before {
     background: linear-gradient(0deg,#061d19 1%,#061d19ab 23%,transparent 56%),linear-gradient(180deg,#041711b8,transparent 35%);
   }
-  .global-about-page .about-hero .site-breadcrumbs { padding: 1rem 0; padding-inline-start: 3rem; font-size: .78rem; color: white; text-shadow: 0 1px 4px #000; }
+  .global-about-page .about-hero .site-breadcrumbs { padding: 1rem 0; font-size: .78rem; color: white; text-shadow: 0 1px 4px #000; }
   .about-hero__copy { padding-block: clamp(153px,25svh,260px) 1.5rem; }
   .global-about-page .about-hero h1 { font-size: clamp(2.42rem,11.2vw,4rem); }
   .global-about-page[dir=rtl] .about-hero h1 { font-size: clamp(2rem,8.8vw,3.5rem); }

@@ -189,7 +189,7 @@ html:has(.chapters[data-motion=on]) { scroll-behavior: smooth !important; }
 
   /* Keep the whole reading area opaque, including oversized chapters. */
   @keyframes chapter-fade {
-    entry 0%, exit 100% { opacity: .8; }
-    entry 36%, exit 64% { opacity: 1; }
+    entry 0%, exit 100% { opacity: .68; }
+    entry 68%, exit 32% { opacity: 1; }
   }
 }
