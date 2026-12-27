@@ -27,8 +27,8 @@ function rememberPromptDismissal() {
 export function WhatsAppFloat() {
   const [location] = useLocation();
   const isHomepage = location === "/" || location === "/ar";
-  const isDirectory = /^\/(sa|syr|uae)\/(?:ar\/)?services\/?$/.test(location);
-  const suppressPrompt = isHomepage || isDirectory;
+  const isService = /^\/(?:ar\/)?urgent-legal-assistance\/?$|^\/(sa|syr|uae)\/(?:ar\/)?services(?:\/|$)/.test(location);
+  const suppressPrompt = isHomepage || isService;
   const [promptVisible, setPromptVisible] = useState(false);
   const buttonRef = useRef<HTMLAnchorElement>(null);
   const { region, lang, isSharedPath } = useRegion();

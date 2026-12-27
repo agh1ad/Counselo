@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import { Link } from "wouter";
-import { ArrowRight, UsersRound, MonitorSmartphone, Languages, ShieldCheck, ClipboardCheck, MessagesSquare, MessageCircle } from "lucide-react";
+import { ArrowRight, Phone, Mail, UsersRound, MonitorSmartphone, Languages, ShieldCheck, ClipboardCheck, MessagesSquare, MessageCircle } from "lucide-react";
 import { CONSULTATION_SCOPE, type Region } from "@workspace/api-zod/browser";
 import { saudiMatterSearch } from "@/lib/saudi-matter-search";
 import { saudiServiceExample } from "@/lib/saudi-service-examples";
@@ -81,7 +81,7 @@ export function ServiceExperience({ copy: c, isArabic, region, service, contactH
         {c.contact}<ArrowRight size={18} aria-hidden="true" />
       </ContactLink>
     </section>
-    <section aria-labelledby="service-covers-heading" className="legal-experience-coverage">
+    <section id="service-coverage" aria-labelledby="service-covers-heading" className="legal-experience-coverage">
       <h2 id="service-covers-heading">{c.coverageTitle}</h2>
       {c.coverageIntro && <p>{c.coverageIntro}</p>}
       <ul className="legal-experience-coverage__grid speakable-covers">{c.coverage.map(item => <li key={item.title}>
@@ -90,7 +90,7 @@ export function ServiceExperience({ copy: c, isArabic, region, service, contactH
       {officialReference && <p className="mt-4">{isArabic ? "للاطلاع على المرجع الرسمي، راجع " : "For the official guidance, see "}<a className="underline underline-offset-4" href={officialReference.href}>{officialReference[lang]}</a>.</p>}
     </section>
     <CounselOFeatures isArabic={isArabic} fixedConsultation={service !== "urgent-legal-assistance"} />
-    {problems.length > 0 && <section className="legal-experience-problems" aria-labelledby="common-problems-heading">
+    {problems.length > 0 && <section id="service-issues" className="legal-experience-problems" aria-labelledby="common-problems-heading">
       <h2 id="common-problems-heading">{family ? familyCopy.problemsTitle : isArabic ? "اختر المسألة التي تحتاج إلى المساعدة فيها" : "Find support for your specific issue"}</h2>
       <p>{family ? familyCopy.problemsIntro : isArabic ? "استكشف نطاق المراجعة القانونية لكل مسألة، واعرض ملفك على فريقنا للحصول على مشورة مخصصة." : "Explore the legal review available for each issue, then bring your matter to our team for advice tailored to your position."}</p>
       {family ? <div className="legal-experience-problems__grid">{groups.map((group, index) => <div className="legal-experience-problems__group" key={familyCopy.problemGroups[index]}>
@@ -117,5 +117,9 @@ export function ServiceContact({ copy: c, isArabic, region, contactHref, whatsap
       </a>
     </div>
     <p className="legal-experience-closing__note">{contactHref.includes("consultation=") ? CONSULTATION_SCOPE[isArabic ? "ar" : "en"] : shared.contactNote}</p>
+    <div className="legal-experience-direct">
+      <a href="tel:+966594850247"><Phone size={17} aria-hidden="true" /><bdi dir="ltr">+966 59 485 0247</bdi></a>
+      <a href="mailto:info@counselo-legal.com"><Mail size={17} aria-hidden="true" /><bdi>info@counselo-legal.com</bdi></a>
+    </div>
   </section>;
 }

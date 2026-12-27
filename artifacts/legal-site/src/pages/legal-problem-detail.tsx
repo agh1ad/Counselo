@@ -5,10 +5,10 @@ import { problemContentDescription } from "@/lib/problem-content-quality";
 import { serviceSearchCopy } from "@/lib/search-intent-copy";
 import { saudiMatterSearch } from "@/lib/saudi-matter-search";
 import { Link, Redirect, useParams } from "wouter";
-import { Mail, MessageSquareText, Phone, ShieldCheck } from "lucide-react";
+import { MessageSquareText, Phone } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useRegion } from "@/contexts/RegionContext";
-import { SiteBreadcrumbs } from "@/components/seo/site-breadcrumbs";
+import { ServiceCover, ServicePresentation } from "@/components/legal/service-presentation";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { LatestContentCarousels } from "@/components/content/latest-content-carousels";
 import { LEGAL_PROBLEM_REDIRECTS, getLegalProblemLanguageAlternates, getLegalProblemPage, getTopicalLegalProblemPages, legalProblemPath } from "@/lib/legal-problem-pages";
@@ -92,8 +92,8 @@ export default function LegalProblemDetail() {
   const whatsappUrl = `https://wa.me/966594850247?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
-    <div className="counselo-editorial-page service-brief-page service-reading-page legal-experience-page w-full bg-background min-h-screen" id="legal-problem-page">
-      <SEOHead heroArtwork="gold"
+    <ServicePresentation related={relatedMatters.length > 0} id="legal-problem-page">
+      <SEOHead
         title={title}
         description={description}
         preferPageMetadata
@@ -132,69 +132,39 @@ export default function LegalProblemDetail() {
       />
 
       <section className="service-detail-hero">
-        <div className="premium-content-shell relative z-10 py-14 lg:py-20">
-          <SiteBreadcrumbs trail={trail} lang={lang} className="mb-9 text-white/80" />
-          <div className="max-w-5xl">
-            <p className="mb-5 text-sm uppercase tracking-[0.18em] text-[#d5ae5d]">{parentTitle}</p>
-            <h1 className="mb-6 max-w-5xl font-serif text-5xl font-medium leading-[1.02] tracking-[-0.035em] text-white lg:text-7xl">{topicWithCountry}</h1>
-            <div className="mb-6 h-px w-20 bg-[#d5ae5d]" />
-            <p className="mb-7 max-w-3xl font-serif text-xl italic leading-relaxed text-white/72 lg:text-2xl">{pageCopy.hero}</p>
-            {matterSearch?.next && <p className="mb-6"><Link href={`${regionPrefix}/services/${matterSearch.next}`} className="text-white underline underline-offset-4">{matterSearch.link}</Link></p>}
-            {consultationPrice && <ConsultationPriceCard price={consultationPrice} isArabic={isRTL} />}
-            {region === "sa" ? <SaudiDiscussionLink href={legalSupportHref} isArabic={isRTL} position="problem-hero" /> : <>
-              <div className="flex flex-wrap gap-4">
-                <Link href={serviceContactHref} data-cta="contact" data-conversion-position="problem-hero" data-region={region} data-lang={isRTL ? "ar" : "en"} className="inline-flex items-center gap-2 bg-[#d5ae5d] px-5 py-3 font-bold text-[#0d3e2a] transition-colors hover:bg-[#e0bd73]">
-                  <MessageSquareText size={18} /> {consultationPrice ? (isRTL ? "اطلب استشارتك أونلاين" : "Request your online consultation") : (isRTL ? "أرسل المسألة للمراجعة" : "Send your matter for review")}
-                </Link>
-                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" data-cta="whatsapp" data-conversion-position="problem-hero" data-region={region} data-lang={isRTL ? "ar" : "en"} className="inline-flex items-center gap-2 border border-white/45 px-5 py-3 font-semibold text-white transition-colors hover:bg-white/10">
-                  <Phone size={18} /> WhatsApp
-                </a>
-              </div>
-              <p className="mt-4 max-w-3xl text-xs leading-5 text-white/58">{consultationPrice ? (isRTL ? "أرسل تفاصيل مسألتك والمستندات ذات الصلة وأي موعد قريب لبدء استشارتك بالسعر المعلن." : "Send your matter details, relevant documents and any approaching deadline to start your consultation at the published fee.") : (isRTL ? "اذكر الدولة وأي ميعاد قريب والنتيجة المطلوبة. نؤكد النطاق والرسوم قبل بدء العمل المدفوع." : "State the jurisdiction, any urgent date and the outcome you need. Scope and fee are confirmed before paid work begins.")}</p>
-            </>}
+        <ServiceCover service={id} trail={trail} title={topicWithCountry} summary={pageCopy.hero}>
+          {matterSearch?.next && <Link className="practice-next" href={`${regionPrefix}/services/${matterSearch.next}`}>{matterSearch.link}</Link>}
+        </ServiceCover>
+        <div id="consultation-options" className="practice-options practice-shell" data-region={region}>
+          <div className="practice-options__heading">
+            <h2>{isRTL ? "خيارات الاستشارة" : "Consultation options"}</h2>
+            {region === "sa" && consultationPrice && <Link className="practice-book" href={serviceContactHref} data-cta="contact" data-region={region} data-lang={lang} data-conversion-position="service-written">
+              {isRTL ? "اطلب استشارة مكتوبة" : "Request written advice"}
+            </Link>}
           </div>
+          {consultationPrice && <ConsultationPriceCard price={consultationPrice} isArabic={isRTL} />}
+          {region === "sa" ? <SaudiDiscussionLink href={legalSupportHref} isArabic={isRTL} position="problem-hero" /> : <>
+            <div className="practice-actions">
+              <Link href={serviceContactHref} data-cta="contact" data-conversion-position="problem-hero" data-region={region} data-lang={isRTL ? "ar" : "en"} className="inline-flex items-center gap-2 bg-[#d5ae5d] px-5 py-3 font-bold text-[#0d3e2a] transition-colors hover:bg-[#e0bd73]">
+                <MessageSquareText size={18} /> {consultationPrice ? (isRTL ? "اطلب استشارتك أونلاين" : "Request your online consultation") : (isRTL ? "أرسل المسألة للمراجعة" : "Send your matter for review")}
+              </Link>
+              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" data-cta="whatsapp" data-conversion-position="problem-hero" data-region={region} data-lang={isRTL ? "ar" : "en"} className="inline-flex items-center gap-2 border border-white/45 px-5 py-3 font-semibold text-white transition-colors hover:bg-white/10">
+                <Phone size={18} /> WhatsApp
+              </a>
+            </div>
+            <p className="practice-instructions">{consultationPrice ? (isRTL ? "أرسل تفاصيل مسألتك والمستندات ذات الصلة وأي موعد قريب لبدء استشارتك بالسعر المعلن." : "Send your matter details, relevant documents and any approaching deadline to start your consultation at the published fee.") : (isRTL ? "اذكر الدولة وأي ميعاد قريب والنتيجة المطلوبة. نؤكد النطاق والرسوم قبل بدء العمل المدفوع." : "State the jurisdiction, any urgent date and the outcome you need. Scope and fee are confirmed before paid work begins.")}</p>
+          </>}
         </div>
       </section>
-
-      <div className="premium-content-shell saudi-service-body py-12 lg:py-16">
-        <div className="saudi-service-layout grid gap-12 lg:grid-cols-12 xl:gap-16">
-          <div className="saudi-service-main lg:col-span-8 xl:col-span-9">
-            <ServiceExperience copy={pageCopy} isArabic={isRTL} region={region} service={id} contactHref={legalSupportHref} officialReference={region === "sa" ? (directAnswer?.sources[0] ?? sourceGuidance[0]?.sources[0]) : undefined} />
-            {relatedMatters.length > 0 && <nav className="mb-10" aria-labelledby="related-matters-heading">
-              <h2 id="related-matters-heading" className="mb-3 text-xl font-bold">{isRTL ? "مسائل ذات صلة" : "Related legal issues"}</h2>
-              <ul className="list-disc ms-5 space-y-2">{relatedMatters.map(matter => <li key={`${matter.parentServiceSlug}/${matter.slug}`}>
-                <Link className="text-primary underline underline-offset-4" href={legalProblemPath(region, isRTL ? "ar" : "en", matter.parentServiceSlug, matter.slug)}>{saudiMatterSearch(region, matter.parentServiceSlug, matter.slug, isRTL ? "ar" : "en")?.label ?? (isRTL ? matter.titleAr : matter.titleEn)}</Link>
-              </li>)}</ul>
-            </nav>}
-            <ServiceContact copy={pageCopy} isArabic={isRTL} region={region} contactHref={legalSupportHref} whatsappHref={legalSupportWhatsappUrl} />
-          </div>
-
-          <aside className="hidden lg:block lg:col-span-4 xl:col-span-3">
-            <div className="service-consultation-panel sticky top-36 overflow-hidden bg-[#0d4a31] p-7 text-white shadow-[0_24px_65px_rgba(13,74,49,0.18)] lg:p-8">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#d5ae5d]">{isRTL ? "مراجعة قانونية محددة" : "Matter-specific legal review"}</p>
-              <h2 className="mb-4 font-serif text-3xl font-semibold leading-tight text-white">{isRTL ? `استشارة ${subject}` : `${subject} consultation`}</h2>
-              <div className="mb-6 h-px w-14 bg-[#d5ae5d]" />
-              {consultationPrice && <p className="text-xl font-bold"><bdi>{consultationPriceLabel(consultationPrice, isRTL)}</bdi><span className="mt-1 block text-sm font-medium">{isRTL ? "للاستشارة المكتوبة أونلاين" : "For the written online consultation"}</span></p>}
-              <p className="mb-7 leading-relaxed text-white/68">
-                {consultationPrice ? (isRTL ? "نراجع الوقائع والمستندات ونقدم استشارة مهنية مكتوبة ومفصلة بشأن مسألتك بالسعر المعلن." : "We review the facts and documents and deliver detailed professional written advice on your matter at the published fee.") : (isRTL ? "نراجع الوقائع والمستندات ونحدد النطاق والرسوم والمخرج قبل بدء العمل المدفوع." : "We review the facts and documents, then confirm scope, fee and deliverable before paid work begins.")}
-              </p>
-              <ul className="mb-7 space-y-3 border-y border-white/12 py-5 text-sm text-white/82">
-                <li className="flex items-center gap-3"><MessageSquareText className="h-4 w-4 text-[#d5ae5d]" />{isRTL ? "مخرج مكتوب عبر واتساب أو البريد" : "Written deliverable via WhatsApp or email"}</li>
-                <li className="flex items-center gap-3"><ShieldCheck className="h-4 w-4 text-[#d5ae5d]" />{consultationPrice ? (isRTL ? "المناقشة والأسئلة ضمن موضوع الاستشارة مشمولة" : "Discussion and questions on the consultation topic included") : (isRTL ? "النطاق والرسوم قبل العمل" : "Scope and fee confirmed first")}</li>
-              </ul>
-              <Link href={serviceContactHref} data-cta="contact" data-conversion-position="problem-sidebar" data-region={region} data-lang={isRTL ? "ar" : "en"} className="block w-full bg-[#d5ae5d] px-5 py-4 text-center font-bold text-[#0d3e2a] transition-colors hover:bg-[#e0bd73]">
-                {consultationPrice ? (isRTL ? "اطلب استشارتك أونلاين" : "Request your online consultation") : (isRTL ? "اطلب مراجعة قانونية" : "Request a legal review")}
-              </Link>
-              <div className="mt-6 space-y-3 border-t border-white/12 pt-6 text-sm text-white/80">
-                <a href="tel:+966594850247" className="flex items-center gap-3"><Phone className="h-4 w-4 text-[#d5ae5d]" /><span dir="ltr">+966 59 485 0247</span></a>
-                <a href="mailto:info@counselo-legal.com" className="flex items-center gap-3"><Mail className="h-4 w-4 text-[#d5ae5d]" />info@counselo-legal.com</a>
-              </div>
-            </div>
-          </aside>
-        </div>
-      </div>
-
-      <LatestContentCarousels isArabic={isRTL} region={region} serviceSlug={id} />
-    </div>
+      <ServiceExperience copy={pageCopy} isArabic={isRTL} region={region} service={id} contactHref={legalSupportHref} officialReference={region === "sa" ? (directAnswer?.sources[0] ?? sourceGuidance[0]?.sources[0]) : undefined} />
+      {relatedMatters.length > 0 && <nav className="practice-related practice-shell" id="related-matters" aria-labelledby="related-matters-heading">
+        <h2 id="related-matters-heading" className="mb-3 text-xl font-bold">{isRTL ? "مسائل ذات صلة" : "Related legal issues"}</h2>
+        <ul className="list-disc ms-5 space-y-2">{relatedMatters.map(matter => <li key={`${matter.parentServiceSlug}/${matter.slug}`}>
+          <Link className="text-primary underline underline-offset-4" href={legalProblemPath(region, isRTL ? "ar" : "en", matter.parentServiceSlug, matter.slug)}>{saudiMatterSearch(region, matter.parentServiceSlug, matter.slug, isRTL ? "ar" : "en")?.label ?? (isRTL ? matter.titleAr : matter.titleEn)}</Link>
+        </li>)}</ul>
+      </nav>}
+      <ServiceContact copy={pageCopy} isArabic={isRTL} region={region} contactHref={legalSupportHref} whatsappHref={legalSupportWhatsappUrl} />
+      <div id="service-reading"><LatestContentCarousels isArabic={isRTL} region={region} serviceSlug={id} /></div>
+    </ServicePresentation>
   );
 }

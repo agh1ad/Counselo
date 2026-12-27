@@ -4,13 +4,13 @@ import { servicePageCopy } from "@/lib/experience-page-copy";
 import { serviceSearchCopy } from "@/lib/search-intent-copy";
 import { Helmet } from "react-helmet-async";
 import { Link, useLocation } from "wouter";
-import { ArrowRight, ArrowUpRight, Clock3, FileText, FilePenLine, MessageSquareText, Mail, MessageCircle, Globe2, ShieldCheck, ClipboardList, Copy, Check, Plus, BookOpen } from "lucide-react";
+import { ArrowUpRight, Clock3, Mail, MessageCircle } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useRegion } from "@/contexts/RegionContext";
-import { SiteBreadcrumbs } from "@/components/seo/site-breadcrumbs";
+import { ServiceCover, ServicePresentation } from "@/components/legal/service-presentation";
 import { SEOHead } from "@/components/seo/SEOHead";
-import { COUNSELO_ENTITY_IDS, buildHreflangLinks, getServicesForRegion } from "@workspace/api-zod/browser";
-import { urgentContactLinks, urgentCopy, saudiUrgentCopy, urgentJurisdictions, urgentPath } from "@/lib/urgent-legal-assistance";
+import { COUNSELO_ENTITY_IDS, buildHreflangLinks } from "@workspace/api-zod/browser";
+import { urgentContactLinks, saudiUrgentCopy, urgentJurisdictions, urgentPath } from "@/lib/urgent-legal-assistance";
 import "./urgent-legal-assistance.css";
 
 export default function UrgentLegalAssistance() {
@@ -68,7 +68,7 @@ export default function UrgentLegalAssistance() {
   pageCopy.invitation = isRTL ? "تواصل مع فريقنا لتقييم المستند المطلوب وموعده بسرعة. تشمل الخدمة العاجلة بهدف التسليم خلال ثلاث ساعات المستند أو مراجعة العقد القائم المتفق عليها. وإذا احتجت إلى الإيداع لدى المحكمة أو حضور الجلسات أو متابعة المواعيد، يتولى محامو فريقنا المرخصون محلياً ذلك بعد الاتفاق معك على النطاق والأتعاب والوقت اللازم." : "Contact our team for a prompt assessment of the document and deadline. The three-hour urgent package covers the agreed document or review of an existing contract. If you need court filing, hearing attendance or deadline management, our locally licensed team lawyers handle that work after we agree its scope, fees and timing with you.";
   const contactHref = regional ? `${regionalContactPath(region, isRTL ? "ar" : "en")}&service=urgent-legal-assistance#consultation-request` : contacts.email;
 
-  return <div className={`urgent-page service-reading-page legal-experience-page${regional && region === "sa" ? " saudi-reading-page" : ""}`} dir={isRTL ? "rtl" : "ltr"}>
+  return <ServicePresentation urgent>
     <Helmet>{regional && <meta name="geo.region" content={{ sa: "SA", syr: "SY", uae: "AE" }[region]} />}</Helmet>
     <SEOHead title={regionalSearch?.title ?? (isRTL ? "صياغة مذكرات قانونية ومراجعة عقود عاجلة" : "Urgent legal drafting and contract review")} description={description} canonical={path} noRegionPrefix
       contentLanguage={lang} regionalLanguageAlternates={alternates}
@@ -76,38 +76,27 @@ export default function UrgentLegalAssistance() {
       ogImageAlt={isRTL ? "كاونسلو — المساعدة القانونية العاجلة" : "CounselO Legal — Urgent Legal Assistance"}
       keywords={isRTL ? "مساعدة قانونية عاجلة، إعداد مذكرة قانونية، إعداد لائحة دعوى، تدقيق عقد، تدقيق اتفاقية" : "urgent legal assistance, urgent contract review, agreement review, legal memorandum, statement of claim"}
       schema={schema} />
-    <section className="urgent-hero">
-      <div className="urgent-shell">
-        <SiteBreadcrumbs trail={trail} lang={lang} className="urgent-breadcrumb" />
-        <div className="urgent-hero-grid">
-          <div className="urgent-hero-copy">
-            <p className="urgent-eyebrow"><Clock3 aria-hidden="true" />{c.eyebrow}</p>
-            <h1>{title}</h1>
-            <p className="urgent-intro">{saudiSearch?.summary ?? pageCopy.hero}</p>
-            {saudiSearch && <p className="urgent-delivery-condition">{isRTL
-              ? "المناقشة الأولى مجانية لتحديد المطلوب والأسئلة القانونية. نؤكد أتعاب المشورة أو الصياغة قبل البدء، ويتولى محامو كاونسلو المرخّصون في السعودية الإيداع والتمثيل وفق نطاق العمل المتفق عليه."
-              : "The initial discussion is free so we can identify your legal questions and the document you need. We agree fees before advising or drafting. CounselO’s Saudi-licensed lawyers handle filing and representation within the agreed scope."}</p>}
-            <div className="urgent-delivery-proposition"><span>{isRTL ? "هدف التسليم خلال" : "Target delivery within"}</span><strong>{isRTL ? "٣ ساعات" : "3 hours"}</strong></div>
-            <p className="urgent-delivery-condition">{isRTL ? "بعد قبول الطلب واكتمال المستندات وتأكيد السداد." : "After acceptance, complete documents and confirmed payment."}</p>
-            <a className="urgent-hero-explore" href="#service-covers-heading">{isRTL ? "اختر المساعدة التي تحتاجها" : "Find the assistance you need"}<ArrowRight aria-hidden="true" /></a>
-          </div>
-          <aside className="urgent-request-panel" aria-labelledby="urgent-request-title">
-            <div className="urgent-panel-symbol"><MessageSquareText aria-hidden="true" /></div>
-            <h2 id="urgent-request-title">{isRTL ? "لنبدأ بما تحتاجه الآن" : "Tell us what you need now"}</h2>
-            <p>{isRTL ? "المسألة، المستندات، والموعد المطلوب. نؤكد معك الخطوة التالية." : "Your matter, your documents, your deadline. We will confirm the next step with you."}</p>
-            <p className="urgent-availability">{c.availability}</p>
-            {actions}
-            <p className="urgent-request-note">{isRTL ? "إرسال الرسالة لا يعني قبول الطلب ولا يبدأ به هدف التسليم. نؤكد القبول والأتعاب والموعد قبل الدفع." : "Sending a message does not mean acceptance or start the delivery target. We confirm acceptance, fees and timing before payment."}</p>
-          </aside>
-        </div>
+    <ServiceCover service="urgent-legal-assistance" trail={trail} title={title} summary={saudiSearch?.summary ?? pageCopy.hero} />
+    <section className="urgent-request practice-shell" id="consultation-options" aria-labelledby="urgent-request-title">
+      <div>
+        <h2 id="urgent-request-title">{isRTL ? "لنبدأ بما تحتاجه الآن" : "Tell us what you need now"}</h2>
+        <p>{isRTL ? "المسألة، المستندات، والموعد المطلوب. نؤكد معك الخطوة التالية." : "Your matter, your documents, your deadline. We will confirm the next step with you."}</p>
+        {actions}
+        <p>{isRTL ? "إرسال الرسالة لا يعني قبول الطلب ولا يبدأ به هدف التسليم. نؤكد القبول والأتعاب والموعد قبل الدفع." : "Sending a message does not mean acceptance or start the delivery target. We confirm acceptance, fees and timing before payment."}</p>
       </div>
-    </section>
-    <div className="urgent-shell py-12 lg:py-16">
-      <ServiceExperience copy={pageCopy} isArabic={isRTL} region={region} service="urgent-legal-assistance" contactHref={contactHref} />
-      {!regional && <nav className="urgent-jurisdictions mb-10" aria-label={isRTL ? "اختر دولة المسألة" : "Choose the country for your matter"}>
+      <div>
+        <h2><Clock3 aria-hidden="true" />{isRTL ? "هدف التسليم خلال ٣ ساعات" : "Target delivery within 3 hours"}</h2>
+        <p>{isRTL ? "بعد قبول الطلب واكتمال المستندات وتأكيد السداد." : "After acceptance, complete documents and confirmed payment."}</p>
+        <p>{c.availability}</p>
+        {saudiSearch && <p>{isRTL
+          ? "المناقشة الأولى مجانية لتحديد المطلوب والأسئلة القانونية. نؤكد أتعاب المشورة أو الصياغة قبل البدء، ويتولى محامو كاونسلو المرخّصون في السعودية الإيداع والتمثيل وفق نطاق العمل المتفق عليه."
+          : "The initial discussion is free so we can identify your legal questions and the document you need. We agree fees before advising or drafting. CounselO’s Saudi-licensed lawyers handle filing and representation within the agreed scope."}</p>}
+      </div>
+      {!regional && <nav className="urgent-jurisdictions" aria-label={isRTL ? "اختر دولة المسألة" : "Choose the country for your matter"}>
         {(["sa", "syr", "uae"] as const).map(r => <Link key={r} href={urgentPath(isRTL, r)}><span>{urgentJurisdictions[r][lang][0]}</span><ArrowUpRight aria-hidden="true" /></Link>)}
       </nav>}
-      <ServiceContact copy={pageCopy} isArabic={isRTL} region={region} contactHref={contactHref} whatsappHref={contacts.whatsapp} />
-    </div>
-  </div>;
+    </section>
+    <ServiceExperience copy={pageCopy} isArabic={isRTL} region={region} service="urgent-legal-assistance" contactHref={contactHref} />
+    <ServiceContact copy={pageCopy} isArabic={isRTL} region={region} contactHref={contactHref} whatsappHref={contacts.whatsapp} />
+  </ServicePresentation>;
 }

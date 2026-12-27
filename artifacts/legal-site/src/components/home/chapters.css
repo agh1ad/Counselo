@@ -44,29 +44,6 @@ html:has(.chapters) { --chapter-header: 81px; }
 .chapters .chapter .home-button:hover { background: #fbe0a7; }
 .chapters .chapter .home-text-link { text-underline-offset: .4em; text-decoration-color: #bb9651; }
 .chapters :is(a,button,summary):focus-visible { outline: 3px solid #dfab45; outline-offset: 4px; box-shadow: 0 0 0 4px #092920; }
-.chapters .chapter-index {
-  position: fixed;
-  top: 50%;
-  inset-inline-end: 1.3vw;
-  transform: translateY(-50%);
-  display: grid;
-  z-index: 10;
-}
-.chapters .chapter-index a { position: relative; display: grid; width: 42px; height: 38px; place-items: center; }
-.chapter-index a::before, .chapter-index a::after {
-  content: ""; position: absolute; width: 7px; height: 7px; border-radius: 50%;
-  background: #fff9ee; box-shadow: 0 0 0 1px #142d2566, 0 1px 5px #061a1666;
-}
-.chapter-index a::after { width: 20px; height: 20px; border: 1px solid #ffdc97; background: transparent; opacity: 0; }
-.chapter-index a[aria-current]::after { opacity: 1; }
-.chapter-index a[aria-current]::before { background: #efbf69; }
-.chapter-index a span {
-  position: absolute; inset-inline-end: 100%; white-space: nowrap; color: white;
-  background: #092b24; padding: .45rem .85rem; border-radius: 3px; font-size: .85rem;
-  opacity: 0; pointer-events: none;
-}
-.chapter-index a:is(:hover,:focus-visible) span { opacity: 1; }
-
 .chapters .chapter-index:has([href="#services"][aria-current], [href="#matters"][aria-current]) a::before { background: var(--chapter-ink); }
 .chapters .chapter-index:has([href="#services"][aria-current], [href="#matters"][aria-current]) a::after { border-color: #795516; }
 
@@ -140,7 +117,6 @@ html:has(.chapters) { --chapter-header: 81px; }
 .chapters .home-contact-copy .home-text-link { margin-top: 1rem; color: var(--chapter-gold); }
 
 @media (max-width: 1100px) {
-  .chapters .chapter-index { inset-inline-end: .3vw; }
   .chapters .opening .chapter-image { object-position: 63% top; }
   .chapters .opening::before {
     background: linear-gradient(0deg,#041710eb, transparent 30%), linear-gradient(var(--wash),#061e19f5,#061e19ae 42%,transparent 85%);
@@ -158,21 +134,6 @@ html:has(.chapters) { --chapter-header: 81px; }
   .chapters .opening h1 { font-size: clamp(3.25rem,7vw,4rem); }
   .chapters .opening .chapter-image { object-position: 76% top; }
   .chapters .opening-body p { max-width: 53%; }
-  .chapters .chapter-index {
-    display: flex; inset: var(--chapter-header) 0 auto; transform: none;
-    height: 3px; gap: 2px;
-  }
-  .chapters .chapter-index a { flex: 1; height: 3px; align-items: start; pointer-events: none; }
-  .chapters .chapter-index a::before, .chapters .chapter-index a[aria-current]::before {
-    border-radius: 0; width: 100%; height: 3px; background: #9f967d66; box-shadow: none;
-  }
-  .chapters .chapter-index a[aria-current]::before { background: #efbc62; }
-  .chapters .chapter-index a::after { display: none; }
-  .chapters .chapter-index a span { inset: 4px auto auto; }
-  .chapters .chapter-index a:first-child span { inset-inline-start: 0; }
-  .chapters .chapter-index a:last-child span { inset-inline-end: 0; }
-  .chapters .chapter-index a:not(:focus-visible) span { opacity: 0; }
-  .chapters .chapter-index a:focus-visible { pointer-events: auto; }
   .chapters .chapter :is(a,button,summary) { scroll-margin-block: 115px 75px; }
 }
 @media (max-width: 700px) {
@@ -211,22 +172,11 @@ html:has(.chapters) { --chapter-header: 81px; }
 }
 
 /* The page setting initially follows the device preference. */
-.chapters .motion-toggle {
-  width: 38px; height: 38px; display: grid; place-items: center; margin: .7rem auto 0;
-  background: #092d27; color: #ffda93; border: 1px solid #dfc18399; border-radius: 50%; cursor: pointer;
-}
-.chapters .motion-toggle:hover { background: #174b40; }
-@media (max-width: 899px) {
-  .chapters .motion-toggle { position: absolute; inset-inline-start: 1rem; top: .25rem; }
-  .chapters .chapter-index:not(:has([href="#welcome"][aria-current])) .motion-toggle { display: none; }
-  .chapters .chapter-index:has([href="#welcome"][aria-current]) .motion-toggle:focus-visible { outline-offset: 1px; }
-}
 .chapters[data-motion=on] .home-latest-feed__playback { display: grid; }
 .chapters[data-motion=off] .home-latest-feed__playback { display: none; }
 html:has(.chapters[data-motion=on]) { scroll-behavior: smooth !important; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .chapter-index a::after, .chapter-index a span { transition: opacity .25s ease; }
   .chapter-scroll svg { transition: transform .35s ease; }
   .chapter-scroll:hover svg { transform: translateY(4px); }
 }

@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import assert from "node:assert/strict";
 import { registerHooks } from "node:module";
 import test from "node:test";
@@ -19,6 +20,16 @@ function renderTrail(Component: ComponentType, pattern: string, paths: string[])
     createElement(RegionProvider, { children: createElement(LanguageProvider, { children:
       createElement(QueryClientProvider, { client: new QueryClient() }, createElement(HelmetProvider, {}, route)),
     }) })));
+  if (paths.length > 2 || path.endsWith("/urgent-legal-assistance")) {
+    const cover = html.match(/<img [^>]*class="practice-cover__image"[^>]*>/)?.[0];
+    assert.ok(cover, path);
+    const images = cover.match(/\/images\/optimized\/[a-z-]+-\d+\.webp/g) ?? [];
+    assert.equal(new Set(images).size, 2, path);
+    for (const image of new Set(images)) assert.ok(existsSync(new URL("../../public" + image, import.meta.url)), image);
+    for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes(`id="${id}"`), path + "#" + id);
+    assert.ok(html.includes('id="consultation-options"'), path);
+    assert.ok(html.includes('id="service-contact"'), path);
+  }
   const navLabel = path.split("/").includes("ar") ? "مسار التنقل" : "Breadcrumb";
   const navs = [...html.matchAll(new RegExp(`<nav aria-label="${navLabel}"[^>]*>([\\s\\S]*?)</nav>`, "g"))];
   assert.equal(navs.length, 1, path);
@@ -63,19 +74,23 @@ test("regional service directories, practice areas and matters share their local
       const directoryPaths = [home, country.path];
       const hub = renderTrail(directory.default, country.path, directoryPaths);
       assert.deepEqual(hub.names, [homeName, country.name], country.path);
+      const openingImages = new Set<string>();
       for (const service of getServicesForRegion(region)) {
         const path = country.path + "/" + service.slug;
         assert.ok(hub.html.includes(`href="${path}"`), country.path + " → " + path);
-        if (service.kind === "priority-intake") {
-          assert.deepEqual(renderTrail(urgent.default, path, [...directoryPaths, path]).names.slice(0, -1), hub.names, path);
-          continue;
-        }
-        if (service.slug !== (region === "uae" ? "corporate-commercial" : "family-law")) continue;
         const practicePaths = [...directoryPaths, path];
-        const parent = renderTrail(practice.default, country.path + "/:id", practicePaths);
+        const isUrgent = service.kind === "priority-intake";
+        const parent = isUrgent
+          ? renderTrail(urgent.default, path, practicePaths)
+          : renderTrail(practice.default, country.path + "/:id", practicePaths);
         assert.deepEqual(parent.names.slice(0, -1), hub.names, path);
+        const art = parent.html.match(/data-art="([^"]+)"/)?.[1];
+        assert.ok(art && !openingImages.has(art), "Expected a distinct opening image for " + path);
+        openingImages.add(art);
+        if (isUrgent) continue;
         const problems = getLegalProblemPages(region, service.slug);
-        assert.ok(problems.length > 0, path);
+        if (service.slug === (region === "uae" ? "corporate-commercial" : "family-law")) assert.ok(problems.length > 0, path);
+        if (!problems.length) continue;
         for (const problem of problems) {
           const child = path + "/" + problem.slug;
           assert.ok(parent.html.includes(`href="${child}"`), path + " → " + child);
@@ -83,6 +98,7 @@ test("regional service directories, practice areas and matters share their local
         const child = path + "/" + problems[0].slug;
         const detail = renderTrail(matter.default, country.path + "/:id/:problem", [...practicePaths, child]);
         assert.deepEqual(detail.names.slice(0, -1), parent.names, child);
+        assert.ok(detail.html.includes(`data-art="${art}"`), child);
       }
     }
   }

@@ -1,7 +1,10 @@
 import { Pause, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 
-const chapters = [
+import "./chapter-navigation.css";
+
+export type Chapter = readonly [id: string, en: string, ar: string];
+const homeChapters = [
   ["welcome", "Home", "الرئيسية"],
   ["about", "Our team", "فريقنا"],
   ["services", "Legal services", "الخدمات القانونية"],
@@ -12,8 +15,7 @@ const chapters = [
 
 // Turn only at slide boundaries. Taller chapters keep native scrolling until
 // their last line is visible, and the footer stays outside the presentation.
-function watchChapterTurns() {
-  const sections = Array.from(document.querySelectorAll<HTMLElement>(".chapters > .chapter"));
+function watchChapterTurns(sections: HTMLElement[]) {
   const header = document.querySelector(".counselo-header");
   let frame = 0;
   let lastWheel = -Infinity;
@@ -93,27 +95,41 @@ function watchChapterTurns() {
   };
 }
 
-export function ChapterNavigation({ isArabic, enabled, toggle }: {
+export function ChapterNavigation({ isArabic, enabled, toggle, chapters = homeChapters }: {
+  chapters?: readonly Chapter[];
   isArabic: boolean; enabled: boolean; toggle: () => void;
 }) {
   const label = enabled
     ? (isArabic ? "إيقاف الحركة التلقائية وانتقالات العرض" : "Pause animations and slide transitions")
     : (isArabic ? "تشغيل الحركة التلقائية وانتقالات العرض" : "Play animations and slide transitions");
-  useEffect(() => enabled ? watchChapterTurns() : undefined, [enabled]);
-  const [current, setCurrent] = useState("welcome");
+  const [current, setCurrent] = useState(chapters[0][0]);
   useEffect(() => {
-    // Track the section crossing the middle of the screen, including expanded directories.
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) setCurrent(entry.target.id);
-      }
-    }, { rootMargin: "-49% 0px -49% 0px" });
-    for (const [id] of chapters) {
-      const section = document.getElementById(id);
-      if (section) observer.observe(section);
-    }
-    return () => observer.disconnect();
-  }, []);
+    const sections = chapters.flatMap(([id]) => {
+      const node = document.getElementById(id);
+      return node ? [node] : [];
+    });
+    const stop = enabled ? watchChapterTurns(sections) : undefined;
+    // Percentages in IntersectionObserver root margins are relative to width.
+    // Use the actual viewport height to track its centre on wide displays too.
+    let observer: IntersectionObserver;
+    const observe = () => {
+      observer?.disconnect();
+      const middle = Math.max(0, Math.floor(innerHeight / 2) - 1);
+      observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setCurrent(entry.target.id);
+        }
+      }, { rootMargin: `-${middle}px 0px -${middle}px 0px` });
+      sections.forEach(section => observer.observe(section));
+    };
+    observe();
+    window.addEventListener("resize", observe);
+    return () => {
+      stop?.();
+      observer.disconnect();
+      window.removeEventListener("resize", observe);
+    };
+  }, [enabled, chapters]);
 
   return <nav className="chapter-index" aria-label={isArabic ? "أقسام الصفحة" : "Page sections"}>
     {chapters.map(([id, en, ar]) => (
