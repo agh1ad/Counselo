@@ -1,17 +1,13 @@
-import { SiteBreadcrumbs } from "@/components/seo/site-breadcrumbs";
+import { LibraryBrowser } from "@/components/library/library-browser";
 import { breadcrumbSchema, publicationTrail } from "@workspace/api-zod/browser";
 import { COUNSELO_CONTACT_PATHS } from "@workspace/api-zod/browser";
-import { useState } from "react";
-import { formatArticleDate, readingSearchKey } from "@/lib/article-reading";
 import { Link } from "wouter";
-import * as m from "framer-motion/m";
-import { Clock, ArrowRight, BookOpen } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { COUNSELO_ENTITY_IDS } from "@workspace/api-zod/browser";
 import { fetchPublicJson } from "@/lib/public-api";
-import { ContentRecovery } from "@/components/content/content-recovery";
 import { blogPath } from "@workspace/api-zod/browser";
 
 interface ApiPost {
@@ -46,12 +42,11 @@ declare global {
 }
 
 export default function Blog() {
-  const [search, setSearch] = useState("");
   const { lang, isRTL } = useLanguage();
   const articlePath = (post: ApiPost) =>
     blogPath(post.slug, lang === "ar" ? "ar" : "en");
 
-  const { data: posts = [], isLoading, isError, isFetching, refetch } = useQuery<ApiPost[]>({
+  const postQuery = useQuery<ApiPost[]>({
     queryKey: ["blog-posts"],
     queryFn: () => fetchPublicJson<ApiPost[]>("/api/blog/posts/discovery"),
     // Render the deployment snapshot immediately, but do not let it suppress
@@ -63,42 +58,11 @@ export default function Blog() {
     refetchOnWindowFocus: "always",
   });
 
-  const matchingPosts = posts.filter(post => readingSearchKey(`${post.titleEn} ${post.titleAr} ${post.categoryEn} ${post.categoryAr} ${post.excerptEn} ${post.excerptAr}`).includes(readingSearchKey(search)));
-  const ui = {
-    en: {
-      eyebrow: "Legal Insights",
-      heading: "Legal articles and practical guides",
-      subheading: "Articles on Saudi, Syrian and UAE law. Search by topic; each article identifies its jurisdiction and authorship.",
-      readMore: "Read Article",
-      minRead: "min read",
-      ctaHeading: "Discuss Your Legal Matter with Our Team",
-      ctaDesc:
-        "Contact CounselO online for advice, drafting, negotiation or representation. The same team handles your matter throughout, including any required court attendance.",
-      ctaBtn: "Contact Our Legal Team",
-      empty: "New articles are coming soon. Check back shortly.",
-    },
-    ar: {
-      eyebrow: "رؤى قانونية",
-      heading: "مقالات قانونية وأدلة عملية",
-      subheading: "مقالات في قوانين السعودية وسوريا والإمارات. ابحث بالموضوع؛ يوضح كل مقال اختصاصه ومؤلفه.",
-      readMore: "اقرأ المقال",
-      minRead: "د قراءة",
-      ctaHeading: "ناقش مسألتك القانونية مع فريقنا",
-      ctaDesc:
-        "تواصل مع كاونسلو أونلاين للمشورة أو الصياغة أو التفاوض أو التمثيل. يتولى الفريق نفسه مسألتك في جميع مراحلها، بما يشمل أي حضور مطلوب أمام المحاكم.",
-      ctaBtn: "تواصل مع فريقنا القانوني",
-      empty: "مقالات جديدة قادمة قريباً. تابعنا.",
-    },
-  }[lang];
-
+  const posts = postQuery.data ?? [];
   const trail = publicationTrail(lang, "articles");
   return (
-    <div
-      className="counselo-editorial-page legal-journal-page w-full bg-background min-h-screen"
-      dir={isRTL ? "rtl" : "ltr"}
-    >
+    <div className="legal-journal-page publication-page" dir={isRTL ? "rtl" : "ltr"}>
       <SEOHead
-        heroArtwork="platform"
         title={
           isRTL
             ? "مقالات قانونية وأدلة عملية | كاونسلو"
@@ -167,100 +131,13 @@ export default function Blog() {
         ]}
       />
 
-      {/* Hero */}
-      <section className="premium-page-hero py-20 px-4">
-        <div className="max-w-4xl mx-auto text-center">
-          <SiteBreadcrumbs trail={trail} lang={lang} className="mb-5 text-white/80" />
-          <m.div
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="flex items-center justify-center gap-2 mb-4">
-              <BookOpen className="h-5 w-5 text-[#d4af60]" />
-              <span className="text-[#e0c078] text-xs font-semibold uppercase tracking-[0.18em]">
-                {ui.eyebrow}
-              </span>
-            </div>
-            <h1 className="text-4xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight">
-              {ui.heading}
-            </h1>
-            <div className="premium-hero-rule mx-auto mb-6" />
-            <p className="text-lg text-white/70 max-w-2xl mx-auto leading-relaxed">
-              {ui.subheading}
-            </p>
-            <Link href={isRTL ? "/ar/legal-library" : "/legal-library"} className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[#e0c078] hover:underline">
-              {isRTL ? "استكشف المكتبة القانونية" : "Explore the CounselO Legal Library"}
-              <ArrowRight className={`h-4 w-4 ${isRTL ? "rotate-180" : ""}`} />
-            </Link>
-          </m.div>
-        </div>
-      </section>
-
-      <div className="premium-content-shell pt-6">
-        <label htmlFor="article-search" className="block font-semibold mb-2">{isRTL ? "ابحث في المقالات" : "Search articles"}</label>
-        <input id="article-search" type="search" value={search} onChange={event => setSearch(event.target.value)} className="reading-search" placeholder={isRTL ? "الموضوع أو الدولة أو كلمة من العنوان" : "Topic, country or title"} />
-        {!isLoading && (!isError || posts.length > 0) && <p role="status" className="mt-2 text-sm text-muted-foreground">{isRTL ? `${matchingPosts.length} مقال` : `${matchingPosts.length} articles`}</p>}
-      </div>
-      {/* Posts Grid */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {isError && <ContentRecovery isArabic={isRTL} retry={() => { void refetch(); }} retrying={isFetching} />}
-        {isLoading ? (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[1, 2, 3].map((i) => (
-              <div
-                key={i}
-                className="bg-white border border-border h-72 animate-pulse rounded"
-              />
-            ))}
-          </div>
-        ) : isError && posts.length === 0 ? null : posts.length === 0 ? (
-          <div className="text-center py-20">
-            <BookOpen className="h-10 w-10 text-muted-foreground mx-auto mb-4 opacity-30" />
-            <p className="text-muted-foreground text-lg">{ui.empty}</p>
-          </div>
-        ) : (
-          <div>
-            {matchingPosts.length === 0 && <p>{isRTL ? "لا توجد نتائج. جرّب كلمة أخرى." : "No matches. Try another keyword."}</p>}
-            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-              {matchingPosts.map((post, i) => {
-                const hasEnglish = Boolean(post.titleEn?.trim());
-                const hasArabic = Boolean(post.titleAr?.trim());
-                const useAr = hasArabic && (isRTL || !hasEnglish);
-                const title = useAr ? post.titleAr : post.titleEn;
-                const category = useAr ? post.categoryAr : post.categoryEn;
-                const excerpt = useAr ? post.excerptAr : post.excerptEn;
-                return (
-                  <m.article key={post.slug} initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.35, delay: Math.min(i * 0.03, 0.18) }}
-                    className="reading-result group flex flex-col border-b border-border py-5">
-                    <p className="mb-2 text-xs font-semibold text-[#755615]">{category}</p>
-                    <h2 dir={useAr ? "rtl" : "ltr"} className="mb-4 font-serif text-xl font-semibold leading-snug text-[#0d4a31] transition-colors group-hover:text-[#aa7e28]">{title}</h2>
-                    <p dir={useAr ? "rtl" : "ltr"} className="mb-3 line-clamp-2 text-sm leading-relaxed text-muted-foreground">{excerpt}</p>
-                    <div className="mt-auto flex items-center justify-between border-t border-[#0d4a31]/12 pt-5 text-xs text-muted-foreground">
-                      <time dateTime={post.date}>{formatArticleDate(post.date, lang)}</time>
-                      <span className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" />{post.readTime} {ui.minRead}</span>
-                    </div>
-                    <Link href={articlePath(post)} className="mt-3 inline-flex min-h-11 items-center justify-between text-sm font-semibold text-primary">
-                      {ui.readMore}<ArrowRight className={`h-4 w-4 transition-transform group-hover:translate-x-1 ${isRTL ? "rotate-180" : ""}`} />
-                    </Link>
-                  </m.article>
-                );
-              })}
-            </div>
-          </div>
-        )}
-      </section>
-
-      {/* CTA */}
-      <section className="bg-primary/5 border-t border-border py-16 px-4">
-        <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-2xl font-serif font-bold text-foreground mb-3">
-            {ui.ctaHeading}
-          </h2>
-          <p className="text-muted-foreground mb-6">{ui.ctaDesc}</p>
-          <Link href={COUNSELO_CONTACT_PATHS[lang]} className="inline-flex items-center justify-center bg-primary text-white font-semibold px-8 py-3 hover:bg-primary/90 transition-colors">
-            {ui.ctaBtn}
-          </Link>
+      <LibraryBrowser posts={postQuery} lang={lang} />
+      <section className="journal-contact">
+        <img className="publication-scene" alt="" loading="lazy" src="/images/optimized/contact-office-1672.webp"
+          srcSet="/images/optimized/contact-office-860.webp 860w, /images/optimized/contact-office-1672.webp 1672w" sizes="100vw" />
+        <div className="library-shell">
+          <h2>{isRTL ? "ناقش مسألتك مع فريقنا القانوني" : "Discuss your matter with our legal team"}</h2>
+          <Link href={COUNSELO_CONTACT_PATHS[lang]}>{isRTL ? "تواصل معنا" : "Contact us"}<ArrowRight size={18} className="library-arrow" /></Link>
         </div>
       </section>
     </div>

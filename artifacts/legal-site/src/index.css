@@ -2,6 +2,8 @@
 @import "tw-animate-css";
 /* Load the single contact view before the first paint of prerendered pages. */
 @import "./pages/contact.css";
+@import "./components/library/library.css";
+@import "./pages/blog-post.css";
 @import "./components/about/firm-profile.css";
 @import "./components/seo/site-breadcrumbs.css";
 @plugin "@tailwindcss/typography";

@@ -3,21 +3,8 @@ import { ArrowDown } from "lucide-react";
 import { getServiceDefinition, type SiteCrumb } from "@workspace/api-zod/browser";
 import { useRegion } from "@/contexts/RegionContext";
 import { SiteBreadcrumbs } from "@/components/seo/site-breadcrumbs";
+import { coverArt } from "@/lib/practice-art";
 import "./service-presentation.css";
-
-function coverArt(topic: string, saudi: boolean) {
-  switch (topic) {
-    case "family-law": return "practice-family";
-    case "real-estate": return "practice-property";
-    case "business-law": return saudi ? "practice-business" : "practice-commerce";
-    case "urgent-legal-assistance": return "practice-urgent";
-    case "contracts": return "home-pen";
-    case "criminal-law": return "home-justice";
-    case "administrative-law": return "home-arches";
-    case "civil-procedure": return "home-library";
-    default: return "practice-" + topic;
-  }
-}
 
 type CoverProps = {
   service: string;

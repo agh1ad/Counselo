@@ -28,7 +28,9 @@ export function prepareArticleHtml(html: string | undefined, title: string): str
   if (!html) return "";
   const text = (value: string) => value.replace(/<[^>]*>/g, "").replace(/&nbsp;|&#160;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
   const withoutEmptyParagraphs = html.replace(/<p\b[^>]*>(?:\s|&nbsp;|&#160;|<br\s*\/?\s*>)*<\/p>/gi, "");
-  const cleaned = withoutEmptyParagraphs.replace(/^\s*<h([1-3])\b[^>]*>([\s\S]*?)<\/h\1>/i, (heading, _level, inner) => text(inner) === text(title) ? "" : heading);
+  // Older editor exports can put the headline in a styled paragraph.
+  const cleaned = withoutEmptyParagraphs.replace(/^\s*<(h[1-3]|p)\b[^>]*>([\s\S]*?)<\/\1>/i,
+    (block, _tag, inner) => text(inner) === text(title) && !/<(?:a|img|video|iframe)\b/i.test(inner) ? "" : block);
   // IDs belong in the HTML itself: React Query refreshes can replace innerHTML
   // and remove IDs added later by a table-of-contents effect.
   const usedIds = new Set([...cleaned.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]));

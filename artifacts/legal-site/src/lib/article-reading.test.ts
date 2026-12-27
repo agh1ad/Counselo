@@ -23,6 +23,9 @@ test('reading cleanup removes only repeated title and empty paragraphs', () => {
   const analysis = '<p>Notice may be required, subject to exceptions.</p><h2>Exceptions</h2><p><a href="https://example.com/source">Source</a></p><table><tr><td>Rule</td></tr></table><p><img src="/evidence.png" /></p>';
   assert.equal(prepareArticleHtml('<p><br></p><h2><span>Article title</span></h2>' + analysis, 'Article title').replace(/ id="article-section-\d+"/g, ''), analysis);
   assert.equal(prepareArticleHtml('<h2>A different legal question</h2>' + analysis, 'Article title').replace(/ id="article-section-\d+"/g, ''), '<h2>A different legal question</h2>' + analysis);
+  assert.equal(prepareArticleHtml('<p><strong><em>Title</em></strong></p><p>Credit</p>', 'Title'), '<p>Credit</p>');
+  const linked = '<p><a href="#source">Title</a></p>';
+  assert.equal(prepareArticleHtml(linked, 'Title'), linked);
   assert.equal(prepareArticleHtml(undefined, 'Title'), '');
 });
 test('Arabic search accepts vowels and alef variants without changing displayed copy', () => {
