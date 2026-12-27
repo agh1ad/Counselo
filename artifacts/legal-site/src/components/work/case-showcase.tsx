@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ExternalLink, Pause, Play, type LucideIcon } from "lucide-react";
+import { usePresentationMotion } from "../home/presentation-motion";
 import "../home/published-work-evidence.css";
 
 type Case = { cover: string; slug: string; icon: LucideIcon; en: { tab: string }; ar: { tab: string } };
@@ -13,7 +14,8 @@ export function CaseShowcase<T extends Case>({ isArabic, examples, header, rende
 }) {
   const [selected, setSelected] = useState(0);
   const section = useRef<HTMLElement>(null);
-  const motion = rotationEnabled ?? true;
+  const { enabled } = usePresentationMotion();
+  const motion = rotationEnabled ?? enabled;
   const [paused, setPaused] = useState(false);
   const [focused, setFocused] = useState(false);
   const playbackLabel = paused

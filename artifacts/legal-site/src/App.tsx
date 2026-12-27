@@ -1,6 +1,8 @@
 import RemovedPage from "@/pages/removed";
 import { ABDULLAH_PROFILE_PATHS, BAGHDADI_LAW_PROFILE_PATHS, COUNSELO_ABOUT_PATHS, COUNSELO_CONTACT_PATHS, COUNSELO_PRIVACY_TERMS_PATHS, migratedPublicPageRedirect, OMAR_ABDULLAH_PROFILE_PATHS, UAE_SYRIA_CONSULTATION_PATHS, isRetiredPublicPath } from "@workspace/api-zod/browser";
 import "@/components/legal/public-readability.css";
+import "@/components/layout/public-motion.css";
+import { SiteMotion, useSiteMotionSettings } from "@/components/home/presentation-motion";
 import { legalUpdatesData, type LegalUpdatesData } from "@workspace/api-zod/browser";
 import {
   Switch,
@@ -314,6 +316,7 @@ function Router() {
 }
 
 function AppShell({ children }: { children?: React.ReactNode }) {
+  const motion = useSiteMotionSettings();
   const { lang } = useRegion();
   const isRTL = lang === "ar";
   const [location] = useLocation();
@@ -332,20 +335,22 @@ function AppShell({ children }: { children?: React.ReactNode }) {
   }
 
   return (
-    <div className="public-readable-site min-h-screen flex flex-col bg-background">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-background focus:text-foreground focus:px-4 focus:py-2 focus:border focus:border-border"
-      >
-        {isRTL ? "تجاوز إلى المحتوى الرئيسي" : "Skip to main content"}
-      </a>
-      <Navbar />
-      <main className="flex-grow pt-21" id="main-content">
-        {children ?? <Router />}
-      </main>
-      <Footer />
-      {!/^\/(?:sa\/|syr\/|uae\/)?(?:ar\/)?(?:about|contact)(?:\/|$)/.test(location) && <WhatsAppFloat />}
-    </div>
+    <SiteMotion.Provider value={motion}>
+      <div className="public-readable-site min-h-screen flex flex-col bg-background">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-background focus:text-foreground focus:px-4 focus:py-2 focus:border focus:border-border"
+        >
+          {isRTL ? "تجاوز إلى المحتوى الرئيسي" : "Skip to main content"}
+        </a>
+        <Navbar />
+        <main className="flex-grow pt-21" id="main-content" data-page-motion={motion.enabled ? "on" : "off"}>
+          {children ?? <Router />}
+        </main>
+        <Footer />
+        {!/^\/(?:sa\/|syr\/|uae\/)?(?:ar\/)?(?:about|contact)(?:\/|$)/.test(location) && <WhatsAppFloat />}
+      </div>
+    </SiteMotion.Provider>
   );
 }
 

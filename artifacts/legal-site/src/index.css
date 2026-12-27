@@ -1634,10 +1634,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* Home and About have their own motion switch. */
-  :where(:not(.chapters[data-motion=on], .chapters[data-motion=on] *)),
-  :where(:not(.chapters[data-motion=on], .chapters[data-motion=on] *))::before,
-  :where(:not(.chapters[data-motion=on], .chapters[data-motion=on] *))::after {
+  /* Public pages have a shared motion switch. */
+  :where(:not([data-page-motion=on] *)),
+  :where(:not([data-page-motion=on] *))::before,
+  :where(:not([data-page-motion=on] *))::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

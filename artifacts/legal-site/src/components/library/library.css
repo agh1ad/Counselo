@@ -200,22 +200,10 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   html:has(.publication-page) { scroll-behavior: smooth; }
-  .publication-cover .publication-scene { animation: library-zoom 1.45s cubic-bezier(.21,.7,.28,1) both; }
-  .publication-copy,.library-toolbar { animation: library-arrive .68s cubic-bezier(.21,.7,.28,1) both; }
-  .library-toolbar { animation-delay: .1s; }
   .library-feature img { transition: scale .65s cubic-bezier(.2,.65,.25,1); }
   .library-feature:is(:hover,:focus-within) img { scale: 1.045; }
   .library-index a,.library-index svg,.publication-page .library-arrow,.library-pagination button,.journal-contact a { transition: translate .26s ease, color .25s, background-color .25s, border-color .25s; }
   .library-index a:hover svg:not(.library-arrow) { translate: 0 3px; }
   .publication-page :is(.library-resource,a,button:enabled):hover .library-arrow { translate: 3px; }
   .publication-page[dir=rtl] :is(.library-resource,a,button:enabled):hover .library-arrow { translate: -3px; }
-  .library-resource-grid,.library-all[open] ul { animation: library-fade .3s ease-out; }
-  @supports (animation-timeline: view()) {
-    .library-works .publication-scene,.journal-contact .publication-scene {
-      animation: library-zoom linear both; animation-timeline: view(); animation-range: entry 0% cover 75%;
-    }
-  }
 }
-@keyframes library-arrive { from { opacity: 0; translate: 0 18px; } }
-@keyframes library-zoom { from { scale: 1.065; opacity: .7; } }
-@keyframes library-fade { from { opacity: .56; } }

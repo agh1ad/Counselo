@@ -13,6 +13,7 @@ import { type WorkSamplePublic, localized, workSamplePath } from "@/lib/work-sam
 import { fetchPublicJson } from "@/lib/public-api";
 import { articleContextRegion, blogPath } from "@workspace/api-zod/browser";
 import { workJurisdictionRegion } from "@/lib/work-jurisdiction";
+import { usePresentationMotion } from "../home/presentation-motion";
 import { HomeLatestContent } from "./home-latest-content";
 import "./latest-content-carousels.css";
 
@@ -78,6 +79,7 @@ function AutoCarousel({
   const [position, setPosition] = useState({ current: 1, total: 0 });
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
+  const { enabled } = usePresentationMotion();
   const [reducedMotion, setReducedMotion] = useState(true);
   const Previous = isArabic ? ArrowRight : ArrowLeft;
   const Next = isArabic ? ArrowLeft : ArrowRight;
@@ -104,14 +106,14 @@ function AutoCarousel({
   }, [api]);
 
   useEffect(() => {
-    if (!api || position.total <= 1 || paused || hovered) return;
+    if (!enabled || !api || position.total <= 1 || paused || hovered) return;
     const interval = window.setInterval(() => api.scrollNext(), 3_000);
     return () => window.clearInterval(interval);
-  }, [api, position.total, paused, hovered]);
+  }, [api, position.total, paused, hovered, enabled]);
 
   return (
     <div data-autoplay-interval="3000" onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(true)} onPointerLeave={() => setHovered(false)}>
-      <Carousel setApi={setApi} opts={{ ...opts, loop: true, duration: reducedMotion ? 0 : 25 }} aria-label={label}>
+      <Carousel setApi={setApi} opts={{ ...opts, loop: true, duration: !enabled || reducedMotion ? 0 : 25 }} aria-label={label}>
         <CarouselContent className="latest-content__track" onFocusCapture={() => setPaused(true)} onPointerDown={() => setPaused(true)}>{children}</CarouselContent>
         {position.total > 1 && <div className="latest-content__controls">
           <div className="latest-content__progress" aria-hidden="true">
@@ -120,9 +122,9 @@ function AutoCarousel({
           <span className="latest-content__position" aria-label={isArabic ? `الشريحة ${position.current} من ${position.total}` : `Slide ${position.current} of ${position.total}`}>
             <b>{position.current.toLocaleString(isArabic ? "ar" : "en")}</b> / {position.total.toLocaleString(isArabic ? "ar" : "en")}
           </span>
-          <button type="button" onClick={() => setPaused(!paused)} aria-label={isArabic ? `${paused ? "تشغيل" : "إيقاف"} الحركة التلقائية في ${label}` : `${paused ? "Play" : "Pause"} ${label} autoplay`}>
+          {enabled && <button type="button" onClick={() => setPaused(!paused)} aria-label={isArabic ? `${paused ? "تشغيل" : "إيقاف"} الحركة التلقائية في ${label}` : `${paused ? "Play" : "Pause"} ${label} autoplay`}>
             {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
-          </button>
+          </button>}
           <button type="button" onFocus={() => setPaused(true)} onClick={() => api?.scrollPrev()} aria-label={isArabic ? `الشريحة السابقة في ${label}` : `Previous ${label} slide`}><Previous size={18} aria-hidden="true" /></button>
           <button type="button" onFocus={() => setPaused(true)} onClick={() => api?.scrollNext()} aria-label={isArabic ? `الشريحة التالية في ${label}` : `Next ${label} slide`}><Next size={18} aria-hidden="true" /></button>
         </div>}

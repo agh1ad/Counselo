@@ -25,7 +25,8 @@
 .counselo-menu__heading { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1.15rem 1.6rem; border-bottom:1px solid var(--nav-line); flex-shrink:0; }
 .counselo-menu__heading h2 { font-size:1.35rem; font-weight:750; line-height:1.4; }
 .counselo-menu__heading p { color:var(--nav-muted); font-size:.82rem; margin-top:.15rem; }
-.counselo-menu__close { display:grid; place-items:center; width:44px; height:44px; border:1px solid var(--nav-line); border-radius:50%; flex-shrink:0; cursor:pointer; }
+.counselo-menu__motion { margin-inline-start:auto; }
+.counselo-menu__motion,.counselo-menu__close { display:grid; place-items:center; width:44px; height:44px; border:1px solid var(--nav-line); border-radius:50%; flex-shrink:0; cursor:pointer; }
 .counselo-menu__close svg { width:21px; height:21px; }
 .counselo-menu__scroll { min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; }
 .counselo-menu__body { display:grid; grid-template-columns:280px minmax(0,1fr); }
@@ -88,7 +89,7 @@
  .counselo-menu__primary nav a:hover { background:#315643; }
  .counselo-menu__service-grid a:hover { background:#e9f0e9; }
  .counselo-menu__consult:hover { background:#e1c379; }
- .counselo-menu__close:hover,.counselo-menu__countries a:hover { background:#edf3ee; }
+ .counselo-menu__motion:hover,.counselo-menu__close:hover,.counselo-menu__countries a:hover { background:#edf3ee; }
 }
 @keyframes counselo-menu-fade { from { opacity:0; } to { opacity:1; } }
 @media (max-width:1279px) { .counselo-header__links { display:none; } .counselo-header__controls { margin-inline-start:auto; } }

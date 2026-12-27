@@ -75,7 +75,6 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .article-enquiry a,.article-related a { transition: background-color .28s ease; }
-  .article-tools details[open] > :not(summary) { animation: library-arrive .32s ease-out; }
   @supports (animation-timeline: scroll()) {
     .legal-article-page::before { content: ""; position: fixed; top: 80px; inset-inline: 0; height: 3px; background: #d4ac66; z-index: 60; transform-origin: left; animation: article-progress linear both; animation-timeline: scroll(root); }
     .legal-article-page[dir=rtl]::before { transform-origin: right; }

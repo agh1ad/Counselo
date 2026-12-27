@@ -205,9 +205,6 @@ html:has(#contact-guide[open]) { overflow: hidden; }
   .contact-base li,.contact-base p { font-size: .78rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .contact-scene { animation: contact-focus 1.4s cubic-bezier(.21,.7,.28,1) both; }
-  .contact-intro,.contact-panel,#contact-guide[open] { animation: contact-enter .6s cubic-bezier(.21,.7,.28,1) both; }
-  .contact-panel { animation-delay: .09s; }
   .contact-panel { transition: transform .45s ease, box-shadow .45s ease; }
   .contact-panel:is(:hover,:focus-within) { transform: translateY(-4px); }
   .contact-panel::before { transition: background-position 1s ease; }
@@ -217,5 +214,3 @@ html:has(#contact-guide[open]) { overflow: hidden; }
   .contact-page[dir=rtl] .contact-channel:is(:hover,:focus-visible) svg:last-child { translate: -2px -2px; }
   .contact-guide-link:hover svg { rotate: 90deg; }
 }
-@keyframes contact-focus { from { scale: 1.055; opacity: .65; } }
-@keyframes contact-enter { from { opacity: 0; translate: 0 1.15rem; } }

@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { useLocationProperty } from "wouter/use-browser-location";
-import { Menu, X, ArrowRight, Globe2, Search, ChevronDown, House, BookOpen, BriefcaseBusiness, Users, Mail, Scale, FileText, Clock3, Check } from "lucide-react";
+import { Menu, X, Pause, Play, ArrowRight, Globe2, Search, ChevronDown, House, BookOpen, BriefcaseBusiness, Users, Mail, Scale, FileText, Clock3, Check } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { saudiServiceSearch } from "@/lib/saudi-service-search";
@@ -9,11 +9,13 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { useRegion } from "@/contexts/RegionContext";
 import { readingSearchKey } from "@/lib/article-reading";
 import { navigationCountries } from "./navigation-countries";
+import { usePresentationMotion } from "../home/presentation-motion";
 import "./navigation.css";
 
 const brandMark = "/images/optimized/counselo-footer-logo.png";
 export function Navbar() {
   const [location] = useLocation();
+  const motion = usePresentationMotion();
   const [open, setOpen] = useState(false);
   const [servicesExpanded, setServicesExpanded] = useState(false);
   const [query, setQuery] = useState("");
@@ -100,6 +102,11 @@ export function Navbar() {
         <div className="counselo-menu__heading">
           <div><Dialog.Title>{label.title}</Dialog.Title><p>{isSharedPath ? label.global : country[lang]}</p></div>
           <Dialog.Description className="sr-only">{label.intro}</Dialog.Description>
+          <button type="button" className="counselo-menu__motion" onClick={motion.toggle}
+            aria-label={ar ? "مؤثرات الحركة" : "Page animations"} aria-pressed={motion.enabled}
+            title={motion.enabled ? (ar ? "إيقاف مؤثرات الحركة" : "Pause page animations") : (ar ? "تشغيل مؤثرات الحركة" : "Play page animations")}>
+            {motion.enabled ? <Pause size={17} aria-hidden="true" /> : <Play size={17} aria-hidden="true" />}
+          </button>
           <Dialog.Close asChild><button ref={closeRef} type="button" className="counselo-menu__close" aria-label={label.close}><X aria-hidden="true" /></button></Dialog.Close>
         </div>
         <div className="counselo-menu__scroll">

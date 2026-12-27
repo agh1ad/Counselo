@@ -19,8 +19,7 @@
 .legal-portfolio-page .portfolio-contact .portfolio-copy { padding-block: clamp(5rem,9vw,9rem); }
 @media (prefers-reduced-motion: no-preference) {
   .legal-portfolio-page .work-panel[aria-hidden=false] article,
-  .legal-portfolio-page .work-panel[aria-hidden=false] .work-folio,
-  .legal-portfolio-page .portfolio-list article:not([hidden]) { animation: work-copy-in .32s ease-out both; }
+  .legal-portfolio-page .work-panel[aria-hidden=false] .work-folio { animation: work-copy-in .32s ease-out both; }
   .legal-portfolio-page :is(.work-tabs button,.portfolio-filters button,.portfolio-entry,.portfolio-button) {
     transition: background-color .2s ease, color .2s ease;
   }
