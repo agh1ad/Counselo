@@ -41,12 +41,25 @@
   border-bottom: 1px solid #aa8d57;
 }
 .work-archive svg { margin-inline-start: .5rem; }
-.work-tabs {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
+.work-switcher {
+  display: flex;
   margin-block: clamp(1.65rem,4.6svh,4rem) clamp(2rem,5.2svh,4rem);
   border-block: 1px solid var(--rule);
 }
+.work-tabs {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+}
+.work-playback {
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 4vw, 58px);
+  color: var(--chapter-ink);
+  border-inline-start: 1px solid var(--rule);
+  cursor: pointer;
+}
+.work-playback:hover { background: #0b3d2d0a; }
 .work-tabs button {
   position: relative;
   justify-content: center;
@@ -74,7 +87,11 @@
 .work-tabs button[aria-selected=true]::before,
 .work-tabs button[aria-selected=true] + button::before { visibility: hidden; }
 .work-tabs button:focus-visible { z-index: 1; }
-.work-panel:not([hidden]) {
+/* Reserve the tallest case's space so rotation never moves the next slide. */
+.work-panels { display: grid; }
+.work-panel[aria-hidden=true] { visibility: hidden; }
+.work-panel {
+  grid-area: 1 / 1;
   display: grid;
   grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
   align-items: center;
@@ -164,8 +181,8 @@
 }
 .work-source__label bdi { display: none; }
 .work-source__label { gap: .65rem; font-weight: 600; font-size: .94rem; min-height: 44px; }
-.chapters[data-motion=on] .work-panel:not([hidden]) article { animation: work-copy-in .38s ease-out both; }
-.chapters[data-motion=on] .work-panel:not([hidden]) .work-folio { animation: work-file-in .55s cubic-bezier(.22,.75,.24,1) both; }
+.chapters[data-motion=on] .work-panel[aria-hidden=false] article { animation: work-copy-in .38s ease-out both; }
+.chapters[data-motion=on] .work-panel[aria-hidden=false] .work-folio { animation: work-file-in .55s cubic-bezier(.22,.75,.24,1) both; }
 .chapters[data-motion=on] .work-folio::before { transition: transform .4s ease; }
 .chapters[data-motion=on] .work-source:is(:hover,:focus-visible) .work-folio::before { transform: rotate(7deg); }
 @keyframes work-copy-in { from { opacity: .15; translate: 0 .55rem; } }
@@ -175,7 +192,7 @@
 .chapters[dir=rtl] .work-panel :is(p,dd) { line-height: 1.78; }
 @media (min-width: 761px) and (max-height: 1000px) {
   .published-work-evidence { padding-block: 1.65rem; }
-  .work-tabs { margin-block: 1.65rem 2.1rem; }
+  .work-switcher { margin-block: 1.65rem 2.1rem; }
   .work-folio { width: min(89%,36svh,25rem); }
   .chapters .work-panel :is(p,dd,dt) { font-size: 1.02rem; }
 }
@@ -183,7 +200,7 @@
   .published-work-evidence { padding-block: 1.25rem; }
   .chapters .work-heading h2 { font-size: clamp(2rem,3vw,2.75rem); }
   .chapters .work-kicker { margin-bottom: .35rem; }
-  .work-tabs { margin-block: 1.35rem 1.6rem; }
+  .work-switcher { margin-block: 1.35rem 1.6rem; }
   .work-tabs button { min-height: 3.5rem; }
   .chapters .work-panel h3 { margin-block: .4rem .55rem; font-size: clamp(1.7rem,2.35vw,2.1rem); }
   .work-panel dl { margin-block: 1rem; gap: .9rem; }
@@ -192,7 +209,7 @@
   .work-source { gap: 1.65rem; }
 }
 @media (max-width: 1050px) {
-  .work-panel:not([hidden]) { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); gap: 3vw; }
+  .work-panel { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); gap: 3vw; }
   .work-actions { gap: .8rem; }
   .work-read { font-size: .9rem; padding-inline: .9rem; }
   .work-tabs button { gap: .55rem; }
@@ -206,10 +223,10 @@
   .work-kicker::before { display: none; }
   .work-archive { position: absolute; inset-inline-end: 0; top: 0; min-height: 44px; font-size: .82rem; gap: .25rem; border: 0; }
   .work-archive svg { margin-inline-start: .1rem; width: 16px; }
-  .work-tabs { margin-block: .85rem 1.1rem; }
+  .work-switcher { margin-block: .85rem 1.1rem; }
   .work-tabs button { flex-direction: column; font-size: .82rem; padding: .55rem .25rem; gap: .32rem; }
   .work-tabs button svg { width: 19px; height: 19px; }
-  .work-panel:not([hidden]) { display: block; position: relative; }
+  .work-panel { display: block; position: relative; }
   .work-summary { padding-inline-end: 6rem; min-height: 10rem; }
   .work-summary p { padding-block-start: .1rem; }
   .chapters .work-panel h3 { font-size: 1.52rem; margin-block: .5rem; }
@@ -235,8 +252,8 @@
   .chapters .work-heading .work-kicker { display: none; }
   .work-heading { flex-wrap: wrap; gap: 0; }
   .work-archive { position: static; }
-  .work-tabs { margin-top: .4rem; }
-  .work-tabs button { font-size: .76rem; }
+  .work-switcher { margin-top: .4rem; }
+  .work-tabs button { font-size: .76rem; overflow-wrap: anywhere; padding-inline: .12rem; }
   .work-summary { padding-inline-end: 5rem; }
   .work-source { width: 4rem; }
   .work-folio { width: 3.7rem; }

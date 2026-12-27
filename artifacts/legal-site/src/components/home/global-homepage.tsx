@@ -154,15 +154,15 @@ export default function GlobalHomepage({ isArabic = false }: { isArabic?: boolea
         <span id="services-by-country" aria-hidden="true" />
         <PracticeDirectory isArabic={isArabic} variant="home" />
       </div>
-      <div id="matters" className="chapter matters-chapter">
-        <PublishedWorkEvidence isArabic={isArabic} />
-      </div>
-      <div id="insights" className="chapter library-chapter">
-        <ChapterImage scene="library" />
-        <PresentationMotion.Provider value={enabled}>
+      <PresentationMotion.Provider value={enabled}>
+        <div id="matters" className="chapter matters-chapter">
+          <PublishedWorkEvidence isArabic={isArabic} />
+        </div>
+        <div id="insights" className="chapter library-chapter">
+          <ChapterImage scene="library" />
           <LatestContentCarousels isArabic={isArabic} variant="home" />
-        </PresentationMotion.Provider>
-      </div>
+        </div>
+      </PresentationMotion.Provider>
       <section id="contact" className="chapter home-contact" aria-labelledby="contact-title">
         <ChapterImage scene="pen" />
         <div className="home-container home-contact-grid">
