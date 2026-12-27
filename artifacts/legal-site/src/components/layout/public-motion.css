@@ -1,7 +1,5 @@
-/* Shared visual effects only. Home and About own their slide navigation. */
+/* Keep page entrances and interaction feedback independent of scrolling. */
 @media screen {
-  html:has(#main-content[data-page-motion=on]) { scroll-behavior: smooth !important; }
-  html:has(#main-content[data-page-motion=off]) { scroll-behavior: auto !important; }
   #main-content[data-page-motion=off] *,
   #main-content[data-page-motion=off] *::before,
   #main-content[data-page-motion=off] *::after {
@@ -16,8 +14,6 @@
   }
   #main-content[data-page-motion=on] :where([dir=rtl]) { --page-arrow: -4px; }
 
-  /* The cover, headline and actions settle in sequence. Only the artwork
-     moves on scroll so breadcrumbs and interactive elements stay stable. */
   [data-page-motion=on] :is(
     .directory-city, .practice-cover__image, .legal-portfolio-page .opening .chapter-image,
     .case-cover__image, .publication-cover .publication-scene, .contact-scene
@@ -41,52 +37,6 @@
   [data-page-motion=on] :is(.case-reader, #contact-guide)[open],
   [data-page-motion=on]:not(:has(.chapter-index)) details[open] > :not(summary) {
     animation: page-enter .28s var(--page-ease);
-  }
-
-  @supports (animation-timeline: view()) {
-    /* Add the scroll movement to the cover entrance. Individual scale and
-       translate leave the mirrored Arabic artwork intact. */
-    [data-page-motion=on] :is(
-      .directory-city, .practice-cover__image, .legal-portfolio-page .opening .chapter-image,
-      .case-cover__image, .publication-cover .publication-scene, .contact-scene
-    ) {
-      animation-name: page-focus, page-depth;
-      animation-duration: 1.1s, auto;
-      animation-timing-function: var(--page-ease), linear;
-      animation-composition: replace, add;
-      animation-timeline: auto, view(block 81px 0px);
-      animation-range: normal, exit 0% exit 100%;
-    }
-    [data-page-motion=on] :is(
-      .portfolio-contact .chapter-image, .library-works .publication-scene, .journal-contact .publication-scene
-    ) {
-      animation: page-depth linear reverse both;
-      animation-timeline: view(block 81px 0px);
-      animation-range: entry 0% entry 100%;
-    }
-
-    /* Reveal complete groups without disturbing sticky rails, carousel
-       tracks, document viewers or the paragraphs of long articles. */
-    [data-page-motion=on] :is(
-      .directory-results > header, #directory-list > li, .directory-advice .directory-shell,
-      .directory-guides .directory-shell, .directory-contact .directory-shell,
-      .practice-options, .practice-related, .urgent-request, .urgent-jurisdictions,
-      .practice-page :is(.legal-experience-content,.family-service-content) > section,
-      .practice-page :is(.sa-service-steps,.sa-service-reasons,.sa-service-costs),
-      .legal-experience-closing, .family-service-closing,
-      .legal-portfolio-page .work-heading, .portfolio-library .portfolio-shell > header,
-      .portfolio-entry, .portfolio-contact .portfolio-copy,
-      .case-intro, .case-section, .case-credit, .case-guidance, .case-reading, .case-contact .case-shell,
-      .library-collection__header, .library-resource, .library-standard, .journal-contact .library-shell,
-      .article-related, .article-enquiry, .legal-article-body :is(h2,h3),
-      .firm-profile__editorial > section, .firm-profile__people > article,
-      .counselo-editorial-page :is(#privacy,#terms,.premium-content-shell) > section,
-      .latest-content__heading
-    ):not(:focus-within, :target) {
-      animation: page-reveal linear both;
-      animation-timeline: view(block 81px 0px);
-      animation-range: entry 0% entry 42%;
-    }
   }
 
   [data-page-motion=on] :is(
@@ -113,7 +63,5 @@
 }
 
 @keyframes page-focus { from { opacity: .7; scale: 1.045; } }
-@keyframes page-depth { from { scale: 1; translate: none; } to { scale: 1.055; translate: 0 2%; } }
 @keyframes page-enter { from { opacity: .38; translate: 0 1rem; } }
 @keyframes page-change { from { opacity: .62; } }
-@keyframes page-reveal { from { opacity: .65; translate: 0 .95rem; } to { opacity: 1; translate: none; } }

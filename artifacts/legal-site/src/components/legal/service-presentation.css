@@ -94,9 +94,6 @@
 .practice-page .latest-content { background: #f1f0e8; border: none; }
 .practice-page .latest-content__inner { width: auto; margin-inline: var(--edge); }
 .practice-page .latest-content__card { border-radius: 2px; box-shadow: none; }
-@media (prefers-reduced-motion: no-preference) {
-  html:has(.practice-page) { scroll-behavior: smooth; }
-}
 @media(max-width: 1080px) {
   .practice-options:not([data-region=sa]) { grid-template-columns: 1.5fr 1fr; gap: .65rem 3rem; }
 }

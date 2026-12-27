@@ -1,7 +1,6 @@
 import { Pause, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { chapterLanding } from "./chapter-landing";
 import "./chapter-navigation.css";
 
 export type Chapter = readonly [id: string, en: string, ar: string];
@@ -14,85 +13,13 @@ const homeChapters = [
   ["contact", "Contact", "تواصل معنا"],
 ] as const;
 
-// Let the browser carry the gesture, then align only if a shared edge
-// between consecutive chapters is still visible below the fixed header.
-function alignChapters(sections: HTMLElement[], header: Element | null) {
-  let previous = window.scrollY;
-  let start = previous;
-  let direction = 0;
-  let landing: number | undefined;
-  const footer = document.querySelector<HTMLElement>("footer.regional-reference-footer");
-  const boundaries = sections.slice(1);
-  if (footer) boundaries.push(footer);
-  let timer: number | undefined;
-  const hasScrollEnd = "onscrollend" in window;
-
-  function settle() {
-    const origin = start;
-    const position = window.scrollY;
-    start = position;
-    landing = undefined;
-    if ((window.visualViewport?.scale ?? 1) !== 1 || document.querySelector('[role="dialog"],dialog[open]')) return;
-    const top = header?.getBoundingClientRect().bottom ?? 0;
-    for (const section of boundaries) {
-      const edge = section.getBoundingClientRect().top;
-      if (edge <= top + 1) continue;
-      if (edge >= innerHeight - 1) break;
-      const boundary = position + edge;
-      landing = chapterLanding(origin, position, direction, boundary - innerHeight, boundary - top);
-      window.scrollTo({ top: landing, behavior: "smooth" });
-      break;
-    }
-  }
-
-  function schedule() {
-    window.clearTimeout(timer);
-    timer = window.setTimeout(settle, 120);
-  }
-  // A native smooth scroll can otherwise keep going after a user reverses.
-  // Cancel only our own landing, without cancelling the user's input.
-  function onWheel(event: WheelEvent) {
-    if (landing === undefined || event.ctrlKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
-    const position = window.scrollY;
-    if ((landing - position) * event.deltaY >= 0) return;
-    start = landing;
-    landing = undefined;
-    previous = position;
-    direction = Math.sign(event.deltaY);
-    window.scrollTo({ top: position, behavior: "instant" });
-    schedule();
-  }
-  function track() {
-    window.clearTimeout(timer);
-    const position = window.scrollY;
-    if (position !== previous) direction = Math.sign(position - previous);
-    previous = position;
-    if (landing !== undefined && Math.abs(position - landing) <= 1) {
-      landing = undefined;
-      start = position;
-    }
-    if (!hasScrollEnd) schedule();
-  }
-  window.addEventListener("wheel", onWheel, { passive: true });
-  window.addEventListener("scroll", track, { passive: true });
-  window.addEventListener("resize", schedule);
-  if (hasScrollEnd) window.addEventListener("scrollend", schedule);
-  return () => {
-    window.clearTimeout(timer);
-    window.removeEventListener("wheel", onWheel);
-    window.removeEventListener("scroll", track);
-    window.removeEventListener("resize", schedule);
-    window.removeEventListener("scrollend", schedule);
-  };
-}
-
 export function ChapterNavigation({ isArabic, enabled, toggle, chapters = homeChapters }: {
   chapters?: readonly Chapter[];
   isArabic: boolean; enabled: boolean; toggle: () => void;
 }) {
   const label = enabled
-    ? (isArabic ? "إيقاف الحركة التلقائية وانتقالات العرض" : "Pause animations and slide transitions")
-    : (isArabic ? "تشغيل الحركة التلقائية وانتقالات العرض" : "Play animations and slide transitions");
+    ? (isArabic ? "إيقاف الحركة التلقائية" : "Pause animations")
+    : (isArabic ? "تشغيل الحركة التلقائية" : "Play animations");
   const [current, setCurrent] = useState(chapters[0][0]);
   useEffect(() => {
     const sections = chapters.flatMap(([id]) => {
@@ -101,7 +28,6 @@ export function ChapterNavigation({ isArabic, enabled, toggle, chapters = homeCh
     });
     // The dots follow the middle of the visible area below the fixed header.
     const header = document.querySelector(".counselo-header");
-    const stopAlignment = enabled ? alignChapters(sections, header) : undefined;
     let observer: IntersectionObserver;
     const observe = () => {
       observer?.disconnect();
@@ -123,7 +49,6 @@ export function ChapterNavigation({ isArabic, enabled, toggle, chapters = homeCh
     observe();
     window.addEventListener("resize", observe);
     return () => {
-      stopAlignment?.();
       observer.disconnect();
       window.removeEventListener("resize", observe);
     };

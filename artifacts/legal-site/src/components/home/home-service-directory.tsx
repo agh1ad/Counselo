@@ -59,11 +59,7 @@ export function HomeServiceDirectory({ isArabic }: { isArabic: boolean }) {
             {countries.map(({ id, flag }) => (
               <label key={id}>
                 <input type="radio" name="service-country" value={id} checked={selected === id}
-                  aria-controls={`services-${id}`} onChange={event => {
-                    setSelected(id);
-                    const slide = event.currentTarget.closest(".services-chapter");
-                    if (slide && slide.getBoundingClientRect().top < 0) slide.scrollIntoView();
-                  }} />
+                  aria-controls={`services-${id}`} onChange={() => setSelected(id)} />
                 <img src={flag} alt="" width="30" height="20" />
                 <span>{names[id]}</span>
                 <Check aria-hidden="true" size={20} />
@@ -93,14 +89,7 @@ export function HomeServiceDirectory({ isArabic }: { isArabic: boolean }) {
                 </li>
               ))}
             </ul>
-            <details key={selected} onToggle={event => {
-              const details = event.currentTarget;
-              if (!details.open) {
-                details.closest(".services-chapter")?.scrollIntoView();
-              } else if (details.getBoundingClientRect().top > window.innerHeight * .6) {
-                details.querySelector("summary")?.scrollIntoView({ block: "center" });
-              }
-            }}>
+            <details key={selected}>
               <summary>
                 {isArabic ? `جميع المجالات (${count})` : `All ${count} practice areas`}
                 <ChevronDown size={18} aria-hidden="true" />

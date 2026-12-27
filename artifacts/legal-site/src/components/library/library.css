@@ -199,7 +199,6 @@
   .library-pagination nav { font-size: .74rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  html:has(.publication-page) { scroll-behavior: smooth; }
   .library-feature img { transition: scale .65s cubic-bezier(.2,.65,.25,1); }
   .library-feature:is(:hover,:focus-within) img { scale: 1.045; }
   .library-index a,.library-index svg,.publication-page .library-arrow,.library-pagination button,.journal-contact a { transition: translate .26s ease, color .25s, background-color .25s, border-color .25s; }

@@ -241,7 +241,6 @@ html:has(.case-reader[open]) { overflow: hidden; }
   .case-button { padding-inline: .65rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  html:has(.case-file-page) { scroll-behavior: smooth; }
   .case-file-page :is(a,button,summary svg),.case-contents a::after { transition: color .22s ease,background-color .25s ease,transform .35s ease; }
   .case-document__cover button:hover { transform: translateY(-4px); }
 }
