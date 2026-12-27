@@ -14,13 +14,7 @@ const countryNamesAr: Record<string, string> = {
 };
 const languageNamesAr: Record<string, string> = { Arabic: "العربية", English: "الإنجليزية" };
 
-export function PlatformFacts({ isArabic, embedded = false, linkWork = true, className = "" }: {
-  isArabic: boolean;
-  embedded?: boolean;
-  linkWork?: boolean;
-  className?: string;
-}) {
-  const headingId = useId();
+export function usePublishedWorkCount() {
   const initialWork = typeof window !== "undefined" ? window.__SSR_WORK_SAMPLES__ : undefined;
   const localPreview = typeof window !== "undefined" && ["localhost", "127.0.0.1"].includes(window.location.hostname);
   const { data: workSamples } = useQuery<WorkSamplePublic[]>({
@@ -36,7 +30,17 @@ export function PlatformFacts({ isArabic, embedded = false, linkWork = true, cla
   });
   // SSR uses App's preloaded query cache. On a failed refresh, React Query
   // retains that inventory; unavailable data must never become a zero claim.
-  const publishedCount = countPublishedPortfolio(workSamples);
+  return countPublishedPortfolio(workSamples);
+}
+
+export function PlatformFacts({ isArabic, embedded = false, linkWork = true, className = "" }: {
+  isArabic: boolean;
+  embedded?: boolean;
+  linkWork?: boolean;
+  className?: string;
+}) {
+  const headingId = useId();
+  const publishedCount = usePublishedWorkCount();
   const hasPublishedCount = publishedCount !== undefined && publishedCount > 0;
   const locale = isArabic ? "ar" : "en";
   const copy = PORTFOLIO_PAGE_COPY[locale];

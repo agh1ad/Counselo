@@ -147,16 +147,6 @@ body:has(.chapters) .counselo-brand img { border-radius: 6px; }
 /* Directory and case studies */
 #services-by-country { position: absolute; top: 0; scroll-margin-top: var(--chapter-header); }
 .chapters .services-chapter { background: var(--chapter-paper); }
-.chapters .matters-chapter { background: var(--chapter-paper); }
-.chapters .published-work-evidence { border: 0; }
-.chapters .published-work-evidence__intro > div { max-width: 51rem; }
-.chapters .published-work-evidence__eyebrow { font-size: .9rem; }
-.chapters .platform-facts--embedded { padding: 1rem 0; border-color: #d9c8a8; background: transparent; }
-.chapters .platform-facts__heading { margin-bottom: .75rem; }
-.chapters .platform-facts__value:not(.platform-facts__value--link) { font: 500 2.4rem/1.1 var(--chapter-type); }
-.chapters .published-work-evidence__examples article { padding: 0; border: none; }
-.chapters .published-work-evidence__examples h3 { font-size: 1.2rem; }
-.chapters .published-work-evidence__examples p { line-height: 1.65; }
 .chapters .library-chapter::before { background: linear-gradient(110deg,#031913e8,#0919116b); }
 .chapters .home-latest { background: none; border: none; }
 .chapters .home-latest__heading, .chapters .home-latest__intro { color: #fffdf6; }

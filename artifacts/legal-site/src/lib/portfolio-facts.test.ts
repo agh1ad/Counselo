@@ -25,7 +25,7 @@ test("unknown or failed inventory is distinct from a successfully loaded empty l
   assert.equal(countPublishedPortfolio([{ id: 1, published: false }, { id: 1, published: true }]), 1);
 });
 
-test("the bilingual homepage features the three largest documented matters with their financial context", async () => {
+test("the bilingual homepage links each matter to the original PDF and distinguishes judicial decisions from advice", async () => {
   const { registerHooks } = await import("node:module");
   const styles = registerHooks({
     load(url, context, next) {
@@ -48,6 +48,13 @@ test("the bilingual homepage features the three largest documented matters with 
       createElement(Router, { ssrPath: root || "/" }, createElement(PublishedWorkEvidence, { isArabic }))));
     const cards = Array.from(markup.matchAll(/<article>([\s\S]+?)<\/article>/g), match => match[1]);
     assert.deepEqual(cards.map(card => card.match(/href="([^"]+)"/)?.[1]), slugs.map(slug => `${root}/our-work/${slug}`));
+    const documents = Array.from(markup.matchAll(/href="(\/documents\/[^"]+\.pdf)"/g), match => match[1]);
+    assert.deepEqual(documents, slugs.map(slug => `/documents/${slug}.pdf`));
+    assert.equal(markup.match(/role="tab"/g)?.length, slugs.length);
+    assert.equal(markup.match(/aria-selected="true"/g)?.length, 1);
+    assert.match(cards[0], isArabic ? /حكم المحكمة/ : /Court decision/);
+    assert.match(cards[2], isArabic ? /التوصية/ : /Our recommendation/);
+    assert.doesNotMatch(cards[2], /حكم المحكمة|Court decision/);
     assert.match(cards[0], isArabic ? /القيمة الاسمية.*17 مليون/ : /face value of more than SAR 17 million/);
     assert.match(cards[0], /334,143/);
     assert.match(cards[1], isArabic ? /ردّ 3 ملايين ريال وتعويضاً قدره 12 مليون/ : /SAR 3 million refund and SAR 12 million in damages/);
