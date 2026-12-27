@@ -38,7 +38,7 @@ body:has(.chapters) .counselo-wa-button__icon { width: 28px; height: 28px; }
   justify-content: center;
   scroll-margin-top: var(--chapter-header);
 }
-.chapters .chapter :is(.home-container,.home-latest__inner,.home-practice-directory,.published-work-evidence) {
+.chapters .chapter :is(.home-container,.home-latest__inner,.published-work-evidence) {
   width: var(--chapter-width);
   margin-inline: auto;
 }
@@ -145,13 +145,8 @@ body:has(.chapters) .counselo-brand img { border-radius: 6px; }
 .chapters .introduction .home-strengths svg { color: #976f28; }
 
 /* Directory and case studies */
-.chapters .services-chapter { background: radial-gradient(ellipse at 100% 0%, #f5f7ef, transparent 65%), #deebe5; padding-block: 2.25rem; }
-.chapters .services-chapter .home-practice-directory { padding-block: 0; }
-.chapters .services-chapter > a { margin: .75rem auto 0; }
-.chapters .home-practice-grid li { border-radius: 2px; border: 0; border-top: 2px solid #b2955f; background: #ffffffd9; padding: 1rem 1.2rem; }
-.chapters .home-practice-grid .home-practice-title { margin-bottom: .4rem; }
-.chapters .home-practice-grid li > p { margin-bottom: .75rem; }
-.chapters .home-practice-grid .home-practice-countries { padding-top: .55rem; }
+#services-by-country { position: absolute; top: 0; scroll-margin-top: var(--chapter-header); }
+.chapters .services-chapter { background: var(--chapter-paper); }
 .chapters .matters-chapter { background: var(--chapter-paper); }
 .chapters .published-work-evidence { border: 0; }
 .chapters .published-work-evidence__intro > div { max-width: 51rem; }
@@ -235,7 +230,6 @@ body:has(.chapters) .counselo-brand img { border-radius: 6px; }
   .chapters .introduction .home-strengths > div { flex-direction: column; align-items: start; gap: .4rem; }
   .chapters .chapter-story p { font-size: 1rem; }
   .chapters .chapter h2 { font-size: 2rem; }
-  .chapters .services-chapter > a { max-width: var(--chapter-width); font-size: .86rem; }
   .chapters .home-contact { padding-bottom: 5rem; }
   .chapters .home-contact::before { background: #001c16c9; }
   .chapters .home-latest-panel { padding: 1rem; }
@@ -245,32 +239,46 @@ body:has(.chapters) .counselo-brand img { border-radius: 6px; }
   .chapters .chapter-countries a { font-size: .77rem; }
 }
 
-/* Each chapter owns its scroll timeline. No scroll interception or fixed-height content. */
+/* The page setting initially follows the device preference. */
+.chapters .motion-toggle {
+  width: 38px; height: 38px; display: grid; place-items: center; margin: .7rem auto 0;
+  background: #092d27; color: #ffda93; border: 1px solid #dfc18399; border-radius: 50%; cursor: pointer;
+}
+.chapters .motion-toggle:hover { background: #174b40; }
+@media (max-width: 899px) {
+  .chapters .motion-toggle { position: absolute; inset-inline-start: 1rem; top: .25rem; }
+  .chapters .chapter-index:not(:has([href="#welcome"][aria-current])) .motion-toggle { display: none; }
+  .chapters .chapter-index:has([href="#welcome"][aria-current]) .motion-toggle:focus-visible { outline-offset: 1px; }
+}
+.chapters[data-motion=on] .home-latest-feed__playback { display: grid; }
+.chapters[data-motion=off] .home-latest-feed__playback { display: none; }
+html:has(.chapters[data-motion=on]) { scroll-behavior: smooth !important; }
+
 @media (prefers-reduced-motion: no-preference) {
-  html:has(.chapters) { scroll-behavior: smooth; }
   .chapter-index a::after, .chapter-index a span { transition: opacity .25s ease; }
   .chapter-scroll svg { transition: transform .35s ease; }
   .chapter-scroll:hover svg { transform: translateY(4px); }
-  @media (min-height: 620px) and (pointer: coarse) {
-    html:has(.chapters) { scroll-snap-type: y proximity; }
-    .chapters .chapter { scroll-snap-align: start; }
+}
+@media (pointer: coarse) {
+    html:has(.chapters[data-motion=on]) { scroll-snap-type: y mandatory; }
+    body:has(.chapters[data-motion=on]) footer { scroll-snap-align: start; scroll-margin-top: var(--chapter-header); }
+    .chapters[data-motion=on] .chapter { scroll-snap-align: start; scroll-snap-stop: always; }
   }
-  @supports (animation-timeline: view()) {
-    .chapters .chapter {
+@supports (animation-timeline: view()) {
+    .chapters[data-motion=on] .chapter {
       view-timeline: --scene block;
       view-timeline-inset: var(--chapter-header) 0;
     }
-    .chapters .chapter > .chapter-image {
+    .chapters[data-motion=on] .chapter > .chapter-image {
       animation: chapter-pan linear both;
       animation-timeline: --scene;
     }
-    .chapters .chapter:not(.opening) > :not(.chapter-image) {
+    .chapters[data-motion=on] .chapter:not(.opening) > :not(.chapter-image,#services-by-country,.country-services) {
       animation: chapter-arrive linear both;
       animation-timeline: --scene;
       animation-range: entry 0% entry 63%;
     }
-    .chapters .chapter:focus-within > :not(.chapter-image) { animation: none; }
-  }
+    .chapters[data-motion=on] .chapter:focus-within > :not(.chapter-image,#services-by-country,.country-services) { animation: none; }
 }
 @keyframes chapter-pan {
   0% { scale: 1.15; translate: 0 -6%; }

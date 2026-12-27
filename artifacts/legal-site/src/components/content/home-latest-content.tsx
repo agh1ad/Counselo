@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, BookOpen, BriefcaseBusiness, Pause, Play } from "lucide-react";
-import { useEffect, useState } from "react";
+import { PresentationMotion } from "../home/presentation-motion";
+import { useContext, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { Link } from "wouter";
 import "./home-latest-content.css";
@@ -16,24 +17,18 @@ function HomeFeed({ items, isArabic, labelId }: { items: HomeContentItem[]; isAr
   const [viewport, api] = useEmblaCarousel({ loop: true, direction: isArabic ? "rtl" : "ltr" });
   const [selected, setSelected] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(true);
+  const reducedMotion = !useContext(PresentationMotion);
   const [visible, setVisible] = useState(false);
   const multiple = items.length > 1;
   const Next = isArabic ? ArrowLeft : ArrowRight;
   const Previous = isArabic ? ArrowRight : ArrowLeft;
 
   useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updateMotion = () => setReducedMotion(media.matches);
     const updateVisibility = () => setVisible(!document.hidden);
-    updateMotion();
     updateVisibility();
-    media.addEventListener("change", updateMotion);
     document.addEventListener("visibilitychange", updateVisibility);
     return () => {
-      media.removeEventListener("change", updateMotion);
       document.removeEventListener("visibilitychange", updateVisibility);
     };
   }, []);
@@ -47,10 +42,10 @@ function HomeFeed({ items, isArabic, labelId }: { items: HomeContentItem[]; isAr
   }, [api]);
 
   useEffect(() => {
-    if (!api || !multiple || reducedMotion || paused || hovered || focused || !visible) return;
-    const timer = window.setInterval(() => api.scrollNext(), 3_000);
+    if (!api || !multiple || reducedMotion || paused || focused || !visible) return;
+    const timer = window.setInterval(() => api.scrollNext(), 2_000);
     return () => window.clearInterval(timer);
-  }, [api, multiple, reducedMotion, paused, hovered, focused, visible]);
+  }, [api, multiple, reducedMotion, paused, focused, visible]);
 
   if (!items.length) return <p className="home-latest-panel__empty">{isArabic ? "تصفّح المكتبة للاطلاع على المحتوى القانوني المتاح." : "Browse the library for available legal content."}</p>;
   const pauseLabel = paused
@@ -58,8 +53,7 @@ function HomeFeed({ items, isArabic, labelId }: { items: HomeContentItem[]; isAr
     : (isArabic ? "إيقاف التمرير التلقائي" : "Pause automatic scrolling");
 
   return <div className="home-latest-feed" role="group" aria-labelledby={labelId}
-    onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
-    onFocusCapture={() => setFocused(true)}
+    onFocusCapture={event => setFocused(event.target instanceof HTMLAnchorElement)}
     onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}>
     <div ref={viewport} className="home-latest-feed__viewport" data-enhanced={Boolean(api)}>
       <ul className="home-latest-list" id={labelId + "-items"}>

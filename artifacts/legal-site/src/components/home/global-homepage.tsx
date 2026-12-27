@@ -2,25 +2,23 @@ import { useEffect } from "react";
 import { Link } from "wouter";
 import { Helmet } from "react-helmet-async";
 import { ArrowDown, ArrowRight, Mail, MessageCircle, Phone, Globe2, MonitorSmartphone, Clock3, MessagesSquare } from "lucide-react";
-import { canonicalPublicUrl, jurisdictionCrumb, UAE_SYRIA_CONSULTATION_PATHS, COOPERATING_OFFICES, COUNSELO_ABOUT_PATHS, COUNSELO_CONTACT_PATHS, COUNSELO_BRAND, COUNSELO_ENTITY_IDS, COUNSELO_ORGANIZATION, COUNSELO_WEBSITE, OMAR_AL_BAGHDADI } from "@workspace/api-zod/browser";
+import { canonicalPublicUrl, jurisdictionCrumb, COOPERATING_OFFICES, COUNSELO_ABOUT_PATHS, COUNSELO_CONTACT_PATHS, COUNSELO_BRAND, COUNSELO_ENTITY_IDS, COUNSELO_ORGANIZATION, COUNSELO_WEBSITE, OMAR_AL_BAGHDADI } from "@workspace/api-zod/browser";
+import { regions } from "./home-regions";
 import { PracticeDirectory } from "./practice-directory";
 import { LatestContentCarousels } from "@/components/content/latest-content-carousels";
 import { homepageContent } from "./homepage-content";
 import { homepagePresentation } from "./homepage-presentation";
 import { PublishedWorkEvidence } from "./published-work-evidence";
+import { PresentationMotion, usePresentationMotion } from "./presentation-motion";
 import { ChapterImage, ChapterNavigation } from "./chapter-navigation";
 import "./homepage.css";
 import "./homepage-refined.css";
 import "./chapters.css";
 
-const regions = [
-  { id: "sa", flag: "/images/optimized/saudi-arabia-flag.webp" },
-  { id: "syr", flag: "/images/optimized/syria-flag.webp" },
-  { id: "uae", flag: "/images/optimized/uae-flag.svg" },
-] as const;
 const strengthIcons = [MonitorSmartphone, Clock3, MessagesSquare, Globe2];
 
 export default function GlobalHomepage({ isArabic = false }: { isArabic?: boolean }) {
+  const { enabled, toggle } = usePresentationMotion();
   const lang = isArabic ? "ar" : "en";
   const c = {
     ...homepageContent[lang],
@@ -56,7 +54,7 @@ export default function GlobalHomepage({ isArabic = false }: { isArabic?: boolea
   };
   const arrow = <ArrowRight aria-hidden="true" className="home-arrow" />;
   return (
-    <div className="counselo-home home-refined chapters" dir={isArabic ? "rtl" : "ltr"}>
+    <div className="counselo-home home-refined chapters" data-motion={enabled ? "on" : "off"} dir={isArabic ? "rtl" : "ltr"}>
       <Helmet>
         <html lang={lang} dir={isArabic ? "rtl" : "ltr"} />
         <title>{c.title}</title>
@@ -107,7 +105,7 @@ export default function GlobalHomepage({ isArabic = false }: { isArabic?: boolea
           {JSON.stringify(graph).replace(/</g, "\\u003c")}
         </script>
       </Helmet>
-      <ChapterNavigation isArabic={isArabic} />
+      <ChapterNavigation isArabic={isArabic} enabled={enabled} toggle={toggle} />
       <section id="welcome" className="chapter opening" aria-labelledby="home-title">
         <ChapterImage scene="justice" />
         <div className="home-container opening-body">
@@ -121,7 +119,7 @@ export default function GlobalHomepage({ isArabic = false }: { isArabic?: boolea
           </div>
         </div>
         <div className="home-container opening-base">
-          <nav id="services-by-country" className="chapter-countries" aria-label={c.picker}>
+          <nav className="chapter-countries" aria-label={c.picker}>
             {directories.map((r, i) => <Link key={r.id} href={r.path} aria-label={r.name}>
               <img src={r.flag} width="27" height="18" alt="" />
               <span>{countryLabels[i]}</span>
@@ -153,17 +151,17 @@ export default function GlobalHomepage({ isArabic = false }: { isArabic?: boolea
         </div>
       </section>
       <div id="services" className="chapter services-chapter">
+        <span id="services-by-country" aria-hidden="true" />
         <PracticeDirectory isArabic={isArabic} variant="home" />
-        <Link className="home-text-link" href={UAE_SYRIA_CONSULTATION_PATHS[lang]}>
-          {isArabic ? "استشارة لمسألة بين سوريا والإمارات" : "Consultation for a Syria–UAE matter"}{arrow}
-        </Link>
       </div>
       <div id="matters" className="chapter matters-chapter">
         <PublishedWorkEvidence isArabic={isArabic} />
       </div>
       <div id="insights" className="chapter library-chapter">
         <ChapterImage scene="library" />
-        <LatestContentCarousels isArabic={isArabic} variant="home" />
+        <PresentationMotion.Provider value={enabled}>
+          <LatestContentCarousels isArabic={isArabic} variant="home" />
+        </PresentationMotion.Provider>
       </div>
       <section id="contact" className="chapter home-contact" aria-labelledby="contact-title">
         <ChapterImage scene="pen" />

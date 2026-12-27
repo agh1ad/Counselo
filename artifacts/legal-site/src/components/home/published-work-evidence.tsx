@@ -29,11 +29,11 @@ export function PublishedWorkEvidence({ isArabic }: { isArabic: boolean }) {
   return <section className="published-work-evidence" aria-labelledby="published-work-evidence-title">
     <div className="published-work-evidence__intro">
       <div>
-        <p className="published-work-evidence__eyebrow">{isArabic ? "من ملفات أعمالنا المنشورة" : "From our published work"}</p>
-        <h2 id="published-work-evidence-title">{isArabic ? "أكبر ثلاثة ملفات منشورة بحسب القيمة المالية" : "Our three largest published matters by value"}</h2>
-        <p>{isArabic ? "من أعمال فريقنا في السعودية نزاع على سندات لأمر، ودعوى فسخ عقد بيع، ورأي قانوني لشركة متعثرة." : "These Saudi files cover a dispute over promissory notes, a contested sale and advice to a company facing insolvency."}</p>
+        <p className="published-work-evidence__eyebrow">{isArabic ? "من أعمال كاونسلو" : "Our work"}</p>
+        <h2 id="published-work-evidence-title">{isArabic ? "قضايا وآراء قانونية" : "Case studies and legal opinions"}</h2>
+        <p>{isArabic ? "كيف نراجع الأدلة ونبني دفوعنا ونقيّم الخيارات القانونية المتاحة للعميل؟ اطّلع على نماذج من عمل فريقنا في القضايا والاستشارات." : "Explore how our lawyers assess evidence, defend claims and advise clients on their legal options."}</p>
       </div>
-      <Link href={base} className="published-work-evidence__all">{isArabic ? "استعرض أعمالنا" : "Explore Our Work"}<Arrow size={18} aria-hidden="true" /></Link>
+      <Link href={base} className="published-work-evidence__all">{isArabic ? "جميع الأعمال المنشورة" : "View all published work"}<Arrow size={18} aria-hidden="true" /></Link>
     </div>
     <PlatformFacts isArabic={isArabic} embedded />
     <div className="published-work-evidence__examples">{examples.map(example => {
